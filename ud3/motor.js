@@ -1282,7 +1282,7 @@ function setModo(m){
 $('#btn-home').textContent='⌂ '+APP.titulo;$('.top .sub').textContent=APP.sub;document.title=APP.titulo;
 $('#modo-clase').onclick=()=>setModo('clase');$('#modo-cuaderno').onclick=()=>setModo('cuaderno');$('#modo-examen').onclick=()=>setModo('examen');$('#btn-home').onclick=home;
 document.documentElement.classList.toggle('clase',MODO==='clase');XP.pinta();
-/* ===== IDIOMA: ELIMINADO (decisión permanente de Jon, 7/12/2026). La app es solo en español. UDH.T se conserva como identidad por compatibilidad con textos {es}. ===== */
+/* ===== IDIOMA: ELIMINADO (decisión permanente, 7/12/2026). La app es solo en español. UDH.T se conserva como identidad por compatibilidad con textos {es}. ===== */
 (()=>{UDH.lang='es';UDH.T=o=>o==null?'':typeof o!=='object'?o:o.es;UDH.K=es=>es})();
 
 /* ===== LIBRERÍA DE PANTALLAS UD (portada de Mt el 15/11/2026, canon v2). Solo añade: no cambia nada de UD2. =====

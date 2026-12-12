@@ -1,6 +1,6 @@
 /* UD3 FyQ — Bloque 1 — El movimiento y la posición (epígrafes 1, 2 y 2.1 del libro, págs. 150-152) — 15/11/2026
    Sesión del martes 17/11: 45 min por mitad de grupo. Una sola copia esencial (cmin 3 = techo APP.cmin.sesion), esquema para estudiar el examen.
-   Colores: posición azul (APP.colores.posicion). Tiempo y velocidad no aparecen en este bloque. Desplazamiento, trayectoria y distancia recorrida: sin color asignado [VERIFICAR con Jon].
+   Colores: posición azul (APP.colores.posicion). Tiempo y velocidad no aparecen en este bloque. Desplazamiento, trayectoria y distancia recorrida: sin color asignado [VERIFICAR].
    Guion (g) y notas, solo en español. Sin dossieres ACS.
    Fuentes: FQ_UD3_Transc1_10.11.26 (pp. 150-152), F3 (solucionario e incidencias), F4 (capa didáctica), F5 (encaje). Cuentas: calculos_UD3.py, sección B1. */
 (function(){
@@ -79,7 +79,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 — Movimiento y posición',etqCopia:'Al cuade
   {id:'b1-portada',sub:'portada',ep:'-',parte:1,kick:'UD3 — El movimiento de los cuerpos',titulo:'Bloque 1. El movimiento y la posición',min:1,
    g:['Página nueva en el cuaderno con el título «Bloque 1. El movimiento y la posición». Empezamos la unidad 3. Hoy: cuándo algo se mueve, cómo se da dónde está y qué es el desplazamiento. Bolígrafo en la mesa hasta «Al cuaderno»: hoy copiamos una sola vez, tres minutos.'],
    cuerpo:idxB(BLQ1,0,OFF1)+'<p class="muted">'+'En el libro: puntos 1 y 2 (págs. 150-152). Actividades 1 a 6.'+'</p>'+'<p class="box">'+'<b>Deberes</b> (libro, págs. 151, 152 y 162): actividades 3, 5, 26 y 28.'+'</p>',
-   nota:'Portada del bloque 1. Epígrafes 1, 2 y 2.1 del libro (págs. 150-152), según lo decidido por Jon el 15/11. No se ha encontrado en el proyecto el archivo de estructura de bloques: los bloques siguientes aparecen apagados (índice actualizado el 19/11: 3 La velocidad; 4 El movimiento rectilíneo uniforme; 5-6 La aceleración y el MRUA; Consolidación). Sesión del martes 17/11: 45 min por mitad de grupo; pantallas ≈ 32 min + 3 min de copia (≈ 37 min, ≈ 39 con la regla cmin + 2).'},
+   nota:'Portada del bloque 1. Epígrafes 1, 2 y 2.1 del libro (págs. 150-152), según lo decidido el 15/11. No se ha encontrado en el proyecto el archivo de estructura de bloques: los bloques siguientes aparecen apagados (índice actualizado el 19/11: 3 La velocidad; 4 El movimiento rectilíneo uniforme; 5-6 La aceleración y el MRUA; Consolidación). Sesión del martes 17/11: 45 min por mitad de grupo; pantallas ≈ 32 min + 3 min de copia (≈ 37 min, ≈ 39 con la regla cmin + 2).'},
 
   {id:'b1-abre',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿Te mueves?',min:3,solo:1,
    g:['Pregunta a la clase, a mano alzada y sin corregir: voy sentado en un autobús en marcha, ¿me muevo? Que opinen dos o tres.',

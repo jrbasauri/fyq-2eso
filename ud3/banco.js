@@ -1,6 +1,6 @@
 /* UD3 FyQ · banco.js · Modo Examen: «Practica por tipo» (19 tipos) y «Simulacro» (10 ejercicios, 10 puntos, 45 min) — 05/12/2026; ampliado 08/12/2026
    Entra: B1–B4 (epígrafes 1 a 6 del libro). NO entran los encuentros (antiguo B5, se dan en enero).
-   Criterios de Jon: unos pocos tipos más de los que salen en el examen y mezclados con otros conceptos del tema, para que
+   Criterios del docente: unos pocos tipos más de los que salen en el examen y mezclados con otros conceptos del tema, para que
    estudiar la app no desbloquee el examen; método fijo datos → fórmula ya despejada → sustituir → resolver → unidades;
    tiempos SIEMPRE en segundos (sin conversiones de tiempo); unidad que falta en el resultado = −0,1 (estado «casi» del motor).
    Números: se reutilizan los rangos y los errores típicos de rp_banco.js (F2a/F2b), con resultados exactos.
