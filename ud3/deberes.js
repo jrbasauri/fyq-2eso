@@ -1,5 +1,5 @@
 /* Deberes de la UD3 «El movimiento de los cuerpos» (FyQ 2.º ESO). Deberes 1 (d1): Ep. 1, 2, 2.1, 3, 3.1, 3.2 y 3.3.
-   Diseño: claude/FQ_UD3_Deberes1_26.11.26.md. Cifras: solucionario F3 (A154.9, A162.28, A162.30, A162.31, A162.32 a) y pruebas node.
+   Cifras: solucionario F3 (A154.9, A162.28, A162.30, A162.31, A162.32 a) y pruebas node.
    Opción B (25/11/2026): el motor no admite tipos propios en los deberes, así que este archivo deja que el motor pinte la página
    de los deberes d1 y sustituye la parte de los apartados y la entrega por la suya (tipo «conv», intentos, «No lo sé» y resumen F1*).
    No toca motor.js. Todo el CSS va con prefijo «d1». La corrección (D1.corrige*) es pura y se prueba en node. */
