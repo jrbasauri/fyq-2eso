@@ -1,0 +1,432 @@
+/* UD3 FyQ · banco.js · Modo Examen: «Practica por tipo» (19 tipos) y «Simulacro» (10 ejercicios, 10 puntos, 45 min) — 05/12/2026; ampliado 08/12/2026
+   Entra: B1–B4 (epígrafes 1 a 6 del libro). NO entran los encuentros (antiguo B5, se dan en enero).
+   Criterios del docente: unos pocos tipos más de los que salen en el examen y mezclados con otros conceptos del tema, para que
+   estudiar la app no desbloquee el examen; método fijo datos → fórmula ya despejada → sustituir → resolver → unidades;
+   tiempos SIEMPRE en segundos (sin conversiones de tiempo); unidad que falta en el resultado = −0,1 (estado «casi» del motor).
+   Números: se reutilizan los rangos y los errores típicos de rp_banco.js (F2a/F2b), con resultados exactos.
+   Colores del bloque: posición/distancia, tiempo naranja, velocidad morado, aceleración cian oscuro (#0e7490 de b4.js).
+   chk = datos para la prueba independiente (no se muestran). No toca motor.js ni rp_*.js. */
+(function(){
+'use strict';
+const XP=UDH.XP,RNG=UDH.RNG;
+const K=(window.APP&&APP.colores)||{};
+const CP=K.posicion||'#1d4ed8',CT=K.tiempo||'#c2410c',CV=K.velocidad||'#7e22ce',CA='#0e7490';
+const cs=(c,h)=>'<strong style="color:'+c+'">'+h+'</strong>';
+const tt=h=>cs(CT,h),vv=h=>cs(CV,h),aa=h=>cs(CA,h),ss=h=>'<strong>'+h+'</strong>',pp=h=>cs(CP,h);
+const fr=(a,b)=>'<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.3;margin:0 .2em"><span style="padding:0 .3em;border-bottom:.1em solid currentColor">'+a+'</span><span style="padding:0 .3em">'+b+'</span></span>';
+/* Número en formato español: punto de millares desde 1.000, coma decimal */
+const Z=x=>{x=+(+x).toPrecision(12);const ng=x<0;let s=String(Math.abs(x));const p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng?'−':'')+p.join(',')};
+const ex1=x=>Math.abs(x*10-Math.round(x*10))<1e-9;
+const R=XP.R,pick=XP.pick,sh=XP.sh;
+
+/* Unidades admitidas (solo la que se pide). El valor escrito se multiplica por el factor. */
+Object.assign(XP.UD,{
+  ms:{'m/s':1,'ms':1,'m/seg':1,'m·s-1':1},
+  kmh:{'km/h':1,'kmh':1,'km/hora':1},
+  ms2:{'m/s²':1,'m/s2':1,'m/s^2':1,'ms2':1,'m/s/s':1,'ms²':1},
+  m:{m:1,metro:1,metros:1},
+  s:{s:1,seg:1,segundo:1,segundos:1}});
+
+/* Pasos del método fijo: datos → fórmula (ya despejada) → sustituir → resolver → resultado con unidad */
+const ST=(da,fo,su,re,fi,porSus)=>{const D='Datos: ',F='Fórmula: ';return[
+ {t:'p',que:D+da,por:'Antes de operar, miramos qué nos dan y qué nos piden.',L:D+da},
+ {t:'p',que:F+fo,L:F+fo},
+ {t:'p',que:'Sustituimos: '+su,por:porSus,L:su},
+ {t:'p',que:'Resolvemos: '+re,L:re},
+ {t:'p',que:'Resultado con su unidad: '+fi,por:'Sin unidad, el resultado está incompleto: en el examen se resta 0,1.',L:fi}]};
+/* Ejercicio numérico (formato XP.num del motor, con pasos propios traducidos) */
+const NUM=o=>({kind:'num',tipo:o.id,sol:o.sol,ud:o.ud?XP.UD[o.ud]:null,u:o.u||'',errs:XP.errs(o.sol,o.errs||[]),chk:o.chk,qh:o.q,q:()=>'<p class="exq">'+o.q+'</p>',pasos:()=>o.pasos});
+const E=(v,es)=>({v,m:es});
+const PIDE={ms:' Da el resultado en m/s, con su unidad.',kmh:' Da el resultado en km/h, con su unidad.',
+  ms2:' Da el resultado en m/s², con su unidad.',m:' Da el resultado en metros, con su unidad.',s:' Da el resultado en segundos, con su unidad.'};
+
+/* ================= B1 · Reposo y movimiento; desplazamiento y distancia ================= */
+const VEH=[
+ {es:['Ana va sentada en un tren en marcha','el tren','el andén']},
+ {es:['Luis va sentado en un autobús en marcha','el autobús','la parada']},
+ {es:['Marta va en el asiento de atrás de un coche en marcha','el coche','un árbol de la carretera']},
+ {es:['Un pasajero va sentado en un avión en vuelo','el avión','la pista del aeropuerto']},
+ {es:['Una turista va sentada en un barco que navega','el barco','el puerto']}];
+const gRef=(r,ins)=>{const x=pick(r,VEH),i=ins===undefined?r()<.5:ins,ES=x.es;
+  const q=(ES[0]+'. Respecto '+RA(i?ES[1]:ES[2])+', ¿está en reposo o en movimiento?');
+  const opts=['En reposo','En movimiento'],sol=i?0:1;
+  const why=i?('Su posición respecto '+RA(ES[1])+' no cambia: está en reposo respecto a él.')
+             :('Su posición respecto '+RA(ES[2])+' cambia con el tiempo: está en movimiento respecto a eso.');
+  const msgs={};msgs[1-sol]='Depende del sistema de referencia: mira si cambia la posición respecto a lo que te dicen. '+why;
+  return{kind:'opc',tipo:'ref',sol,opts,msgs,qh:q,why,chk:{k:'ref',i},q:()=>'<p class="exq">'+q+'</p>',
+    pasos:()=>[{t:'p',que:'Elegimos el sistema de referencia: '+(i?ES[1]:ES[2])+'.',L:'Referencia: '+(i?ES[1]:ES[2])},
+      {t:'p',que:why,L:why},{t:'p',que:'Resultado: '+opts[sol]+'.',L:opts[sol]}]}};
+
+/* Ida y vuelta en línea recta (a hacia delante, b de vuelta) o vueltas completas a una pista */
+const gDespl=(r,kind,qk)=>{const pista=kind===undefined?r()<.4:kind==='pista',dist=qk===undefined?r()<.5:qk==='dist';
+  const DES='desplazamiento',DIS='distancia recorrida';
+  if(!pista){const a=50*R(r,4,18),b=50*R(r,2,a/50-2);
+    const q=('Andas '+Z(a)+' m en línea recta y vuelves '+Z(b)+' m por el mismo camino. ¿Cuál es '+(dist?'la distancia recorrida':'el desplazamiento')+'?')+PIDE.m;
+    const sol=dist?a+b:a-b;
+    return NUM({id:'despl',ud:'m',u:'m',sol,q,chk:{k:'ida',a,b,dist},
+      errs:dist?[E(a-b,'Eso es el desplazamiento (de la salida a la llegada). La distancia recorrida suma todo lo andado: ida + vuelta.'),E(a,'Te falta sumar la vuelta.')]
+                :[E(a+b,'Eso es la distancia recorrida. El desplazamiento solo mide de la salida a la llegada: '+Z(a)+' − '+Z(b)+'.'),E(a,'Esa es solo la ida: al volver te acercas otra vez a la salida.')],
+      pasos:dist?ST('ida '+Z(a)+' m · '+'vuelta '+Z(b)+' m',ss('s')+' = '+'ida + vuelta',ss('s')+' = '+Z(a)+' m + '+Z(b)+' m',ss('s = '+Z(a+b)),ss(Z(a+b)+' m'),'La distancia recorrida es la longitud de todo el camino.')
+                 :ST('ida '+Z(a)+' m · '+'vuelta '+Z(b)+' m',DES+' = '+'ida − vuelta (de la salida a la llegada)',DES+' = '+Z(a)+' m − '+Z(b)+' m',DES+' = '+Z(a-b),Z(a-b)+' m','El desplazamiento solo tiene en cuenta dónde empiezas y dónde acabas.')})}
+  const N=R(r,1,3),Lp=pick(r,[200,250,300,400]),Tt=N*Lp;
+  const q=('Una corredora da '+N+(N>1?' vueltas completas':' vuelta completa')+' a una pista de '+Z(Lp)+' m y acaba donde salió. ¿Cuál es '+(dist?'la distancia recorrida':'el desplazamiento')+'?')+PIDE.m;
+  return NUM({id:'despl',ud:'m',u:'m',sol:dist?Tt:0,q,chk:{k:'pista',N,Lp,dist},
+    errs:dist?[E(0,'Ese es el desplazamiento: acaba donde salió. La distancia recorrida es la longitud del camino.'),E(Lp,'Has contado una sola vuelta: son '+N+'.')]
+              :[E(Tt,'Esa es la distancia recorrida. Si acaba donde salió, el desplazamiento es 0 m.'),E(Lp,'El desplazamiento va de la salida a la llegada, que coinciden.')],
+    pasos:dist?ST(N+' × '+Z(Lp)+' m',ss('s')+' = '+'número de vueltas × longitud de la pista',ss('s')+' = '+N+' × '+Z(Lp)+' m',ss('s = '+Z(Tt)),ss(Z(Tt)+' m'))
+               :ST('salida = llegada',DES+' = '+'de la salida a la llegada',DES+' = 0 m',DES+' = 0','0 m','Inicio y final coinciden: no hay desplazamiento, aunque haya recorrido mucho.')})};
+
+/* ================= B2 · Velocidad media y cambio de unidades ================= */
+const ESCV=[['Una corredora',[3,4,5,6],[20,30,40,50,60,80,100]],['Un ciclista',[5,6,8,10,12],[20,30,40,50,60,90]],['Un coche',[15,20,25,30],[10,12,20,30,40]]];
+const gVm=r=>{const e=pick(r,ESCV),v=pick(r,e[1]),t=pick(r,e[2]),s=v*t;
+  const q=e[0]+(' recorre '+Z(s)+' m en '+t+' s. ¿Cuál es su velocidad media?')+PIDE.ms;
+  return NUM({id:'vm',ud:'ms',u:'m/s',sol:v,q,chk:{k:'div',a:s,b:t},
+    errs:[E(t/s,'Has dividido al revés: velocidad media = distancia / tiempo.'),E(s*t,'Has multiplicado. La velocidad media se obtiene dividiendo: s / t.')],
+    pasos:ST(ss('s = '+Z(s)+' m')+' · '+tt('t = '+t+' s'),vv('v<sub>m</sub>')+' = '+fr(ss('s'),tt('t')),vv('v<sub>m</sub>')+' = '+fr(ss(Z(s)+' m'),tt(t+' s')),vv('v<sub>m</sub> = '+Z(v)),vv(Z(v)+' m/s'),'m entre s da m/s.')})};
+const KMH=[18,36,54,72,90,108,126,144];
+const gKmh2ms=(r,V)=>{const v=V||pick(r,KMH),res=v/18*5;
+  const q=(v<=36?'Un ciclista':'Un coche')+(' va a '+v+' km/h. ¿Cuál es su velocidad en m/s?')+PIDE.ms;
+  return NUM({id:'kmh2ms',ud:'ms',u:'m/s',sol:res,q,chk:{k:'kmh2ms',v},
+    errs:[E(v*3.6,'Has multiplicado por 3,6, que es de m/s a km/h. De km/h a m/s: × 1.000 m/km y ÷ 3.600 s/h.'),
+          E(v*1000,'Has pasado los km a m, pero faltan las horas a segundos: hay que dividir entre 3.600.'),
+          E(v/60,'Una hora no son 60 s, son 3.600 s. Y falta pasar los km a m.')],
+    pasos:ST(vv(v+' km/h')+' · 1 km = 1.000 m · 1 h = 3.600 s','factores de conversión: '+fr('1.000 m','1 km')+' · '+fr('1 h','3.600 s'),vv(v+' km/h')+' × '+fr('1.000 m','1 km')+' × '+fr('1 h','3.600 s'),fr(Z(v*1000)+' m','3.600 s')+' = '+vv(Z(res)),vv(Z(res)+' m/s'),'Se tachan km con km y h con h: queda m/s.')})};
+const MS=[3,4,5,6,8,10,15,20,25,30];
+const gMs2kmh=(r,V)=>{const v=V||pick(r,MS),res=v*36/10;
+  const q=(v<=6?'Una corredora':v<=10?'Un ciclista':'Un coche')+(' va a '+v+' m/s. ¿Cuál es su velocidad en km/h?')+PIDE.kmh;
+  return NUM({id:'ms2kmh',ud:'kmh',u:'km/h',sol:res,q,chk:{k:'ms2kmh',v},
+    errs:[E(v/3.6,'Has dividido entre 3,6, que es de km/h a m/s. De m/s a km/h: × 3.600 s/h y ÷ 1.000 m/km.'),
+          E(v*60,'Una hora tiene 3.600 s, no 60. Y falta pasar los m a km.'),E(v*3600,'Falta pasar los metros a kilómetros: ÷ 1.000.')],
+    pasos:ST(vv(v+' m/s')+' · 1 km = 1.000 m · 1 h = 3.600 s','factores de conversión: '+fr('1 km','1.000 m')+' · '+fr('3.600 s','1 h'),vv(v+' m/s')+' × '+fr('1 km','1.000 m')+' × '+fr('3.600 s','1 h'),fr(Z(v*3600)+' km','1.000 h')+' = '+vv(Z(res)),vv(Z(res)+' km/h'),'Se tachan m con m y s con s: queda km/h.')})};
+/* Velocidad media de un recorrido en dos tramos (distancia total / tiempo total), todo en m y s */
+const gTramos=r=>{let v1,v2,t1,t2,s1,s2,vm,n=0;
+  do{v1=R(r,2,12);v2=R(r,2,12);t1=10*R(r,2,12);t2=10*R(r,2,12);s1=v1*t1;s2=v2*t2;vm=(s1+s2)/(t1+t2)}
+  while((v1===v2||t1===t2||!ex1(vm)||Math.abs(vm-(v1+v2)/2)<1e-9)&&++n<400);
+  const q=('Un ciclista recorre '+Z(s1)+' m en '+t1+' s y después '+Z(s2)+' m en '+t2+' s. ¿Cuál es su velocidad media en todo el recorrido?')+PIDE.ms;
+  return NUM({id:'tramos',ud:'ms',u:'m/s',sol:vm,q,chk:{k:'tramos',s1,t1,s2,t2},
+    errs:[E((v1+v2)/2,'Esa es la media de las velocidades de los tramos. Con tiempos distintos no vale: distancia total / tiempo total.'),
+          E(t1/s1+t2/s2,'Has dividido al revés en cada tramo. Velocidad media = distancia total / tiempo total.'),E(s1/t1,'Esa es solo la velocidad del primer tramo.')],
+    pasos:ST(ss('s = '+Z(s1)+' m + '+Z(s2)+' m = '+Z(s1+s2)+' m')+' · '+tt('t = '+t1+' s + '+t2+' s = '+(t1+t2)+' s'),vv('v<sub>m</sub>')+' = '+fr(ss('distancia total'),tt('tiempo total')),vv('v<sub>m</sub>')+' = '+fr(ss(Z(s1+s2)+' m'),tt((t1+t2)+' s')),vv('v<sub>m</sub> = '+Z(vm)),vv(Z(vm)+' m/s'),'No se hace la media de las velocidades: se suman distancias y tiempos.')})};
+
+/* ================= B3 · MRU: ecuación y gráficas ================= */
+const ESCM=[['Un tren',[20,25,30,40]],['Una moto',[10,15,20,25]],['Un ciclista',[5,6,8,10]],['Un coche',[10,15,20,25,30]]];
+const gMruS=r=>{const e=pick(r,ESCM),v=pick(r,e[1]),t=pick(r,[5,8,10,12,15,20,30,40,60]),s=v*t;
+  const q=e[0]+(' va en MRU a '+v+' m/s durante '+t+' s. ¿Qué distancia recorre?')+PIDE.m;
+  return NUM({id:'mru_s',ud:'m',u:'m',sol:s,q,chk:{k:'mul',a:v,b:t},
+    errs:[E(v/t,'A '+v+' m/s recorre '+v+' m en cada segundo: en '+t+' s, '+t+' veces más. Se multiplica.'),E(v+t,'No se suman m/s y s: son magnitudes distintas. Se multiplica.')],
+    pasos:ST(vv('v = '+v+' m/s')+' · '+tt('t = '+t+' s'),ss('s')+' = '+vv('v')+' × '+tt('t'),ss('s')+' = '+vv(v+' m/s')+' × '+tt(t+' s'),ss('s = '+Z(s)),ss(Z(s)+' m'),'m/s por s da m.')})};
+const gMruT=r=>{const e=pick(r,ESCM),v=pick(r,e[1]),t=pick(r,[10,20,30,40,50,60,80,90,120]),s=v*t;
+  const q=e[0]+(' va en MRU a '+v+' m/s. ¿Cuánto tiempo tarda en recorrer '+Z(s)+' m?')+PIDE.s;
+  return NUM({id:'mru_t',ud:'s',u:'s',sol:t,q,chk:{k:'div',a:s,b:v},
+    errs:[E(s*v,'Multiplicar distancia por velocidad no da un tiempo. t = s / v.'),E(v/s,'Has dividido al revés: t = s / v.')],
+    pasos:ST(vv('v = '+v+' m/s')+' · '+ss('s = '+Z(s)+' m'),tt('t')+' = '+fr(ss('s'),vv('v')),tt('t')+' = '+fr(ss(Z(s)+' m'),vv(v+' m/s')),tt('t = '+Z(t)),tt(Z(t)+' s'),'m entre m/s da s.')})};
+const gPendSt=r=>{const v=pick(r,[2,3,4,5,6,8,10,12,15]),t=pick(r,[2,3,4,5,8,10]),s=v*t;
+  const q=('En un MRU, la gráfica s-t es una recta que sale del origen y pasa por el punto ('+t+' s, '+Z(s)+' m). ¿Qué velocidad lleva?')+PIDE.ms;
+  return NUM({id:'pend_st',ud:'ms',u:'m/s',sol:v,q,chk:{k:'div',a:s,b:t},
+    errs:[E(s,'Esa es la distancia (eje vertical), no la velocidad. La velocidad es la pendiente: s / t.'),E(t/s,'Has dividido al revés. La pendiente de la s-t es s / t.')],
+    pasos:ST(tt('t = '+t+' s')+' · '+ss('s = '+Z(s)+' m'),vv('v')+' = '+fr(ss('s'),tt('t'))+' (pendiente de la s-t)',vv('v')+' = '+fr(ss(Z(s)+' m'),tt(t+' s')),vv('v = '+Z(v)),vv(Z(v)+' m/s'))})};
+/* Gráficas: ¿qué movimiento muestran? (s-t y v-t, MRU y MRUA) */
+const GCAT=['está parado','MRU','MRUA: acelera','MRUA: frena'];
+const GPOOL=[
+ ['s-t: recta horizontal',0,'la distancia recorrida no cambia: está parado',1],
+ ['v-t: recta horizontal sobre el eje (v = 0)',0,'la velocidad es siempre 0',1],
+ ['s-t: recta inclinada que sale del origen',1,'recorre la misma distancia en cada segundo',1],
+ ['v-t: recta horizontal por encima del eje',1,'la velocidad no cambia y no es 0: se mueve con MRU',1],
+ ['v-t: recta inclinada que sube',2,'la velocidad aumenta lo mismo cada segundo',2],
+ ['s-t: curva cada vez más inclinada',2,'cada segundo recorre más distancia: acelera',2],
+ ['v-t: recta inclinada que baja',3,'la velocidad disminuye lo mismo cada segundo',2]];
+const gGraf=r=>{let sel,k=0;
+  do{sel=sh(r,GPOOL).slice(0,4);k++}while(!(sel.some(x=>x===GPOOL[0]||x===GPOOL[3])&&new Set(sel.map(x=>x[1])).size>=3)&&k<60);
+  return{kind:'multi',tipo:'graficas',rows:sel.map(x=>({txt:x[0],ops:GCAT,sol:x[1],why:x[2],blq:x[3]===1?3:4})),labs:sel.map(x=>x[0]),chk:{k:'graf',ids:sel.map(x=>GPOOL.indexOf(x))},
+    q:()=>'<p class="exq">'+'¿Qué movimiento muestra cada gráfica? Antes de leerla, mira los ejes.'+'</p>',
+    pasos:()=>sel.map(x=>({t:'p',que:x[0]+' → '+GCAT[x[1]],por:'Porque '+x[2]+'.',L:x[0]+' → '+GCAT[x[1]]}))}};
+
+/* ================= B4 · Aceleración ================= */
+const FA=aa('a')+' = '+fr(vv('v')+' − '+vv('v₀'),tt('t'));
+const SUSA=(v,v0,t)=>aa('a')+' = '+fr(vv(Z(v)+' m/s')+' − '+vv(Z(v0)+' m/s'),tt(t+' s'));
+const V51=[['Un coche',[0,0,5,10],[1.5,2,2.5,3,4,5],[2,3,4,5,6,8],40],['Una moto',[0,0,4,6],[2,2.5,3,4],[3,4,5],40],['Un ciclista',[0,0,2],[0.5,1,1.5,2],[2,3,4,5],12]];
+const gAcel=r=>{let e,v0,a,t,v,n=0;do{e=pick(r,V51);v0=pick(r,e[1]);a=pick(r,e[2]);t=pick(r,e[3]);v=v0+a*t}while((!Number.isInteger(v)||v>e[4])&&++n<300);
+  const q=e[0]+(v0===0?(' arranca y alcanza '+v+' m/s en '+t+' s.'):(' pasa de '+v0+' m/s a '+v+' m/s en '+t+' s.'))+' ¿Qué aceleración tiene?'+PIDE.ms2;
+  const er=[E((v-v0)*t,'Has multiplicado por t. La aceleración se obtiene dividiendo: (v − v₀) / t.'),E(-a,'Has restado al revés (v₀ − v). Si gana velocidad, la aceleración es positiva.')];
+  if(v0>0)er.push(E(v/t,'Has olvidado v₀: hay que restar v − v₀ antes de dividir.'),E((v+v0)/t,'No se suman las velocidades: la aceleración usa su diferencia, v − v₀.'));
+  return NUM({id:'acel',ud:'ms2',u:'m/s²',sol:a,q,chk:{k:'acel',v0,v,t},errs:er,
+    pasos:ST(vv('v₀ = '+v0+' m/s')+' · '+vv('v = '+v+' m/s')+' · '+tt('t = '+t+' s')+(v0===0?' (arranca: v₀ = 0)':''),FA,SUSA(v,v0,t),aa('a = '+Z(a)),aa(Z(a)+' m/s²'),'Primero la resta de arriba; después se divide.')})};
+const F51=[['Un coche',[1.5,2,2.5,3,4,5],[2,3,4,5,6],[0,0,5,8],40],['Una moto',[2,2.5,3,4],[3,4,5],[0,0,4],40],['Un ciclista',[0.5,1,1.5,2],[2,3,4,5],[0,0,2],12]];
+const gFrena=r=>{let e,v0,a,t,v,n=0;do{e=pick(r,F51);a=pick(r,e[1]);t=pick(r,e[2]);v=pick(r,e[3]);v0=v+a*t}while((!Number.isInteger(v0)||v0>e[4]||v0<4)&&++n<300);
+  const q=e[0]+(' va a '+v0+' m/s y frena '+(v===0?'hasta parar':'hasta '+v+' m/s')+' en '+t+' s. ¿Qué aceleración tiene?')+PIDE.ms2;
+  return NUM({id:'frena',ud:'ms2',u:'m/s²',sol:-a,q,chk:{k:'acel',v0,v,t},
+    errs:[E(a,'Si frena, pierde velocidad y la aceleración es negativa. Revisa el signo.'),E(v/t,'Has olvidado v₀: hay que restar v − v₀.'),E((v+v0)/t,'No se suman las velocidades: la aceleración usa su diferencia, v − v₀.'),E((v-v0)*t,'Has multiplicado por t: hay que dividir.')],
+    pasos:ST(vv('v₀ = '+v0+' m/s')+' · '+vv('v = '+v+' m/s')+(v===0?' (se para)':'')+' · '+tt('t = '+t+' s'),FA,SUSA(v,v0,t),aa('a = '+Z(-a)),aa(Z(-a)+' m/s²'),'v es menor que v₀: la resta sale negativa porque frena.')})};
+/* km/h y segundos: primero la velocidad a m/s (múltiplos de 18 km/h = 5 m/s, resultados exactos) */
+const CHk=V=>V===0?vv('0 m/s'):vv(V+' km/h')+' × '+fr('1.000 m','1 km')+' × '+fr('1 h','3.600 s')+' = '+vv(Z(V/18*5)+' m/s');
+const gAcelKmh=(r,modo)=>{let i,j,t,a,n=0;const fren=modo===undefined?r()<.4:modo==='frena';
+  do{i=R(r,0,7);j=fren?0:R(r,1,8);t=pick(r,[2,4,5,10]);a=5*(j-i)/t}while((i===j||!ex1(a)||(fren&&i<2)||(!fren&&j<=i))&&++n<400);
+  const V0=18*i,V=18*j,v0=5*i,v=5*j;
+  const q=(fren?('Un coche circula a '+V0+' km/h y frena hasta parar en '+t+' s.')
+               :('Un coche '+(V0===0?'arranca y alcanza '+V+' km/h':'pasa de '+V0+' km/h a '+V+' km/h')+' en '+t+' s.'))+' ¿Qué aceleración tiene, en m/s²?'+PIDE.ms2;
+  const er=[E((V-V0)/t,'Has dividido km/h entre s sin pasar a m/s. Convierte antes la velocidad a m/s.'),
+            E(3.6*(V-V0)/t,'Has multiplicado por 3,6, que es de m/s a km/h. De km/h a m/s se divide entre 3,6.'),E(-a,'Revisa el signo: si gana velocidad es positiva y si pierde, negativa.')];
+  return NUM({id:'acel_kmh',ud:'ms2',u:'m/s²',sol:a,q,chk:{k:'acelkmh',V0,V,t},errs:er,
+    pasos:ST(vv('v₀')+' = '+CHk(V0)+' · '+vv('v')+' = '+CHk(V)+' · '+tt('t = '+t+' s'),FA,SUSA(v,v0,t),aa('a = '+Z(a)),aa(Z(a)+' m/s²'),'Con km/h y segundos, primero se pasa la velocidad a m/s.')})};
+const gPendVt=r=>{let v0,a,t,v,n=0;do{const dec=r()<.3;a=pick(r,[1,2,2.5,3,4,5])*(dec?-1:1);t=pick(r,[2,4,5,6,8]);v0=dec?pick(r,[20,25,30,35,40]):pick(r,[0,0,2,4,6]);v=v0+a*t}while((!Number.isInteger(v)||v<0||v>60)&&++n<300);
+  const q=('En una gráfica v-t, una recta va del punto (0 s, '+v0+' m/s) al punto ('+t+' s, '+v+' m/s). ¿Qué aceleración tiene?')+PIDE.ms2;
+  const er=[E(v,'Has leído la velocidad final como aceleración. La aceleración es la pendiente: (v − v₀) / t.'),E(t/(v-v0),'Has dividido al revés. La pendiente es (v − v₀) / t.'),E(-a,'Revisa el signo: si la recta sube, la aceleración es positiva; si baja, negativa.')];
+  if(v0>0)er.push(E(v/t,'Has olvidado v₀: hay que restar v − v₀.'));
+  return NUM({id:'pend_vt',ud:'ms2',u:'m/s²',sol:a,q,chk:{k:'acel',v0,v,t},errs:er,
+    pasos:ST(vv('v₀ = '+v0+' m/s')+' · '+vv('v = '+v+' m/s')+' · '+tt('t = '+t+' s'),FA+' (pendiente de la v-t)',SUSA(v,v0,t),aa('a = '+Z(a)),aa(Z(a)+' m/s²'))})};
+
+/* ================= Teoría V/F (mezcla de todo el tema): [afirmación, verdadera, razón, bloque] ================= */
+const TEO=[
+ ['Un mismo objeto puede estar en reposo respecto a un sistema de referencia y en movimiento respecto a otro.',true,'El movimiento es relativo: depende del sistema de referencia.',1],
+ ['Si vuelves al punto de partida, la distancia recorrida es 0.',false,'Lo que vale 0 es el desplazamiento. La distancia recorrida es la longitud de todo el camino.',1],
+ ['La trayectoria es la línea que dibuja el móvil al moverse.',true,'Es el camino que sigue el móvil.',1],
+ ['La distancia recorrida nunca es menor que el desplazamiento.',true,'Como mucho son iguales: cuando el móvil va en línea recta y sin volver atrás.',1],
+ ['El velocímetro de un coche marca la velocidad media del viaje.',false,'Marca la velocidad instantánea, la de cada momento.',2],
+ ['La velocidad media es la distancia total dividida entre el tiempo total.',true,'vm = s / t, con s y t de todo el recorrido.',2],
+ ['La velocidad media de un viaje es siempre la media de las velocidades de cada tramo.',false,'Solo si los tramos duran lo mismo. En general: distancia total / tiempo total.',2],
+ ['La unidad de velocidad en el Sistema Internacional es el km/h.',false,'Es el m/s.',2],
+ ['Para pasar de km/h a m/s se divide entre 3,6.',true,'× 1.000 m/km y ÷ 3.600 s/h equivale a ÷ 3,6.',2],
+ ['En un MRU el móvil recorre distancias iguales en tiempos iguales.',true,'Su velocidad es constante.',3],
+ ['En un MRU la velocidad media y la instantánea coinciden.',true,'La velocidad no cambia, así que en cada momento es la misma que la media.',3],
+ ['La gráfica s-t de un MRU es una recta horizontal.',false,'Es una recta inclinada. Horizontal en la s-t significa que está parado.',3],
+ ['En una gráfica s-t, cuanto más inclinada es la recta, más rápido va el móvil.',true,'La pendiente de la s-t es la velocidad.',3],
+ ['Si la gráfica s-t sube, el móvil está subiendo una cuesta.',false,'La gráfica no es el dibujo del camino: sube la distancia recorrida, no la altura.',3],
+ ['La aceleración mide lo rápido que cambia la velocidad.',true,'a = (v − v₀) / t: el cambio de velocidad en cada segundo.',4],
+ ['Si la aceleración es 0, el móvil está parado.',false,'Con a = 0 la velocidad no cambia: puede ir a 120 km/h constantes (MRU).',4],
+ ['Un coche que va muy rápido tiene siempre mucha aceleración.',false,'Velocidad y aceleración son distintas: si va rápido pero constante, a = 0.',4],
+ ['La unidad de aceleración en el Sistema Internacional es el m/s².',true,'Metros por segundo, cada segundo.',4],
+ ['Cuando un coche frena, su aceleración es negativa.',true,'Pierde velocidad: v − v₀ sale negativo.',4],
+ ['En un MRUA la gráfica v-t es una recta horizontal.',false,'Es una recta inclinada; la horizontal en la v-t es un MRU.',4],
+ ['En un MRUA la gráfica s-t es una curva.',true,'Cada segundo recorre una distancia distinta: la s-t es una curva (parábola).',4],
+ ['La pendiente de la gráfica v-t es la aceleración.',true,'Pendiente = (v − v₀) / t = a.',4]];
+const VF=['Verdadero','Falso'];
+const gTeoria=r=>{const V=sh(r,TEO.filter(x=>x[1])),F=sh(r,TEO.filter(x=>!x[1])),sel=sh(r,V.slice(0,2).concat(F.slice(0,2)));
+  return{kind:'multi',tipo:'teoria',rows:sel.map(x=>({txt:x[0],ops:VF,sol:x[1]?0:1,why:x[2],blq:x[3]})),labs:sel.map((x,i)=>'abcd'[i]+')'),chk:{k:'teo',n:sel.length},
+    q:()=>'<p class="exq">'+'¿Verdadero o falso? Piensa por qué antes de elegir.'+'</p>',
+    pasos:()=>sel.map(x=>({t:'p',que:x[0]+' → '+(x[1]?VF[0]:VF[1]),por:x[2],L:x[0]+' → '+(x[1]?VF[0]:VF[1])}))}};
+
+/* ================= AMPLIACIÓN 08/12/2026: figuras SVG y cuatro tipos nuevos =================
+   plano (coordenadas y desplazamiento en cuadrícula) · tabla_st (tabla y gráfica s-t) · tramos_vt (dos tramos dados en v y t) · vt_tramos (v-t por tramos).
+   Solo español (el ucraniano se retiró). Las figuras son SVG en línea; la respuesta numérica se comprueba con el motor. */
+const RA=s=>/^el /.test(s)?'al '+s.slice(3):'a '+s;
+const G0='#334155',GL='#cbd5e1';
+const SV=(w,h,b,alt)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+alt+'" style="width:100%;max-width:'+w+'px;height:auto;display:block;margin:.4em 0;background:#fff;border:1px solid '+GL+';border-radius:6px">'+b+'</svg>';
+const TX=(x,y,t,o)=>{o=o||{};return'<text x="'+x+'" y="'+y+'" font-size="'+(o.s||11)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||G0)+'"'+(o.b?' font-weight="700"':'')+'>'+t+'</text>'};
+const LN=(x1,y1,x2,y2,c,w,d)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="4 3"':'')+'/>';
+/* Segmentos <line> en lugar de <polyline>: el simulacro quita las etiquetas que empiezan por «<p» (sq del motor) */
+const PL=(P,c,w)=>P.slice(1).map((p,i)=>'<line x1="'+P[i][0]+'" y1="'+P[i][1]+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>').join('');
+const DOT=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+c+'"/>';
+const QP=h=>'<p class="exq">'+h+'</p>';
+const E1=(v,m)=>({v,m});
+const PLG=(P)=>{const W=10,H=7,c=26,m=26,w=m+W*c+14,h=12+H*c+24,X=x=>m+x*c,Y=y=>12+(H-y)*c;let b='';
+  for(let i=0;i<=W;i++){b+=LN(X(i),Y(0),X(i),Y(H),GL,1);if(i)b+=TX(X(i),Y(0)+14,i,{s:10})}
+  for(let j=0;j<=H;j++){b+=LN(X(0),Y(j),X(W),Y(j),GL,1);if(j)b+=TX(m-7,Y(j)+3.5,j,{s:10,a:'end'})}
+  b+=LN(X(0),Y(0),X(W),Y(0),G0,1.6)+LN(X(0),Y(0),X(0),Y(H),G0,1.6)+TX(X(0)-9,Y(0)+14,'O',{b:1});
+  const Q=P.map(p=>[X(p[0]),Y(p[1])]),A=Q[0],B=Q[Q.length-1];
+  b+=PL(Q,CP,2.5)+DOT(A[0],A[1],CP)+DOT(B[0],B[1],CP)+TX(A[0]-10,A[1]+5,'A',{b:1,c:CP,s:13})+TX(B[0]+11,B[1]+5,'B',{b:1,c:CP,s:13});
+  return SV(w,h,b,'Cuadrícula con el origen O y la trayectoria de A a B')};
+
+/* ---- Posición en el plano: coordenadas de B, distancia recorrida o desplazamiento (cada cuadro = 1 m) ---- */
+const plDat=(r,eq)=>{const x0=R(r,1,3),y0=R(r,1,2),w=R(r,3,7),u=R(r,2,4),U=eq||r()<.6;let d=u;
+  if(U&&!eq){let n=0;do{d=R(r,1,u+y0-1)}while(d===u&&r()<.7&&++n<20)}
+  return{x0,y0,w,u,d,U}};
+const gPlano=(r,ask,pdat)=>{const a=ask||pick(r,["xB","yB","dist","despl"]),{x0,y0,w,u,d,U}=pdat||plDat(r,a==='despl');
+  const P=U?[[x0,y0],[x0,y0+u],[x0+w,y0+u],[x0+w,y0+u-d]]:[[x0,y0],[x0+w,y0],[x0+w,y0+u]],B=P[P.length-1],dist=U?u+w+d:w+u;
+  const head='Cada cuadro mide 1 m y O es el origen. '+(U?'Un robot sale del punto A, sube '+u+' m, avanza '+w+' m hacia la derecha y baja '+d+' m hasta el punto B.'
+    :'Un robot sale del punto A, avanza '+w+' m hacia la derecha y sube '+u+' m hasta el punto B.'),fig=PLG(P);
+  const mov=U?'sube '+u+' · derecha '+w+' · baja '+d:'derecha '+w+' · sube '+u;
+  const Q={xB:'¿Cuál es la coordenada x del punto B? Escribe solo el número.',yB:'¿Cuál es la coordenada y del punto B? Escribe solo el número.',
+    dist:'¿Qué distancia ha recorrido el robot?'+PIDE.m,despl:'¿Cuánto mide el desplazamiento del robot (de A a B)?'+PIDE.m}[a];
+  const dat=pp('A = ('+x0+', '+y0+')')+' · '+mov;
+  let sol,errs,pasos,ud=null,u_='';
+  if(a==='xB'){sol=B[0];errs=[E1(B[1],'Has dado la coordenada y. Se escribe (x, y): la x es la columna, contando desde el origen hacia la derecha.'),E1(w,'Esa es solo la distancia hacia la derecha; falta sumar la x de A ('+x0+').')];
+    pasos=ST(dat,'x de B = x de A + metros hacia la derecha','x = '+x0+' + '+w,'x = '+B[0],'x de B = '+B[0],'Solo avanzar a derecha o izquierda cambia la x; subir o bajar cambia la y.')}
+  else if(a==='yB'){sol=B[1];errs=[E1(B[0],'Has dado la coordenada x. La y es la fila, contando desde el origen hacia arriba.'),E1(U?u-d:u,'Falta sumar la y de A ('+y0+').')];
+    pasos=ST(dat,'y de B = y de A '+(U?'+ lo que sube − lo que baja':'+ lo que sube'),'y = '+y0+' + '+u+(U?' − '+d:''),'y = '+B[1],'y de B = '+B[1],'Solo subir o bajar cambia la y.')}
+  else if(a==='dist'){sol=dist;ud='m';u_='m';errs=[E1(w,U&&d===u?'Eso es el desplazamiento (de A a B). La distancia recorrida suma todos los tramos del camino.':'Solo has contado el tramo horizontal: la distancia recorrida suma todos los tramos.'),E1(Math.abs(B[0]-P[0][0])+Math.abs(B[1]-P[0][1]),'Has contado de A a B en línea directa; la distancia recorrida es la longitud de todo el camino.')];
+    pasos=ST(dat,ss('s')+' = '+'suma de todos los tramos',ss('s')+' = '+(U?u+' m + '+w+' m + '+d+' m':w+' m + '+u+' m'),ss('s = '+dist),ss(dist+' m'),'La distancia recorrida es la longitud de todo el camino, tramo a tramo.')}
+  else{sol=w;ud='m';u_='m';errs=[E1(dist,'Esa es la distancia recorrida: suma todos los tramos. El desplazamiento solo va de A a B.'),E1(u,'Esa es lo que sube; A y B están a la misma altura, así que el desplazamiento es horizontal.')];
+    pasos=ST(dat+' (A y B quedan a la misma altura)','desplazamiento = de A a B, en línea recta','A está en x = '+x0+' · B en x = '+B[0],'desplazamiento = '+B[0]+' − '+x0,w+' m','Subir y volver a bajar lo mismo no cambia la altura: solo cuenta lo que avanzas hacia la derecha.')}
+  const ex=NUM({id:'plano',ud,u:u_,sol,q:head+' '+Q,chk:{k:'plano',a,x0,y0,w,u,d,U},errs,pasos});
+  ex.q=()=>QP(head)+fig+QP(Q);ex.head=head;ex.fig=fig;ex.qq=Q;return ex};
+
+/* ---- Tabla y gráfica s-t de un MRU (completar la tabla; calcular la velocidad; la gráfica se dibuja en el cuaderno) ---- */
+const stSVG=(ts,ss_)=>{const W=300,H=210,mx=40,my=18,pw=W-mx-16,ph=H-my-34,tM=ts[ts.length-1],sM=ss_[ss_.length-1],X=t=>mx+t/tM*pw,Y=s=>my+ph-s/sM*ph;let b='';
+  ts.forEach(t=>{b+=LN(X(t),Y(0),X(t),Y(sM),GL,1)+TX(X(t),Y(0)+14,t,{s:10,c:CT})});
+  ss_.forEach(s=>{b+=LN(X(0),Y(s),X(tM),Y(s),GL,1)+TX(mx-5,Y(s)+3.5,s,{s:10,a:'end'})});
+  b+=LN(X(0),Y(0),X(tM),Y(0),G0,1.6)+LN(X(0),Y(0),X(0),Y(sM),G0,1.6)+TX(mx+pw/2,H-6,'t (s)',{c:CT,b:1})+TX(mx+4,11,'s (m)',{a:'start',b:1});
+  b+=PL(ts.map((t,i)=>[X(t),Y(ss_[i])]),G0,2.4)+ts.map((t,i)=>DOT(X(t),Y(ss_[i]),G0)).join('');
+  return SV(W,H,b,'Gráfica s-t: recta que sale del origen y pasa por los puntos de la tabla')};
+const TD='style="border:1px solid #94a3b8;padding:.25em .7em;text-align:center"';
+const tablaST=(ts,ss_,miss)=>'<table style="border-collapse:collapse;margin:.4em 0"><tr><th '+TD+'>'+tt('t (s)')+'</th>'+ts.map(t=>'<td '+TD+'>'+t+'</td>').join('')+'</tr><tr><th '+TD+'>s (m)</th>'+ss_.map((s,i)=>'<td '+TD+'>'+(miss.indexOf(i)>=0?'<b>?</b>':s)+'</td>').join('')+'</tr></table>';
+const tabFig=r=>{const D=pick(r,[3,4,5,6]),v=pick(r,[2,3,4,5,6,8]),ts=[0,1,2,3,4].map(i=>i*D),ss_=ts.map(t=>v*t);
+  const a=R(r,1,4);let b;do{b=R(r,1,4)}while(b===a);const m=[Math.min(a,b),Math.max(a,b)];
+  return{D,v,ts,ss:ss_,miss:m,tab:tablaST(ts,ss_,m),svg:stSVG(ts,ss_)}};
+const gTabla=(r,ask,fig)=>{const f=fig||tabFig(r),a=ask||pick(r,['falta1','falta2','vel']),{D,v,ts,ss:ss_,miss}=f;
+  const kn=[1,2,3,4].find(i=>miss.indexOf(i)<0),head='Un patinete se mueve en MRU. Esta es la tabla de su movimiento: la distancia recorrida desde el origen.';
+  const draw='En el cuaderno: marca en la cuadrícula los puntos (t, s) de la tabla ya completa y únelos con una recta que salga del origen.'+stSVG(ts,ss_);
+  let Q,sol,ud,u_,errs,pasos;
+  if(a==='vel'){Q='Calcula su velocidad.'+PIDE.ms;sol=v;ud='ms';u_='m/s';
+    errs=[E1(ss_[kn],'Esa es la distancia de la tabla. La velocidad es s / t.'),E1(ts[kn]/ss_[kn],'Has dividido al revés: v = s / t.'),E1(ss_[kn]-ts[kn],'No se restan: la velocidad es el cociente s / t.')];
+    pasos=ST(ss('s = '+ss_[kn]+' m')+' · '+tt('t = '+ts[kn]+' s')+' (una columna que ya está completa)',vv('v')+' = '+fr(ss('s'),tt('t')),vv('v')+' = '+fr(ss(ss_[kn]+' m'),tt(ts[kn]+' s')),vv('v = '+v),vv(v+' m/s'),'Se usa una columna de la tabla que tenga los dos datos.')}
+  else{const i=a==='falta1'?miss[0]:miss[1];Q='¿Cuánto vale s cuando t = '+ts[i]+' s?'+PIDE.m;sol=ss_[i];ud='m';u_='m';
+    errs=[E1(v,'Esa es la velocidad (m/s). La distancia es s = v · t.'),E1(ss_[kn],'Esa es la distancia de otra columna: busca la de t = '+ts[i]+' s.')];
+    pasos=ST(tt('t = '+ts[i]+' s')+' · '+ss('s = '+ss_[kn]+' m')+' cuando '+tt('t = '+ts[kn]+' s'),vv('v')+' = '+fr(ss('s'),tt('t'))+' ; '+ss('s')+' = '+vv('v')+' · '+tt('t'),vv('v')+' = '+fr(ss(ss_[kn]+' m'),tt(ts[kn]+' s'))+' = '+vv(v+' m/s')+' ; '+ss('s')+' = '+vv(v+' m/s')+' · '+tt(ts[i]+' s'),ss('s = '+sol),ss(sol+' m'),'En un MRU la velocidad es la misma en toda la tabla: primero se calcula con la columna completa.')}
+  pasos=pasos.concat([{t:'p',que:draw,L:'Gráfica'}]);
+  const ex=NUM({id:'tabla_st',ud,u:u_,sol,q:head+' '+Q,chk:{k:'tabla',a,D,v,miss},errs,pasos});
+  ex.q=()=>QP(head)+f.tab+QP(Q);ex.head=head;ex.tab=f.tab;ex.qq=Q;ex.fig=f;return ex};
+
+/* ---- Recorrido en dos tramos dados en velocidad y tiempo ---- */
+const tr2=r=>{let v1,v2,t1,t2,s1,s2,vm,n=0;
+  do{v1=R(r,2,12);v2=R(r,2,12);t1=10*R(r,2,12);t2=10*R(r,2,12);s1=v1*t1;s2=v2*t2;vm=(s1+s2)/(t1+t2)}
+  while((v1===v2||t1===t2||!ex1(vm)||Math.abs(vm-(v1+v2)/2)<1e-9)&&++n<400);
+  return{v1,v2,t1,t2,s1,s2,vm,S:s1+s2,T:t1+t2}};
+const gTramos2=(r,ask,d)=>{d=d||tr2(r);const a=ask||pick(r,['dist','vm']),{v1,v2,t1,t2,s1,s2,vm,S,T}=d;
+  const head='Un patinador va a '+v1+' m/s durante '+t1+' s y después a '+v2+' m/s durante '+t2+' s.';
+  const dat=vv('v₁ = '+v1+' m/s')+' · '+tt('t₁ = '+t1+' s')+' · '+vv('v₂ = '+v2+' m/s')+' · '+tt('t₂ = '+t2+' s');
+  let Q,ex;
+  if(a==='dist'){Q='¿Qué distancia total recorre?'+PIDE.m;
+    ex=NUM({id:'tramos_vt',ud:'m',u:'m',sol:S,q:head+' '+Q,chk:{k:'tr2',a,v1,t1,v2,t2},
+      errs:[E1(s1,'Solo has calculado el primer tramo. Falta sumar el segundo.'),E1(s2,'Solo has calculado el segundo tramo. Falta sumar el primero.'),E1(v1*(T),'Has usado la velocidad del primer tramo para todo el tiempo: cada tramo lleva la suya.'),E1((v1+v2)*T/2,'La velocidad media no es la media de las dos velocidades cuando los tiempos son distintos.')],
+      pasos:ST(dat,ss('s')+' = '+vv('v₁')+' · '+tt('t₁')+' + '+vv('v₂')+' · '+tt('t₂'),ss('s')+' = '+vv(v1+' m/s')+' · '+tt(t1+' s')+' + '+vv(v2+' m/s')+' · '+tt(t2+' s'),ss('s = '+Z(s1)+' m + '+Z(s2)+' m = '+Z(S)),ss(Z(S)+' m'),'Primero la distancia de cada tramo (s = v · t) y después se suman.')})}
+  else{Q='¿Cuál es su velocidad media en todo el recorrido?'+PIDE.ms;
+    ex=NUM({id:'tramos_vt',ud:'ms',u:'m/s',sol:vm,q:head+' '+Q,chk:{k:'tr2',a,v1,t1,v2,t2},
+      errs:[E1((v1+v2)/2,'Esa es la media de las dos velocidades. Con tiempos distintos no vale: distancia total / tiempo total.'),E1(S,'Esa es la distancia total: falta dividirla entre el tiempo total.'),E1(S/t1,'Has dividido entre un solo tiempo: hay que usar el tiempo total ('+T+' s).')],
+      pasos:ST(dat,vv('v')+'ₘ = '+fr(ss('s total'),tt('t total')),vv('v')+'ₘ = '+fr(ss(Z(s1)+' m + '+Z(s2)+' m'),tt(t1+' s + '+t2+' s')),vv('vₘ = '+Z(vm)),vv(Z(vm)+' m/s'),'La distancia de cada tramo sale de s = v · t; luego, total entre total.')})}
+  ex.q=()=>QP(head+' '+Q);ex.head=head;ex.qq=Q;ex.dat=d;return ex};
+
+/* ---- Gráfica v-t por tramos: qué hace el móvil en cada tramo y su aceleración (con signo) ---- */
+const VTN=['está parado','va con MRU','acelera','frena'];
+const VTW=['La velocidad es 0 en todo el tramo: la línea va pegada al eje horizontal.','La velocidad no cambia y no es 0: línea horizontal por encima del eje (MRU).','La velocidad aumenta: la línea sube.','La velocidad disminuye: la línea baja.'];
+const vtSVG=(P,TR)=>{const W=330,H=210,mx=42,my=20,pw=W-mx-14,ph=H-my-34,tM=P[P.length-1][0],vM=Math.max.apply(null,P.map(p=>p[1])),sv=vM<=10?1:vM<=20?2:5,vT=Math.ceil(vM/sv)*sv,X=t=>mx+t/tM*pw,Y=v=>my+ph-v/vT*ph;let b='';
+  for(let t=0;t<=tM;t++){b+=LN(X(t),Y(0),X(t),Y(vT),GL,1)+TX(X(t),Y(0)+13,t,{s:9,c:CT})}
+  for(let v=0;v<=vT;v+=sv){b+=LN(X(0),Y(v),X(tM),Y(v),GL,1)+TX(mx-5,Y(v)+3.5,v,{s:10,a:'end'})}
+  TR.forEach((q,i)=>{if(i<TR.length-1)b+=LN(X(q.t1),Y(0),X(q.t1),Y(vT),G0,1,1);b+=TX((X(q.t0)+X(q.t1))/2,my-5,String(i+1),{b:1,s:12})});
+  b+=LN(X(0),Y(0),X(tM),Y(0),G0,1.6)+LN(X(0),Y(0),X(0),Y(vT),G0,1.6)+TX(mx+pw/2,H-5,'t (s)',{c:CT,b:1})+TX(mx-30,11,'v (m/s)',{a:'start',c:CV,b:1});
+  b+=PL(P.map(p=>[X(p[0]),Y(p[1])]),CV,2.8);
+  return SV(W,H,b,'Gráfica v-t de un móvil en cuatro tramos numerados del 1 al 4')};
+const vtFig=r=>{for(let n=0;n<800;n++){
+  const sh=pick(r,['A','C','G']),a1=pick(r,[1,2,3,4]),d1=pick(r,[2,3,4,5]),v1=a1*d1,dp=pick(r,[2,3,4]),dm=pick(r,[3,4,5,6]),a2=pick(r,[1,2,3,4]),d2=pick(r,[2,3,4,5]),v2=a2*d2,
+    dfs=[2,3,4,5,6].filter(x=>v1%x===0&&v1/x!==a1&&v1/x<=6);
+  if(!dfs.length||(sh!=='A'&&a1===a2))continue;
+  const df=pick(r,dfs);let seq,t=0,v=0;
+  if(sh==='A')seq=[[0,dp,0],[2,d1,v1],[1,dm,v1],[3,df,0]];
+  else if(sh==='C'){seq=[[1,dm,v1],[3,df,0],[0,dp,0],[2,d2,v2]];v=v1}
+  else seq=[[2,d1,v1],[1,dm,v1],[3,df,0],[2,d2,v2]];
+  const P=[[0,v]],TR=[];seq.forEach(s=>{const q={k:s[0],t0:t,t1:t+s[1],v0:v,v1:s[2]};t+=s[1];v=s[2];P.push([t,v]);TR.push(q)});
+  if(t>20)continue;
+  return{P,TR,svg:vtSVG(P,TR)}}};
+const gVt=(r,ask,fig,idx)=>{const f=fig||vtFig(r),a=ask||pick(r,['clas','a','af']),head='La gráfica v-t muestra el movimiento de un ciclista en cuatro tramos, numerados del 1 al 4.';
+  const TA=f.TR.filter(q=>q.k===2),TF=f.TR.filter(q=>q.k===3);
+  if(a==='clas'){const i=idx===undefined?R(r,0,3):idx,q=f.TR[i],sol=q.k,why=VTW[sol],msgs={};
+    for(let k=0;k<4;k++)if(k!==sol)msgs[k]='Mira cómo va la línea en el tramo '+(i+1)+': '+why;
+    const Q='¿Qué hace el ciclista en el tramo '+(i+1)+'?',opts=VTN.map(x=>x),ex={kind:'opc',tipo:'vt_tramos',sol,opts,msgs,qh:head+' '+Q,why,chk:{k:'vt',a,i,sol},
+      q:()=>QP(head)+f.svg+QP(Q),
+      pasos:()=>[{t:'p',que:'Miramos el tramo '+(i+1)+': de '+q.t0+' s a '+q.t1+' s, la velocidad va de '+q.v0+' m/s a '+q.v1+' m/s.',L:'Tramo '+(i+1)},{t:'p',que:why,L:why},{t:'p',que:'Resultado: '+VTN[sol]+'.',L:VTN[sol]}]};
+    ex.head=head;ex.fig=f;ex.qq=Q;ex.i=i;return ex}
+  const q=(a==='a'?(idx===undefined?pick(r,TA):TA.find(z=>f.TR.indexOf(z)===idx)||TA[0]):(idx===undefined?TF[0]:TF.find(z=>f.TR.indexOf(z)===idx)||TF[0])),i=f.TR.indexOf(q),dt=q.t1-q.t0,sol=(q.v1-q.v0)/dt;
+  const Q='Calcula la aceleración en el tramo '+(i+1)+'.'+PIDE.ms2;
+  const ex=NUM({id:'vt_tramos',ud:'ms2',u:'m/s²',sol,q:head+' '+Q,chk:{k:'vtacel',a,i,v0:q.v0,v:q.v1,t0:q.t0,t1:q.t1},
+    errs:[E1(q.v1,'Has leído la velocidad final como aceleración. La aceleración es la pendiente del tramo: (v − v₀) / t.'),E1(q.v1/q.t1,'Has dividido entre el instante final ('+q.t1+' s). El tiempo es lo que dura el tramo: t final − t inicial.'),E1(-sol,a==='af'?'El signo: si frena, la velocidad baja y la aceleración es negativa.':'Revisa el signo: si gana velocidad, la aceleración es positiva.'),E1(q.v1-q.v0,'Falta dividir entre el tiempo que dura el tramo.')],
+    pasos:ST(vv('v₀ = '+q.v0+' m/s')+' · '+vv('v = '+q.v1+' m/s')+' · '+tt('t = '+q.t1+' s − '+q.t0+' s = '+dt+' s')+(' (tramo '+(i+1)+')'),FA,aa('a')+' = '+fr(vv(q.v1+' m/s')+' − '+vv(q.v0+' m/s'),tt(dt+' s')),aa('a = '+Z(sol)),aa(Z(sol)+' m/s²'),a==='af'?'Sale negativa porque frena: pierde '+Z(-sol)+' m/s cada segundo.':'El tiempo es lo que dura el tramo: t final − t inicial.')});
+  ex.q=()=>QP(head)+f.svg+QP(Q);ex.head=head;ex.fig=f;ex.qq=Q;ex.i=i;return ex};
+
+/* ================= Tipos («Practica por tipo»). cq: número de la copia del cuaderno que lo explica ================= */
+[
+ ['ref','Reposo o movimiento',gRef,/^1\.1\.1/],
+ ['despl','Desplazamiento y distancia recorrida',gDespl,/^1\.1\.1/],
+ ['plano','Posición en el plano',(r)=>gPlano(r),/^1\.1\.1/],
+ ['vm','Velocidad media',gVm,/^2\.1\.1/],
+ ['kmh2ms','De km/h a m/s',gKmh2ms,/^2\.2\.1/],
+ ['ms2kmh','De m/s a km/h',gMs2kmh,/^2\.2\.1/],
+ ['tramos','Velocidad media de un recorrido',gTramos,/^2\.3\.1/],
+ ['tramos_vt','Recorrido en dos tramos (v y t)',(r)=>gTramos2(r),/^2\.3\.1/],
+ ['mru_s','MRU: distancia recorrida',gMruS,/^3\.1\.1/],
+ ['mru_t','MRU: tiempo',gMruT,/^3\.1\.1/],
+ ['pend_st','Gráfica s-t: velocidad',gPendSt,/^3\.2\.1/],
+ ['tabla_st','Tabla y gráfica s-t',(r)=>gTabla(r),/^3\.2\.1/],
+ ['graficas','¿Qué movimiento muestra la gráfica?',gGraf,/^3\.3\.1/],
+ ['acel','Aceleración: gana velocidad',gAcel,/^4\.1\.1/],
+ ['frena','Aceleración: frena',gFrena,/^4\.1\.1/],
+ ['acel_kmh','Aceleración con km/h',gAcelKmh,/^4\.1\.1/],
+ ['pend_vt','Gráfica v-t: aceleración',gPendVt,/^4\.2\.1/],
+ ['vt_tramos','Gráfica v-t por tramos',(r)=>gVt(r),/^4\.2\.1/],
+ ['teoria','Teoría: verdadero o falso',gTeoria,null]
+].forEach(x=>UDH.tipo({id:x[0],nom:x[1],gen:r=>x[2](r),cq:x[3],vis:[]}));
+
+/* ================= SIMULACRO: 10 ejercicios, 10 puntos, 45 min (B1–B4; sin encuentros) ================= */
+const ARG=[
+ ['Si la aceleración de un coche es 0, es que está parado.','qué mide la aceleración',
+  'No tiene razón. La aceleración mide cuánto cambia la velocidad en cada segundo. Si a = 0, la velocidad no cambia, pero puede ser grande: un coche a 120 km/h constantes tiene a = 0 (MRU).'],
+ ['La moto que va a 120 km/h acelera más que el coche que está arrancando.','la diferencia entre velocidad y aceleración',
+  'No tiene razón: confunde velocidad con aceleración. Si la moto va a 120 km/h constantes, su velocidad no cambia y a = 0. El coche que arranca gana velocidad cada segundo: tiene aceleración positiva.'],
+ ['En la gráfica s-t de mi viaje la línea sube, así que fui subiendo una cuesta.','qué representa una gráfica s-t',
+  'No tiene razón. La gráfica s-t no es el dibujo del camino: en el eje vertical está la distancia recorrida, no la altura. Que suba significa que cada vez ha recorrido más distancia.'],
+ ['Si la gráfica v-t de un coche es una recta horizontal, el coche está parado.','cómo se lee una gráfica v-t',
+  'No tiene razón (salvo que la recta esté en v = 0). En la v-t, horizontal significa que la velocidad no cambia: se mueve con MRU. Quien está parado tiene horizontal la gráfica s-t.'],
+ ['Si un ciclista va a 10 m/s durante 60 s y luego a 20 m/s durante 20 s, su velocidad media es 15 m/s.','cómo se calcula la velocidad media',
+  'No tiene razón. La velocidad media no es la media de las velocidades: es la distancia total entre el tiempo total. s = 600 m + 400 m = 1.000 m; t = 80 s; vm = 1.000 m / 80 s = 12,5 m/s.']];
+XP.simGen=code=>{
+  const r=RNG(XP.hash(code)),ej=[];let k=0;
+  const A=o=>Object.assign({id:'a'+(++k),pts:0},o);
+  const sel=o=>{const sh2=o.fijo?o.opts:sh(r,o.opts),ok=o.opts[o.sol];return A({k:'sel',q:o.q,pts:o.pts,opts:sh2,sol:sh2.indexOf(ok),expl:o.expl,tipo:o.tipo||'teoria'})};
+  const num=(ex,pts,q,tipo)=>A({k:'num',q:q===undefined?ex.q():q,pts,ex,tipo:tipo||ex.tipo});
+  const self=(q,pts,expl)=>A({k:'self',q,pts,expl});
+  /* 1 · Reposo y movimiento (0,5) */
+  const X=pick(r,VEH);
+  ej.push({n:1,t:'Reposo y movimiento',intro:(X.es[0]+'.'),aps:[
+   sel({q:('Respecto '+RA(X.es[1])+', ¿está en reposo o en movimiento?'),pts:.25,opts:['en reposo','en movimiento'],sol:0,fijo:true,tipo:'ref',expl:('Respecto '+RA(X.es[1])+' su posición no cambia: está en reposo.')}),
+   sel({q:('Respecto '+RA(X.es[2])+', ¿está en reposo o en movimiento?'),pts:.25,opts:['en reposo','en movimiento'],sol:1,fijo:true,tipo:'ref',expl:('Respecto '+RA(X.es[2])+' su posición cambia: está en movimiento. El movimiento depende del sistema de referencia.')})]});
+  /* 2 · Posición en el plano (1): coordenadas de B, desplazamiento y distancia recorrida (mismo dibujo en los cuatro apartados) */
+  const pd=plDat(r,true),p2=['xB','yB','despl','dist'].map(k=>gPlano(r,k,pd));
+  ej.push({n:2,t:'Posición en el plano',intro:'',aps:[num(p2[0],.25),num(p2[1],.25,p2[1].qq),num(p2[2],.25,p2[2].qq),num(p2[3],.25,p2[3].qq)]});
+  /* 3 · Cambio de unidades (1) */
+  const e3a=gKmh2ms(r),e3b=gMs2kmh(r);ej.push({n:3,t:'Cambio de unidades',intro:'Escribe los factores de conversión.',aps:[num(e3a,.5),num(e3b,.5)]});
+  /* 4 · Recorrido en dos tramos dados en velocidad y tiempo (1) */
+  const d4=tr2(r),e4a=gTramos2(r,'dist',d4),e4b=gTramos2(r,'vm',d4);
+  ej.push({n:4,t:'Recorrido en dos tramos',intro:'',aps:[num(e4a,.5),num(e4b,.5,e4b.qq)]});
+  /* 5 · MRU (1): un mismo móvil, distancia y tiempo */
+  const e6s=gMruS(r),v6=e6s.chk.a,t6=e6s.chk.b,tB=pick(r,[10,20,30,40,50,60,80,90,120].filter(z=>z!==t6)),sB=v6*tB;
+  const e6t=NUM({id:'mru_t',ud:'s',u:'s',sol:tB,q:'',chk:{k:'div',a:sB,b:v6},
+    errs:[E(sB*v6,'Multiplicar distancia por velocidad no da un tiempo. t = s / v.'),E(v6/sB,'Has dividido al revés: t = s / v.')],
+    pasos:ST(vv('v = '+v6+' m/s')+' · '+ss('s = '+Z(sB)+' m'),tt('t')+' = '+fr(ss('s'),vv('v')),tt('t')+' = '+fr(ss(Z(sB)+' m'),vv(v6+' m/s')),tt('t = '+Z(tB)),tt(Z(tB)+' s'))});
+  ej.push({n:5,t:'Movimiento rectilíneo uniforme',intro:('Un tren va en MRU a '+v6+' m/s.'),aps:[
+   num(e6s,.5,('¿Qué distancia recorre en '+t6+' s?')+PIDE.m),num(e6t,.5,('¿Cuánto tarda en recorrer '+Z(sB)+' m?')+PIDE.s)]});
+  /* 6 · Tabla y gráfica s-t (1,5): completar la tabla, dibujar y leer la velocidad */
+  const tf=tabFig(r),t6a=gTabla(r,'falta1',tf),t6b=gTabla(r,'falta2',tf),t6c=gTabla(r,'vel',tf);
+  const solG='Puntos: '+tf.ts.map((t,i)=>'('+t+' s, '+tf.ss[i]+' m)').join(' · ')+'. Todos están en una recta que sale del origen (0, 0).'+tf.svg+
+    '<br><b>'+'Autoevaluación'+':</b> 0,5 = puntos bien situados y recta por el origen · 0,25 = puntos bien pero unidos con quiebros, o la recta no pasa por el origen · 0 = otra cosa.';
+  ej.push({n:6,t:'Tabla y gráfica s-t',intro:'',aps:[
+   num(t6a,.25),num(t6b,.25,t6b.qq),self('Dibuja la gráfica s-t en el cuaderno, con la tabla ya completa, usando una cuadrícula.',.5,solG),num(t6c,.5,'Calcula la velocidad del patinete.'+PIDE.ms)]});
+  /* 7 · Gráfica v-t por tramos (1,5): qué hace en dos tramos y aceleración (con signo) de uno que acelera y otro que frena */
+  const vf=vtFig(r),ix=sh(r,[0,1,2,3]).slice(0,2),vh='La gráfica v-t muestra el movimiento de un ciclista en cuatro tramos, numerados del 1 al 4.';
+  const selVt=(i,first)=>sel({q:(first?vh+vf.svg:'')+('¿Qué hace el ciclista en el tramo '+(i+1)+'?'),pts:.25,opts:VTN.map(x=>x),sol:vf.TR[i].k,fijo:true,tipo:'vt_tramos',expl:('En el tramo '+(i+1)+': '+VTW[vf.TR[i].k])});
+  const v7a=gVt(r,'a',vf),v7f=gVt(r,'af',vf);
+  ej.push({n:7,t:'Gráfica v-t por tramos',intro:'',aps:[selVt(ix[0],true),selVt(ix[1],false),num(v7a,.5,v7a.qq),num(v7f,.5,v7f.qq+' Escribe el signo.')]});
+  /* 8 · Aceleración (1) */
+  const e8a=gAcel(r),e8c=gAcelKmh(r,r()<.5?'frena':'acel');
+  ej.push({n:8,t:'La aceleración',intro:'',aps:[num(e8a,.5),num(e8c,.5)]});
+  /* 9 · Verdadero o falso razonado (0,5) */
+  const T9=pick(r,TEO);
+  ej.push({n:9,t:'Verdadero o falso razonado',intro:'«'+T9[0]+'»',aps:[
+   sel({q:'¿Es verdadera o falsa?',pts:.25,opts:VF,sol:T9[1]?0:1,fijo:true,expl:T9[2]}),self('Explica por qué.',.25,T9[2])]});
+  /* 10 · Argumentación (1): regla 6.7, afirmación de un compañero con un error típico del tema */
+  const G=pick(r,ARG);
+  ej.push({n:10,t:'Argumentación',intro:'Un compañero dice: «'+G[0]+'»',aps:[self('¿Tiene razón? Justifícalo explicando '+G[1]+'.',1,G[2]+' <br><b>'+'Autoevaluación'+':</b> '+'0 = no identificas el error o no justificas · 1 = identificas el error, pero la justificación es incompleta o tiene fallos · 2 = identificas el error y lo justificas bien con el concepto correcto. (Equivale a 0 · 0,5 · 1 punto.)')]});
+  const aps=[];ej.forEach(e=>{e.pts=e.aps.reduce((a,x)=>a+x.pts,0);e.aps.forEach((x,i)=>{x.lab=e.aps.length>1?'abcdefghij'.charAt(i)+') ':'';aps.push(x)})});
+  return{code,ej,aps,max:aps.filter(x=>x.k!=='self').reduce((a,x)=>a+x.pts,0),pself:aps.filter(x=>x.k==='self').reduce((a,x)=>a+x.pts,0)}};
+/* Corrección (como UD2): unidad que falta o equivocada con el número bien = −0,1 */
+XP.simNota=(sim,resp)=>{let p=0,max=0;const det={};
+  sim.aps.forEach(a=>{if(a.k==='self')return;const m=Math.round(a.pts*1000);max+=m;const raw=resp[a.id],vacio=raw===undefined||raw===null||String(raw).trim()==='';let st,q=0;
+   if(vacio)st='vacio';
+   else if(a.k==='sel'){st=String(raw)===String(a.sol)?'ok':'mal';if(st==='ok')q=m}
+   else{const c=XP.check(a.ex,String(raw));st=c.st;if(st==='ok')q=m;else if(st==='casi')q=Math.max(0,m-100)}
+   p+=q;det[a.id]={st,p:q/1000}});
+  return{pts:p/1000,max:max/1000,nota:Math.round(p*100/max)/10,det}};
+XP.simOk=a=>a.k==='sel'?String(a.sol):Z(a.ex.sol)+(a.ex.u?' '+a.ex.u:'');
+/* El motor trae de UD2 la línea «Fórmulas útiles» de la luz: se sustituye por la de esta unidad al pintar el simulacro */
+const FU='Fórmulas útiles: vm = s / t · s = v · t · t = s / v · a = (v − v₀) / t · 1 km = 1.000 m · 1 h = 3.600 s.';
+const sv=XP.simVista;XP.simVista=S=>{sv(S);try{document.querySelectorAll('#app p.muted').forEach(p=>{if(/^(Fórmulas útiles)/.test(p.textContent.trim())||/n = c \/ v/.test(p.textContent))p.textContent=FU})}catch(e){}};
+/* Para la prueba automática (no se usa en la app) */
+XP._ud3={gens:{gRef,gDespl,gVm,gKmh2ms,gMs2kmh,gTramos,gMruS,gMruT,gPendSt,gGraf,gAcel,gFrena,gAcelKmh,gPendVt,gTeoria},TEO,GPOOL,ARG};
+})();
