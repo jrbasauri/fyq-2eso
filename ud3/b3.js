@@ -14,19 +14,17 @@ const {tb,idxB,mag,ES}=UDH.L;
 const K=(window.APP&&APP.colores)||{};
 const CT=K.tiempo||'#c2410c',CV=K.velocidad||'#7e22ce',NG='#000',GR='#cbd5e1',AX='#475569',TX='#334155',OSC='#111827',GB='#64748b';
 /* espacio duro entre número y unidad dentro de las magnitudes (F4, 12/12/2026): evita «400» / «m» en dos líneas */
-const nb=h=>h.replace(/(\d) (?=(?:km\/h|m\/s|km|min|cm|h|s|m|g|kg)(?![\wáéíóúñ]))/g,'$1\u00a0');
-const pos=h=>mag('posicion',nb(h)),tt=h=>mag('tiempo',nb(h)),vv=h=>mag('velocidad',nb(h)),ss=h=>'<b style="color:'+NG+'">'+nb(h)+'</b>';
+const {nb,oc,lin}=UDH.H;
+const {pos,tt,vv,ss}=UDH.H.mags(mag,NG);
 const VM='v<sub>m</sub>';
 const U=k=>k;
 const N=A.n;
 const kmU=U('km'),mU=U('m'),cmU=U('cm'),hU=U('h'),sU=U('s'),minU=U('min'),kmhU=U('km/h'),msU=U('m/s'),cmsU=U('cm/s'),kmminU=U('km/min');
 /* bloque oculto pero con su sitio reservado (la maquetación no salta) */
-const oc=(v,h)=>'<div'+(v?'':' style="visibility:hidden"')+'>'+h+'</div>';
 /* figura a la izquierda y texto a la derecha; en móvil, una debajo de otra */
-const dos=(fig,txt,fb)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start"><div style="flex:'+(fb||'0 1 auto')+';max-width:100%">'+fig+'</div><div style="flex:1 1 300px;min-width:260px">'+txt+'</div></div>';
-const svg=(w,h,inner,lab,mh)=>'<div class="fgm"><svg class="ud-an" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+lab+'" preserveAspectRatio="xMinYMid meet" style="display:block;width:100%;max-width:'+Math.round(w*1.3)+'px;max-height:'+(mh||50)+'vh;height:auto">'+inner+'</svg></div>';
-const txt=(x,y,t,o)=>{o=o||{};return'<text'+(o.k?' class="'+o.k+'"':'')+' x="'+x+'" y="'+y+'" font-size="'+(o.s||15)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||TX)+'"'+(o.b?' font-weight="700"':'')+(o.v===false?' visibility="hidden"':o.v===true?' visibility="visible"':'')+'>'+t+'</text>'};
-const lin=(x1,y1,x2,y2,c,w,extra)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"'+(extra||'')+'/>';
+const dos=UDH.H.dos('flex-start');
+const svg=UDH.H.svgF;
+const txt=UDH.H.txt(TX,15);
 const q=(el,s)=>el.querySelector(s);
 /* Estado de una pantalla con pasos: pasos dados (todos si ya se pulsó «Siguiente») */
 const est=(L,r,st)=>r>=1?L.reduce((a,x)=>a+x.pasos.length,0):(st?st.n.reduce((a,x)=>a+x,0):0);

@@ -18,12 +18,11 @@ const tt=h=>mag('tiempo',h),vv=h=>mag('velocidad',h),ss=h=>'<b style="color:'+NG
 const U=k=>k;
 const N=A.n;
 const kmU=U('km'),mU=U('m'),hU=U('h'),sU=U('s'),kmhU=U('km/h'),msU=U('m/s'),ms2U=U('m/s²');
-const oc=(v,h)=>'<div'+(v?'':' style="visibility:hidden"')+'>'+h+'</div>';
-const dos=(fig,txt,fb)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:center"><div style="flex:'+(fb||'0 1 auto')+';max-width:100%">'+fig+'</div><div style="flex:1 1 300px;min-width:260px">'+txt+'</div></div>';
+const dos=UDH.H.dos('center');
 const svg=(w,h,inner,lab,mh)=>'<svg class="ud-an" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+lab+'" preserveAspectRatio="xMinYMid meet" style="display:block;width:100%;max-width:'+Math.round(w*1.3)+'px;max-height:'+(mh||50)+'vh;height:auto">'+inner+'</svg>';
 const svgC=(w,h,inner,lab,mh)=>svg(w,h,inner,lab,mh).replace('xMinYMid','xMidYMid').replace('display:block;','display:block;margin:0 auto;');
-const txt=(x,y,t,o)=>{o=o||{};return'<text'+(o.k?' class="'+o.k+'"':'')+' x="'+x+'" y="'+y+'" font-size="'+(o.s||26)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||TX)+'"'+(o.b?' font-weight="700"':'')+(o.v===false?' visibility="hidden"':o.v===true?' visibility="visible"':'')+'>'+t+'</text>'};
-const lin=(x1,y1,x2,y2,c,w,extra)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"'+(extra||'')+'/>';
+const txt=UDH.H.txt(TX,26);
+const {oc,lin}=UDH.H;
 const q=(el,s)=>el.querySelector(s);
 const nk=(L,k,r,st)=>ES(L,k,r,st).n;
 const X=h=>'<s style="text-decoration-thickness:.08em">'+h+'</s>';
