@@ -8,23 +8,21 @@
 const {C,T}=window.UDH;
 const {L1,tb,idxB,mag,ES,tarjetas}=UDH.L;
 /* espacio duro entre número y unidad dentro de las magnitudes (F4, 12/12/2026): evita «400» / «m» en dos líneas */
-const nb=h=>h.replace(/(\d) (?=(?:km\/h|m\/s|km|min|cm|h|s|m|g|kg)(?![\wáéíóúñ]))/g,'$1\u00a0');
+const {nb,oc,lin}=UDH.H;
 const pos=h=>mag('posicion',nb(h));
 const AZ=(window.APP&&APP.colores&&APP.colores.posicion)||'#1d4ed8';
 const GR='#cbd5e1',AX='#475569',TX='#334155',OSC='#111827',CAM='#475569';
 /* bloque oculto pero con su sitio reservado (la maquetación no salta) */
-const oc=(v,h)=>'<div'+(v?'':' style="visibility:hidden"')+'>'+h+'</div>';
 /* tarjetas en una sola columna (van junto a una figura) */
 const tarj1=(L,r,st)=>tarjetas(L,r,st).replace('class="ud-cards"','class="ud-cards" style="grid-template-columns:minmax(0,1fr)"');
 /* figura a la izquierda y texto a la derecha; en móvil, una debajo de otra */
-const dos=(fig,txt)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start"><div style="flex:0 1 min(100%,640px);max-width:100%">'+fig+'</div><div style="flex:1 1 300px;min-width:260px">'+txt+'</div></div>';
+const dos=UDH.H.dos('flex-start','0 1 min(100%,640px)');
 /* figuras en móvil (F4b): a ≤700 px la figura se dibuja a 760 px (≈610 con el zoom del motor) y se desliza; letra efectiva ≥ 15 px */
 (()=>{if(document.getElementById('figmov'))return;const s=document.createElement('style');s.id='figmov';
   s.textContent='.fgm{display:contents}@media (max-width:700px){.fgm{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.fgm::before{content:"\\2194  desliza la figura";display:block;position:sticky;left:0;width:max-content;font-size:1.25rem;color:#475569}.pant .fgm>svg{width:760px!important;min-width:760px!important;max-width:none!important;max-height:none!important}.pant :has(>.fgm){flex:1 1 100%!important;max-width:100%}}';
   document.head.appendChild(s)})();
 const svg=(w,h,inner,lab)=>'<div class="fgm"><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+lab+'" preserveAspectRatio="xMinYMid meet" style="display:block;width:'+Math.round(w*1.6)+'px;max-width:100%;max-height:52vh;height:auto">'+inner+'</svg></div>';
-const txt=(x,y,t,o)=>{o=o||{};return'<text x="'+x+'" y="'+y+'" font-size="'+(o.s||15)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||TX)+'"'+(o.b?' font-weight="700"':'')+'>'+t+'</text>'};
-const lin=(x1,y1,x2,y2,c,w,extra)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"'+(extra||'')+'/>';
+const txt=UDH.H.txt(TX,15);
 /* plano cartesiano con cuadrícula de 1 en 1: devuelve las funciones X(x), Y(y) y la base del dibujo */
 function plano(o){const c=o.c,m=40,W=o.xm*c+m+44,H=o.ym*c+m+30,X=x=>m+x*c,Y=y=>H-m-y*c;
   let s='<defs><marker id="'+o.id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+(o.mc||CAM)+'"/></marker></defs>';
