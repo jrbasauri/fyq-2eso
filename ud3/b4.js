@@ -350,7 +350,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
    const pre='Predice: el coche que arranca, ¿recorre la misma distancia cada segundo?';
    const fin='Con aceleración, cada segundo recorre más que el anterior: 1, 3, 5, 7 y 9 m.';
    const n0=(r,st)=>nk(L,0,r,st);
-   return{id:'b4b-estela',sub:'6',ep:'6',parte:2,kick:K6,titulo:'¿Distancias iguales?',min:5,solo:1,ej:L,ejHasta:0,
+   return{id:'b4b-estela',sub:'6',ep:'6',parte:2,kick:K6,titulo:'¿Distancias iguales?',min:5,solo:1,alu:1,ej:L,ejHasta:0,
    g:['Como la foto de la pelota del bloque 3, pero ahora con dos móviles y una imagen cada segundo. Arriba, un coche que arranca con a = 2 m/s²; abajo, un móvil con MRU a 5 m/s. Antes del primer paso, que predigan: ¿el coche de arriba recorre lo mismo cada segundo? Cada «Paso ▶» avanza un segundo y deja una imagen en cada fila.',
       'Abajo, siempre 5 m cada segundo: MRU. Arriba, 1, 3, 5, 7 y 9 m: cada segundo recorre más, porque va cada vez más rápido. Y a los 5 s los dos están en 25 m. La foto de la p. 161 (la pelota que cae) muestra lo mismo: las imágenes se separan cada vez más.'],
    cuerpo:(r,st)=>'<div class="b4sc">'+figA13a(r>=1?5:n0(r,st))+'</div>'+linea(L,r,st,pre,fin),
