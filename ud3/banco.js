@@ -18,6 +18,9 @@ const fr=(a,b)=>'<span style="display:inline-flex;flex-direction:column;align-it
 const Z=x=>{x=+(+x).toPrecision(12);const ng=x<0;let s=String(Math.abs(x));const p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng?'−':'')+p.join(',')};
 const ex1=x=>Math.abs(x*10-Math.round(x*10))<1e-9;
 const R=XP.R,pick=XP.pick,sh=XP.sh;
+/* WIDE (15/12/2026): solo en «Practica por tipo» y Repaso exprés (UDH.tipo). Amplía los conjuntos de números y contextos de los tipos cortos.
+   El simulacro llama a los generadores con WIDE = false: sus códigos dan el mismo resultado que antes. */
+let WIDE=false;
 
 /* Unidades admitidas (solo la que se pide). El valor escrito se multiplica por el factor. */
 Object.assign(XP.UD,{
@@ -47,7 +50,18 @@ const VEH=[
  {es:['Marta va en el asiento de atrás de un coche en marcha','el coche','un árbol de la carretera']},
  {es:['Un pasajero va sentado en un avión en vuelo','el avión','la pista del aeropuerto']},
  {es:['Una turista va sentada en un barco que navega','el barco','el puerto']}];
-const gRef=(r,ins)=>{const x=pick(r,VEH),i=ins===undefined?r()<.5:ins,ES=x.es;
+const VEHX=[
+ {es:['Pablo va sentado en un metro en marcha','el vagón','el andén']},
+ {es:['Una pasajera va sentada en un ferri que navega','el ferri','el muelle']},
+ {es:['Un conductor va al volante de un camión en marcha','el camión','una señal de la carretera']},
+ {es:['Una niña va sentada en la cabina de un teleférico en marcha','la cabina','la estación']},
+ {es:['Un ciclista pedalea por un camino recto','su bicicleta','un árbol del camino']},
+ {es:['Un piloto va sentado en la cabina de una avioneta en vuelo','la avioneta','el aeródromo']},
+ {es:['Un pasajero va de pie en un tranvía en marcha','el tranvía','una farola de la calle']},
+ {es:['Una esquiadora sube sentada en una telesilla en marcha','la telesilla','la base de la montaña']},
+ {es:['Un excursionista va en un funicular en marcha','el funicular','la estación de abajo']},
+ {es:['Una pasajera viaja sentada en un tren de alta velocidad','el tren','un poste de la vía']}];
+const gRef=(r,ins)=>{const x=pick(r,WIDE?VEH.concat(VEHX):VEH),i=ins===undefined?r()<.5:ins,ES=x.es;
   const q=(ES[0]+'. Respecto '+RA(i?ES[1]:ES[2])+', ¿está en reposo o en movimiento?');
   const opts=['En reposo','En movimiento'],sol=i?0:1;
   const why=i?('Su posición respecto '+RA(ES[1])+' no cambia: está en reposo respecto a él.')
@@ -78,22 +92,27 @@ const gDespl=(r,kind,qk)=>{const pista=kind===undefined?r()<.4:kind==='pista',di
 
 /* ================= B2 · Velocidad media y cambio de unidades ================= */
 const ESCV=[['Una corredora',[3,4,5,6],[20,30,40,50,60,80,100]],['Un ciclista',[5,6,8,10,12],[20,30,40,50,60,90]],['Un coche',[15,20,25,30],[10,12,20,30,40]]];
-const gVm=r=>{const e=pick(r,ESCV),v=pick(r,e[1]),t=pick(r,e[2]),s=v*t;
+const ESCVW=[['Un patinador',[4,5,6,8,10],[10,20,30,40,60]],['Una moto',[10,15,20,25,30],[10,20,30,40,60]],['Un tren',[20,25,30,40],[20,30,50,60]],['Un patinete',[2,3,4,5],[10,20,30,40,60]]];
+const gVm=r=>{const e=pick(r,WIDE?ESCV.concat(ESCVW):ESCV),v=pick(r,e[1]),t=pick(r,e[2]),s=v*t;
   const q=e[0]+(' recorre '+Z(s)+' m en '+t+' s. ¿Cuál es su velocidad media?')+PIDE.ms;
   return NUM({id:'vm',ud:'ms',u:'m/s',sol:v,q,chk:{k:'div',a:s,b:t},
     errs:[E(t/s,'Has dividido al revés: velocidad media = distancia / tiempo.'),E(s*t,'Has multiplicado. La velocidad media se obtiene dividiendo: s / t.')],
     pasos:ST(ss('s = '+Z(s)+' m')+' · '+tt('t = '+t+' s'),vv('v<sub>m</sub>')+' = '+fr(ss('s'),tt('t')),vv('v<sub>m</sub>')+' = '+fr(ss(Z(s)+' m'),tt(t+' s')),vv('v<sub>m</sub> = '+Z(v)),vv(Z(v)+' m/s'),'m entre s da m/s.')})};
 const KMH=[18,36,54,72,90,108,126,144];
-const gKmh2ms=(r,V)=>{const v=V||pick(r,KMH),res=v/18*5;
-  const q=(v<=36?'Un ciclista':'Un coche')+(' va a '+v+' km/h. ¿Cuál es su velocidad en m/s?')+PIDE.ms;
+const KMHW=[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162];
+const SK=v=>v<=27?['Un ciclista','Una patinadora','Un barco']:v<=54?['Un ciclista','Una moto','Un autobús urbano']:v<=108?['Un coche','Un tren','Una moto','Un autobús']:['Un coche','Un tren'];
+const gKmh2ms=(r,V)=>{const v=V||pick(r,WIDE?KMHW:KMH),res=v/18*5;
+  const q=(WIDE?pick(r,SK(v)):v<=36?'Un ciclista':'Un coche')+(' va a '+v+' km/h. ¿Cuál es su velocidad en m/s?')+PIDE.ms;
   return NUM({id:'kmh2ms',ud:'ms',u:'m/s',sol:res,q,chk:{k:'kmh2ms',v},
     errs:[E(v*3.6,'Has multiplicado por 3,6, que es de m/s a km/h. De km/h a m/s: × 1.000 m/km y ÷ 3.600 s/h.'),
           E(v*1000,'Has pasado los km a m, pero faltan las horas a segundos: hay que dividir entre 3.600.'),
           E(v/60,'Una hora no son 60 s, son 3.600 s. Y falta pasar los km a m.')],
     pasos:ST(vv(v+' km/h')+' · 1 km = 1.000 m · 1 h = 3.600 s','factores de conversión: '+fr('1.000 m','1 km')+' · '+fr('1 h','3.600 s'),vv(v+' km/h')+' × '+fr('1.000 m','1 km')+' × '+fr('1 h','3.600 s'),fr(Z(v*1000)+' m','3.600 s')+' = '+vv(Z(res)),vv(Z(res)+' m/s'),'Se tachan km con km y h con h: queda m/s.')})};
 const MS=[3,4,5,6,8,10,15,20,25,30];
-const gMs2kmh=(r,V)=>{const v=V||pick(r,MS),res=v*36/10;
-  const q=(v<=6?'Una corredora':v<=10?'Un ciclista':'Un coche')+(' va a '+v+' m/s. ¿Cuál es su velocidad en km/h?')+PIDE.kmh;
+const MSW=[2,3,4,5,6,7,8,9,10,12,14,15,16,18,20,22,24,25,28,30,35,40];
+const SM=v=>v<=6?['Una corredora','Una patinadora','Un ciclista']:v<=12?['Un ciclista','Una velocista','Un patinador']:['Un coche','Un tren','Una moto'];
+const gMs2kmh=(r,V)=>{const v=V||pick(r,WIDE?MSW:MS),res=v*36/10;
+  const q=(WIDE?pick(r,SM(v)):v<=6?'Una corredora':v<=10?'Un ciclista':'Un coche')+(' va a '+v+' m/s. ¿Cuál es su velocidad en km/h?')+PIDE.kmh;
   return NUM({id:'ms2kmh',ud:'kmh',u:'km/h',sol:res,q,chk:{k:'ms2kmh',v},
     errs:[E(v/3.6,'Has dividido entre 3,6, que es de km/h a m/s. De m/s a km/h: × 3.600 s/h y ÷ 1.000 m/km.'),
           E(v*60,'Una hora tiene 3.600 s, no 60. Y falta pasar los m a km.'),E(v*3600,'Falta pasar los metros a kilómetros: ÷ 1.000.')],
@@ -120,8 +139,9 @@ const gMruT=r=>{const e=pick(r,ESCM),v=pick(r,e[1]),t=pick(r,[10,20,30,40,50,60,
   return NUM({id:'mru_t',ud:'s',u:'s',sol:t,q,chk:{k:'div',a:s,b:v},
     errs:[E(s*v,'Multiplicar distancia por velocidad no da un tiempo. t = s / v.'),E(v/s,'Has dividido al revés: t = s / v.')],
     pasos:ST(vv('v = '+v+' m/s')+' · '+ss('s = '+Z(s)+' m'),tt('t')+' = '+fr(ss('s'),vv('v')),tt('t')+' = '+fr(ss(Z(s)+' m'),vv(v+' m/s')),tt('t = '+Z(t)),tt(Z(t)+' s'),'m entre m/s da s.')})};
-const gPendSt=r=>{const v=pick(r,[2,3,4,5,6,8,10,12,15]),t=pick(r,[2,3,4,5,8,10]),s=v*t;
-  const q=('En un MRU, la gráfica s-t es una recta que sale del origen y pasa por el punto ('+t+' s, '+Z(s)+' m). ¿Qué velocidad lleva?')+PIDE.ms;
+const gPendSt=r=>{const v=pick(r,WIDE?[2,3,4,5,6,8,10,12,15,18,20,24,25]:[2,3,4,5,6,8,10,12,15]),t=pick(r,WIDE?[2,3,4,5,6,8,10,12]:[2,3,4,5,8,10]),s=v*t;
+  const SJ=WIDE?pick(r,['un ciclista','un patinete','un tren','una moto','un robot','una corredora']):'',pl=WIDE?r()<.5:false;
+  const q=(WIDE?(pl?'La gráfica s-t de '+SJ+' que va en MRU es una recta que sale del origen y pasa por el punto ('+t+' s, '+Z(s)+' m). ¿Qué velocidad lleva?':'Un MRU de '+SJ+' se representa en una gráfica s-t con una recta que parte del origen y pasa por ('+t+' s, '+Z(s)+' m). ¿Cuál es su velocidad?'):'En un MRU, la gráfica s-t es una recta que sale del origen y pasa por el punto ('+t+' s, '+Z(s)+' m). ¿Qué velocidad lleva?')+PIDE.ms;
   return NUM({id:'pend_st',ud:'ms',u:'m/s',sol:v,q,chk:{k:'div',a:s,b:t},
     errs:[E(s,'Esa es la distancia (eje vertical), no la velocidad. La velocidad es la pendiente: s / t.'),E(t/s,'Has dividido al revés. La pendiente de la s-t es s / t.')],
     pasos:ST(tt('t = '+t+' s')+' · '+ss('s = '+Z(s)+' m'),vv('v')+' = '+fr(ss('s'),tt('t'))+' (pendiente de la s-t)',vv('v')+' = '+fr(ss(Z(s)+' m'),tt(t+' s')),vv('v = '+Z(v)),vv(Z(v)+' m/s'))})};
@@ -135,8 +155,17 @@ const GPOOL=[
  ['v-t: recta inclinada que sube',2,'la velocidad aumenta lo mismo cada segundo',2],
  ['s-t: curva cada vez más inclinada',2,'cada segundo recorre más distancia: acelera',2],
  ['v-t: recta inclinada que baja',3,'la velocidad disminuye lo mismo cada segundo',2]];
-const gGraf=r=>{let sel,k=0;
-  do{sel=sh(r,GPOOL).slice(0,4);k++}while(!(sel.some(x=>x===GPOOL[0]||x===GPOOL[3])&&new Set(sel.map(x=>x[1])).size>=3)&&k<60);
+const GPOOLX=[
+ ['v-t: recta inclinada que sale del origen',2,'la velocidad aumenta lo mismo cada segundo desde 0: acelera',2],
+ ['v-t: recta inclinada que baja hasta tocar el eje horizontal',3,'la velocidad disminuye hasta 0: frena hasta pararse',2],
+ ['v-t: recta horizontal en 20 m/s',1,'la velocidad es constante y distinta de 0: MRU',1],
+ ['s-t: recta horizontal a 50 m del origen',0,'la posición no cambia: está parado',1],
+ ['s-t: recta inclinada que no sale del origen',1,'recorre la misma distancia en cada segundo: MRU',1],
+ ['v-t: recta inclinada que sube desde 10 m/s',2,'la velocidad aumenta lo mismo cada segundo: acelera',2],
+ ['v-t: recta horizontal pegada al eje de tiempos',0,'la velocidad vale 0 todo el rato: está parado',1],
+ ['s-t: recta muy inclinada que sale del origen',1,'recorre mucha distancia en cada segundo, siempre la misma: MRU rápido',1]];
+const gGraf=r=>{let sel,k=0;const PL=WIDE?GPOOL.concat(GPOOLX):GPOOL;
+  do{sel=sh(r,PL).slice(0,4);k++}while(!(sel.some(x=>x===GPOOL[0]||x===GPOOL[3])&&new Set(sel.map(x=>x[1])).size>=3)&&k<60);
   return{kind:'multi',tipo:'graficas',rows:sel.map(x=>({txt:x[0],ops:GCAT,sol:x[1],why:x[2],blq:x[3]===1?3:4})),labs:sel.map(x=>x[0]),chk:{k:'graf',ids:sel.map(x=>GPOOL.indexOf(x))},
     q:()=>'<p class="exq">'+'¿Qué movimiento muestra cada gráfica? Antes de leerla, mira los ejes.'+'</p>',
     pasos:()=>sel.map(x=>({t:'p',que:x[0]+' → '+GCAT[x[1]],por:'Porque '+x[2]+'.',L:x[0]+' → '+GCAT[x[1]]}))}};
@@ -352,7 +381,7 @@ const gVt=(r,ask,fig,idx)=>{const f=fig||vtFig(r),a=ask||pick(r,['clas','a','af'
  ['pend_vt','Gráfica v-t: aceleración',gPendVt,/^4\.2\.1/],
  ['vt_tramos','Gráfica v-t por tramos',(r)=>gVt(r),/^4\.2\.1/],
  ['teoria','Teoría: verdadero o falso',gTeoria,null]
-].forEach(x=>UDH.tipo({id:x[0],nom:x[1],gen:r=>x[2](r),cq:x[3],vis:[]}));
+].forEach(x=>UDH.tipo({id:x[0],nom:x[1],gen:r=>{WIDE=true;try{return x[2](r)}finally{WIDE=false}},cq:x[3],vis:[]}));
 
 /* ================= SIMULACRO: 10 ejercicios, 10 puntos, 45 min (B1–B4; sin encuentros) ================= */
 /* ---- Reto (nivel 3): ejercicios propios para los apartados 1, 2, 5, 9 y 10 (15/12/2026). Solo se usan con prefijo «3». ---- */
@@ -362,7 +391,11 @@ const VEHR=[
  ['Dos paracaidistas caen juntos, uno al lado del otro y a la misma velocidad. Fíjate en uno de ellos','el otro paracaidista','el suelo'],
  ['Un barco y una lancha navegan juntos, con la misma velocidad y en la misma dirección. Fíjate en el barco','la lancha','el faro de la costa'],
  ['Una pasajera lee un libro sentada en un autobús en marcha. Fíjate en el libro','la pasajera','la parada del autobús'],
- ['Dos patinadores se deslizan en fila, uno detrás de otro, a la misma velocidad y en línea recta. Fíjate en el patinador de delante','el patinador de detrás','un árbol del parque']];
+ ['Dos patinadores se deslizan en fila, uno detrás de otro, a la misma velocidad y en línea recta. Fíjate en el patinador de delante','el patinador de detrás','un árbol del parque'],
+ ['Dos corredores van uno al lado del otro, a la misma velocidad, por una pista recta. Fíjate en el primer corredor','el segundo corredor','la grada del estadio'],
+ ['Dos camiones circulan en convoy por la misma carretera, a 80 km/h y en el mismo sentido. Fíjate en el camión de delante','el camión de detrás','una gasolinera de la carretera'],
+ ['Una niña va en una silla de la telesilla junto a su padre, en la silla de al lado. Fíjate en la niña','su padre','un abeto de la ladera'],
+ ['Dos aviones vuelan en formación, a la misma velocidad y en la misma dirección. Fíjate en el avión de la izquierda','el avión de la derecha','la torre de control']];
 const plDatR=r=>{const dn=r()<.5,y0=dn?R(r,2,3):R(r,1,2),x0=R(r,1,3),w=R(r,3,6),u=dn?R(r,1,y0-1):R(r,2,4);return{x0,y0,w,u,dn}};
 /* Recorrido de ida, subida (o bajada) y vuelta: B queda justo encima (o debajo) de A, así que el desplazamiento es vertical */
 const gPlanoR=(r,a,pd)=>{const{x0,y0,w,u,dn}=pd,sg=dn?-1:1,P=[[x0,y0],[x0+w,y0],[x0+w,y0+sg*u],[x0,y0+sg*u]],B=P[3],dist=2*w+u,fig=PLG(P);
@@ -406,7 +439,13 @@ const ARGR=[
  ['Si la gráfica v-t de un coche baja, el coche va marcha atrás.','cómo se lee una gráfica v-t',
   'No tiene razón. Si la v-t baja, la velocidad disminuye: el coche frena, pero sigue avanzando mientras la velocidad sea mayor que 0.'],
  ['En la gráfica s-t, la recta más inclinada es la del móvil que ha recorrido más distancia.','qué indica la inclinación de una gráfica s-t',
-  'No tiene razón. Más inclinada significa más velocidad (la pendiente de la s-t es la velocidad), no más distancia. La distancia total depende también de cuánto tiempo se mueva.']];
+  'No tiene razón. Más inclinada significa más velocidad (la pendiente de la s-t es la velocidad), no más distancia. La distancia total depende también de cuánto tiempo se mueva.'],
+ ['Un coche pasa de 20 a 30 m/s en 5 s y una moto pasa de 0 a 10 m/s en 5 s: el coche acelera más porque va más rápido.','la diferencia entre velocidad y aceleración',
+  'No tiene razón. Los dos cambian su velocidad en 10 m/s en 5 s, así que a = 10 / 5 = 2 m/s² en ambos. La aceleración depende de cuánto cambia la velocidad, no de lo grande que sea.'],
+ ['Un tren recorre 90 km en 1 hora, así que su velocidad es 90 m/s.','cómo se cambian las unidades de velocidad',
+  'No tiene razón. 90 km en 1 h son 90 km/h, y 90 km/h × 1.000 m/1 km × 1 h/3.600 s = 25 m/s. Son números distintos porque las unidades son distintas.'],
+ ['Si en la gráfica v-t de un ciclista la recta es horizontal en 8 m/s, el ciclista tiene una aceleración de 8 m/s².','cómo se lee una gráfica v-t',
+  'No tiene razón. Horizontal en la v-t significa que la velocidad no cambia: a = 0 y se mueve con MRU a 8 m/s. El 8 es la velocidad, no la aceleración.']];
 const ARG=[
  ['Si la aceleración de un coche es 0, es que está parado.','qué mide la aceleración',
   'No tiene razón. La aceleración mide cuánto cambia la velocidad en cada segundo. Si a = 0, la velocidad no cambia, pero puede ser grande: un coche a 120 km/h constantes tiene a = 0 (MRU).'],
@@ -418,6 +457,29 @@ const ARG=[
   'No tiene razón (salvo que la recta esté en v = 0). En la v-t, horizontal significa que la velocidad no cambia: se mueve con MRU. Quien está parado tiene horizontal la gráfica s-t.'],
  ['Si un ciclista va a 10 m/s durante 60 s y luego a 20 m/s durante 20 s, su velocidad media es 15 m/s.','cómo se calcula la velocidad media',
   'No tiene razón. La velocidad media no es la media de las velocidades: es la distancia total entre el tiempo total. s = 600 m + 400 m = 1.000 m; t = 80 s; vm = 1.000 m / 80 s = 12,5 m/s.']];
+/* Ampliación 15/12/2026 (solo «Con ayudas»): más afirmaciones V/F y argumentaciones. Tipo examen conserva TEO y ARG tal cual. */
+const TEOX=[
+ ['La velocidad se mide en el Sistema Internacional en m/s.',true,'Es la unidad del SI: metros por segundo.',2],
+ ['Para pasar de m/s a km/h se multiplica por 3,6.',true,'× 3.600 s/h y ÷ 1.000 m/km equivale a × 3,6.',2],
+ ['Si un móvil va en línea recta y siempre en el mismo sentido, la distancia recorrida y el desplazamiento valen lo mismo.',true,'El camino y la línea recta de A a B coinciden.',1],
+ ['La velocidad media se calcula multiplicando la distancia por el tiempo.',false,'Se divide: vm = s / t.',2],
+ ['En un MRU la velocidad cambia en cada segundo.',false,'En el MRU la velocidad es constante.',3],
+ ['Si la gráfica s-t es una recta que sube, el móvil se mueve con velocidad constante.',true,'Recta inclinada en la s-t = MRU.',3],
+ ['En la gráfica s-t, cuanto más pendiente tiene la recta, menor es la velocidad.',false,'Más pendiente significa más velocidad: recorre más distancia en cada segundo.',3],
+ ['Un coche que sale del reposo y gana 3 m/s cada segundo tiene una aceleración de 3 m/s².',true,'a = cambio de velocidad / tiempo = 3 m/s en cada segundo.',4],
+ ['La aceleración se mide en m/s.',false,'Se mide en m/s²: metros por segundo, cada segundo.',4],
+ ['Dos personas sentadas en el mismo tren en marcha están en reposo una respecto a la otra.',true,'Su posición relativa no cambia.',1],
+ ['Si un objeto está en reposo respecto a un sistema de referencia, está en reposo respecto a cualquier otro.',false,'Depende del sistema: un pasajero está en reposo respecto al tren y en movimiento respecto al andén.',1],
+ ['Un coche que va a 36 km/h va a 10 m/s.',true,'36 km/h ÷ 3,6 = 10 m/s.',2]];
+const ARGX=[
+ ['Un coche que pasa de 0 a 20 m/s en 10 s tiene una aceleración de 20 m/s².','cómo se calcula la aceleración',
+  'No tiene razón. a = (v − v₀) / t = (20 − 0) / 10 = 2 m/s². Hay que dividir el cambio de velocidad entre el tiempo, no quedarse con la velocidad final.'],
+ ['Un coche va a 72 km/h, así que va a 72 m/s.','cómo se cambian las unidades de velocidad',
+  'No tiene razón. 72 km/h × 1.000 m/1 km × 1 h/3.600 s = 20 m/s. Los km/h y los m/s no son el mismo número.'],
+ ['Si un coche recorre más distancia que otro, siempre va más rápido.','la relación entre velocidad, distancia y tiempo',
+  'No tiene razón. La velocidad es distancia entre tiempo: puede haber recorrido más distancia tardando mucho más. Por ejemplo, 100 m en 5 s (20 m/s) es más rápido que 200 m en 20 s (10 m/s).'],
+ ['Una persona que da una vuelta completa a una pista de 400 m ha recorrido 0 m.','la diferencia entre distancia y desplazamiento',
+  'No tiene razón. Ha recorrido 400 m (la distancia es el camino). Lo que vale 0 es el desplazamiento, porque acaba donde salió.']];
 /* ================= NIVELES DEL SIMULACRO (15/12/2026): 1 · Con ayudas · 2 · Tipo examen · 3 · Reto =================
    El nivel va en el código: «1» o «3» delante de un código de 6 o más caracteres; el resto (los códigos de siempre) = Tipo examen.
    Los 10 ejercicios y los puntos son los mismos en los tres niveles. Nivel 1: números más sencillos, sin el paso trampa
@@ -466,7 +528,7 @@ XP.simGen=code=>{
       pasos:ST(CF+' · '+ss('s = '+Z(sB)+' m'),tt('t')+' = '+fr(ss('s'),vv('v'))+' (con v en m/s)',tt('t')+' = '+fr(ss(Z(sB)+' m'),vv(vm+' m/s')),tt('t = '+tB),tt(tB+' s'),'Primero se pasa la velocidad a m/s con factores de conversión; después, m dividido entre m/s da s.')});
     return{n:5,t:'Movimiento rectilíneo uniforme',intro:(X5+' va en MRU a '+v+' km/h.'),aps:[num(exA,.5,('¿Qué distancia recorre en '+t1+' s?')+PIDE.m),num(exB,.5,('¿Cuánto tarda en recorrer '+Z(sB)+' m?')+PIDE.s)]}};
   /* 1 · Reposo y movimiento (0,5) */
-  const X=pick(r,VEH);
+  const X=pick(r,fac?VEH.concat(VEHX):VEH);
   ej.push(dif?ej1R():{n:1,t:'Reposo y movimiento',intro:(X.es[0]+'.'),aps:[
    sel({q:('Respecto '+RA(X.es[1])+', ¿está en reposo o en movimiento?'),pts:.25,opts:['en reposo','en movimiento'],sol:0,fijo:true,tipo:'ref',expl:('Respecto '+RA(X.es[1])+' su posición no cambia: está en reposo.')}),
    sel({q:('Respecto '+RA(X.es[2])+', ¿está en reposo o en movimiento?'),pts:.25,opts:['en reposo','en movimiento'],sol:1,fijo:true,tipo:'ref',expl:('Respecto '+RA(X.es[2])+' su posición cambia: está en movimiento. El movimiento depende del sistema de referencia.')})]});
@@ -500,11 +562,11 @@ XP.simGen=code=>{
   const e8a=gAcel(r,fac,dif),e8c=gAcelKmh(r,fac?'acel':dif?'frena':r()<.5?'frena':'acel');
   ej.push({n:8,t:'La aceleración',intro:'',aps:[num(e8a,.5),num(e8c,.5)]});
   /* 9 · Verdadero o falso razonado (0,5) */
-  const T9=dif?pick(r,TEOR):pick(r,TEO);
+  const T9=dif?pick(r,TEOR):pick(r,fac?TEO.concat(TEOX):TEO);
   ej.push({n:9,t:'Verdadero o falso razonado',intro:'«'+T9[0]+'»',aps:[
    sel({q:'¿Es verdadera o falsa?',pts:.25,opts:VF,sol:T9[1]?0:1,fijo:true,expl:T9[2]}),self('Explica por qué.',.25,T9[2])]});
   /* 10 · Argumentación (1): regla 6.7, afirmación de un compañero con un error típico del tema */
-  const G=dif?pick(r,ARGR):pick(r,ARG);
+  const G=dif?pick(r,ARGR):pick(r,fac?ARG.concat(ARGX):ARG);
   ej.push({n:10,t:'Argumentación',intro:'Un compañero dice: «'+G[0]+'»',aps:[self('¿Tiene razón? Justifícalo explicando '+G[1]+'.',1,G[2]+' <br><b>'+'Autoevaluación'+':</b> '+'0 = no identificas el error o no justificas · 1 = identificas el error, pero la justificación es incompleta o tiene fallos · 2 = identificas el error y lo justificas bien con el concepto correcto. (Equivale a 0 · 0,5 · 1 punto.)')]});
   if(niv===1)pistas(ej,G);
   const aps=[];ej.forEach(e=>{e.pts=e.aps.reduce((a,x)=>a+x.pts,0);e.aps.forEach((x,i)=>{x.lab=e.aps.length>1?'abcdefghij'.charAt(i)+') ':'';aps.push(x)})});

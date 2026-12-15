@@ -1134,6 +1134,9 @@ XP.visorEj=(w,T,ex)=>{const g=XP.gemelo(T,ex),st=g.pasos().map(s=>Object.assign(
   if(g.kind==='num')(g.errs||[]).slice(0,2).forEach(e=>{const i=/dividido|multiplicado|fórmula/i.test(e.m)?1:2;if(st[i]&&!st[i].ojo)st[i].ojo=e.m});
   w.innerHTML='<h3>Visor paso a paso</h3><p class="muted">Un ejercicio parecido al tuyo, resuelto con otros datos. Después, haz el tuyo en el cuaderno.</p><div class="card stack">'+g.q()+'<div class="pasos"></div></div>';
   Player($('.pasos',w),st,(wk,i)=>{wk.innerHTML=st.slice(0,i+1).map(z=>'<p class="res">'+z.L+'</p>').join('')})};
+/* Ejercicio nuevo de un tipo sin repetir ninguno de los últimos 6 que ha visto el alumno (15/12/2026) */
+XP.sig=e=>{try{return String(e.q())+'|'+e.sol+'|'+(e.rows?e.rows.map(w=>w.txt).join('/'):'')}catch(_){return String(Math.random())}};
+XP.gen1=T=>{const A=XP._rec||(XP._rec={}),L=A[T.id]||(A[T.id]=[]);let e,n=0;do{e=T.gen(RNG((Math.random()*1e9)|0))}while(L.indexOf(XP.sig(e))>=0&&++n<40);L.push(XP.sig(e));if(L.length>6)L.shift();return e};
 /* Practica de un tipo: ejercicio con números nuevos, comprobación y pasos */
 XP.tipo=id=>{
   const T=XP.EXT.find(t=>t.id===id);if(!T)return XP.examen();
@@ -1144,7 +1147,7 @@ XP.tipo=id=>{
   const zona=$('#ex-zona'),cq=T.cq?XP.busca(T.cq):null,vz=XP.visor(T.vis);let ex,ints,hecho,vistos;
   const racha=()=>{const p=(LS.get(XP.K,{}))[id]||{};return'Racha: <b>'+(p.s||0)+'</b> bien seguidos'+(p.b?' · mejor: '+p.b:'')+' · Hazlo en el cuaderno y escribe aquí el resultado.'};
   const guarda=f=>{const o=LS.get(XP.K,{}),p=o[id]||(o[id]={n:0,b:0,s:0,l:''});f(p);LS.set(XP.K,o)};
-  function nuevo(){ex=T.gen(RNG((Math.random()*1e9)|0));ints=0;hecho=false;vistos=false;pinta()}
+  function nuevo(){ex=XP.gen1(T);ints=0;hecho=false;vistos=false;pinta()}
   function pinta(){
     const cqs=ex.tipo==='teoria'?[...new Set(ex.rows.map(w=>w.blq))].sort().map(n=>{const S=SESIONES.find(z=>z.id==='b'+n),j=S?S.pantallas.findIndex(p=>p.cuad):-1;return S&&j>=0?{sid:S.id,j,lab:S.etq||S.titulo}:null}).filter(Boolean):(cq?[cq]:[]);
     zona.innerHTML='<section class="card stack exc item"><p class="muted" id="ex-r">'+racha()+'</p>'+ex.q()+
