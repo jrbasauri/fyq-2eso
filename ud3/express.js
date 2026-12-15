@@ -39,7 +39,7 @@ function armaPlan(min){const us=[],plan=[];let t=0;const B=min*60+90;
     if(plan.length&&t+d>B&&ids.length>2){ids=ids.slice(0,2);d=durRonda(ids)}
     if(plan.length&&t+d>B)break;plan.push(ids);t+=d}
   return{plan:plan,seg:t}}
-function genera(id){const t=tipo(id);return{id:id,nom:t.nom,ex:t.gen(rng(seed()))}}
+function genera(id){const t=tipo(id);return{id:id,nom:t.nom,ex:XP.gen1?XP.gen1(t):t.gen(rng(seed()))}}
 
 /* Enunciado en papel: el cuaderno no tiene botones, así que las opciones se escriben en el enunciado */
 const LET='ABCDEFGH';
