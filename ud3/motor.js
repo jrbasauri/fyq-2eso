@@ -1151,7 +1151,7 @@ XP.tipo=id=>{
   function pinta(){
     const cqs=ex.tipo==='teoria'?[...new Set(ex.rows.map(w=>w.blq))].sort().map(n=>{const S=SESIONES.find(z=>z.id==='b'+n),j=S?S.pantallas.findIndex(p=>p.cuad):-1;return S&&j>=0?{sid:S.id,j,lab:S.etq||S.titulo}:null}).filter(Boolean):(cq?[cq]:[]);
     zona.innerHTML='<section class="card stack exc item"><p class="muted" id="ex-r">'+racha()+'</p>'+ex.q()+
-     '<form novalidate class="stack">'+(ex.kind==='multi'?ex.rows.map((w,i)=>'<div class="mrow"><span>'+w.txt+'</span><select data-m="'+i+'" aria-label="'+XP.esc(w.txt)+'"><option value="">—</option>'+w.ops.map((o,j)=>'<option value="'+j+'">'+o+'</option>').join('')+'</select></div>').join(''):ex.kind==='opc'?'<div class="cjw"><span>Elige una</span>'+CAJA.html('opc',{id:'ex',ops:ex.opts})+'</div>'
+     '<form novalidate class="stack">'+(ex.kind==='multi'?ex.rows.map((w,i)=>'<div class="mrow">'+(w.svg?'<div class="mfig">'+w.svg+'<details class="mdesc"><summary>Ver descripción</summary>'+w.txt+'</details></div>':'<span>'+w.txt+'</span>')+'<select data-m="'+i+'" aria-label="'+XP.esc(w.txt)+'"><option value="">—</option>'+w.ops.map((o,j)=>'<option value="'+j+'">'+o+'</option>').join('')+'</select></div>').join(''):ex.kind==='opc'?'<div class="cjw"><span>Elige una</span>'+CAJA.html('opc',{id:'ex',ops:ex.opts})+'</div>'
       :'<label class="exnum">Tu respuesta <input type="text" id="ex-in" autocomplete="off" aria-label="Tu respuesta"></label><p class="muted">'+(ex.ud?'Escribe el resultado con su unidad ('+ex.u+').':'Escribe solo el número.')+'</p>')+
      '<p class="presets"><button type="submit" class="btn pri">Comprobar</button></p></form>'+
      '<div class="fb" id="ex-fb" hidden></div><div id="ex-pasos" class="stack expz" hidden></div>'+
