@@ -145,7 +145,7 @@ const gGraf=r=>{let sel,k=0;
 const FA=aa('a')+' = '+fr(vv('v')+' − '+vv('v₀'),tt('t'));
 const SUSA=(v,v0,t)=>aa('a')+' = '+fr(vv(Z(v)+' m/s')+' − '+vv(Z(v0)+' m/s'),tt(t+' s'));
 const V51=[['Un coche',[0,0,5,10],[1.5,2,2.5,3,4,5],[2,3,4,5,6,8],40],['Una moto',[0,0,4,6],[2,2.5,3,4],[3,4,5],40],['Un ciclista',[0,0,2],[0.5,1,1.5,2],[2,3,4,5],12]];
-const gAcel=(r,z)=>{let e,v0,a,t,v,n=0;do{e=pick(r,V51);v0=z?0:pick(r,e[1]);a=pick(r,e[2]);t=pick(r,e[3]);v=v0+a*t}while((!Number.isInteger(v)||v>e[4])&&++n<300);
+const gAcel=(r,z,nz)=>{let e,v0,a,t,v,n=0;do{e=pick(r,V51);v0=z?0:nz?pick(r,e[1].filter(x=>x>0)):pick(r,e[1]);a=pick(r,e[2]);t=pick(r,e[3]);v=v0+a*t}while((!Number.isInteger(v)||v>e[4])&&++n<300);
   const q=e[0]+(v0===0?(' arranca y alcanza '+v+' m/s en '+t+' s.'):(' pasa de '+v0+' m/s a '+v+' m/s en '+t+' s.'))+' ¿Qué aceleración tiene?'+PIDE.ms2;
   const er=[E((v-v0)*t,'Has multiplicado por t. La aceleración se obtiene dividiendo: (v − v₀) / t.'),E(-a,'Has restado al revés (v₀ − v). Si gana velocidad, la aceleración es positiva.')];
   if(v0>0)er.push(E(v/t,'Has olvidado v₀: hay que restar v − v₀ antes de dividir.'),E((v+v0)/t,'No se suman las velocidades: la aceleración usa su diferencia, v − v₀.'));
@@ -259,7 +259,7 @@ const stSVG=(ts,ss_)=>{const W=300,H=210,mx=40,my=18,pw=W-mx-16,ph=H-my-34,tM=ts
   return SV(W,H,b,'Gráfica s-t: recta que sale del origen y pasa por los puntos de la tabla')};
 const TD='style="border:1px solid #94a3b8;padding:.25em .7em;text-align:center"';
 const tablaST=(ts,ss_,miss)=>'<table style="border-collapse:collapse;margin:.4em 0"><tr><th '+TD+'>'+tt('t (s)')+'</th>'+ts.map(t=>'<td '+TD+'>'+t+'</td>').join('')+'</tr><tr><th '+TD+'>s (m)</th>'+ss_.map((s,i)=>'<td '+TD+'>'+(miss.indexOf(i)>=0?'<b>?</b>':s)+'</td>').join('')+'</tr></table>';
-const tabFig=(r,fac)=>{const D=fac?5:pick(r,[3,4,5,6]),v=fac?pick(r,[2,4,5]):pick(r,[2,3,4,5,6,8]),ts=[0,1,2,3,4].map(i=>i*D),ss_=ts.map(t=>v*t);
+const tabFig=(r,fac,dif)=>{const D=fac?5:dif?pick(r,[3,4,6]):pick(r,[3,4,5,6]),v=fac?pick(r,[2,4,5]):dif?pick(r,[3,6,8]):pick(r,[2,3,4,5,6,8]),ts=[0,1,2,3,4].map(i=>i*D),ss_=ts.map(t=>v*t);
   const a=R(r,1,4);let b;do{b=R(r,1,4)}while(b===a);const m=[Math.min(a,b),Math.max(a,b)];
   return{D,v,ts,ss:ss_,miss:m,tab:tablaST(ts,ss_,m),svg:stSVG(ts,ss_)}};
 const gTabla=(r,ask,fig)=>{const f=fig||tabFig(r),a=ask||pick(r,['falta1','falta2','vel']),{D,v,ts,ss:ss_,miss}=f;
@@ -277,9 +277,9 @@ const gTabla=(r,ask,fig)=>{const f=fig||tabFig(r),a=ask||pick(r,['falta1','falta
   ex.q=()=>QP(head)+f.tab+QP(Q);ex.head=head;ex.tab=f.tab;ex.qq=Q;ex.fig=f;return ex};
 
 /* ---- Recorrido en dos tramos dados en velocidad y tiempo ---- */
-const tr2=(r,fac)=>{let v1,v2,t1,t2,s1,s2,vm,n=0;const M=fac?6:12;
+const tr2=(r,fac,dif)=>{let v1,v2,t1,t2,s1,s2,vm,n=0;const M=fac?6:12;
   do{v1=R(r,2,M);v2=R(r,2,M);t1=10*R(r,2,M);t2=10*R(r,2,M);s1=v1*t1;s2=v2*t2;vm=(s1+s2)/(t1+t2)}
-  while((v1===v2||t1===t2||!ex1(vm)||Math.abs(vm-(v1+v2)/2)<1e-9)&&++n<400);
+  while((v1===v2||t1===t2||!ex1(vm)||Math.abs(vm-(v1+v2)/2)<1e-9||(dif&&(Number.isInteger(vm)||Math.abs(t1-t2)<40||Math.abs(vm-(v1+v2)/2)<1)))&&++n<400);
   return{v1,v2,t1,t2,s1,s2,vm,S:s1+s2,T:t1+t2}};
 const gTramos2=(r,ask,d)=>{d=d||tr2(r);const a=ask||pick(r,['dist','vm']),{v1,v2,t1,t2,s1,s2,vm,S,T}=d;
   const head='Un patinador va a '+v1+' m/s durante '+t1+' s y después a '+v2+' m/s durante '+t2+' s.';
@@ -366,13 +366,14 @@ const ARG=[
   'No tiene razón (salvo que la recta esté en v = 0). En la v-t, horizontal significa que la velocidad no cambia: se mueve con MRU. Quien está parado tiene horizontal la gráfica s-t.'],
  ['Si un ciclista va a 10 m/s durante 60 s y luego a 20 m/s durante 20 s, su velocidad media es 15 m/s.','cómo se calcula la velocidad media',
   'No tiene razón. La velocidad media no es la media de las velocidades: es la distancia total entre el tiempo total. s = 600 m + 400 m = 1.000 m; t = 80 s; vm = 1.000 m / 80 s = 12,5 m/s.']];
-/* ================= NIVELES DEL SIMULACRO (15/12/2026): 1 · Con ayudas · 2 · Básico · 3 · Realista =================
-   El nivel va en el código: «1» o «2» delante de un código de 6 o más caracteres; el resto (los códigos de siempre) = Realista.
-   Los 10 ejercicios y los puntos son los mismos en los tres niveles. Niveles 1 y 2: números más sencillos y sin el paso trampa
-   (v₀ = 0, sin frenada en km/h, aviso del signo). Nivel 1: además, una pista desplegable por apartado y resultado cualitativo.
-   En el nivel 3 la secuencia aleatoria es la de siempre: los códigos ya repartidos dan el mismo simulacro. */
-const NIV=c=>{c=String(c||'');return c.length>=6&&c.charAt(0)==='1'?1:c.length>=6&&c.charAt(0)==='2'?2:3};
-const NIVN=['','Con ayudas','Básico','Realista'];
+/* ================= NIVELES DEL SIMULACRO (15/12/2026): 1 · Con ayudas · 2 · Tipo examen · 3 · Reto =================
+   El nivel va en el código: «1» o «3» delante de un código de 6 o más caracteres; el resto (los códigos de siempre) = Tipo examen.
+   Los 10 ejercicios y los puntos son los mismos en los tres niveles. Nivel 1: números más sencillos, sin el paso trampa
+   (v₀ = 0, sin frenada en km/h, aviso del signo), una pista desplegable por apartado y resultado cualitativo.
+   Nivel 2: la secuencia aleatoria de siempre (los códigos ya repartidos dan el mismo simulacro). Nivel 3: conversiones con
+   decimales, v₀ distinta de 0, frenada en km/h, tramos con tiempos muy distintos y tabla con números menos redondos. */
+const NIV=c=>{c=String(c||'');return c.length>=6&&c.charAt(0)==='1'?1:c.length>=6&&c.charAt(0)==='3'?3:2};
+const NIVN=['','Con ayudas','Tipo examen','Reto'];
 const PIS=t=>'<details class="simpista"><summary>💡 Pista</summary><div>'+t+'</div></details>';
 const pFor=a=>{try{const st=a.ex&&a.ex.pasos&&a.ex.pasos();const f=st&&st[1]&&st[1].que;return f&&/^Fórmula/.test(f)?f:''}catch(e){return''}};
 const pistas=(ej,G)=>{
@@ -391,7 +392,7 @@ const pistas=(ej,G)=>{
     const h=t&&f?f+'<br>'+t.replace(/^ /,''):(t||f);if(h)a.q=(a.q||'')+PIS(h)}))};
 XP.simNiv=NIV;
 XP.simGen=code=>{
-  const r=RNG(XP.hash(code)),ej=[],niv=NIV(code),fac=niv<3;let k=0;
+  const r=RNG(XP.hash(code)),ej=[],niv=NIV(code),fac=niv===1,dif=niv===3;let k=0;
   const A=o=>Object.assign({id:'a'+(++k),pts:0},o);
   const sel=o=>{const sh2=o.fijo?o.opts:sh(r,o.opts),ok=o.opts[o.sol];return A({k:'sel',q:o.q,pts:o.pts,opts:sh2,sol:sh2.indexOf(ok),expl:o.expl,tipo:o.tipo||'teoria'})};
   const num=(ex,pts,q,tipo)=>A({k:'num',q:q===undefined?ex.q():q,pts,ex,tipo:tipo||ex.tipo});
@@ -405,9 +406,9 @@ XP.simGen=code=>{
   const pd=plDat(r,true),p2=['xB','yB','despl','dist'].map(k=>gPlano(r,k,pd));
   ej.push({n:2,t:'Posición en el plano',intro:'',aps:[num(p2[0],.25),num(p2[1],.25,p2[1].qq),num(p2[2],.25,p2[2].qq),num(p2[3],.25,p2[3].qq)]});
   /* 3 · Cambio de unidades (1) */
-  const e3a=gKmh2ms(r),e3b=gMs2kmh(r,fac?pick(r,[5,10,15,20,25,30]):undefined);ej.push({n:3,t:'Cambio de unidades',intro:'Escribe los factores de conversión.',aps:[num(e3a,.5),num(e3b,.5)]});
+  const e3a=gKmh2ms(r,dif?pick(r,[27,45,63,81,99]):undefined),e3b=gMs2kmh(r,fac?pick(r,[5,10,15,20,25,30]):dif?pick(r,[3,4,6,7,8,9]):undefined);ej.push({n:3,t:'Cambio de unidades',intro:'Escribe los factores de conversión.',aps:[num(e3a,.5),num(e3b,.5)]});
   /* 4 · Recorrido en dos tramos dados en velocidad y tiempo (1) */
-  const d4=tr2(r,fac),e4a=gTramos2(r,'dist',d4),e4b=gTramos2(r,'vm',d4);
+  const d4=tr2(r,fac,dif),e4a=gTramos2(r,'dist',d4),e4b=gTramos2(r,'vm',d4);
   ej.push({n:4,t:'Recorrido en dos tramos',intro:'',aps:[num(e4a,.5),num(e4b,.5,e4b.qq)]});
   /* 5 · MRU (1): un mismo móvil, distancia y tiempo */
   const e6s=gMruS(r),v6=e6s.chk.a,t6=e6s.chk.b,tB=pick(r,[10,20,30,40,50,60,80,90,120].filter(z=>z!==t6)),sB=v6*tB;
@@ -417,7 +418,7 @@ XP.simGen=code=>{
   ej.push({n:5,t:'Movimiento rectilíneo uniforme',intro:('Un tren va en MRU a '+v6+' m/s.'),aps:[
    num(e6s,.5,('¿Qué distancia recorre en '+t6+' s?')+PIDE.m),num(e6t,.5,('¿Cuánto tarda en recorrer '+Z(sB)+' m?')+PIDE.s)]});
   /* 6 · Tabla y gráfica s-t (1,5): completar la tabla, dibujar y leer la velocidad */
-  const tf=tabFig(r,fac),t6a=gTabla(r,'falta1',tf),t6b=gTabla(r,'falta2',tf),t6c=gTabla(r,'vel',tf);
+  const tf=tabFig(r,fac,dif),t6a=gTabla(r,'falta1',tf),t6b=gTabla(r,'falta2',tf),t6c=gTabla(r,'vel',tf);
   const solG='Puntos: '+tf.ts.map((t,i)=>'('+t+' s, '+tf.ss[i]+' m)').join(' · ')+'. Todos están en una recta que sale del origen (0, 0).'+tf.svg+
     '<br><b>'+'Autoevaluación'+':</b> 0,5 = puntos bien situados y recta por el origen · 0,25 = puntos bien pero unidos con quiebros, o la recta no pasa por el origen · 0 = otra cosa.';
   ej.push({n:6,t:'Tabla y gráfica s-t',intro:'',aps:[
@@ -428,7 +429,7 @@ XP.simGen=code=>{
   const v7a=gVt(r,'a',vf),v7f=gVt(r,'af',vf);
   ej.push({n:7,t:'Gráfica v-t por tramos',intro:'',aps:[selVt(ix[0],true),selVt(ix[1],false),num(v7a,.5,v7a.qq),num(v7f,.5,v7f.qq+(fac?' Escribe el signo: al frenar, la aceleración sale negativa.':' Escribe el signo.'))]});
   /* 8 · Aceleración (1) */
-  const e8a=gAcel(r,fac),e8c=gAcelKmh(r,fac?'acel':r()<.5?'frena':'acel');
+  const e8a=gAcel(r,fac,dif),e8c=gAcelKmh(r,fac?'acel':dif?'frena':r()<.5?'frena':'acel');
   ej.push({n:8,t:'La aceleración',intro:'',aps:[num(e8a,.5),num(e8c,.5)]});
   /* 9 · Verdadero o falso razonado (0,5) */
   const T9=pick(r,TEO);
@@ -456,16 +457,16 @@ const sv=XP.simVista;XP.simVista=S=>{sv(S);try{document.querySelectorAll('#app p
 const KN=()=>XP.KS+'-niv';
 const getN=()=>{try{const v=+localStorage.getItem(KN());return v>=1&&v<=3?v:0}catch(e){return 0}};
 const setN=n=>{try{localStorage.setItem(KN(),String(n))}catch(e){}};
-const NDES=['','Los mismos 10 ejercicios, con números más sencillos y una 💡 pista en cada apartado. Al final no hay nota: te dice si ya puedes subir de nivel.',
-  'Los mismos 10 ejercicios, con números más sencillos y sin pistas. Nota orientativa.',
-  'Como el examen real: los mismos ejercicios, con números y trampas de examen.'];
-const AVISO='<p class="fb hint simaviso">El examen real será como el nivel <b>Realista</b>: mezcla ejercicios sencillos, medios y difíciles. Empieza donde estés y ve subiendo: 1 → 2 → 3.</p>';
+const NDES=['','Los mismos 10 ejercicios, con números más sencillos y una 💡 pista en cada apartado. Al final no hay nota: te dice si ya puedes pasar a Tipo examen.',
+  'Como el examen real: los mismos ejercicios, con números y trampas de examen. Nota orientativa.',
+  'Más difícil que el examen, a propósito: decimales, frenadas en km/h y velocidades que no empiezan en 0. Para cuando Tipo examen ya te sale bien.'];
+const AVISO='<p class="fb hint simaviso">El examen real será como el nivel <b>Tipo examen</b>: mezcla ejercicios sencillos, medios y difíciles. Empieza donde estés y ve subiendo: Con ayudas → Tipo examen → Reto.</p>';
 (function(){const st=document.createElement('style');st.textContent=
  '.simpista{margin:.45em 0}.simpista>summary{cursor:pointer;color:#0e7490;font-weight:600}.simpista>div{margin-top:.3em;padding:.35em .7em;border-left:3px solid #0e7490;background:rgba(14,116,144,.07)}'+
  '#sim-niv .presets .btn{min-width:9.5em}';document.head.appendChild(st)})();
 const se=XP.simEntrada;XP.simEntrada=(cod,viejo)=>{se(cod,viejo);
   const lab=document.querySelector('#app label.exnum'),ini=document.getElementById('sim-ini');if(!lab||!ini)return;
-  let n=NIV(XP.norm(cod))<3?NIV(XP.norm(cod)):getN();
+  let n=cod&&NIV(XP.norm(cod))!==2?NIV(XP.norm(cod)):getN();
   const box=document.createElement('div');box.id='sim-niv';box.className='stack';
   box.innerHTML='<p><b>Elige el nivel</b></p><p class="presets">'+[1,2,3].map(i=>'<button type="button" class="btn" data-niv="'+i+'">'+i+' · '+NIVN[i]+'</button>').join('')+'</p><p class="muted" id="sim-niv-d"></p>'+AVISO;
   lab.parentNode.insertBefore(box,lab);
@@ -473,7 +474,7 @@ const se=XP.simEntrada;XP.simEntrada=(cod,viejo)=>{se(cod,viejo);
     document.getElementById('sim-niv-d').textContent=n?NDES[n]:'Elige un nivel para empezar.';ini.disabled=!n};
   box.querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{n=+b.dataset.niv;pinta()});pinta();
   ini.onclick=()=>{if(!n)return;const c0=XP.norm(document.getElementById('sim-cod').value);let c;
-    if(!c0)c=(n<3?String(n):'')+XP.codigo();else if(NIV(c0)<3)c=c0;else c=(n<3?String(n):'')+c0;
+    const pf=n===2?'':String(n);if(!c0)c=pf+XP.codigo();else if(NIV(c0)!==2)c=c0;else c=pf+c0;
     setN(NIV(c));XP.simSave({c,i:Date.now(),f:null,k:null,r:{}});XP.sim(c)}};
 const sv2=XP.simVista;XP.simVista=S=>{sv2(S);try{
   const n=NIV(S.c),bar=document.querySelector('#app .simbar');
@@ -484,17 +485,17 @@ const sv2=XP.simVista;XP.simVista=S=>{sv2(S);try{
     document.getElementById('sim-sube').onclick=()=>{setN(m);XP.simDel();XP.sim()}};
   if(n===1){if(lb)lb.textContent='Tu resultado · nivel 1 · Con ayudas';
     const ok=pc>=80,med=pc>=50;sn.className='simnota simcual';sn.style.fontSize='1.35em';
-    sn.innerHTML=ok?'🟢 Dominas este nivel: ya puedes pasar a <b>Básico</b>.':med?'🟡 Vas bien, pero todavía no: repite <b>Con ayudas</b> fijándote en tus fallos.':'🔴 Todavía no: practica en «Practica por tipo» los ejercicios en rojo y vuelve a este nivel.';
+    sn.innerHTML=ok?'🟢 Dominas este nivel: ya puedes pasar a <b>Tipo examen</b>.':med?'🟡 Vas bien, pero todavía no: repite <b>Con ayudas</b> fijándote en tus fallos.':'🔴 Todavía no: practica en «Practica por tipo» los ejercicios en rojo y vuelve a este nivel.';
     if(ex)ex.textContent='Has acertado '+pc+' % de los puntos que se corrigen aquí (para subir de nivel hace falta un 80 %). Los dibujos y la argumentación los corriges tú con las soluciones de abajo.';
-    if(ok)sube(2,'Hacer un simulacro Básico')}
-  else if(n===2){if(lb)lb.textContent='Tu nota orientativa · nivel 2 · Básico';
-    const p=document.createElement('p');p.className='fb hint';p.innerHTML='Esta nota es del nivel Básico y <b>no equivale a tu nota de examen</b>. El examen real es como el nivel Realista.'+(N.nota>=7?' Con esta nota, ya puedes pasar a <b>Realista</b>.':' Cuando saques un 7 o más, pasa a <b>Realista</b>.');
-    card.insertBefore(p,ex||null);if(N.nota>=7)sube(3,'Hacer un simulacro Realista')}
-  else if(lb)lb.textContent='Tu nota orientativa · nivel 3 · Realista (como el examen)';
+    if(ok)sube(2,'Hacer un simulacro Tipo examen')}
+  else if(n===2){if(lb)lb.textContent='Tu nota orientativa · nivel 2 · Tipo examen';
+    if(N.nota>=7){const p=document.createElement('p');p.className='fb hint';p.innerHTML='Con esta nota, prueba el <b>Reto</b>: es más difícil que el examen y te ayuda a no confiarte.';card.insertBefore(p,ex||null);sube(3,'Probar el Reto')}}
+  else{if(lb)lb.textContent='Tu nota orientativa · nivel 3 · Reto';
+    const p=document.createElement('p');p.className='fb hint';p.innerHTML='El Reto es <b>más difícil que el examen a propósito</b>. No compares esta nota con la del examen: úsala para ver qué te falta todavía. Lo que falles aquí, repásalo en «Practica por tipo».';card.insertBefore(p,ex||null)}
  }catch(e){}};
 const sc=XP.simCard;XP.simCard=()=>{let h=sc();try{const S=XP.simLoad();if(!S)return h.replace('</h2>','</h2>'+AVISO);const n=NIV(S.c);
   h=h.replace('(código <b>'+S.c+'</b>)','(código <b>'+S.c+'</b>, nivel '+n+' · '+NIVN[n]+')');
-  if(n===1&&S.k){const N=XP.simNota(XP.simGen(S.c),S.r),pc=N.max?Math.round(N.pts*100/N.max):0;h=h.replace(/<b>[^<]*\/ 10<\/b>/,'<b>'+(pc>=80?'🟢 listo para subir a Básico':pc>=50?'🟡 casi: repite este nivel':'🔴 todavía no')+'</b>')}
+  if(n===1&&S.k){const N=XP.simNota(XP.simGen(S.c),S.r),pc=N.max?Math.round(N.pts*100/N.max):0;h=h.replace(/<b>[^<]*\/ 10<\/b>/,'<b>'+(pc>=80?'🟢 listo para pasar a Tipo examen':pc>=50?'🟡 casi: repite este nivel':'🔴 todavía no')+'</b>')}
  }catch(e){}return h};
 /* Para la prueba automática (no se usa en la app) */
 XP._ud3={gens:{gRef,gDespl,gVm,gKmh2ms,gMs2kmh,gTramos,gMruS,gMruT,gPendSt,gGraf,gAcel,gFrena,gAcelKmh,gPendVt,gTeoria},TEO,GPOOL,ARG};
