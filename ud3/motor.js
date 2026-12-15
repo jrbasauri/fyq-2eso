@@ -1135,7 +1135,7 @@ XP.visorEj=(w,T,ex)=>{const g=XP.gemelo(T,ex),st=g.pasos().map(s=>Object.assign(
   w.innerHTML='<h3>Visor paso a paso</h3><p class="muted">Un ejercicio parecido al tuyo, resuelto con otros datos. Después, haz el tuyo en el cuaderno.</p><div class="card stack">'+g.q()+'<div class="pasos"></div></div>';
   Player($('.pasos',w),st,(wk,i)=>{wk.innerHTML=st.slice(0,i+1).map(z=>'<p class="res">'+z.L+'</p>').join('')})};
 /* Ejercicio nuevo de un tipo sin repetir ninguno de los últimos 6 que ha visto el alumno (15/12/2026) */
-XP.sig=e=>{try{return String(e.q())+'|'+e.sol+'|'+(e.rows?e.rows.map(w=>w.txt).join('/'):'')}catch(_){return String(Math.random())}};
+XP.sig=e=>{try{if(e.chk&&/^(kmh2ms|ms2kmh|div|mul)$/.test(e.chk.k))return e.tipo+'|'+JSON.stringify(e.chk);return String(e.q())+'|'+e.sol+'|'+(e.rows?e.rows.map(w=>w.txt).join('/'):'')}catch(_){return String(Math.random())}};
 XP.gen1=T=>{const A=XP._rec||(XP._rec={}),L=A[T.id]||(A[T.id]=[]);let e,n=0;do{e=T.gen(RNG((Math.random()*1e9)|0))}while(L.indexOf(XP.sig(e))>=0&&++n<40);L.push(XP.sig(e));if(L.length>6)L.shift();return e};
 /* Practica de un tipo: ejercicio con números nuevos, comprobación y pasos */
 XP.tipo=id=>{
