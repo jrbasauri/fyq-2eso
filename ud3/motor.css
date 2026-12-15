@@ -524,6 +524,10 @@ a.btn[aria-disabled="true"]{opacity:1;pointer-events:auto}
 .mrow:first-of-type{border-top:0}
 .mrow span{flex:1 1 18rem}
 .mrow select{flex:0 1 16rem}
+.mrow:has(.mfig){justify-content:flex-start;align-items:flex-end;gap:.4rem 1.5rem}
+.mfig{flex:0 0 auto;display:flex;flex-direction:column;gap:.2rem}
+.mfig svg.gsvg{display:block;width:210px;max-width:100%;height:auto}
+.mdesc summary{cursor:pointer;color:var(--muted);font-size:.95rem}
 .simap select{align-self:flex-start;min-width:14rem;max-width:100%}
 
 /* ===== Portado del motor de Mt (15/11/2026). Todo son clases nuevas o reglas bajo .top.ud-l: UD2 FyQ se ve igual. ===== */

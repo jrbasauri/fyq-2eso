@@ -147,28 +147,42 @@ const gPendSt=r=>{const v=pick(r,WIDE?[2,3,4,5,6,8,10,12,15,18,20,24,25]:[2,3,4,
     pasos:ST(tt('t = '+t+' s')+' · '+ss('s = '+Z(s)+' m'),vv('v')+' = '+fr(ss('s'),tt('t'))+' (pendiente de la s-t)',vv('v')+' = '+fr(ss(Z(s)+' m'),tt(t+' s')),vv('v = '+Z(v)),vv(Z(v)+' m/s'))})};
 /* Gráficas: ¿qué movimiento muestran? (s-t y v-t, MRU y MRUA) */
 const GCAT=['está parado','MRU','MRUA: acelera','MRUA: frena'];
+/* Dibujo simplificado de cada gráfica (16/12/2026): mismo estilo que las del examen V2 (cuadrícula, ejes negros, s (m)/v (m/s) arriba, t (s) abajo a la derecha).
+   Solo <line> y <text> (nada que empiece por «p»). Rejilla 10×5: columna c → x = 36+15c, fila r → y = 118−18r. g = {m:'st'|'vt', p:[[c,r],…] tramos, y:[fila,'valor'] opcional, k: clave de dibujo repetido} */
+const GX=c=>36+15*c,GY=r=>118-18*r,GPAR=[0,1,2,3,4,5,6,7,8,9,10].map(c=>[c,+(0.045*c*c).toFixed(3)]);
+const GSVG=(g,lt)=>{const L=(a,b,c,d,s)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" '+s+'/>',T=(x,y,t,s)=>'<text x="'+x+'" y="'+y+'"'+(s?' '+s:'')+'>'+t+'</text>',
+  GR='stroke="currentColor" stroke-opacity=".22" stroke-width="1"',AX='stroke="currentColor" stroke-width="2"',LN='stroke="currentColor" stroke-width="3.5" stroke-linecap="round"';
+  let h='<svg class="gsvg" viewBox="0 0 210 150" width="210" height="150" aria-hidden="true" focusable="false" font-family="system-ui,sans-serif" font-size="14" fill="currentColor">';
+  for(let c=1;c<=10;c++)h+=L(GX(c),GY(0),GX(c),GY(5),GR);
+  for(let r=1;r<=5;r++)h+=L(GX(0),GY(r),GX(10),GY(r),GR);
+  h+=L(GX(0),GY(0),200,GY(0),AX)+L(GX(0),GY(0),GX(0),24,AX);
+  h+=T(6,16,g.m==='st'?'s (m)':'v (m/s)','font-weight="700"')+T(204,140,'t (s)','text-anchor="end" font-weight="700"')+T(30,134,'0','text-anchor="end"');
+  if(g.y)h+=T(30,GY(g.y[0])+5,g.y[1],'text-anchor="end"');
+  if(lt)h+=T(204,16,lt+')','text-anchor="end" font-weight="700"');
+  for(let i=1;i<g.p.length;i++)h+=L(GX(g.p[i-1][0]),GY(g.p[i-1][1]),GX(g.p[i][0]),GY(g.p[i][1]),LN);
+  return h+'</svg>'};
 const GPOOL=[
- ['s-t: recta horizontal',0,'la distancia recorrida no cambia: está parado',1],
- ['v-t: recta horizontal sobre el eje (v = 0)',0,'la velocidad es siempre 0',1],
- ['s-t: recta inclinada que sale del origen',1,'recorre la misma distancia en cada segundo',1],
- ['v-t: recta horizontal por encima del eje',1,'la velocidad no cambia y no es 0: se mueve con MRU',1],
- ['v-t: recta inclinada que sube',2,'la velocidad aumenta lo mismo cada segundo',2],
- ['s-t: curva cada vez más inclinada',2,'cada segundo recorre más distancia: acelera',2],
- ['v-t: recta inclinada que baja',3,'la velocidad disminuye lo mismo cada segundo',2]];
+ ['s-t: recta horizontal',0,'la distancia recorrida no cambia: está parado',1,{m:'st',p:[[0,3],[10,3]]}],
+ ['v-t: recta horizontal sobre el eje (v = 0)',0,'la velocidad es siempre 0',1,{m:'vt',p:[[0,0],[10,0]],k:'vt0'}],
+ ['s-t: recta inclinada que sale del origen',1,'recorre la misma distancia en cada segundo',1,{m:'st',p:[[0,0],[10,4]]}],
+ ['v-t: recta horizontal por encima del eje',1,'la velocidad no cambia y no es 0: se mueve con MRU',1,{m:'vt',p:[[0,3],[10,3]]}],
+ ['v-t: recta inclinada que sube',2,'la velocidad aumenta lo mismo cada segundo',2,{m:'vt',p:[[0,1.5],[10,4.5]]}],
+ ['s-t: curva cada vez más inclinada',2,'cada segundo recorre más distancia: acelera',2,{m:'st',p:GPAR}],
+ ['v-t: recta inclinada que baja',3,'la velocidad disminuye lo mismo cada segundo',2,{m:'vt',p:[[0,4],[10,1]]}]];
 const GPOOLX=[
- ['v-t: recta inclinada que sale del origen',2,'la velocidad aumenta lo mismo cada segundo desde 0: acelera',2],
- ['v-t: recta inclinada que baja hasta tocar el eje horizontal',3,'la velocidad disminuye hasta 0: frena hasta pararse',2],
- ['v-t: recta horizontal en 20 m/s',1,'la velocidad es constante y distinta de 0: MRU',1],
- ['s-t: recta horizontal a 50 m del origen',0,'la posición no cambia: está parado',1],
- ['s-t: recta inclinada que no sale del origen',1,'recorre la misma distancia en cada segundo: MRU',1],
- ['v-t: recta inclinada que sube desde 10 m/s',2,'la velocidad aumenta lo mismo cada segundo: acelera',2],
- ['v-t: recta horizontal pegada al eje de tiempos',0,'la velocidad vale 0 todo el rato: está parado',1],
- ['s-t: recta muy inclinada que sale del origen',1,'recorre mucha distancia en cada segundo, siempre la misma: MRU rápido',1]];
+ ['v-t: recta inclinada que sale del origen',2,'la velocidad aumenta lo mismo cada segundo desde 0: acelera',2,{m:'vt',p:[[0,0],[10,4]]}],
+ ['v-t: recta inclinada que baja hasta tocar el eje horizontal',3,'la velocidad disminuye hasta 0: frena hasta pararse',2,{m:'vt',p:[[0,4],[8,0]]}],
+ ['v-t: recta horizontal en 20 m/s',1,'la velocidad es constante y distinta de 0: MRU',1,{m:'vt',p:[[0,4],[10,4]],y:[4,'20']}],
+ ['s-t: recta horizontal a 50 m del origen',0,'la posición no cambia: está parado',1,{m:'st',p:[[0,3],[10,3]],y:[3,'50']}],
+ ['s-t: recta inclinada que no sale del origen',1,'recorre la misma distancia en cada segundo: MRU',1,{m:'st',p:[[0,2],[10,5]]}],
+ ['v-t: recta inclinada que sube desde 10 m/s',2,'la velocidad aumenta lo mismo cada segundo: acelera',2,{m:'vt',p:[[0,1],[10,4]],y:[1,'10']}],
+ ['v-t: recta horizontal pegada al eje de tiempos',0,'la velocidad vale 0 todo el rato: está parado',1,{m:'vt',p:[[0,0],[10,0]],k:'vt0'}],
+ ['s-t: recta muy inclinada que sale del origen',1,'recorre mucha distancia en cada segundo, siempre la misma: MRU rápido',1,{m:'st',p:[[0,0],[4,5]]}]];
 const gGraf=r=>{let sel,k=0;const PL=WIDE?GPOOL.concat(GPOOLX):GPOOL;
-  do{sel=sh(r,PL).slice(0,4);k++}while(!(sel.some(x=>x===GPOOL[0]||x===GPOOL[3])&&new Set(sel.map(x=>x[1])).size>=3)&&k<60);
-  return{kind:'multi',tipo:'graficas',rows:sel.map(x=>({txt:x[0],ops:GCAT,sol:x[1],why:x[2],blq:x[3]===1?3:4})),labs:sel.map(x=>x[0]),chk:{k:'graf',ids:sel.map(x=>GPOOL.indexOf(x))},
+  do{sel=sh(r,PL).slice(0,4);k++}while(!(sel.some(x=>x===GPOOL[0]||x===GPOOL[3])&&new Set(sel.map(x=>x[1])).size>=3&&new Set(sel.map(x=>x[4].k||x[0])).size===4)&&k<60);
+  return{kind:'multi',tipo:'graficas',rows:sel.map((x,i)=>({txt:x[0],svg:GSVG(x[4],'abcd'[i]),ops:GCAT,sol:x[1],why:x[2],blq:x[3]===1?3:4})),labs:sel.map((x,i)=>'gráfica '+'abcd'[i]),chk:{k:'graf',ids:sel.map(x=>GPOOL.indexOf(x))},
     q:()=>'<p class="exq">'+'¿Qué movimiento muestra cada gráfica? Antes de leerla, mira los ejes.'+'</p>',
-    pasos:()=>sel.map(x=>({t:'p',que:x[0]+' → '+GCAT[x[1]],por:'Porque '+x[2]+'.',L:x[0]+' → '+GCAT[x[1]]}))}};
+    pasos:()=>sel.map((x,i)=>({t:'p',que:'abcd'[i]+') '+x[0]+' → '+GCAT[x[1]],por:'Porque '+x[2]+'.',L:'abcd'[i]+') '+x[0]+' → '+GCAT[x[1]]}))}};
 
 /* ================= B4 · Aceleración ================= */
 const FA=aa('a')+' = '+fr(vv('v')+' − '+vv('v₀'),tt('t'));
