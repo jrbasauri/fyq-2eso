@@ -56,13 +56,15 @@ details{margin-top:1.5vh;font-size:clamp(14px,2.2vh,26px)}
  <button id="bTema">Fondo oscuro</button>
  <span id="msg"></span>
 </div>
-<details><summary>Tiempos por ejercicio (base 45 min; se reescalan al tiempo real hasta el timbre)</summary>
+<details><summary>Tiempos por ejercicio (base 45 min; se reescalan al tiempo real hasta el timbre; fuera de horario lectivo = modo prueba de 50 min)</summary>
  <div id="cfg"></div>
  <button id="bSave">Guardar</button> <button id="bDef">Valores por defecto</button> <span id="tot"></span>
 </details>
 <script>
 /* Sesiones del horario IES Matarraña (hora local del PC) */
-const PER=[["08:30","09:20"],["09:25","10:15"],["10:35","11:25"],["11:30","12:20"],["12:40","13:30"],["13:35","14:25"]];
+/* "b" = momento real en que suena el timbre de fin (2 min tarde en 1.ª, 3.ª y 5.ª; exacto en 10:15, 12:20 y 14:25) */
+const PER=[["08:30","09:22"],["09:25","10:15"],["10:35","11:27"],["11:30","12:20"],["12:40","13:32"],["13:35","14:25"]];
+const PRUEBA=50; /* min de ritmo en modo prueba (fuera del horario lectivo) */
 /* Ejercicios del examen UD3 (orden original; 4 min por punto + 5 min de revisión) */
 const DEF=[["Ejercicio 1","Posición y desplazamiento",4],["Ejercicio 2","Velocidad media y unidades",6],["Ejercicio 3","Recorrido con dos tramos",4],["Ejercicio 4","MRU",4],["Ejercicio 5","Tabla y gráfica s-t",6],["Ejercicio 6","Gráfica v-t",6],["Ejercicio 7","La aceleración",4],["Ejercicio 8","Verdadero o falso razonado",2],["Ejercicio 9","Argumentación científica",4],["Revisión final","Repasa unidades y respuestas",5]];
 const KS='ritmoUD3_estado',KC='ritmoUD3_min';
@@ -92,9 +94,11 @@ function start(manual){
  const t=now();let ini=t;
  if(manual){const v=$('tIni').value;if(!v){$('msg').textContent='Pon la hora de inicio.';return}
   const[h,m]=v.split(':').map(Number);ini=day0(t)+(h*3600+m*60)*1000;}
- const fin=endFor(ini);
- if(!fin||fin-ini<300000){$('msg').textContent='No hay tiempo útil hasta el timbre (mín. 5 min).';return}
- st={ini,fin,pau:null};save();$('msg').textContent='';}
+ let fin=endFor(ini),prueba=false;
+ const s0=(ini-day0(ini))/1000;
+ if(!fin||s0<hm(PER[0][0])){fin=ini+PRUEBA*60000;prueba=true;}
+ if(fin-ini<300000){$('msg').textContent='No hay tiempo útil hasta el timbre (mín. 5 min).';return}
+ st={ini,fin,pau:null,prueba};save();$('msg').textContent='';}
 
 function segs(){const tot=mins.reduce((a,b)=>a+b,0)*60;const k=(st.fin-st.ini)/1000/tot;
  let c=0;return mins.map(m=>{const d=m*60*k;const o={a:c,b:c+d,d};c+=d;return o});}
@@ -107,12 +111,13 @@ function upTot(){const t=DEF.reduce((a,_,i)=>a+(Number($('c'+i).value)||0),0);$(
 
 function tick(){
  const t=now();$('clock').textContent=clk(t)+':'+f2(new Date(t).getSeconds());
- const nb=nextBell(t);
+ let nb=nextBell(t);
+ if(st&&st.prueba&&!st.pau&&t<st.fin)nb={at:st.fin,txt:'MODO PRUEBA · hasta el fin del ritmo'};
  if(nb){$('mainlbl').textContent=nb.txt+' ('+clk(nb.at)+')';$('main').textContent=mmss((nb.at-t)/1000);}
  else{$('mainlbl').textContent='Fuera del horario de clases';$('main').textContent='--:--';}
  // avisos de timbre
  const al=$('alert');const rem=nb?(nb.at-t)/1000:9999;
- if(nb&&nb.txt==='Hasta el timbre'&&rem<=300){al.style.display='block';al.textContent=rem<=60?'⚠ ÚLTIMO MINUTO · ENTREGA YA':'⚠ Quedan menos de 5 minutos';}
+ if(nb&&nb.txt!=='Hasta el inicio de la siguiente clase'&&rem<=300){al.style.display='block';al.textContent=rem<=60?'⚠ ÚLTIMO MINUTO · ENTREGA YA':'⚠ Quedan menos de 5 minutos';}
  else al.style.display='none';
  // ritmo
  const rows=DEF.map((_,i)=>$('r'+i));
