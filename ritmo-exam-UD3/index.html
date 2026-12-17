@@ -4,41 +4,45 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Ritmo del examen · UD3</title>
 <style>
-:root{--bg:#f6f5f2;--fg:#2d2d2d;--mut:#a3a19b;--line:#e4e2dc;--ac:#1f4e79;--acbg:#e6eef6;--warn:#b3541e;--warnbg:#fbece2}
-body.osc{--bg:#16181b;--fg:#e8e6e1;--mut:#77756f;--line:#2a2d31;--ac:#8fb8e0;--acbg:#1f2a36;--warn:#e8a06b;--warnbg:#33261c}
+:root{--bg:#f6f5f2;--fg:#2d2d2d;--mut:#a3a19b;--mid:#6f6d68;--line:#e4e2dc;--ac:#1f4e79;--acbg:#e6eef6;--warn:#b3541e;--warnbg:#fbece2}
+body.osc{--bg:#16181b;--fg:#e8e6e1;--mut:#6c6a65;--mid:#a8a6a0;--line:#2a2d31;--ac:#8fb8e0;--acbg:#1f2a36;--warn:#e8a06b;--warnbg:#33261c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Arial,sans-serif;padding:2.5vh 4vw;min-height:100vh}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Arial,sans-serif;padding:1.5vh 3vw;display:flex;flex-direction:column;font-size:clamp(13px,min(3.3vh,3.2vw),44px)}
 .tn{font-variant-numeric:tabular-nums}
-header{text-align:center;margin-bottom:1.5vh}
-#mainlbl{font-size:clamp(14px,2.4vh,30px);color:var(--mut);letter-spacing:.04em}
-#main{font-size:clamp(56px,min(15vh,24vw),240px);font-weight:800;line-height:1.05;color:var(--ac)}
+header{flex:none;text-align:center}
+#mainlbl{font-size:.6em;color:var(--mut);letter-spacing:.04em}
+#main{font-size:clamp(48px,min(15vh,22vw),240px);font-weight:800;line-height:1;color:var(--ac)}
 body.w #main{color:var(--warn)}
-#alert{visibility:hidden;margin:0 auto 1vh;padding:.4vh 1.5vw;width:fit-content;border-radius:999px;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:clamp(13px,2.2vh,30px)}
-#tb{width:min(100%,1100px);margin:0 auto;border-collapse:separate;border-spacing:0 .7vh;font-size:clamp(15px,2.9vh,40px)}
-td{padding:.7vh 1.4vw;vertical-align:middle}
-td:first-child{border-radius:12px 0 0 12px;width:2.2em;text-align:center;color:var(--mut)}
-td:last-child{border-radius:0 12px 12px 0}
-td.n{color:var(--mut)}
-td.c{text-align:right;color:var(--mut);white-space:nowrap}
-tr.done td{color:var(--mut);opacity:.55}
-tr.done td.c{font-size:0}
-tr.cur{background:var(--acbg)}
-tr.cur td{color:var(--ac);font-weight:800;font-size:1.25em}
-tr.cur td:first-child{box-shadow:inset 6px 0 0 var(--ac)}
-.bar{height:5px;background:var(--line);border-radius:3px;margin-top:.6vh;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ac);width:0}
-#ctl{margin-top:3vh;display:flex;flex-wrap:wrap;gap:.8vw;align-items:center;justify-content:center;font-size:clamp(13px,2vh,22px);color:var(--mut)}
-button{font:inherit;padding:.7vh 1.2vw;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:8px;cursor:pointer;opacity:.85}
+#alert{flex:none;height:1.7em;margin:.2em auto;padding:0 1.2em;width:fit-content;border-radius:999px;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:.62em;line-height:1.7em;visibility:hidden}
+#tb{flex:1;min-height:0;width:min(100%,1200px);margin:0 auto;display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:.25em}
+.row{display:grid;grid-template-columns:1.6em 7.4em 3.6em minmax(0,1fr);align-items:center;column-gap:.5em;padding:0 .8em;border-radius:.6em;min-height:0}
+.row .m{text-align:center}
+.row .c{text-align:right}
+.bar{position:relative;height:.5em;border:2px solid var(--line);border-radius:999px;margin-left:.4em}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--mut);width:0}
+/* hechos: tono medio, sin resaltar */
+.row.done{color:var(--mid)}
+.row.done .bar i{width:0}
+/* actual: resaltado */
+.row.cur{background:var(--acbg);color:var(--ac);font-weight:800;box-shadow:inset .25em 0 0 var(--ac)}
+.row.cur .bar{border-color:var(--ac);height:.6em}
+.row.cur .bar i{background:var(--ac)}
+/* pendientes: más tenues que el actual */
+.row.pen{color:var(--mut)}
+.row.pen .bar i{background:var(--line)}
+#ctl{flex:none;display:flex;flex-wrap:wrap;gap:.6em;align-items:center;justify-content:center;font-size:.55em;color:var(--mut);padding-top:.6em}
+button{font:inherit;padding:.4em .9em;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:.5em;cursor:pointer;opacity:.85}
 button.p{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700;opacity:1}
-input[type=time],input[type=number]{font:inherit;padding:.4vh .5vw;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg)}
-input[type=number]{width:4.5em}
-details{margin-top:1.5vh;font-size:clamp(13px,2vh,22px);color:var(--mut);text-align:center}
-#cfg label{display:inline-block;margin:.4vh 1vw}
-@media(max-width:600px){body{padding:2vh 3vw}}
+input[type=time],input[type=number]{font:inherit;padding:.2em .4em;border:1px solid var(--line);border-radius:.4em;background:transparent;color:var(--fg)}
+input[type=number]{width:4em}
+#cfgp{display:none;position:fixed;inset:0;background:var(--bg);padding:3vh 4vw;overflow:auto;z-index:5;font-size:.7em}
+#cfgp.on{display:block}
+#cfg label{display:block;margin:.5em 0}
 </style></head><body>
 <header><div id="mainlbl">…</div><div id="main" class="tn">--:--</div></header>
 <div id="alert"></div>
-<table id="tb"></table>
+<div id="tb"></div>
 <div id="ctl">
  <button class="p" id="bAj">Empezar (ajustado)</button>
  <button id="bMan">Empezar (manual)</button>
@@ -46,12 +50,11 @@ details{margin-top:1.5vh;font-size:clamp(13px,2vh,22px);color:var(--mut);text-al
  <button id="bPau">Pausa</button>
  <button id="bRes">Reiniciar</button>
  <button id="bTema">Fondo oscuro</button>
+ <button id="bAju">Ajustes</button>
  <span id="msg"></span>
 </div>
-<details><summary>Tiempos por ejercicio (base 45 min; se reescalan al tiempo hasta el timbre; fuera de horario lectivo = modo prueba de 50 min)</summary>
- <div id="cfg"></div>
- <button id="bSave">Guardar</button> <button id="bDef">Valores por defecto</button> <span id="tot"></span>
-</details>
+<div id="cfgp"><h3>Tiempos por ejercicio</h3><p>Base 45 min; se reescalan al tiempo hasta el timbre (fuera de horario lectivo = modo prueba de 50 min).</p><div id="cfg"></div>
+ <button id="bSave">Guardar</button> <button id="bDef">Valores por defecto</button> <button id="bCerrar">Cerrar</button> <span id="tot"></span></div>
 <script>
 /* "b" = momento real del timbre de fin (2 min tarde en 1.ª, 3.ª y 5.ª; exacto en 10:15, 12:20 y 14:25) */
 const PER=[["08:30","09:22"],["09:25","10:15"],["10:35","11:27"],["11:30","12:20"],["12:40","13:32"],["13:35","14:25"]];
@@ -108,7 +111,7 @@ function segs(){const tot=mins.reduce((a,b)=>a+b,0)*60;const k=(st.fin-st.ini)/1
  let c=0;return mins.map(m=>{const d=m*60*k;const o={a:c,b:c+d,d};c+=d;return o});}
 
 function build(){
- $('tb').innerHTML=DEF.map((e,i)=>`<tr id="r${i}"><td></td><td class="n">${e[0]}</td><td class="c tn"></td></tr>`).join('');
+ $('tb').innerHTML=DEF.map((e,i)=>`<div class="row pen" id="r${i}"><span class="m"></span><span class="n">${e[0]}</span><span class="c tn"></span><div class="bar"><i></i></div></div>`).join('');
  $('cfg').innerHTML=DEF.map((e,i)=>`<label>${e[0]} <input type="number" min="1" max="30" step="1" id="c${i}" value="${mins[i]}"></label>`).join('');
  upTot();}
 function upTot(){const t=DEF.reduce((a,_,i)=>a+(Number($('c'+i).value)||0),0);$('tot').textContent='Total: '+t+' min';}
@@ -125,22 +128,22 @@ function tick(){
  al.style.visibility=warn?'visible':'hidden';
  al.textContent=rem<=60?'Último minuto · entrega':'Quedan menos de 5 minutos';
  if(st&&st.av){const r=(st.fin-t)/1000;AVISOS.forEach((x,i)=>{if(!st.av[i]&&r<=x){st.av[i]=true;save();aviso(i);}});}
- const rows=DEF.map((_,i)=>$('r'+i));
- rows.forEach((r,i)=>{r.className='';r.children[0].textContent='○';r.children[2].textContent='';const b=r.querySelector('.bar');if(b)b.remove();});
+const rows=DEF.map((_,i)=>$('r'+i));
+ const set=(r,cls,m,c,pc)=>{r.className='row '+cls;r.children[0].textContent=m;r.children[2].textContent=c;r.querySelector('i').style.width=pc+'%';};
  $('bPau').textContent=st&&st.pau?'Reanudar':'Pausa';
- if(!st){DEF.forEach((_,i)=>{rows[i].children[2].textContent=mins[i]+' min';});return;}
+ if(!st){DEF.forEach((_,i)=>set(rows[i],'pen','○',mins[i]+' min',100));return;}
  const S=segs(),ref=st.pau||t,e=(ref-st.ini)/1000;
  S.forEach((s,i)=>{const r=rows[i];
-  if(e>=s.b){r.className='done';r.children[0].textContent='✓';}
-  else if(e>=s.a){r.className='cur';r.children[0].textContent='▶';r.children[2].textContent=mmss(s.b-e);
-   r.children[1].innerHTML=DEF[i][0]+'<div class="bar"><i style="width:'+Math.round((e-s.a)/s.d*100)+'%"></i></div>';}
-  else{r.children[2].textContent=mmss(s.d);}
-  if(!r.className.includes('cur'))r.children[1].textContent=DEF[i][0];});
+  if(e>=s.b)set(r,'done','✓','',0);
+  else if(e>=s.a)set(r,'cur','▶',mmss(s.b-e),(s.b-e)/s.d*100);
+  else set(r,'pen','○',mmss(s.d),100);});
 }
 $('bAj').onclick=()=>start(false);
 $('bMan').onclick=()=>start(true);
 $('bPau').onclick=()=>{if(!st)return;if(st.pau){st.ini+=now()-st.pau;st.pau=null}else st.pau=now();save();};
 $('bRes').onclick=()=>{st=null;localStorage.removeItem(KS);$('msg').textContent='';};
+$('bAju').onclick=()=>$('cfgp').classList.add('on');
+$('bCerrar').onclick=()=>$('cfgp').classList.remove('on');
 $('bTema').onclick=()=>document.body.classList.toggle('osc');
 $('cfg').addEventListener('input',upTot);
 $('bSave').onclick=()=>{mins=DEF.map((_,i)=>Math.max(1,Number($('c'+i).value)||1));localStorage.setItem(KC,JSON.stringify(mins));upTot();$('msg').textContent='Tiempos guardados.';};
