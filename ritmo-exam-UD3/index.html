@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ritmo del examen · UD3</title>
+<style>
+:root{--fg:#111;--bg:#fff;--mut:#666;--line:#999;--hl:#111;--hlfg:#fff}
+body.osc{--fg:#f2f2f2;--bg:#141414;--mut:#aaa;--line:#666;--hl:#f2f2f2;--hlfg:#111}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Arial,sans-serif;padding:2vh 2vw}
+.tn{font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1vw;border-bottom:3px solid var(--fg);padding-bottom:1.2vh}
+#main{font-size:clamp(56px,13vh,200px);font-weight:800;line-height:1}
+#mainlbl{font-size:clamp(16px,2.6vh,34px);color:var(--mut)}
+#clock{font-size:clamp(20px,4vh,56px);font-weight:700;text-align:right}
+#alert{display:none;margin:1vh 0;padding:.8vh 1.2vw;border:4px solid var(--fg);font-weight:800;font-size:clamp(18px,3.2vh,44px);text-align:center}
+#ahora{margin:1.2vh 0;font-size:clamp(20px,3.6vh,50px);font-weight:700}
+#ahora small{display:block;font-weight:400;color:var(--mut);font-size:.6em}
+table{width:100%;border-collapse:collapse;font-size:clamp(16px,3.1vh,42px)}
+td{padding:.55vh .6vw;border-bottom:1px solid var(--line);vertical-align:middle}
+td.s{width:2em;text-align:center;font-weight:800}
+td.n{font-weight:700}
+td.n span{font-weight:400;color:var(--mut);font-size:.8em;margin-left:.5em}
+td.m,td.h,td.c{text-align:right;white-space:nowrap}
+td.c{font-weight:800;min-width:4.2em}
+tr.cur{background:var(--hl);color:var(--hlfg)}
+tr.cur td.n span{color:inherit;opacity:.8}
+tr.done{color:var(--mut)}
+tr.done td.n{text-decoration:line-through}
+.bar{height:.9vh;background:var(--hlfg);opacity:.9}
+.bar i{display:block;height:100%;background:var(--bg);width:0}
+#ctl{margin-top:2vh;display:flex;flex-wrap:wrap;gap:.8vw;align-items:center;font-size:clamp(14px,2.2vh,26px)}
+button{font:inherit;padding:.8vh 1.2vw;border:2px solid var(--fg);background:var(--bg);color:var(--fg);border-radius:8px;cursor:pointer}
+button.p{background:var(--fg);color:var(--bg);font-weight:700}
+input[type=time],input[type=number]{font:inherit;padding:.5vh .5vw;border:2px solid var(--fg);border-radius:6px;background:var(--bg);color:var(--fg)}
+input[type=number]{width:4.5em}
+details{margin-top:1.5vh;font-size:clamp(14px,2.2vh,26px)}
+#cfg label{display:inline-block;margin:.4vh 1vw .4vh 0}
+#msg{color:var(--mut)}
+@media(max-width:600px){td.h{display:none}td.m{font-size:.9em}}
+</style></head><body>
+<header>
+ <div><div id="mainlbl">…</div><div id="main" class="tn">--:--</div></div>
+ <div id="clock" class="tn"></div>
+</header>
+<div id="alert"></div>
+<div id="ahora"></div>
+<table id="tb"></table>
+<div id="ctl">
+ <button class="p" id="bAj">Empezar (ajustado)</button>
+ <span>·</span>
+ <button id="bMan">Empezar (manual)</button>
+ <label>hora de inicio <input type="time" id="tIni"></label>
+ <button id="bPau">Pausa</button>
+ <button id="bRes">Reiniciar</button>
+ <button id="bTema">Fondo oscuro</button>
+ <span id="msg"></span>
+</div>
+<details><summary>Tiempos por ejercicio (base 45 min; se reescalan al tiempo real hasta el timbre)</summary>
+ <div id="cfg"></div>
+ <button id="bSave">Guardar</button> <button id="bDef">Valores por defecto</button> <span id="tot"></span>
+</details>
+<script>
+/* Sesiones del horario IES Matarraña (hora local del PC) */
+const PER=[["08:30","09:20"],["09:25","10:15"],["10:35","11:25"],["11:30","12:20"],["12:40","13:30"],["13:35","14:25"]];
+/* Ejercicios del examen UD3 (orden original; 4 min por punto + 5 min de revisión) */
+const DEF=[["Ejercicio 1","Posición y desplazamiento",4],["Ejercicio 2","Velocidad media y unidades",6],["Ejercicio 3","Recorrido con dos tramos",4],["Ejercicio 4","MRU",4],["Ejercicio 5","Tabla y gráfica s-t",6],["Ejercicio 6","Gráfica v-t",6],["Ejercicio 7","La aceleración",4],["Ejercicio 8","Verdadero o falso razonado",2],["Ejercicio 9","Argumentación científica",4],["Revisión final","Repasa unidades y respuestas",5]];
+const KS='ritmoUD3_estado',KC='ritmoUD3_min';
+const $=id=>document.getElementById(id);
+const sim=new URLSearchParams(location.search).get('sim');
+let off=0;
+if(sim){const[h,m,s]=sim.split(':').map(Number);const d=new Date();d.setHours(h,m,s||0,0);off=d-Date.now();}
+const now=()=>Date.now()+off;
+const hm=s=>{const[h,m]=s.split(':').map(Number);return h*3600+m*60};
+const day0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const f2=n=>String(n).padStart(2,'0');
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return f2(Math.floor(s/60))+':'+f2(s%60)};
+const clk=t=>{const d=new Date(t);return f2(d.getHours())+':'+f2(d.getMinutes())};
+let mins=DEF.map(e=>e[2]);
+try{const c=JSON.parse(localStorage.getItem(KC));if(c&&c.length===DEF.length)mins=c.map(Number)}catch(e){}
+let st=null;try{st=JSON.parse(localStorage.getItem(KS))}catch(e){}
+const save=()=>localStorage.setItem(KS,JSON.stringify(st));
+
+function nextBell(t){const d0=day0(t),s=(t-d0)/1000;
+ for(const[a,b]of PER){if(s<hm(a))return{at:d0+hm(a)*1000,txt:'Hasta el inicio de la siguiente clase'};
+  if(s<hm(b))return{at:d0+hm(b)*1000,txt:'Hasta el timbre'};}
+ return null;}
+function endFor(t){const d0=day0(t),s=(t-d0)/1000;
+ for(const[a,b]of PER){if(s<hm(b))return d0+hm(b)*1000;}return null;}
+
+function start(manual){
+ const t=now();let ini=t;
+ if(manual){const v=$('tIni').value;if(!v){$('msg').textContent='Pon la hora de inicio.';return}
+  const[h,m]=v.split(':').map(Number);ini=day0(t)+(h*3600+m*60)*1000;}
+ const fin=endFor(ini);
+ if(!fin||fin-ini<300000){$('msg').textContent='No hay tiempo útil hasta el timbre (mín. 5 min).';return}
+ st={ini,fin,pau:null};save();$('msg').textContent='';}
+
+function segs(){const tot=mins.reduce((a,b)=>a+b,0)*60;const k=(st.fin-st.ini)/1000/tot;
+ let c=0;return mins.map(m=>{const d=m*60*k;const o={a:c,b:c+d,d};c+=d;return o});}
+
+function build(){
+ $('tb').innerHTML=DEF.map((e,i)=>`<tr id="r${i}"><td class="s"></td><td class="n">${e[0]}<span>${e[1]}</span></td><td class="m tn"></td><td class="h tn"></td><td class="c tn"></td></tr>`).join('');
+ $('cfg').innerHTML=DEF.map((e,i)=>`<label>${e[0]} <input type="number" min="1" max="30" step="1" id="c${i}" value="${mins[i]}"></label>`).join('');
+ upTot();}
+function upTot(){const t=DEF.reduce((a,_,i)=>a+(Number($('c'+i).value)||0),0);$('tot').textContent='Total: '+t+' min';}
+
+function tick(){
+ const t=now();$('clock').textContent=clk(t)+':'+f2(new Date(t).getSeconds());
+ const nb=nextBell(t);
+ if(nb){$('mainlbl').textContent=nb.txt+' ('+clk(nb.at)+')';$('main').textContent=mmss((nb.at-t)/1000);}
+ else{$('mainlbl').textContent='Fuera del horario de clases';$('main').textContent='--:--';}
+ // avisos de timbre
+ const al=$('alert');const rem=nb?(nb.at-t)/1000:9999;
+ if(nb&&nb.txt==='Hasta el timbre'&&rem<=300){al.style.display='block';al.textContent=rem<=60?'⚠ ÚLTIMO MINUTO · ENTREGA YA':'⚠ Quedan menos de 5 minutos';}
+ else al.style.display='none';
+ // ritmo
+ const rows=DEF.map((_,i)=>$('r'+i));
+ rows.forEach(r=>{r.className='';r.children[0].textContent='○';r.children[3].textContent='';r.children[4].textContent='';});
+ $('bPau').textContent=st&&st.pau?'Reanudar':'Pausa';
+ if(!st){DEF.forEach((_,i)=>{rows[i].children[2].textContent=mins[i]+' min';});
+  $('ahora').innerHTML='Ritmo sin empezar<small>Pulsa «Empezar» cuando todos tengan el examen.</small>';return;}
+ const S=segs(),ref=st.pau||t,e=(ref-st.ini)/1000;
+ let cur=-1;
+ S.forEach((s,i)=>{const r=rows[i];
+  r.children[2].textContent=Math.round(s.d/60*10)/10+' min';
+  r.children[3].textContent=clk(st.ini+s.a*1000)+'–'+clk(st.ini+s.b*1000);
+  if(e>=s.b){r.className='done';r.children[0].textContent='✓';r.children[4].textContent='Hecho';}
+  else if(e>=s.a){cur=i;r.className='cur';r.children[0].textContent='▶';r.children[4].textContent=mmss(s.b-e);}
+  else{r.children[4].textContent=mmss(s.d);r.children[4].style.opacity=.5;}
+  if(cur!==i)r.children[4].style.opacity=e<s.a?.5:1;else r.children[4].style.opacity=1;});
+ if(e<0)$('ahora').innerHTML='El ritmo empieza a las '+clk(st.ini)+'<small>Faltan '+mmss(-e)+'</small>';
+ else if(cur<0)$('ahora').innerHTML='Tiempo de ritmo terminado<small>Entrega el examen.</small>';
+ else{const s=S[cur],pc=Math.round((s.b-e)/s.d*100);
+  const prev=cur>0?'Deberías haber terminado hasta el '+DEF[cur-1][0].toLowerCase()+'.':'Empieza por el Ejercicio 1.';
+  $('ahora').innerHTML='Ahora: '+DEF[cur][0]+' · '+DEF[cur][1]+'<small>'+prev+(st.pau?' (EN PAUSA)':'')+'</small>';
+  rows[cur].children[1].innerHTML+='<div class="bar"><i style="width:'+(100-pc)+'%"></i></div>';
+  rows[cur].children[1].querySelectorAll('.bar').forEach((b,j,a)=>{if(j<a.length-1)b.remove()});}
+}
+$('bAj').onclick=()=>start(false);
+$('bMan').onclick=()=>start(true);
+$('bPau').onclick=()=>{if(!st)return;if(st.pau){st.ini+=now()-st.pau;st.pau=null}else st.pau=now();save();};
+$('bRes').onclick=()=>{st=null;localStorage.removeItem(KS);$('msg').textContent='';};
+$('bTema').onclick=()=>document.body.classList.toggle('osc');
+$('cfg').addEventListener('input',upTot);
+$('bSave').onclick=()=>{mins=DEF.map((_,i)=>Math.max(1,Number($('c'+i).value)||1));localStorage.setItem(KC,JSON.stringify(mins));upTot();$('msg').textContent='Tiempos guardados.';};
+$('bDef').onclick=()=>{mins=DEF.map(e=>e[2]);localStorage.removeItem(KC);build();};
+$('tIni').value=clk(now());
+build();tick();setInterval(tick,250);
+</script></body></html>
