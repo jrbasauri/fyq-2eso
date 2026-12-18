@@ -83,6 +83,8 @@ function audio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)(
 function tono(f,t0,dur,vol){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;
  g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,a.currentTime+t0+.04);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);
  o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+.05);}
+/* Cambio de ejercicio: un solo tono muy tenue y corto, distinto de los avisos de tiempo */
+function cambio(){window.__cb=(window.__cb||0)+1;tono(392,0,.45,.07);}
 function aviso(i){window.__av=(window.__av||[]).concat(i);
  if(i===0)tono(523,0,.7,.16);
  else if(i===1){tono(659,0,.4,.22);tono(659,.55,.4,.22);}
@@ -133,6 +135,9 @@ const rows=DEF.map((_,i)=>$('r'+i));
  $('bPau').textContent=st&&st.pau?'Reanudar':'Pausa';
  if(!st){DEF.forEach((_,i)=>set(rows[i],'pen','○',mins[i]+' min',100));return;}
  const S=segs(),ref=st.pau||t,e=(ref-st.ini)/1000;
+ let ci=S.findIndex(s=>e<s.b);if(ci<0)ci=S.length;
+ if(typeof st.last!=='number'){st.last=ci;save();}
+ else if(ci>st.last&&!st.pau){st.last=ci;save();if(ci<S.length&&e>=S[ci].a)cambio();}
  S.forEach((s,i)=>{const r=rows[i];
   if(e>=s.b)set(r,'done','✓','',0);
   else if(e>=s.a)set(r,'cur','▶',mmss(s.b-e),(s.b-e)/s.d*100);
