@@ -10,6 +10,10 @@
   --no:#B3261E; --no-bg:#FBE9E7;                     /* SOLO respuestas incorrectas o falsas · FUERA DE LA GUÍA */
   --luz:#C8960C;                                     /* rayos y ondas de luz en las animaciones */
   --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  /* Escalas comunes (19/12/2026, propuesta para UD4): usar en bloques nuevos en lugar de rem/px sueltos. No cambian nada existente. */
+  --fs-s:.85rem; --fs-m:1rem; --fs-l:1.2rem; --fs-xl:1.5rem; --fs-xxl:2.6rem;  /* texto de apoyo · cuerpo · destacado · pregunta · fórmula grande */
+  --r-s:.3rem; --r-m:.45rem; --r-l:.7rem;                                     /* radios: etiqueta · botón · tarjeta */
+  --sp-1:.35rem; --sp-2:.75rem; --sp-3:1.4rem;                                /* espacios: interno · entre elementos · entre bloques */
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#12181F; --surface:#1C2733; --line:#2F4256; --rule:#55708C; --fg:#EEF2F6; --muted:#A3AFBA;
