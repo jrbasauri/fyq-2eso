@@ -348,7 +348,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
   {id:'b3-copia1',sub:'4.1',ep:'4.1',parte:1,kick:'4-4.1. Al cuaderno',titulo:'El movimiento rectilíneo uniforme',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar: qué es un MRU, cómo se calcula la distancia y cómo el tiempo, y por qué las unidades tienen que ir a juego.',
       'Al cuaderno: la copia 4.1.1, tres líneas y el ejemplo del coche. Tres minutos. Colores: distancia en negro, tiempo en naranja y velocidad en morado (pueden usar dos bolígrafos). Lo demás está en pantalla y en el libro.'],
-   cuerpo:'<p class="xl" style="font-size:2.6rem;text-align:center">'+FS()+'&emsp;&emsp;'+FT()+'</p>'+
+   cuerpo:'<p class="xl" style="font-size:2.6rem;text-align:center"><span style="white-space:nowrap">'+FS()+'</span>&emsp;&emsp;<span style="white-space:nowrap">'+FT()+'</span></p>'+
      '<p class="xl" style="text-align:center">'+MRU+': trayectoria recta y velocidad constante'+'</p>'+
      '<p class="muted" style="text-align:center">'+'km con km/h y h<br>m con m/s y s'+'</p>',
    cmin:4,
