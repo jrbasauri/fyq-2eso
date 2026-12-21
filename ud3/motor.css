@@ -134,9 +134,7 @@ html.clase .sestitle{display:none}
 .fb.good{background:var(--ok-bg);color:var(--ok);font-weight:700}
 .fb.hint{background:var(--surface);border:1px solid var(--line)}
 .fb.sol{background:var(--surface);border:1px solid var(--line)}
-dl.glos{margin:0;display:grid;grid-template-columns:minmax(8rem,auto) 1fr;gap:.5rem 1rem}
-dl.glos dt{font-weight:700} dl.glos dd{margin:0;min-width:0}
-@media (max-width:30rem){dl.glos{grid-template-columns:1fr;gap:.1rem} dl.glos dd{margin-bottom:.5rem} .explain{grid-template-columns:1fr;gap:.1rem .9rem}}
+@media (max-width:30rem){ .explain{grid-template-columns:1fr;gap:.1rem .9rem}}
 /* Pantallas de clase */
 .pant{display:flex;flex-direction:column;gap:.7rem;min-height:calc(100vh - 6rem)}
 .pant .kick{color:var(--band);font-weight:700;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase}
@@ -238,8 +236,8 @@ table.guion .esq .fl{display:none}
 .pidx{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start}
 .pidx .btn{text-align:left}
 .preg{font-size:1.5rem;font-weight:700;max-width:34em;text-wrap:balance}
-ol.ops,ol.indice{margin:0;padding-left:1.6rem;font-size:1.3rem;display:flex;flex-direction:column;gap:.45rem}
-ol.ops li::marker,ol.indice li::marker{font-weight:700;color:var(--muted)}
+ol.ops{margin:0;padding-left:1.6rem;font-size:1.3rem;display:flex;flex-direction:column;gap:.45rem}
+ol.ops li::marker{font-weight:700;color:var(--muted)}
 .sol{color:var(--ok);font-weight:700}
 .sol.no{color:var(--no)}
 td.no{background:var(--no-bg);color:var(--no);font-weight:700}
@@ -254,7 +252,6 @@ ul.bloqs>li.off{color:var(--muted)}
 ul.bloqs>li.off .rn{color:var(--muted)}
 ul.bloqs ul{margin:.3rem 0 .2rem;padding-left:1.2rem;font-weight:400;font-size:.9em;display:flex;flex-direction:column;gap:.2rem}
 .rev{font-size:1.2rem}
-.imp{margin:0;padding-left:1.3rem;font-size:1.25rem;display:flex;flex-direction:column;gap:.5rem;max-width:36em}
 table.t.wrap{font-size:1.05rem}
 table.t.wrap td.l{white-space:normal;min-width:9rem}
 table.guion{font-size:.95rem}
@@ -286,12 +283,7 @@ a.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
 @keyframes bob{0%,100%{transform:translateY(-12px)}50%{transform:translateY(12px)}}
 @keyframes destello{0%,12%{opacity:1}35%,100%{opacity:.15}}
 @keyframes aparece{from{opacity:0}to{opacity:1}}
-.an-pul{animation:pulso var(--t) linear forwards}
-.an-loop{animation:pulso var(--t) linear infinite}
-.an-bob{animation:bob var(--t) ease-in-out infinite}
-.an-fl{animation:destello var(--t) linear infinite}
-.an-in{animation:aparece .6s ease-out both;animation-delay:var(--dl,0s)}
-@media (prefers-reduced-motion:reduce){.an-pul,.an-loop,.an-bob,.an-fl,.an-in{animation:none}.an-pul{transform:translateX(var(--d))}}
+
 /* MODO CLASE A PANTALLA FIJA (16:9). La pantalla de clase ocupa exactamente el alto visible del artefacto: 100dvh se mide dentro del marco,
    así que ya descuenta la banda superior de Claude. Nada se desplaza: si el contenido no cabe, ajusta() reduce --fit (zoom) hasta 0,6;
    solo por debajo de eso aparece una barra de desplazamiento dentro de la zona de contenido. */
@@ -325,7 +317,6 @@ html.enpant body{overflow:hidden}
 .mini{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1.5px solid var(--rule);border-radius:.4rem;background:var(--bg)}
 .mi{position:absolute;left:0;top:0;width:64rem;height:36rem;padding:1rem 1.2rem;transform-origin:0 0;display:flex;flex-direction:column;gap:.6rem;overflow:hidden}
 .mi *{animation:none!important}
-.mi .an-pul{transform:translateX(var(--d))}
 .mi svg{width:100%!important;min-width:0!important;max-height:22rem}
 .mi .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
 .mi .kick{color:var(--band);font-weight:700;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;margin:0}
@@ -375,31 +366,7 @@ html.enpant body{overflow:hidden}
 .pz.una .pzsv{overflow:visible}
 html:not(.enpant) .pz.una .pzsv svg{max-width:62rem;margin-inline:auto}
 .pant .pz.una svg{max-height:none;height:calc(100vh - 12.5rem);height:calc(100dvh - 12.5rem)}
-/* Visor de las dos linternas (19.10.26): fila de botones para encender, apagar u ocultar; el dibujo descuenta su alto */
-.pztg{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;font-size:.9rem}
-.pztg .btn{padding:.2rem .6rem}
-.pztg .btn[aria-pressed="true"]{background:var(--a-bg);border-color:var(--a);color:var(--a);font-weight:700}
-.pztg .btn[aria-pressed="false"]{color:var(--muted)}
-/* Etiqueta fija de los visores de color (04.11.26): LUZ/RGB frente a PIGMENTOS/CMY, siempre visible en la fila de mandos */
-.pzetq{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.3rem .6rem;font-size:1.15rem;font-weight:700;margin-right:.6rem}
-.pzk{padding:.05rem .7rem;border-radius:.45rem;border:2.5px solid #000;letter-spacing:.03em}
-.pzk.luz{background:#000;color:#fff}
-.pzk.pig{background:#fff;color:#000}
-.pzsw{display:inline-flex;gap:.2rem;vertical-align:middle}
-.pzsw i{width:.9em;height:.9em;border-radius:50%;border:1.5px solid #000;display:inline-block}
-.pzsl{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-weight:700}
-.pzsl input{width:12rem;max-width:40vw}
-.pant .pz.una.pzlt svg{height:calc(100vh - 13.8rem);height:calc(100dvh - 13.8rem)}
-.pant .pz.una.pzlt .pzsv svg{max-width:none}
-/* Pantalla «De la lámina a la lente» (02.11.26): dos deslizadores y botones de forma; el dibujo descuenta una fila más de mandos */
-.lamf{display:inline-flex;gap:.25rem}
-.pz.lam .pztg{font-size:.8rem}
-.pzsl.lamsl input{width:9rem;max-width:22vw}
-.pzsl output{display:inline-block;min-width:4.4em;color:var(--fg)}
-.pant .pz.una.pzlt.lam svg{height:calc(100vh - 16.5rem);height:calc(100dvh - 16.5rem)}
-/* Pizarra ancha de «El índice de refracción» (03.11.26): dibujo 1750×640 que llena la pantalla 16:9; en Repaso se deja crecer y en móvil se desplaza en horizontal */
-html:not(.enpant) .pz.una.ind .pzsv svg{max-width:90rem}
-@media (max-width:56rem){.pz.ind .pzsv svg{min-width:56rem}}
+
 
 /* ---- Portado de Matemáticas UD2 (26.10.26): barra del día, «aquí nos quedamos» y modo prueba ---- */
 .pant .objpan{flex:none;max-height:45vh;overflow:auto}
@@ -451,16 +418,6 @@ html:not(.enpant) .pz.una.ind .pzsv svg{max-width:90rem}
 .dplz.ab{background:#FFD84D;color:#141413;border-color:#141413}
 .dplz.ab small,.dplz.ab b,.dplz.ab em{color:#141413}
 .dplz.venc{border-color:#B3261E}.dplz.sin{border-color:#9A5B00}
-.dban{display:flex;flex-direction:column;gap:.55rem;border:4px solid #141413;border-radius:.9rem;padding:1rem;margin:.6rem 0 1rem}
-.dban .dbt{font-size:1.6rem;font-weight:900;letter-spacing:.03em;line-height:1.1}
-.dban .dbn{font-weight:700}
-.dban.ab{background:#FFD84D;color:#141413}
-.dban.venc{background:#B3261E;color:#fff;border-color:#7A120C}
-.dban.sin{background:#9A5B00;color:#fff;border-color:#5E3700}
-.dban .dplz{background:#fff;color:#141413;border-color:#141413}
-.dban .dplz small,.dban .dplz b,.dban .dplz em{color:#141413}
-.dban .dplz .lim b{color:#B3261E}
-.dban .dacc{display:flex;gap:.6rem;flex-wrap:wrap}.dban .dacc>*{flex:1 1 12rem;width:auto}
 .dsolo{display:block;background:#B3261E;color:#fff;border-radius:.4rem;padding:.45rem .7rem;font-weight:800;line-height:1.3}.dsolo.no{background:#141413;color:#FFD84D}.dsolo small{display:block;font-weight:600;font-size:.95rem;margin-top:.15rem}.dhome .dsolo{font-size:1.05rem}
 .dnuevo{display:inline-block;margin-left:.5rem;background:#FFD84D;color:#141413;border-radius:.3rem;padding:.05rem .45rem;font-weight:900;letter-spacing:.04em}
 .dfila{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
@@ -475,9 +432,7 @@ html:not(.enpant) .pz.una.ind .pzsv svg{max-width:90rem}
 .cfb{display:flex;flex-wrap:wrap;gap:.5rem}
 .dex{display:block;font-weight:400;margin-top:.3rem;color:var(--fg)}
 .opc.dib{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
-.item .opc.dib label.op{max-width:none;align-items:flex-start}
-.dibo{display:flex;flex-direction:column;gap:.2rem;width:100%}.dibo b{font-size:1.15rem}.dibo svg{width:100%;height:auto}
-.dibq{max-width:20rem;margin:.2rem 0}.aut{margin-top:.6rem}.aut .autq{margin:0 0 .4rem}.aut .autt{color:var(--fg);font-weight:400}
+.item .opc.dib label.op{max-width:none;align-items:flex-start}.aut{margin-top:.6rem}.aut .autq{margin:0 0 .4rem}.aut .autt{color:var(--fg);font-weight:400}
 .fr{color:var(--muted);font-style:italic;font-weight:400}
 .cjw:has(.ord){flex:1 1 100%;width:100%}
 .ord{display:flex;flex-direction:column;gap:.5rem;width:100%}
@@ -498,7 +453,7 @@ html:not(.enpant) .pz.una.ind .pzsv svg{max-width:90rem}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Nada ensancha la página: lo ancho (recta numérica, tablas de comparar) se desplaza dentro de su caja */
 #app>*,#vista,#vista .stack,.sestitle{min-width:0;max-width:100%}
-html:not(.enpant) .work,html:not(.enpant) .piz{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html:not(.enpant) .work{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 /* iOS amplía la página al enfocar un campo con letra menor de 16 px */
 @supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1rem)!important}}
 /* El botón «Entregar deberes» nunca se queda gris sin explicación: al pulsarlo dice qué falta */
@@ -568,15 +523,13 @@ ul.bloqs.w>li{grid-template-columns:3.6rem 1fr}
 .ud-oc{visibility:hidden}
 .ud-n{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#555;color:#fff;font-size:1rem;font-weight:700;flex:none}
 .ud-tab td.ud-hl,.ud-tab th.ud-hl{background:#fff4c2}
-.ud-narrow{display:none}
 @media (max-width:700px){
- .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.ud-card{min-width:0}.ud-st{flex-wrap:wrap}.ud-card{font-size:.95rem;padding:.35rem .5rem}.ud-q{font-size:1.1rem;margin-bottom:.2rem}.ud-n{width:1.3rem;height:1.3rem;font-size:.8rem}
- .ud-wide{display:none}.ud-narrow{display:block}.ud-p{display:block;margin-left:.6rem}
+ .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.ud-card{min-width:0}.ud-st{flex-wrap:wrap}.ud-card{font-size:.95rem;padding:.35rem .5rem}.ud-q{font-size:1.1rem;margin-bottom:.2rem}.ud-n{width:1.3rem;height:1.3rem;font-size:.8rem}.ud-p{display:block;margin-left:.6rem}
 }
 .ud-st .muted{white-space:nowrap}
 .ud-sx{flex:1;min-width:0}
 /* Tableta en vertical (701-1000 px): tablas en versión estrecha y tarjetas a 2 columnas */
-@media (min-width:701px) and (max-width:1000px){.ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ud-wide{display:none}.ud-narrow{display:block}}
+@media (min-width:701px) and (max-width:1000px){.ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Leyenda de colores con significado en la portada (APP.leyenda) */
 .ud-ley .chip{background:var(--bg)}
 
@@ -593,7 +546,7 @@ ul.bloqs.w>li{grid-template-columns:3.6rem 1fr}
 .pidx .pgr-n{flex:none;min-width:2.4rem;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}
 .pidx .pgrow.act{outline:2px solid var(--band)}
 /* Animaciones de pantalla (UDH.A, 16/11/2026): cifras de ancho fijo para que los contadores no bailen */
-.ud-an text,.ud-an .ud-num{font-variant-numeric:tabular-nums}
+.ud-an text{font-variant-numeric:tabular-nums}
 .pant header .acs{width:2.7rem;height:2.7rem;font-size:1rem}
 
 /* ===== Espaciado de las copias «Al cuaderno» (10/12/2026): entre conceptos ≈ 2-3× dentro del concepto (proximidad) ===== */

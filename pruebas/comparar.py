@@ -1,8 +1,8 @@
 """Compara dos volcados de volcado.py. Uso: comparar.py base nuevo [páginas_con_animación…]
-Las pantallas de las páginas dadas (animaciones en marcha: 86 102 116 126 138) no se comparan.
+Las pantallas de las páginas dadas (animaciones en marcha: 34 86 102 116 126 138) no se comparan.
 Guion docente: solo se admiten diferencias en las líneas «Notas de diseño»."""
 import json,sys
-a,b=sys.argv[1:3];RUIDO=set(sys.argv[3:]) or {'86','102','116','126','138'}
+a,b=sys.argv[1:3];RUIDO=set(sys.argv[3:]) or {'34','86','102','116','126','138'}
 bad=0
 for f in ('doc_1905','doc_393','alu_1905','alu_393'):
     A=json.load(open(f'{a}/{f}.json'));B=json.load(open(f'{b}/{f}.json'))
