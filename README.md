@@ -12,3 +12,4 @@ Prueba local: `python3 -m http.server` en esta carpeta.
 - No escribir en el código, comentarios ni mensajes de commit nombres de alumnado ni datos contextuales (sanciones, idioma materno, adaptaciones, ausencias). Para ejercicios usar nombres ficticios que no coincidan con alumnado real.
 - Los deberes nuevos llevan `sinReg:1` (resumen F1, sin telemetría de conducta). No usar el resumen F2 con alumnado sin informarlo por escrito.
 - Las páginas nuevas llevan `<meta name="robots" content="noindex,nofollow">`.
+- Si una pantalla nueva recoge o envía datos, actualizar `privacidad/index.html` y su fecha.
