@@ -602,7 +602,7 @@ function deberes(did,sub){
   const V=debVisibles();
   app.innerHTML='<h1>Deberes</h1>'+
    '<div class="card stack"><h2>Cómo funciona</h2><ol class="uso"><li>Los cálculos, hazlos antes en tu cuaderno, a mano.</li><li>Escribe o elige aquí cada respuesta y pulsa «Comprobar». Si hay dos botones, «estoy seguro» y «lo dudo», pulsa el que diga cómo te sientes.</li>'+
-   (V.some(x=>x.gen)?'<li>En los deberes marcados «Tus números», la app te da una clave y cada alumno tiene números distintos. Apunta tu clave: si cambias de dispositivo, la escribes y te salen los mismos.</li>':'')+
+   (V.some(x=>x.gen)?'<li>En los deberes con «Ver mis deberes», la app te da una clave y cada alumno tiene números distintos. Apunta tu clave: si cambias de dispositivo, la escribes y te salen los mismos.</li>':'')+
    '<li>Si fallas, sale una pista. Si vuelves a fallar, sale el procedimiento: repítelo en tu cuaderno.</li><li>Al terminar, pulsa «Empezar entrega». Se abre un formulario con tu resumen: escribe tu nombre y primer apellido y pulsa «Enviar». La entrega se hace al pulsar «Enviar». Si tienes que irte antes de terminar, usa «Empezar entrega parcial»: entrega lo que llevas hecho y después puedes seguir y entregarlo todo.</li><li>Cuando termina el plazo, se abren las soluciones.</li></ol></div>'+
    '<div class="card stack"><h2>Tu grupo</h2>'+identHTML()+'<p class="muted">Se guarda solo en este dispositivo. Tu nombre no se guarda: lo escribes en el formulario al entregar.</p></div>'+
    '<h2>Deberes por fecha</h2>'+
@@ -633,7 +633,7 @@ function deberesDia(d){
      (it.tipo==='modelo'?'<div><button type="button" class="btn" data-ver>'+(it.auto?'Ya lo he hecho en la hoja: ver la solución':'Ver solución')+'</button></div><div class="fb sol" hidden>'+(it.proc||'')+(it.auto?'<div class="aut" role="group" aria-label="¿Cómo te ha salido?"><p class="autq"><b>¿Cómo te ha salido en la hoja?</b>'+(it.autT?'<br><span class="autt">'+it.autT+'</span>':'')+'</p><span class="presets"><button type="button" class="btn" data-a="B">Bien</button><button type="button" class="btn" data-a="H">A medias</button><button type="button" class="btn" data-a="N">Mal</button></span></div>':'<label class="chk"><input id="deb-'+d.id+'-'+it.id+'" type="checkbox" data-m> La he comparado con la mía</label>')+'</div>'
       :'<form novalidate>'+(CAJA.html(it.tipo,it)?'<div class="cjw"><span>Tu respuesta</span>'+CAJA.html(it.tipo,it)+'</div>':'<label>'+(it.u||it.tipo!=='num'?DEB.campo[it.tipo]:'Resultado')+'<input id="deb-'+d.id+'-'+it.id+'" type="text" autocomplete="off"></label>')+(d.conf?'<span class="cfb"><button class="btn pri" type="submit" data-cf="S">Comprobar: estoy seguro</button><button class="btn" type="submit" data-cf="D">Comprobar: lo dudo</button></span><button class="btn pri cfs" type="submit" hidden>Comprobar</button>':'<button class="btn pri" type="submit">Comprobar</button>')+'</form><div class="fb" hidden></div>')+
      '</section>').join('')+'</div>'
-    :'<div class="card"><p><b>Escribe tu nombre arriba, en «Tus números», para ver tus ejercicios.</b></p></div>')+
+    :'<div class="card"><p><b>Escribe tu nombre arriba, en «Ver mis deberes», para ver tus ejercicios.</b></p></div>')+
    '<div class="card stack"><h2>Entrega</h2>'+(d.solo?'<p class="dsolo" role="note">⚠ Recuerda: solo entregan los de '+d.solo+'.</p>':'')+'<p id="deb-estado"></p>'+
    '<p class="presets"><a class="btn pri" id="deb-enviar" target="_blank" rel="noopener">Empezar entrega</a><a class="btn" id="deb-parcial" target="_blank" rel="noopener">Empezar entrega parcial</a><button type="button" class="btn" id="deb-copiar">Copiar resumen</button></p><p id="deb-aviso" class="dfalta" hidden></p>'+
    '<p class="muted">Estos botones <b>no entregan nada</b>: abren un formulario con tu resumen ya escrito. La entrega se hace cuando escribes tu nombre y primer apellido y pulsas «Enviar»; te llegará una copia a tu correo. «Empezar entrega parcial» es para cuando tengas que irte sin terminar: entrega lo que llevas hecho. Si el resumen sale vacío, pulsa «Copiar resumen» y pégalo tú.</p>'+
@@ -648,14 +648,14 @@ function deberesDia(d){
   /* Clave de los números propios: la app la genera al primer uso (e.sd) y se guarda solo en este dispositivo; hasta el primer «Comprobar» se puede escribir otra (la de otro dispositivo) */
   function pintaClave(){const c=$('#deb-clave');if(!c||!e.sd)return;
     const lock=debHechos(d)>0;
-    c.innerHTML='<h2>Tus números</h2><p>Cada alumno tiene datos distintos. Los tuyos ya están puestos. Tu clave es <b>'+e.sd.toString(36)+'</b>: apúntala.</p>'+
+    c.innerHTML='<h2>Ver mis deberes</h2><p>Cada alumno tiene datos distintos. Los tuyos ya están puestos. Tu clave es <b>'+e.sd.toString(36)+'</b>: apúntala.</p>'+
       '<p class="muted">Si cambias de dispositivo, escribe esta misma clave en los deberes y te saldrán los mismos datos.'+(lock?' Ya has empezado: los datos no se pueden cambiar.':'')+'</p>'+
       (lock?'':'<form class="dclave" id="deb-nf" novalidate><label for="deb-nom">¿Vienes de otro dispositivo? Escribe aquí tu clave<input id="deb-nom" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></label><button class="btn" type="submit">Usar esta clave</button></form><p id="deb-nmsg" class="dfalta" hidden></p>')+(reg?AVT:'');
     const f=$('#deb-nf');if(f)f.addEventListener('submit',ev=>{ev.preventDefault();if(debHechos(d)>0)return;const i=$('#deb-nom'),m=$('#deb-nmsg'),v=DEB.lee(i.value);
       if(!v){m.textContent='Esa clave no es válida. Escríbela tal como te salió (letras y números).';m.hidden=false;return}
       e.sd=v;LS.set(ID+'-deb',EST);deberesDia(d)})}
   function estado(){const h=debHechos(d);pintaTop();if(e.sd)pintaClave();
-    falta=!ALU.g?'Falta elegir tu grupo (arriba, en «Tu grupo»).':!conClave?'Falta escribir tu nombre (arriba, en «Tus números») para ver tus ejercicios.':!h?'Falta pulsar «Comprobar» en los apartados que hayas hecho (al menos uno).':!FORM_DEB?'Todavía no hay formulario de entrega: pulsa «Copiar resumen».':'';
+    falta=!ALU.g?'Falta elegir tu grupo (arriba, en «Tu grupo»).':!conClave?'Falta escribir tu nombre (arriba, en «Ver mis deberes») para ver tus ejercicios.':!h?'Falta pulsar «Comprobar» en los apartados que hayas hecho (al menos uno).':!FORM_DEB?'Todavía no hay formulario de entrega: pulsa «Copiar resumen».':'';
     $('#deb-estado').textContent='Has comprobado '+h+' de '+d.items.length+' apartados.'+(falta?' '+falta:'');
     const a=$('#deb-enviar'),b=$('#deb-parcial');if(falta){a.removeAttribute('href');b.removeAttribute('href')}else{a.href=DEB.enlace(d,ALU,e);b.href=DEB.enlace(d,ALU,e,true)}a.removeAttribute('aria-disabled');b.removeAttribute('aria-disabled');
     $('#deb-estado').className=falta?'dfalta':'';
@@ -694,7 +694,7 @@ function deberesDia(d){
       else{if(!x.r)x.r=DEB.limpia(v);if(DEB.esFallo(it,r)){x.f=(x.f||0)+1;if(x.f>=2)x.p=1}}
       toca();LS.set(ID+'-deb',EST);pinta(sec,it,x);estado()})});
   $('#deb-volver').onclick=()=>deberes();
-  /* Empezar desde cero: borra intentos, respuestas, tiempos y registro de ESTOS deberes en este dispositivo (lo ya entregado en el formulario no se toca). Conserva la clave de «Tus números». Primer toque avisa; el segundo, en 5 s, borra. */
+  /* Empezar desde cero: borra intentos, respuestas, tiempos y registro de ESTOS deberes en este dispositivo (lo ya entregado en el formulario no se toca). Conserva la clave de «Ver mis deberes». Primer toque avisa; el segundo, en 5 s, borra. */
   app.querySelectorAll('[data-borra]').forEach(b=>{let t=0;b.onclick=()=>{
     if(!b.hasAttribute('data-ok')){b.setAttribute('data-ok','');b.textContent='¿Seguro? Pulsa otra vez para borrarlo todo';clearTimeout(t);t=setTimeout(()=>{b.removeAttribute('data-ok');b.textContent=BTXT},5000);return}
     clearTimeout(t);DT.stop();const sd=e.sd;EST[d.id]=sd?{ini:0,fin:0,it:{},sd:sd}:{ini:0,fin:0,it:{}};LS.set(ID+'-deb',EST);deberesDia(d);
@@ -720,7 +720,7 @@ function deberesSol(d){
   app.innerHTML='<div><p class="muted">Soluciones · '+d.titulo+'</p><h1>'+d.ref+'</h1><div class="stack"><span class="dfila">'+debChip(d,s)+'</span>'+debPlazoHTML(d,s)+'</div></div>'+
    '<p class="presets"><button type="button" class="btn" id="sol-dia">◀ Volver a los deberes de este día</button><button type="button" class="btn" id="sol-todos">◀ Todos los deberes</button></p>'+
    '<div class="card"><p>Compara con tu cuaderno. Pulsa cada apartado para ver el procedimiento. Si tu resultado no coincide, busca en qué paso cambia.</p>'+
-   (d.gen?(e.sd?'<p class="muted">Son las soluciones de tus datos.</p>':'<p class="muted"><b>Estos no son tus datos.</b> Para ver las soluciones de los tuyos, entra primero en los deberes (en este dispositivo, o con tu clave en «Tus números»).</p>'):'')+'</div>'+
+   (d.gen?(e.sd?'<p class="muted">Son las soluciones de tus datos.</p>':'<p class="muted"><b>Estos no son tus datos.</b> Para ver las soluciones de los tuyos, entra primero en los deberes (en este dispositivo, o con tu clave en «Ver mis deberes»).</p>'):'')+'</div>'+
    '<div class="stack dsols">'+L.map((it,k)=>(it.enun?'<p class="enun">'+it.enun+'</p>':'')+'<details class="dsl" data-k="'+k+'"><summary><span>'+(it.par?'Otro igual: ':'')+(it.et||'Respuesta')+'</span>'+(debSolTxt(it)?'<span class="ans">= '+debSolTxt(it)+'</span>':'')+'</summary><div class="dpr"></div></details>').join('')+'</div>';
   $('#sol-dia').onclick=()=>deberesDia(d);$('#sol-todos').onclick=()=>deberes();
   app.querySelectorAll('.dsl').forEach(dt=>{const it=L[+dt.dataset.k],box=$('.dpr',dt);let hecho=false;
