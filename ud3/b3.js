@@ -17,7 +17,7 @@ const CT=K.tiempo||'#c2410c',CV=K.velocidad||'#7e22ce',NG='#000',GR='#cbd5e1',AX
 const {nb,oc,lin}=UDH.H;
 const {pos,tt,vv,ss}=UDH.H.mags(mag,NG);
 const VM='v<sub>m</sub>';
-const U=k=>k;
+const {U}=UDH.H;
 const N=A.n;
 const kmU=U('km'),mU=U('m'),cmU=U('cm'),hU=U('h'),sU=U('s'),minU=U('min'),kmhU=U('km/h'),msU=U('m/s'),cmsU=U('cm/s'),kmminU=U('km/min');
 /* bloque oculto pero con su sitio reservado (la maquetación no salta) */
@@ -39,11 +39,11 @@ const V1=(n,k)=>fV(n+' '+(k?X(kmU):kmU),'1 '+(k?X(hU):hU)),V2=(n,k)=>fV(n+' '+(k
 const FKM=k=>fD('1.000 '+mU,'1 '+(k?X(kmU):kmU)),FH=k=>fT('1 '+(k?X(hU):hU),'3.600 '+sU),FMK=k=>fD('1 '+kmU,'1.000 '+(k?X(mU):mU)),FSH=k=>fT('3.600 '+(k?X(sU):sU),'1 '+hU);
 /* cadena de factores: d = 'a' (km/h → m/s) o 'b' (m/s → km/h); k = true: con las unidades tachadas */
 const cadena=(n,d,k)=>d==='a'?V1(Z(n),k)+' × '+FKM(k)+' × '+FH(k):V2(Z(n),k)+' × '+FMK(k)+' × '+FSH(k);
-const aprox=(x,dec)=>Math.abs(x-Math.round(x*Math.pow(10,dec))/Math.pow(10,dec))>1e-9;
+const {aprox}=UDH.H;
 function opera(n,d,dec){const res=d==='a'?n/3.6:n*3.6,sg=aprox(res,dec)?' ≈ ':' = ';
   return d==='a'?fV(Z(n)+' × 1.000 '+mU,'3.600 '+sU)+' = '+fV(Z(n*1000)+' '+mU,'3.600 '+sU)+sg+vv(Z(res,dec)+' '+msU)
                 :fV(Z(n)+' × 3.600 '+kmU,'1.000 '+hU)+' = '+fV(Z(n*3600)+' '+kmU,'1.000 '+hU)+sg+vv(Z(res,dec)+' '+kmhU)}
-const rojo=h=>'<b style="color:#b91c1c">'+h+'</b>',verde=h=>'<b style="color:var(--ok,#15803d)">'+h+'</b>';
+const {rojo,verde}=UDH.H;
 const OK=(v,h)=>v?verde(h+' ✔'):h;
 /* Fórmulas con color */
 const FS=()=>ss('s')+' = '+vv('v')+' × '+tt('t'),FT=()=>tt('t')+' = '+ss('s')+' / '+vv('v'),FVV=()=>vv('v')+' = '+ss('s')+' / '+tt('t');

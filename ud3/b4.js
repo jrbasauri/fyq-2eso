@@ -15,7 +15,7 @@ const {tb,idxB,mag,ES}=UDH.L;
 const K=(window.APP&&APP.colores)||{};
 const CT=K.tiempo||'#c2410c',CV=K.velocidad||'#7e22ce',CA='#0e7490',NG='#000',AX='#475569',TX='#334155',OSC='#111827',GB='#64748b',GRIS='#94a3b8',AMA='#f2b705';
 const tt=h=>mag('tiempo',h),vv=h=>mag('velocidad',h),ss=h=>'<b style="color:'+NG+'">'+h+'</b>',aa=h=>'<b style="color:'+CA+'">'+h+'</b>';
-const U=k=>k;
+const {U}=UDH.H;
 const N=A.n;
 const kmU=U('km'),mU=U('m'),hU=U('h'),sU=U('s'),kmhU=U('km/h'),msU=U('m/s'),ms2U=U('m/s²');
 const dos=UDH.H.dos('center');
@@ -33,9 +33,9 @@ const V1=(n,k)=>fV(n+' '+(k?X(kmU):kmU),'1 '+(k?X(hU):hU));
 const FKM=k=>fD('1.000 '+mU,'1 '+(k?X(kmU):kmU)),FH=k=>fT('1 '+(k?X(hU):hU),'3.600 '+sU);
 /* cadena de factores de km/h a m/s (k = true: con las unidades tachadas) y la operación */
 const nw=h=>'<span style="white-space:nowrap">'+h+'</span>',cadena=(n,k)=>V1(Z(n),k)+nw(' × '+FKM(k))+nw(' × '+FH(k));
-const aprox=(x,dec)=>Math.abs(x-Math.round(x*Math.pow(10,dec))/Math.pow(10,dec))>1e-9;
+const {aprox}=UDH.H;
 const opera=(n,dec)=>{const res=n/3.6;return fV(Z(n*1000)+' '+mU,'3.600 '+sU)+(aprox(res,dec)?' ≈ ':' = ')+vv(Z(res,dec)+'\u00a0'+msU)};
-const rojo=h=>'<b style="color:#b91c1c">'+h+'</b>',verde=h=>'<b style="color:var(--ok,#15803d)">'+h+'</b>';
+const {rojo,verde}=UDH.H;
 const OK=(v,h)=>v?verde(h+' ✔'):h;
 /* magnitudes con unidad */
 const V0='v₀',MS=x=>vv(x+'\u00a0'+msU),KH=x=>vv(x+'\u00a0'+kmhU),TS=x=>tt(x+'\u00a0'+sU),AC=x=>aa(x+'\u00a0'+ms2U);

@@ -15,7 +15,7 @@ const CT=K.tiempo||'#c2410c',CV=K.velocidad||'#7e22ce',NG='#000',GR='#cbd5e1',AX
 const {nb,oc,lin}=UDH.H;
 const {pos,tt,vv,ss}=UDH.H.mags(mag,NG);
 const VM='v<sub>m</sub>';
-const U=k=>k;
+const {U}=UDH.H;
 const UH=()=>({h:U('h'),min:U('min'),s:U('s')});
 const N=A.n;
 /* bloque oculto pero con su sitio reservado (la maquetación no salta) */
@@ -106,7 +106,7 @@ const V1=(n,k)=>fV(n+' '+xu(kmU,k),'1 '+xu(hU,k)),V2=(n,k)=>fV(n+' '+xu(mU,k),'1
 const FKM=k=>fD('1.000 '+mU,'1 '+xu(kmU,k)),FH=k=>fT('1 '+xu(hU,k),'3.600 '+sU),FMK=k=>fD('1 '+kmU,'1.000 '+xu(mU,k)),FSH=k=>fT('3.600 '+xu(sU,k),'1 '+hU);
 /* cadena de factores: d = 'a' (km/h → m/s) o 'b' (m/s → km/h); k = true: con las unidades tachadas */
 const cadena=(n,d,k)=>d==='a'?V1(Z(n),k)+' × '+FKM(k)+' × '+FH(k):V2(Z(n),k)+' × '+FMK(k)+' × '+FSH(k);
-const aprox=(x,dec)=>Math.abs(x-Math.round(x*Math.pow(10,dec))/Math.pow(10,dec))>1e-9;
+const {aprox}=UDH.H;
 function opera(n,d,dec){const res=d==='a'?n/3.6:n*3.6,sg=aprox(res,dec)?' ≈ ':' = ';
   return d==='a'?fV(Z(n)+' × 1.000 '+mU,'3.600 '+sU)+' = '+fV(Z(n*1000)+' '+mU,'3.600 '+sU)+sg+vv(Z(res,dec)+' '+msU)
                 :fV(Z(n)+' × 3.600 '+kmU,'1.000 '+hU)+' = '+fV(Z(n*3600)+' '+kmU,'1.000 '+hU)+sg+vv(Z(res,dec)+' '+kmhU)}
@@ -117,7 +117,7 @@ function comprueba(n,d,dec){const res=d==='a'?n/3.6:n*3.6,ig=aprox(res,dec)?'≈
 const pConv=(n,d,dec)=>['escribo y tacho: '+vv(Z(n)+' '+(d==='a'?kmhU:msU))+' = '+cadena(n,d,true),
   'opero: '+opera(n,d,dec),
   'compruebo: '+comprueba(n,d,dec)];
-const rojo=h=>'<b style="color:#b91c1c">'+h+'</b>',verde=h=>'<b style="color:var(--ok,#15803d)">'+h+'</b>';
+const {rojo,verde}=UDH.H;
 
 /* ---------- A4 (B2b, pantalla 3): 20 m/s = 20 m cada segundo. Cinta de 100 m; un tic por segundo, un bloque de 20 m por tic ---------- */
 const R4X0=50,R4W=125;

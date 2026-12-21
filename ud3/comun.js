@@ -4,6 +4,13 @@
 'use strict';
 const H=window.UDH.H={};
 /* espacio duro entre número y unidad: evita «400» / «m» en dos líneas */
+/* colores de acierto/error en línea */
+H.rojo=h=>'<b style="color:#b91c1c">'+h+'</b>';
+H.verde=h=>'<b style="color:var(--ok,#15803d)">'+h+'</b>';
+/* true si x tiene más de dec decimales (para avisar de redondeos) */
+H.aprox=(x,dec)=>Math.abs(x-Math.round(x*Math.pow(10,dec))/Math.pow(10,dec))>1e-9;
+/* identidad: marca las constantes de unidad (kmU=U('km')) */
+H.U=k=>k;
 H.nb=h=>h.replace(/(\d) (?=(?:km\/h|m\/s|km|min|cm|h|s|m|g|kg)(?![\wáéíóúñ]))/g,'$1 ');
 /* contenido oculto sin quitar su hueco */
 H.oc=(v,h)=>'<div'+(v?'':' style="visibility:hidden"')+'>'+h+'</div>';
