@@ -1,4 +1,4 @@
-/* RP de inicio · banco FyQ UD3 «El movimiento de los cuerpos» · F2a+F2b (20/11/2026): epígrafes 1, 2, 2.1, 3, 3.1, 3.2, 3.3, 4, 4.1, 4.2, 5, 5.1, 5.2 y 6.
+/* RP de inicio · banco FyQ UD3 «El movimiento de los cuerpos» · F2a+F2b: epígrafes 1, 2, 2.1, 3, 3.1, 3.2, 3.3, 4, 4.1, 4.2, 5, 5.1, 5.2 y 6.
    Formato del ítem (patrón rp_mod.js de Mt UD2): {ep, tp, q, o:[{h, p, c, w, ok}×3], pasos, chk}. chk = datos para la prueba independiente (no se muestra).
    Notación de b1–b3: posición azul, tiempo naranja, velocidad morado, distancia recorrida s en negro; × para multiplicar; punto de millares desde 1.000; coma decimal.
    Fuentes: FQ_UD3_Ref1_10.11.26_F3 (solucionario, incidencias), F4 (errores típicos), F5, cálculos de la unidad (B1–B4), Diseno_B4, b1–b4.js. Sin UD1, UD2 ni epígrafes R*. */
@@ -215,7 +215,7 @@ reg('3.3','sign',()=>{const e=pick([{q:'Una persona camina',v:[1,2]},{q:'Un cicl
      TO('Ha recorrido '+v+' '+mU+' en total','total','La velocidad no dice lo recorrido en total, sino cuánto recorre en cada segundo.')],
     v+' m/s = '+v+' m en cada segundo: en 10 s recorre '+ss(Z(10*v)+' m')+'.',{k:'sign',v:v})});
 
-/* ================= F2b (20/11/2026): epígrafes 4, 4.1, 4.2, 5, 5.1, 5.2 y 6 ================= */
+/* ================= F2b: epígrafes 4, 4.1, 4.2, 5, 5.1, 5.2 y 6 ================= */
 /* Notación de b4.js: aceleración en cian #0e7490 (letra a, valor y m/s²), v₀ y v en morado, t en naranja, s en negro; fracción apilada; signo menos «−» */
 const CA=K.aceleracion||'#0e7490';
 const aa=h=>'<b style="color:'+CA+'">'+h+'</b>';

@@ -1,6 +1,6 @@
 /* Deberes de la UD3 «El movimiento de los cuerpos» (FyQ 2.º ESO). Deberes 1 (d1): Ep. 1, 2, 2.1, 3, 3.1, 3.2 y 3.3.
    Cifras: solucionario F3 (A154.9, A162.28, A162.30, A162.31, A162.32 a) y pruebas node.
-   Opción B (25/11/2026): el motor no admite tipos propios en los deberes, así que este archivo deja que el motor pinte la página
+   Opción B: el motor no admite tipos propios en los deberes, así que este archivo deja que el motor pinte la página
    de los deberes d1 y sustituye la parte de los apartados y la entrega por la suya (tipo «conv», intentos, «No lo sé» y resumen F1*).
    No toca motor.js. Todo el CSS va con prefijo «d1». La corrección (D1.corrige*) es pura y se prueba en node. */
 (function(){
@@ -50,7 +50,7 @@ function corrige(ex,r){
   const ok=fOk&&cadOk&&nOk&&uOk,codes=[];Object.keys(cas).forEach(c=>{if(codes.indexOf(cas[c])<0)codes.push(cas[c])});
   return{ok,cas,codes,cod:ok?'ok':codes[0],st:k.st}}
 /* Ejercicio en cuatro pasos (A6, A7). ex={s,su,t,tu,ru,v,mult}; r={sv,su,tv,tu,f,nv,dv,rv,ru}. f: 0 = v = s/t. Códigos: M multiplica; D datos; F fórmula; S sustitución; R resultado; U unidad */
-/* 26/11/2026: número con su unidad detrás («150km», «1,5 h», «340 m/s»). Devuelve {v,u}; u='' si no hay unidad; v=null si no se entiende */
+/* Número con su unidad detrás («150km», «1,5 h», «340 m/s»). Devuelve {v,u}; u='' si no hay unidad; v=null si no se entiende */
 function numU(t){const s=String(t==null?'':t).trim();const m=/^(.*?)\s*(km\/h|m\/s|mm|cm|km|min|m|s|h)\.?$/.exec(s);
   if(m&&m[1]!==''){const v=num(m[1]);if(v!==null)return{v,u:m[2]}}return{v:num(s),u:''}}
 function corrigePasos(ex,r){const S=numU(r.sv),Ti=numU(r.tv),Nu=numU(r.nv),Du=numU(r.dv),Ru=numU(r.rv);
@@ -369,7 +369,7 @@ function transforma(app){
   raiz.querySelector('.d1cop').onclick=()=>{estado();if(!EL.cod.value){av(EL.falta);return}const man=()=>{EL.cod.focus();EL.cod.select();av('Selecciona el texto de «Tu resumen» y cópialo a mano.')};
     try{navigator.clipboard.writeText(EL.cod.value).then(()=>av('Resumen copiado.'),man)}catch(e){man()}};
   const g=document.getElementById('deb-grupo');if(g)g.addEventListener('change',estado);
-  /* 26/11/2026: borrar todas las respuestas (dos pulsaciones, sin confirm() del navegador) */
+  /* Borrar todas las respuestas (dos pulsaciones, sin confirm() del navegador) */
   const bor=raiz.querySelector('.d1bor');let tBor=0;
   bor.onclick=()=>{if(!bor.classList.contains('d1conf')){bor.classList.add('d1conf');bor.textContent='¿Seguro? Pulsa otra vez para BORRAR TODO';clearTimeout(tBor);
       tBor=setTimeout(()=>{bor.classList.remove('d1conf');bor.textContent='🗑 BORRAR TODAS LAS RESPUESTAS'},6000);return}

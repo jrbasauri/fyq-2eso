@@ -1,6 +1,6 @@
-/* UD3 FyQ — Bloque 3 — El movimiento rectilíneo uniforme (epígrafes 4, 4.1 y 4.2 del libro, págs. 155-158) — 17/11/2026
+/* UD3 FyQ — Bloque 3 — El movimiento rectilíneo uniforme (epígrafes 4, 4.1 y 4.2 del libro, págs. 155-158)
    Diseño cerrado. Tres sesiones en este archivo: B3a (parte 1, pp. 155-156: qué es un MRU y su ecuación; 35 + 3 min de copia),
-   B3b (parte 2, p. 157 y A158.19: la gráfica s-t; 35 + 3 min de copia) y B3c (parte 3, p. 158 y A162.36: la gráfica v-t) — B3c generada el 19/11/2026 (F1).
+   B3b (parte 2, p. 157 y A158.19: la gráfica s-t; 35 + 3 min de copia) y B3c (parte 3, p. 158 y A162.36: la gráfica v-t) — B3c (F1).
    Colores: distancia recorrida s en negro (también el eje s de las gráficas), tiempo naranja (APP.colores.tiempo), velocidad morado (APP.colores.velocidad);
    posición azul solo cuando la magnitud es la posición (A162.36 en B3c); verde/rojo solo para correcto/incorrecto.
    Animaciones (UDH.A del motor, sin cambios en el motor): A5 estroboscópica (B3a), A6 la gráfica s-t se dibuja y A8 pendiente = velocidad (B3b). A7 es de B3c.
@@ -13,7 +13,7 @@ const {C,CP,T,A}=window.UDH;
 const {tb,idxB,mag,ES}=UDH.L;
 const K=(window.APP&&APP.colores)||{};
 const CT=K.tiempo||'#c2410c',CV=K.velocidad||'#7e22ce',NG='#000',GR='#cbd5e1',AX='#475569',TX='#334155',OSC='#111827',GB='#64748b';
-/* espacio duro entre número y unidad dentro de las magnitudes (F4, 12/12/2026): evita «400» / «m» en dos líneas */
+/* espacio duro entre número y unidad dentro de las magnitudes: evita «400» / «m» en dos líneas */
 const {nb,oc,lin}=UDH.H;
 const {pos,tt,vv,ss}=UDH.H.mags(mag,NG);
 const VM='v<sub>m</sub>';
@@ -145,7 +145,7 @@ function figBis(){let d=EB.s;for(let k=1;k<=5;k++)d+=lin(EB.X(0),EB.Y(30*k),EB.X
   d+=txt(EB.X(2)-14,EB.Y(120)-16,'tren 1',{a:'end',s:28,b:1,c:OSC})+txt(EB.X(3)-14,EB.Y(150)-16,'tren 2',{a:'end',s:28,b:1,c:GB});
   return svg(660,460,d,'Dos rectas desde el origen: el tren 1 llega a 120 km en 2 h y el tren 2 a 150 km en 3 h',52)}
 
-/* ---------- figuras y ayudantes de B3c (19/11/2026): A7, v-t, trampa de la horizontal, A162.36, bisagra, filas de la copia 4.2.2 ---------- */
+/* ---------- figuras y ayudantes de B3c: A7, v-t, trampa de la horizontal, A162.36, bisagra, filas de la copia 4.2.2 ---------- */
 const AZ=K.posicion||'#1d4ed8',AMA='#f2b705';
 const rotV=u=>'<tspan fill="'+CV+'" font-weight="700">v ('+u+')</tspan>';
 const rotP=u=>'<tspan fill="'+AZ+'" font-weight="700">'+'posición'+' ('+u+')</tspan>';
@@ -233,7 +233,7 @@ function miniG(tipo){const vt=tipo==='vH',c=vt?CV:NG;
   const P={sI:'M40 170L260 50',sH:'M40 170L110 100L270 100',vH:'M40 100L270 100'}[tipo];
   d+='<path d="'+P+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>';
   return'<svg viewBox="0 0 320 224" role="img" aria-label="'+tipo+'" style="display:block;width:100%;height:auto;max-height:17vh">'+d+'</svg>'}
-/* Copias con ejemplo visual (regla 10/12/2026) */
+/* Copias con ejemplo visual (regla) */
 const mg=(t,txt)=>'<span style="display:flex;align-items:center;gap:.8rem;white-space:nowrap"><span style="display:block;width:6.6rem;flex:none">'+miniG(t)+'</span><span style="font-size:1.2rem">'+txt+'</span></span>';
 function figCopS(){let d=E8.s+lin(E8.X(0),E8.Y(0),E8.X(4),E8.Y(360),OSC,6,' stroke-linecap="round"')+guia(E8,4,360)+txt(E8.X(4)-24,E8.Y(360)-18,'(4 '+hU+', 360 '+kmU+')',{a:'end',s:27,b:1,c:NG});
   return svg(680,470,d,'Gráfica distancia-tiempo: recta por el origen y por (4 h, 360 km)',36)}
@@ -241,7 +241,7 @@ function figCopA(){const X=k=>40+k*2.2;let d=lin(X(0),90,X(250),90,AX,5,' stroke
   [[0,'0'],[100,'1 '+hU],[200,'2 '+hU],[250,'2,5 '+hU]].forEach(a=>{d+=lin(X(a[0]),76,X(a[0]),104,AX,4)+txt(X(a[0]),62,a[1],{s:26,b:1,c:CT})+txt(X(a[0]),142,a[0]+(a[0]===250?' '+kmU:''),{s:26,b:1,c:NG})});
   d+=txt(X(125),30,'v = 100 '+kmhU,{s:26,b:1,c:CV});
   return svg(640,170,d,'Recta con marcas: 100 km cada hora; 250 km en 2,5 h',22)}
-/* Copia 4.2.2 para 16:9 (10/12/2026): regla en caja, línea, y ejemplo del tren con s-t y v-t */
+/* Copia 4.2.2 para 16:9: regla en caja, línea, y ejemplo del tren con s-t y v-t */
 const REGLA3='Mira los ejes antes de decidir';
 const cajaRegla=(ext)=>'<p style="margin:0;padding:.35rem 1rem;border:.2rem solid #0f2a4a;border-radius:.7rem;background:#fff;color:#0f2a4a;font-size:1.55rem;font-weight:800;line-height:1.15;text-align:center;width:100%;box-sizing:border-box">'+REGLA3+'</p>'+(ext||'');
 const lineaRegla='<hr style="width:100%;border:0;border-top:.17rem solid var(--cu);margin:.5rem 0 .3rem">';

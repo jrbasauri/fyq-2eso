@@ -1,4 +1,4 @@
-/* UD3 FyQ — Bloque 1 — El movimiento y la posición (epígrafes 1, 2 y 2.1 del libro, págs. 150-152) — 15/11/2026
+/* UD3 FyQ — Bloque 1 — El movimiento y la posición (epígrafes 1, 2 y 2.1 del libro, págs. 150-152)
    Sesión del martes 17/11: 45 min por mitad de grupo. Una sola copia esencial (cmin 3 = techo APP.cmin.sesion), esquema para estudiar el examen.
    Colores: posición azul (APP.colores.posicion). Tiempo y velocidad no aparecen en este bloque. Desplazamiento, trayectoria y distancia recorrida: sin color asignado [VERIFICAR].
    Guion (g) y notas, solo en español.
@@ -7,7 +7,7 @@
 'use strict';
 const {C,T}=window.UDH;
 const {L1,tb,idxB,mag,ES,tarjetas}=UDH.L;
-/* espacio duro entre número y unidad dentro de las magnitudes (F4, 12/12/2026): evita «400» / «m» en dos líneas */
+/* espacio duro entre número y unidad dentro de las magnitudes: evita «400» / «m» en dos líneas */
 const {nb,oc,lin}=UDH.H;
 const pos=h=>mag('posicion',nb(h));
 const AZ=(window.APP&&APP.colores&&APP.colores.posicion)||'#1d4ed8';

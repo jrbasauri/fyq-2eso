@@ -1,4 +1,4 @@
-/* UD3 FyQ — Bloque 4 — La aceleración y las gráficas con aceleración constante (epígrafes 5, 5.1, 5.2 y 6 del libro, págs. 159-161, más A163.42 y A163.45) — 19/11/2026 (F3)
+/* UD3 FyQ — Bloque 4 — La aceleración y las gráficas con aceleración constante (epígrafes 5, 5.1, 5.2 y 6 del libro, págs. 159-161, más A163.42 y A163.45)
    Diseño cerrado. Dos sesiones en este archivo:
    B4a (parte 1, p. 159: la aceleración, sus unidades y su signo, solo con m/s; 35 + 3 min de copia) y B4b (parte 2, pp. 160-161 y A163.45: problemas con cambio de km/h a m/s
    y gráficas del MRUA; 33 + 3 min de copia).
@@ -187,7 +187,7 @@ function miniG(tipo){const vt=tipo.charAt(0)==='v',c=vt?CV:NG;
   d+='<path d="'+P+'" fill="none" stroke="'+c+'" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>';
   if(tipo==='vI')d+=lin(150,105,215,105,CT,5)+lin(215,105,215,68,CA,6);
   return'<svg viewBox="0 0 320 224" role="img" aria-label="'+tipo+'">'+d+'</svg>'}
-/* Copias con ejemplo visual (regla 10/12/2026) */
+/* Copias con ejemplo visual (regla) */
 const mg=t=>'<span style="display:inline-block;width:7rem;vertical-align:middle;margin-right:.7rem">'+miniG(t)+'</span>';
 const ECc=ejesST({x0:110,y0:420,w:520,h:310,xmax:5,ymax:20,xs:[0,1,2,3,4,5],ys:[0,5,10,15,20],xl:rotT(sU),yl:rotV(msU),fs:31});
 function figCopV(){let d=ECc.s+lin(ECc.X(0),ECc.Y(0),ECc.X(5),ECc.Y(20),CV,7,' stroke-linecap="round"')+lin(ECc.X(5),ECc.Y(0),ECc.X(5),ECc.Y(20),CV,3,' stroke-dasharray="7 5"')+lin(ECc.X(5),ECc.Y(20),ECc.X(0),ECc.Y(20),CV,3,' stroke-dasharray="7 5"')+'<circle cx="'+ECc.X(5)+'" cy="'+ECc.Y(20)+'" r="9" fill="#f2b705" stroke="'+OSC+'" stroke-width="2"/>'+txt(ECc.X(5)-22,ECc.Y(20)-16,'(5 '+sU+', 20 '+msU+')',{a:'end',s:28,b:1,c:OSC});

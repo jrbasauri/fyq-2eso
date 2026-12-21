@@ -1,4 +1,4 @@
-/* Ayudantes comunes de los bloques b1-b4 (extraídos de cada archivo, 12/12/2026). Se carga tras motor.js y antes de b1.js.
+/* Ayudantes comunes de los bloques b1-b4 (extraídos de cada archivo). Se carga tras motor.js y antes de b1.js.
    Producen exactamente el mismo HTML que las copias locales que sustituyen. Los bloques nuevos los usan con UDH.H. */
 (function(){
 'use strict';

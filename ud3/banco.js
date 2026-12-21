@@ -1,4 +1,4 @@
-/* UD3 FyQ · banco.js · Modo Examen: «Practica por tipo» (19 tipos) y «Simulacro» (10 ejercicios, 10 puntos, 45 min) — 05/12/2026; ampliado 08/12/2026
+/* UD3 FyQ · banco.js · Modo Examen: «Practica por tipo» (19 tipos) y «Simulacro» (10 ejercicios, 10 puntos, 45 min)
    Entra: B1–B4 (epígrafes 1 a 6 del libro). NO entran los encuentros (antiguo B5, se dan en enero).
    Criterios del docente: unos pocos tipos más de los que salen en el examen y mezclados con otros conceptos del tema, para que
    estudiar la app no desbloquee el examen; método fijo datos → fórmula ya despejada → sustituir → resolver → unidades;
@@ -18,7 +18,7 @@ const fr=(a,b)=>'<span style="display:inline-flex;flex-direction:column;align-it
 const Z=x=>{x=+(+x).toPrecision(12);const ng=x<0;let s=String(Math.abs(x));const p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng?'−':'')+p.join(',')};
 const ex1=x=>Math.abs(x*10-Math.round(x*10))<1e-9;
 const R=XP.R,pick=XP.pick,sh=XP.sh;
-/* WIDE (15/12/2026): solo en «Practica por tipo» y Repaso exprés (UDH.tipo). Amplía los conjuntos de números y contextos de los tipos cortos.
+/* WIDE: solo en «Practica por tipo» y Repaso exprés (UDH.tipo). Amplía los conjuntos de números y contextos de los tipos cortos.
    El simulacro llama a los generadores con WIDE = false: sus códigos dan el mismo resultado que antes. */
 let WIDE=false;
 
@@ -139,7 +139,7 @@ const gMruT=r=>{const e=pick(r,ESCM),v=pick(r,e[1]),t=pick(r,[10,20,30,40,50,60,
   return NUM({id:'mru_t',ud:'s',u:'s',sol:t,q,chk:{k:'div',a:s,b:v},
     errs:[E(s*v,'Multiplicar distancia por velocidad no da un tiempo. t = s / v.'),E(v/s,'Has dividido al revés: t = s / v.')],
     pasos:ST(vv('v = '+v+' m/s')+' · '+ss('s = '+Z(s)+' m'),tt('t')+' = '+fr(ss('s'),vv('v')),tt('t')+' = '+fr(ss(Z(s)+' m'),vv(v+' m/s')),tt('t = '+Z(t)),tt(Z(t)+' s'),'m entre m/s da s.')})};
-/* Gráfica de una recta (16/12/2026) para «Gráfica s-t: velocidad» y «Gráfica v-t: aceleración»: estilo de GSVG, solo <line>, <circle> y <text>.
+/* Gráfica de una recta para «Gráfica s-t: velocidad» y «Gráfica v-t: aceleración»: estilo de GSVG, solo <line>, <circle> y <text>.
    m:'st' recta desde el origen que pasa por (t, y1) y sigue; m:'vt' segmento de (0, y0) a (t, y1). Punto marcado con guías discontinuas hasta los ejes. */
 const RSVG=(m,t,y0,y1)=>{const ox=46,oy=138,pw=176,ph=108,ym=Math.max(y0,y1)||1,X=x=>ox+x/t*.8*pw,Y=v=>oy-v/ym*.8*ph,
   L=(a,b,c,e,s)=>'<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+e.toFixed(1)+'" '+s+'/>',T=(x,y,s,a)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'"'+(a?' '+a:'')+'>'+s+'</text>',
@@ -163,7 +163,7 @@ const gPendSt=r=>{const v=pick(r,WIDE?[2,3,4,5,6,8,10,12,15,18,20,24,25]:[2,3,4,
     pasos:ST('En la gráfica: '+tt('t = '+t+' s')+' · '+ss('s = '+Z(s)+' m'),vv('v')+' = '+fr(ss('s'),tt('t'))+' (pendiente de la s-t)',vv('v')+' = '+fr(ss(Z(s)+' m'),tt(t+' s')),vv('v = '+Z(v)),vv(Z(v)+' m/s'))})};
 /* Gráficas: ¿qué movimiento muestran? (s-t y v-t, MRU y MRUA) */
 const GCAT=['está parado','MRU','MRUA: acelera','MRUA: frena'];
-/* Dibujo simplificado de cada gráfica (16/12/2026): mismo estilo que las del examen V2 (cuadrícula, ejes negros, s (m)/v (m/s) arriba, t (s) abajo a la derecha).
+/* Dibujo simplificado de cada gráfica: mismo estilo que las del examen V2 (cuadrícula, ejes negros, s (m)/v (m/s) arriba, t (s) abajo a la derecha).
    Solo <line> y <text> (nada que empiece por «p»). Rejilla 10×5: columna c → x = 36+15c, fila r → y = 118−18r. g = {m:'st'|'vt', p:[[c,r],…] tramos, y:[fila,'valor'] opcional, k: clave de dibujo repetido} */
 const GX=c=>36+15*c,GY=r=>118-18*r,GPAR=[0,1,2,3,4,5,6,7,8,9,10].map(c=>[c,+(0.045*c*c).toFixed(3)]);
 const GSVG=(g,lt)=>{const L=(a,b,c,d,s)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" '+s+'/>',T=(x,y,t,s)=>'<text x="'+x+'" y="'+y+'"'+(s?' '+s:'')+'>'+t+'</text>',
@@ -264,7 +264,7 @@ const gTeoria=r=>{const V=sh(r,TEO.filter(x=>x[1])),F=sh(r,TEO.filter(x=>!x[1]))
     q:()=>'<p class="exq">'+'¿Verdadero o falso? Piensa por qué antes de elegir.'+'</p>',
     pasos:()=>sel.map(x=>({t:'p',que:x[0]+' → '+(x[1]?VF[0]:VF[1]),por:x[2],L:x[0]+' → '+(x[1]?VF[0]:VF[1])}))}};
 
-/* ================= AMPLIACIÓN 08/12/2026: figuras SVG y cuatro tipos nuevos =================
+/* ================= AMPLIACIÓN: figuras SVG y cuatro tipos nuevos =================
    plano (coordenadas y desplazamiento en cuadrícula) · tabla_st (tabla y gráfica s-t) · tramos_vt (dos tramos dados en v y t) · vt_tramos (v-t por tramos).
    Solo español. Las figuras son SVG en línea; la respuesta numérica se comprueba con el motor. */
 const RA=s=>/^el /.test(s)?'al '+s.slice(3):'a '+s;
@@ -414,7 +414,7 @@ const gVt=(r,ask,fig,idx)=>{const f=fig||vtFig(r),a=ask||pick(r,['clas','a','af'
  ['teoria','Teoría: verdadero o falso',gTeoria,null]
 ].forEach(x=>UDH.tipo({id:x[0],nom:x[1],gen:r=>{WIDE=true;try{return x[2](r)}finally{WIDE=false}},cq:x[3],vis:[]}));
 
-/* ---- Trayectoria quebrada de 5 tramos (16/12/2026): misma geometría que el ej. 1 de Tipo examen V2; desplazamiento, distancia o coordenadas de B ---- */
+/* ---- Trayectoria quebrada de 5 tramos: misma geometría que el ej. 1 de Tipo examen V2; desplazamiento, distancia o coordenadas de B ---- */
 const gQuebrada=(r,ask)=>{const a=ask||pick(r,['despl','dist','dist','xB']),N=pick(r,['Lucía','Irene','Marcos','Nora','Pablo','Hugo','Elena']);
   const x0=R(r,1,2),y0=R(r,3,4),d1=R(r,1,2),y1=y0-d1,u=R(r,Math.max(3,d1+1),Math.min(5,6-y1)),d3=u-d1,h1=R(r,2,4),h2=R(r,2,4),xB=x0+h1+h2,
     P=[[x0,y0],[x0,y1],[x0+h1,y1],[x0+h1,y1+u],[xB,y1+u],[xB,y0]],dist=d1+h1+u+h2+d3,des=h1+h2,dat=pp('A = ('+x0+', '+y0+')')+' · '+pp('B = ('+xB+', '+y0+')');
@@ -430,7 +430,7 @@ const gQuebrada=(r,ask)=>{const a=ask||pick(r,['despl','dist','dist','xB']),N=pi
     pasos:ST(dat+' · tramos: '+[d1,h1,u,h2,d3].join(' · '),ss('s')+' = suma de todos los tramos',ss('s')+' = '+d1+' + '+h1+' + '+u+' + '+h2+' + '+d3,ss('s = '+dist),ss(dist+' m'),'La distancia recorrida es la longitud de todo el camino, tramo a tramo.')})};
 
 /* ================= SIMULACRO: 10 ejercicios, 10 puntos, 45 min (B1–B4; sin encuentros) ================= */
-/* ---- Reto (nivel 3): ejercicios propios para los apartados 1, 2, 5, 9 y 10 (15/12/2026). Solo se usan con prefijo «3». ---- */
+/* ---- Reto (nivel 3): ejercicios propios para los apartados 1, 2, 5, 9 y 10. Solo se usan con prefijo «3». ---- */
 const VEHR=[
  ['El coche de Lucía y el de Pablo circulan por la misma autopista, en el mismo sentido y a 90 km/h. Fíjate en el coche de Lucía','el coche de Pablo','un radar de la carretera'],
  ['Dos ciclistas, Ana y Marcos, pedalean uno al lado del otro y a la misma velocidad. Fíjate en Ana','Marcos','un banco del parque'],
@@ -503,7 +503,7 @@ const ARG=[
   'No tiene razón (salvo que la recta esté en v = 0). En la v-t, horizontal significa que la velocidad no cambia: se mueve con MRU. Quien está parado tiene horizontal la gráfica s-t.'],
  ['Si un ciclista va a 10 m/s durante 60 s y luego a 20 m/s durante 20 s, su velocidad media es 15 m/s.','cómo se calcula la velocidad media',
   'No tiene razón. La velocidad media no es la media de las velocidades: es la distancia total entre el tiempo total. s = 600 m + 400 m = 1.000 m; t = 80 s; vm = 1.000 m / 80 s = 12,5 m/s.']];
-/* Ampliación 15/12/2026 (solo «Con ayudas»): más afirmaciones V/F y argumentaciones. Tipo examen conserva TEO y ARG tal cual. */
+/* Ampliación (solo «Con ayudas»): más afirmaciones V/F y argumentaciones. Tipo examen conserva TEO y ARG tal cual. */
 const TEOX=[
  ['La velocidad se mide en el Sistema Internacional en m/s.',true,'Es la unidad del SI: metros por segundo.',2],
  ['Para pasar de m/s a km/h se multiplica por 3,6.',true,'× 3.600 s/h y ÷ 1.000 m/km equivale a × 3,6.',2],
@@ -526,7 +526,7 @@ const ARGX=[
   'No tiene razón. La velocidad es distancia entre tiempo: puede haber recorrido más distancia tardando mucho más. Por ejemplo, 100 m en 5 s (20 m/s) es más rápido que 200 m en 20 s (10 m/s).'],
  ['Una persona que da una vuelta completa a una pista de 400 m ha recorrido 0 m.','la diferencia entre distancia y desplazamiento',
   'No tiene razón. Ha recorrido 400 m (la distancia es el camino). Lo que vale 0 es el desplazamiento, porque acaba donde salió.']];
-/* ================= NIVELES DEL SIMULACRO (15/12/2026): 1 · Con ayudas · 2 · Tipo examen · 3 · Reto =================
+/* ================= NIVELES DEL SIMULACRO: 1 · Con ayudas · 2 · Tipo examen · 3 · Reto =================
    El nivel va en el código: «1» o «3» delante de un código de 6 o más caracteres; el resto (los códigos de siempre) = Tipo examen.
    Los 10 ejercicios y los puntos son los mismos en los tres niveles. Nivel 1: números más sencillos, sin el paso trampa
    (v₀ = 0, sin frenada en km/h, aviso del signo), una pista desplegable por apartado y resultado cualitativo.
@@ -629,7 +629,7 @@ XP.simOk=a=>a.k==='sel'?String(a.sol):Z(a.ex.sol)+(a.ex.u?' '+a.ex.u:'');
 /* El motor trae de UD2 la línea «Fórmulas útiles» de la luz: se sustituye por la de esta unidad al pintar el simulacro */
 const FU='Fórmulas útiles: vm = s / t · s = v · t · t = s / v · a = (v − v₀) / t · 1 km = 1.000 m · 1 h = 3.600 s.';
 const sv=XP.simVista;XP.simVista=S=>{sv(S);try{document.querySelectorAll('#app p.muted').forEach(p=>{if(/^(Fórmulas útiles)/.test(p.textContent.trim())||/n = c \/ v/.test(p.textContent))p.textContent=FU})}catch(e){}};
-/* ================= TIPO EXAMEN V2 (15/12/2026): igual que el examen V2 del 14/12 =================
+/* ================= TIPO EXAMEN V2: igual que el examen V2 del 14/12 =================
    Código con «2» delante (6 o más caracteres) = este simulacro. Los códigos de 5 letras de siempre siguen dando el simulacro anterior.
    9 ejercicios, 10 puntos, mismo orden y reparto que el examen V2: 1 posición y desplazamiento (trayectoria quebrada de 5 tramos, sin describir, y reposo) · 2 velocidad media
    y unidades (m/s, km/h, m/min) · 3 dos tramos · 4 MRU · 5 tabla con un solo dato, gráfica y tipo de movimiento · 6 v-t con los 4 tramos y el signo ·

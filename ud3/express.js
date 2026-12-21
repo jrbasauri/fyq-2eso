@@ -1,4 +1,4 @@
-/* UD3 FyQ · express.js · «Repaso exprés» (10/12/2026). Rondas de 3 ejercicios mixtos + 1 reto, con reloj; un ejercicio por pantalla (rediseño 10/12 tarde); al acabar el tiempo sale la corrección paso a paso, de uno en uno.
+/* UD3 FyQ · express.js · «Repaso exprés». Rondas de 3 ejercicios mixtos + 1 reto, con reloj; un ejercicio por pantalla (rediseño 10/12 tarde); al acabar el tiempo sale la corrección paso a paso, de uno en uno.
    Se hace en el CUADERNO (como la guardia del 9/12): no se escribe nada en pantalla. Reutiliza los tipos de banco.js (UDH.XP.EXT: gen → q() y pasos()), números nuevos cada vez.
    Se abre desde «Preparar el examen» (se envuelve XP.examen). No toca motor.js. Tiempos por tipo = estimación [VERIFICAR con clase real]. */
 (function(){

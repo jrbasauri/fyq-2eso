@@ -5,14 +5,14 @@ const SESIONES=UDH.SESIONES=[],DEBERES=UDH.DEBERES=[];
 /* Valores por defecto del registro (una unidad sin datos arranca con estos) */
 Object.assign(REG,{PLAN:{act:'',ori:'',dias:{}},CAL:{act:'',f:{v:0.37,f:0.65,p:0.74,c:1.23},real:{}},QUEDA:{act:'',g:{}}});
 /* Funciones de registro del puente (brief §4.3) */
-/* APP.cmin (15.11.26, opcional): {def: minutos de copia de una pantalla con cuad y sin cmin, sesion: techo de minutos de copia por parte (aviso en el guion)} */
+/* APP.cmin (opcional): {def: minutos de copia de una pantalla con cuad y sin cmin, sesion: techo de minutos de copia por parte (aviso en el guion)} */
 UDH.bloque=o=>{const K=window.APP&&APP.cmin;if(K&&K.def!=null)(o.pantallas||[]).forEach(p=>{if(p.cuad&&p.cmin==null)p.cmin=K.def});SESIONES.push(o);return o};UDH.PG={mapa:()=>pgMapa(),de:(a,b,c)=>pgDe(a,b,c),busca:n=>pgBusca(n)};UDH.apartado=(n,f)=>{UDH.AP[n]=f};UDH.tipo=d=>(UDH.XP.EXT.push(d),d);UDH.deber=d=>(DEBERES.push(d),d);
 UDH.plan=o=>Object.assign(REG,o);UDH.simulacro=o=>Object.assign(REG,o);
 
 /* ================= 0. CONFIGURACIÓN DE LA UNIDAD (lo único que cambia al copiar la app a otra UD) ================= */
 
 const ID=APP.id;
-/* Modo prueba (#test, portado de Matemáticas 26.10.26): funciones del docente con datos aparte (prefijo <ID>-test:), reloj simulado
+/* Modo prueba (#test, portado de Matemáticas): funciones del docente con datos aparte (prefijo <ID>-test:), reloj simulado
    (una franja de 50 min desde que se entra) y sin envíos. Se mantiene mientras la pestaña esté abierta; #notest lo quita. No toca el registro real ni el enlace del alumnado. */
 let TEST=false;try{const hs=(location.hash||'').slice(1).toLowerCase(),K=ID+'-test';if(hs==='notest')sessionStorage.removeItem(K);
   else{TEST=hs==='test'||sessionStorage.getItem(K)==='1';if(TEST){sessionStorage.setItem(K,'1');if(!sessionStorage.getItem(K+'-ini'))sessionStorage.setItem(K+'-ini',String(Date.now()))}}}catch(e){}
@@ -33,7 +33,7 @@ const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1
 const $=(s,r)=>(r||document).querySelector(s);
 let MODO='repaso', activo=null, NAV=null, hookPaso=null, AJUSTA=null;
 addEventListener('resize',()=>{if(AJUSTA)AJUSTA()});
-/* Animación de la pantalla en curso (16/11/2026): función de parada que devuelve el campo opcional anim de una pantalla. Sin anim, siempre null */
+/* Animación de la pantalla en curso: función de parada que devuelve el campo opcional anim de una pantalla. Sin anim, siempre null */
 let ANIMP=null;const animPara=()=>{if(!ANIMP)return;const f=ANIMP;ANIMP=null;try{f()}catch(e){}};
 try{const m=localStorage.getItem(ID+'-modo');if(m==='clase'||m==='repaso')MODO=m}catch(e){}
 
@@ -125,7 +125,7 @@ function Pizarra(host,cfg){
   bp.onclick=api.prev;bn.onclick=api.next;$('[data-a=reset]',host).onclick=api.reset;
   activo=api;show();return api;
 }
-/* Utilidades comunes de las pizarras fijas (18.10.26). st = índice de la pulsación (0..N-1).
+/* Utilidades comunes de las pizarras fijas. st = índice de la pulsación (0..N-1).
    V: pieza reservada (ocupa su sitio aunque no se vea) · O: opacidad · et: etiqueta con código (activa en azul y negrita, terminada en gris) ·
    fl/pl: flecha y píldora, solo en el paso activo. */
 function pzK(st){
@@ -244,7 +244,7 @@ const RG=(()=>{
   function suma(a,b){Object.keys(b||{}).forEach(k=>{a[k]=(a[k]||0)+b[k]})}
   function cierra(){if(!tr)return;const ms=Date.now()-tr.t0,k=S.ses+'_'+(infoPant(S.ses).pid[tr.i]||('p'+tr.i))+'_'+tr.f;tr=null;if(ms<=0)return;
     S.ag[k]=(S.ag[k]||0)+ms;if(ms>MAXT)S.dud[k]=(S.dud[k]||0)+ms;S.sucio=1}
-  /* Páginas absolutas (20/11/2026): tiempo por página de la unidad (S.pg[n] en ms) y última página vista (S.pgU) */
+  /* Páginas absolutas: tiempo por página de la unidad (S.pg[n] en ms) y última página vista (S.pgU) */
   function cierraPg(){if(!pgt)return;const ms=Date.now()-pgt.t0,n=pgt.n;pgt=null;if(ms<=0||!S)return;S.pg[n]=(S.pg[n]||0)+ms;S.sucio=1}
   function mueve(i,f){if(tr&&tr.i===i&&tr.f===f)return;cierra();tr={i,f,t0:Date.now()}}
   function carga(s){const ex=s.grupo?lee()[s.id]:null;
@@ -382,7 +382,7 @@ const numOk=(it,v)=>Math.abs(v-it.sol)<=(it.tol||0)+1e-9;
 /* Bloque «Copiar al cuaderno»: C(título del punto o subpunto, [[nombre o '', [líneas]], …], ejemplo en HTML).
    Estructura implícita: el título y el nombre NOMBRAN; las líneas de la llave DESCRIBEN e INTERPRETAN; el ejemplo va rotulado y visual. */
 const C=(t,g,e,o)=>({t,g,e,o});
-/* Copia de algoritmo (portada de Mt, 15.11.26): CP(título, [[paso, extra HTML], …], ejemplo, pregunta final). Pasos numerados, nunca llave. */
+/* Copia de algoritmo (portada de Mt): CP(título, [[paso, extra HTML], …], ejemplo, pregunta final). Pasos numerados, nunca llave. */
 const CP=(t,s,e,x)=>({t,g:[],s,e,x});
 const cpAlgoritmoHTML=c=>'<ol class="pasos">'+c.s.map((x,i)=>'<li><span class="pn">'+(i+1)+'</span><div class="pt"><p>'+x[0]+'</p>'+(x[1]||'')+'</div></li>').join('')+'</ol>'+(c.x?'<p class="pq">'+c.x+'</p>':'');
 function cuadHTML(c){return'<p class="ct">'+c.t+'</p><div class="esq'+(c.o&&c.o.abajo?' abajo':'')+(c.o&&c.o.arriba?' arr':'')+'"><div class="eg">'+(c.s?cpAlgoritmoHTML(c):c.g.map(x=>'<div class="g'+(x[0]?'':' solo')+'">'+(x[0]?'<p class="k">'+x[0]+'</p>':'')+
@@ -555,7 +555,7 @@ function identBind(alCambiar){const g=$('#deb-grupo');g.value=ALU.g||'';
 /* Un día de deberes con «grupos:[…]» solo se ve en esos grupos; con «grupos:[]» está preparado pero sin publicar */
 const debVisibles=()=>DEBERES.filter(x=>(!x.grupos||x.grupos.includes(ALU.g))&&(!x.desde||TEST||REGISTRO||Date.now()>=new Date(x.desde).getTime()));
 /* Plazo y soluciones. El reloj es el del dispositivo. Las soluciones se abren al vencer el plazo, para todos.
-   La app no guarda marca de entrega (27.10.26): la prueba de entrega es el correo de confirmación que manda el formulario. */
+   La app no guarda marca de entrega: la prueba de entrega es el correo de confirmación que manda el formulario. */
 const DIAS=['dom','lun','mar','mié','jue','vie','sáb'],MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const debF=ms=>{const d=new Date(ms);return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()]};
 const debH=ms=>{const d=new Date(ms),z=x=>String(x).padStart(2,'0');return z(d.getHours())+':'+z(d.getMinutes())};
@@ -731,7 +731,7 @@ function deberesSol(d){
 const app=$('#app');let ruta={ses:null,ap:null};let XSEC=null;
 function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){try{location.hash=h}catch(_){}}}
 function limpia(){animPara();DT.stop();activo=null;NAV=null;hookPaso=null;AJUSTA=null;document.documentElement.classList.remove('enpant');TM.close();RG.stop();XSEC=null;XP.pinta()}
-/* Leyenda de la portada (15.11.26): APP.leyenda=[['posicion','posición'],…] con los colores de APP.colores. Sin APP.leyenda, nada. */
+/* Leyenda de la portada: APP.leyenda=[['posicion','posición'],…] con los colores de APP.colores. Sin APP.leyenda, nada. */
 function leyendaHTML(){const L=APP.leyenda;if(!Array.isArray(L)||!L.length)return'';const K=APP.colores||{};
   return'<p class="legend ud-ley">'+L.map(x=>'<span class="chip" style="color:'+(K[x[0]]||'inherit')+';border-color:'+(K[x[0]]||'currentColor')+'">'+UDH.T(x[1])+'</span>').join('')+'</p>'}
 function home(){
@@ -764,7 +764,7 @@ function abrir(sid,aid){
   AP[ap[0]]($('#vista'),ses);
 }
 
-/* ================= PÁGINAS ABSOLUTAS (16/11/2026) =================
+/* ================= PÁGINAS ABSOLUTAS =================
    Cada pulsación de «Siguiente» = 1 página, numerada en toda la unidad (bloques en el orden de carga, sin 'rp').
    Una pantalla ocupa (visor ? nº de pasos : 1) + revelados + copia + «después de copiar» páginas; los «Paso ▶» de los ejercicios no cuentan.
    Solo depende de la estructura (rev, cuad, tras, visor), idéntica en es y uk: monitor y tableta numeran igual. */
@@ -830,7 +830,7 @@ function clase(ses){
   function pgActual(){const m=pgMapa(),b=m.B.find(x=>x.id===ses.id);if(!b)return 0;const L=pgLen(ses,P[i]);
     const k=P[i].visor?(r>0?L-1+r:(activo?activo.pos():0)):r;return b.S[i].p+k}
   const vecinoHay=d=>{const m=pgMapa(),x=m.B.findIndex(b=>b.id===ses.id);return x>=0&&!!m.B[x+d]};
-  /* alu:1 (F3a, 12/12/2026): pantalla solo alumno; con REGISTRO (docente) Siguiente/Anterior la saltan. pgMapa la sigue contando */
+  /* alu:1: pantalla solo alumno; con REGISTRO (docente) Siguiente/Anterior la saltan. pgMapa la sigue contando */
   const soloAlu=p=>REGISTRO&&!!(p&&p.alu),otra=d=>{let j=i+d;while(j>=0&&j<N&&soloAlu(P[j]))j+=d;return j>=0&&j<N?j:-1};
   function vecino(d){const m=pgMapa(),x=m.B.findIndex(b=>b.id===ses.id),y=m.B[x+d];if(x<0||!y)return false;
     const Q=y.ses.pantallas;let j0=d>0?0:Q.length-1;while(j0>=0&&j0<Q.length&&soloAlu(Q[j0]))j0+=d;if(j0<0||j0>=Q.length)j0=d>0?0:Q.length-1;
@@ -927,9 +927,9 @@ function clase(ses){
   function pinta(){
     const p=P[i],nr=p.rev?p.rev.length:0;animPara();
     if(!p.visor)e.c.innerHTML=typeof p.cuerpo==='function'?p.cuerpo(r,ejS):(p.cuerpo||'');
-    /* Campo opcional anim:(el,r,st)=>parar (16/11/2026): se llama tras pintar el cuerpo; la parada, al repintar, cambiar de pantalla o salir */
+    /* Campo opcional anim:(el,r,st)=>parar: se llama tras pintar el cuerpo; la parada, al repintar, cambiar de pantalla o salir */
     if(p.anim&&!p.visor){try{const f=p.anim(e.c,r,ejS);if(typeof f==='function')ANIMP=f}catch(er){console.error(er)}}
-    /* Ejercicios paso a paso (portado de Mt, 15.11.26): ej:[{q,pasos:[…]}], ejHasta (última pulsación con botones de paso), ejR (primera) */
+    /* Ejercicios paso a paso (portado de Mt): ej:[{q,pasos:[…]}], ejHasta (última pulsación con botones de paso), ejR (primera) */
     const ocPaso=!p.ej||r<(p.ejR||0)||(p.ejHasta!=null&&r>p.ejHasta);ejTxt='';
     if(NV4){const g=$('.navg',app);if(g)g.classList.toggle('cuatro',!ocPaso);app.querySelectorAll('.pnav [data-e]').forEach(b=>{b.style.display=ocPaso?'none':''})}
     if(p.ej&&ejS){e.c.querySelectorAll('[data-ek]').forEach(li=>li.onclick=()=>{ejS.cur=+li.dataset.ek;ejS.nuevo=null;pinta()});
@@ -1050,7 +1050,7 @@ function guion(ses){
       el.title=gs.map(g=>g+': '+FS.map((f,k)=>f+' '+mn(por[g].reduce((a,x)=>a+x.f[k],0)/por[g].length)).join(' · ')).join('  |  ')})});
   $('#reg-doc').onclick=()=>{if(TEST)return;REGISTRO=!REGISTRO;try{localStorage.setItem(ID+'-docente',REGISTRO?'1':'0')}catch(e){}guion(ses)};
 }
-/* ================= 4c. EXAMEN: Cuaderno, Preparar el examen y Practica por tipo (04.11.26) ================= */
+/* ================= 4c. EXAMEN: Cuaderno, Preparar el examen y Practica por tipo ================= */
 const XP={EXT:[]};
 XP.R=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 XP.pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -1126,13 +1126,13 @@ XP.examen=()=>{
 /* Paso a paso de un ejercicio dentro de un contenedor */
 XP.pasosTo=(w,ex)=>{w.innerHTML='<h3>Paso a paso</h3><div class="pasos"></div>';const st=ex.pasos();
   Player($('.pasos',w),st,(wk,i)=>{wk.innerHTML=st.slice(0,i+1).map(s=>'<p class="res">'+s.L+'</p>').join('')})};
-/* Visor paso a paso genérico (04.11.26): resuelve un ejercicio GEMELO (otros números/elementos), nunca el que tiene delante el alumno */
+/* Visor paso a paso genérico: resuelve un ejercicio GEMELO (otros números/elementos), nunca el que tiene delante el alumno */
 XP.gemelo=(T,ex)=>{const sig=e=>e.q()+'|'+e.pasos().map(s=>s.L).join('|'),s0=sig(ex);let g,k=0;do{g=T.gen(RNG((Math.random()*1e9)|0));k++}while(sig(g)===s0&&k<40);return g};
 XP.visorEj=(w,T,ex)=>{const g=XP.gemelo(T,ex),st=g.pasos().map(s=>Object.assign({},s));
   if(g.kind==='num')(g.errs||[]).slice(0,2).forEach(e=>{const i=/dividido|multiplicado|fórmula/i.test(e.m)?1:2;if(st[i]&&!st[i].ojo)st[i].ojo=e.m});
   w.innerHTML='<h3>Visor paso a paso</h3><p class="muted">Un ejercicio parecido al tuyo, resuelto con otros datos. Después, haz el tuyo en el cuaderno.</p><div class="card stack">'+g.q()+'<div class="pasos"></div></div>';
   Player($('.pasos',w),st,(wk,i)=>{wk.innerHTML=st.slice(0,i+1).map(z=>'<p class="res">'+z.L+'</p>').join('')})};
-/* Ejercicio nuevo de un tipo sin repetir ninguno de los últimos 6 que ha visto el alumno (15/12/2026) */
+/* Ejercicio nuevo de un tipo sin repetir ninguno de los últimos 6 que ha visto el alumno */
 XP.sig=e=>{try{if(e.chk&&/^(kmh2ms|ms2kmh|div|mul)$/.test(e.chk.k))return e.tipo+'|'+JSON.stringify(e.chk);return String(e.q())+'|'+e.sol+'|'+(e.rows?e.rows.map(w=>w.txt).join('/'):'')}catch(_){return String(Math.random())}};
 XP.gen1=T=>{const A=XP._rec||(XP._rec={}),L=A[T.id]||(A[T.id]=[]);let e,n=0;do{e=T.gen(RNG((Math.random()*1e9)|0))}while(L.indexOf(XP.sig(e))>=0&&++n<40);L.push(XP.sig(e));if(L.length>6)L.shift();return e};
 /* Practica de un tipo: ejercicio con números nuevos, comprobación y pasos */
@@ -1188,7 +1188,7 @@ XP.codigo=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i
 XP.norm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 XP.pf=v=>String(+(+v).toFixed(3)).replace('.',',');
 XP.esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-/* ---------- Simulacro: estado, tarjeta de entrada y páginas (04.11.26) ---------- */
+/* ---------- Simulacro: estado, tarjeta de entrada y páginas ---------- */
 XP.KS=ID+'-sim';
 XP.simLoad=()=>{const S=LS.get(XP.KS,null);return S&&S.c&&S.i&&Date.now()-S.i<=XP.SIMVIDA?S:null};
 XP.simSave=S=>LS.set(XP.KS,S);
@@ -1283,10 +1283,10 @@ function setModo(m){
 $('#btn-home').textContent='⌂ '+APP.titulo;$('.top .sub').textContent=APP.sub;document.title=APP.titulo;
 $('#modo-clase').onclick=()=>setModo('clase');$('#modo-cuaderno').onclick=()=>setModo('cuaderno');$('#modo-examen').onclick=()=>setModo('examen');$('#btn-home').onclick=home;
 document.documentElement.classList.toggle('clase',MODO==='clase');XP.pinta();
-/* ===== IDIOMA: ELIMINADO (decisión permanente, 7/12/2026). La app es solo en español. UDH.T se conserva como identidad por compatibilidad con textos {es}. ===== */
+/* ===== IDIOMA: ELIMINADO. La app es solo en español. UDH.T se conserva como identidad por compatibilidad con textos {es}. ===== */
 (()=>{UDH.lang='es';UDH.T=o=>o==null?'':typeof o!=='object'?o:o.es;UDH.K=es=>es})();
 
-/* ===== LIBRERÍA DE PANTALLAS UD (portada de Mt el 15/11/2026, canon v2). Solo añade: no cambia nada de UD2. =====
+/* ===== LIBRERÍA DE PANTALLAS UD (portada de Mt, canon v2). Solo añade: no cambia nada de UD2. =====
    El contenido la usa con: const {L1,hid,tb,idxB,col,mag,ES,PS,lista,tarjetas}=UDH.L;
    Colores con significado: APP.colores = {nombre:'#hex'} (UD3 FyQ: posicion azul, tiempo naranja, velocidad morado).
    Adaptado a FyQ: sin pot/potC/fac (propios de potencias); mag(nombre, html) = col() con nombre de magnitud. */
@@ -1310,7 +1310,7 @@ UDH.L=(()=>{
       it.pasos.map((h,j)=>'<div class="ud-st'+(e.n>j?'':' ud-oc')+(e.act&&e.n===j+1?' ud-new':'')+'"><span class="ud-n">'+(j+1)+'</span><span class="ud-sx">'+h+'</span></div>').join('')+'</div>'}).join('')+'</div>';
   return{L1,hid,tb,idxB,col,mag,ES,PS,lista,tarjetas};
 })();
-/* ===== ANIMACIONES DE PANTALLA · UDH.A (16/11/2026, diseño B2 UD3 FyQ §5). Solo añade: sin anim en las pantallas, no actúa.
+/* ===== ANIMACIONES DE PANTALLA · UDH.A (diseño B2 UD3 FyQ §5). Solo añade: sin anim en las pantallas, no actúa.
    Uso en un bloque: const {A}=window.UDH;  pantalla: anim:(el,r,st)=>A.corre('id-pantalla',v,v=>tramo)  (v = estado: pasos dados o revelados).
    Reglas: el cuerpo trae dibujado el fotograma final del estado (mejora progresiva: sin animación se ve la figura fija correcta);
    cada pulsación hacia delante reproduce UN tramo (5-15 s) y para; nunca bucles; volver atrás o repintar no reproduce;

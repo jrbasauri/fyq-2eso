@@ -1,4 +1,4 @@
-/* UD3 FyQ — Bloque 2 — La velocidad (epígrafes 3, 3.1, 3.2 y 3.3 del libro, págs. 153-154) — 16/11/2026
+/* UD3 FyQ — Bloque 2 — La velocidad (epígrafes 3, 3.1, 3.2 y 3.3 del libro, págs. 153-154)
    Diseño cerrado. Tres sesiones en este archivo: B2a (parte 1), B2b (parte 2, p. 154: unidades, factores de conversión; 35 + 3 min de copia) y B2c (parte 3, pp. 153-154: horas y minutos, velocidad media de un recorrido; 34 + 3 min de copia). B2b y B2c añadidas el 16/11/2026; B2a sin cambios.
    B2a — Velocidad media e instantánea (p. 153): 10 pantallas, 33 min + 4 min de copia (3.1.1, cmin 4: supera el techo APP.cmin.sesion, aceptado por M4 §7.2).
    Colores: tiempo naranja (APP.colores.tiempo), velocidad morado (APP.colores.velocidad), distancia recorrida s en negro; posición azul solo si aparece; verde/rojo solo para correcto/incorrecto.
@@ -11,7 +11,7 @@ const {C,CP,T,A}=window.UDH;
 const {L1,tb,idxB,mag,ES,tarjetas}=UDH.L;
 const K=(window.APP&&APP.colores)||{};
 const CT=K.tiempo||'#c2410c',CV=K.velocidad||'#7e22ce',NG='#000',GR='#cbd5e1',AX='#475569',TX='#334155',OSC='#111827';
-/* espacio duro entre número y unidad dentro de las magnitudes (F4, 12/12/2026): evita «400» / «m» en dos líneas */
+/* espacio duro entre número y unidad dentro de las magnitudes: evita «400» / «m» en dos líneas */
 const {nb,oc,lin}=UDH.H;
 const {pos,tt,vv,ss}=UDH.H.mags(mag,NG);
 const VM='v<sub>m</sub>';
@@ -93,7 +93,7 @@ function figA3(t){const o=a3(t);let d=txt(14,42,o[2].t,{a:'start',s:34,b:1,c:CT,
   return svg(600,340,d,'Dos corredores que coinciden en la marca de los 50 m',50)}
 const a3Pon=(el,t)=>{const o=a3(t);[0,1].forEach(k=>{A.pon(q(el,'.a3-r'+k),{transform:'translate('+o[k].x+' '+BY[k]+')'});A.aguja(q(el,'.a3-g'+k),o[k].ang,GX,BY[k]+4);A.txt(q(el,'.a3-v'+k),o[k].v)});A.txt(q(el,'.a3-t'),o[2].t)};
 
-/* ---------- B2b — B2c — ayudantes de conversión de unidades (16/11/2026) ---------- */
+/* ---------- B2b — B2c — ayudantes de conversión de unidades ---------- */
 const kmU=U('km'),mU=U('m'),hU=U('h'),sU=U('s'),minU=U('min'),kmhU=U('km/h'),msU=U('m/s'),cmU='cm';
 const X=h=>'<s style="text-decoration-thickness:.08em">'+h+'</s>';                       /* unidad tachada */
 const xu=(u,k)=>k?X(u):u;
