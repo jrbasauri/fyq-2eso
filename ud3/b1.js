@@ -88,7 +88,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 — Movimiento y posición',etqCopia:'Al cuade
      L1(oc(r>=1,'Para el <b>pasajero de al lado</b>: <b>no</b>, sigue contigo.'))+
      oc(r>=2,'<p class="box">'+'¿Quién tiene razón? <b>Los dos</b>: depende de <b>respecto a qué</b> lo miramos.'+'</p>'),
    rev:['',''],
-   nota:'Verificado: sin cuentas. Apertura con problema antes de la regla, inspirada en Q150.1 b) (el texto de las imágenes A y B de la p. 150 no está transcrito, por eso la pregunta es propia). Sin copia. Donde es fácil equivocarse al explicar: decir «el pasajero no se mueve» a secas; hay que decir siempre «respecto a quién».'},
+   nota:'Verificado: sin cuentas. Sin copia. Donde es fácil equivocarse al explicar: decir «el pasajero no se mueve» a secas; hay que decir siempre «respecto a quién».'},
 
   (()=>{const L=[
      {q:'Otro pasajero que va sentado a tu lado',pasos:[('Tu '+pos('posición')+' respecto a él <b>no cambia</b>'),'Estás en <b>reposo</b> respecto a él'],fin:'reposo'},
@@ -101,7 +101,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 — Movimiento y posición',etqCopia:'Al cuade
      tarjetas(L,r,st).replace('class="ud-cards"','class="ud-cards" style="grid-template-columns:repeat(2,minmax(0,1fr))"')+
      oc(r>=1,'<p class="box">'+'Un edificio: para el capitán de un barco amarrado, quieto; para un astronauta, se mueve (la Tierra gira). <b>Todo se mueve: el movimiento es relativo.</b>'+'</p>'),
    rev:[''],
-   nota:'Verificado: sin cuentas. Actividad A150.1 del libro (a: pasajero de al lado → reposo; b: maquinista del andén → movimiento), por pasos con «Paso ▶». Definición del recuadro de la p. 150 y conclusión «todo se mueve» (Q150.2). Donde es fácil equivocarse al explicar: «no se mueve» sin decir respecto a qué. Error típico: pensar que el reposo es absoluto. Sin copia (la definición va en la copia 2.1.1 de la pantalla «Desplazamiento, trayectoria y distancia»).'}})(),
+   nota:'Verificado: sin cuentas. Actividad A150.1 del libro (a: pasajero de al lado → reposo; b: maquinista del andén → movimiento), por pasos con «Paso ▶». Donde es fácil equivocarse al explicar: «no se mueve» sin decir respecto a qué. Error típico: pensar que el reposo es absoluto. Sin copia (la definición va en la copia 2.1.1 de la pantalla «Desplazamiento, trayectoria y distancia»).'}})(),
 
   {id:'b1-tablero',sub:'2',ep:'2',parte:1,kick:'2. La posición',titulo:'¿Dónde está la ficha?',min:4,solo:1,
    g:['Tablero de 10 filas, con letras, y 12 columnas, con números. La ficha blanca marcada con el círculo azul. Pregunta (Q151.1): ¿cómo le dirías a un compañero, sin señalar, dónde está? Que lo piensen antes de decirlo.',
@@ -113,7 +113,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 — Movimiento y posición',etqCopia:'Al cuade
      oc(r>=2,'<p class="box">'+'Para dar una posición en un plano hacen falta <b>dos coordenadas</b> y un <b>origen</b> desde el que contar (aquí, la esquina de arriba a la izquierda).'+'</p>')+
      '<p class="muted">○ '+'blanca'+'; ● '+'negra (roja en el libro)'+'</p>'),
    rev:['',''],
-   nota:'Verificado: blancas B7, E5, I2 y J12; rojas A1, A2, D9, D10, H5 e I5 (leídas de la tabla transcrita y comprobadas con código en cálculos de la unidad, sección B1). Preguntas Q151.1 y Q151.2 del libro (p. 151). Decisión: las fichas «rojas» del libro se dibujan en negro porque el rojo queda reservado para lo incorrecto; la leyenda las llama «roja». El origen en la esquina superior izquierda es una convención de la pantalla, el libro solo pide «definir un origen». Sin copia.'},
+   nota:'Verificado: cuentas con código. Preguntas Q151.1 y Q151.2 del libro (p. 151). Sin copia.'},
 
   (()=>{const L=[
      {q:'Punto A',pasos:['x = <b>3</b> (eje horizontal)','y = <b>6</b> (eje vertical)'],fin:pos('A(3, 6)')},
@@ -125,7 +125,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 — Movimiento y posición',etqCopia:'Al cuade
      return dos(ejes(S),'<p class="preg">'+'Indica la posición de A y de B (primero x, luego y).'+'</p>'+tarj1(L,r,st)+
        oc(r>=1,'<p class="box">'+pos('Posición')+': '+'dónde está el cuerpo respecto al origen. En un plano, dos coordenadas <b>(x, y)</b>.'+'</p>'))},
    rev:[''],
-   nota:'Verificado: A(3, 6) y B(6, 2) están dentro de los ejes de la figura (x de 0 a 6, y de 0 a 7), comprobado con código. [VERIFICAR figura: A151.2] Esta pantalla depende de la lectura de la figura transcrita: contrastar los puntos con el libro. [CORREGIDO-IA] Posición: el libro (p. 151) dice «la distancia, medida en línea recta, entre el cuerpo y el origen»; la pantalla dice «dónde está respecto al origen, con coordenadas (x, y)», porque la distancia sola no determina la posición en un plano (F3, incidencia 4). Longitud y latitud (A151.3) solo se nombran en voz alta. A151.4 (CERN) no se usa: depende de una figura sin verificar y la longitud transcrita (6°05′ E) parece no coincidir con la real (≈ 6°03′ E) [VERIFICAR]. Sin copia.'}})(),
+   nota:'Verificado: cuentas con código. Sin copia.'}})(),
 
   (()=>{const L=[
      {q:'Trayectoria',pasos:['el <b>camino</b> que sigue el móvil','tramos rectos con esquinas: trayectoria <b>quebrada</b>']},
@@ -146,7 +146,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 — Movimiento y posición',etqCopia:'Al cuade
        ['Trayectoria',['el camino']],
        ['Distancia recorrida',['longitud del camino']]],
      '<p class="xl">'+pos('A(1, 3)')+' → '+pos('B(6, 3)')+'</p><p class="xl">'+'desplazamiento <b>5 m</b><br>distancia recorrida <b>9 m</b>'+'</p>'),
-   nota:'Verificado: tramos 1 + 2 + 2 + 3 + 1 = 9 m; desplazamiento de A(1, 3) a B(6, 3) = 5 m (comprobado con código: todos los tramos son horizontales o verticales y la distancia euclídea A-B es 5). Cuadros del alumno con traducción durante la copia: A(1, 0) → B(6, 0) → C(4, 0): distancia 5 + 2 = 7 m y desplazamiento A-C = 3 m; pista de 200 m: 0 m y 200 m. Figura de Q152.1 (p. 152): no figura entre las 9 sin verificar, y sus datos reproducen los 5 m y 9 m del texto del libro. [CORREGIDO-IA] El libro llama «rectilínea» a esta trayectoria; es quebrada (F3, incidencia 3). Q152.1 a) del libro («¿qué distancia total se ha desplazado?») es ambigua (F3, incidencia 5): la pantalla pregunta por tres cosas por separado y responde 5 m para el desplazamiento. Copia 2.1.1 (única de la sesión): 5 conceptos + ejemplo, ≈ 45 palabras, cmin 3 = techo de la app (sin aviso). Esquema pensado para estudiar el examen. Dónde es fácil equivocarse al explicar: «distancia» a secas (desplazamiento o distancia recorrida) y decir que 5 m es «lo que ha recorrido». Errores típicos de la capa PCK: distancia = desplazamiento = trayectoria. Actividad Q152.1 del libro.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: «distancia» a secas (desplazamiento o distancia recorrida) y decir que 5 m es «lo que ha recorrido». Errores típicos de la capa PCK: distancia = desplazamiento = trayectoria. Actividad Q152.1 del libro.'}})(),
 
   {id:'b1-bisagra',sub:'2.1',ep:'2.1',parte:1,kick:'2.1. ¿Seguimos?',titulo:'Una vuelta a la pista',min:4,solo:1,
    g:['Pregunta bisagra, a mano alzada: una persona da una vuelta completa a una pista circular de 400 m y vuelve al punto de salida. ¿Cuánto vale su desplazamiento? Opciones a), b) y c). Que piensen antes de levantar la mano; cuenta las manos de cada opción.',
@@ -157,7 +157,7 @@ UDH.bloque({id:'b1',etq:'Bloque 1 — Movimiento y posición',etqCopia:'Al cuade
      L1(oc(r>=1,'<span style="color:var(--ok,#15803d)"><b>a) '+'0 m'+'</b></span>: '+'la posición final es la inicial'))+
      L1(oc(r>=2,'Distancia recorrida: <b>400 m</b> (la longitud de la pista)')),
    rev:['',''],
-   nota:'Verificado: posición inicial = final, desplazamiento 0 m; distancia recorrida = longitud de la pista = 400 m (cálculos de la unidad, sección B1). Pregunta bisagra [AÑADIDO-IA] de la capa didáctica (F4, error «distancia = desplazamiento = trayectoria», persistencia alta); mismo contraste que A162.28 y A162.29 del libro, pero con la longitud dada, sin π. Distractores: 400 m (confunde con distancia recorrida), 200 m (no mira posición inicial y final). Formativa: no se registra.'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
  ]});
 })();

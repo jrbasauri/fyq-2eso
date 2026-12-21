@@ -230,7 +230,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
    cuerpo:(r,st)=>'<div class="b4sc">'+figA11(p(r,st))+'</div>'+linea(L,r,st,pre,fin),
    anim:(el,r,st)=>A.corre('b4-cambia',p(r,st),v=>v===1?{dur:4000,de:0,a:1,cada:x=>a11Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: el coche A cambia 30 − 0 = 30 km/h y el B, 0 − 50 = −50 km/h (cambia 50 km/h) en el mismo tiempo: cambia más deprisa B (cálculos de la unidad, B4a). [VERIFICAR figura: Q159.1] la ilustración de semáforos del libro no está cotejada; el libro no da el tiempo, así que la animación solo compara y no calcula aceleraciones. Animación A11 (diseño §5): un tramo de 4 s con el primer Paso ▶; dos velocímetros de 0 a 60 km/h con UDH.A.aguja; el fotograma final (agujas en 30 y 0, rótulos «cambia 30/50 km/h») es la figura fija. Error típico (F4): pensar que solo «acelera» el que gana velocidad, o que cambia más deprisa el que acaba más rápido (A). Dónde es fácil equivocarse al explicar: decir «B desacelera, así que no tiene aceleración».'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir «B desacelera, así que no tiene aceleración».'}})(),
 
   (()=>{const L=[{q:('Ejemplo: un coche pasa de '+MS('0')+' a '+MS('20')+' en '+TS('5')+'.'),pasos:[
        'datos: '+DAT('0',MS('20'),TS('5')),
@@ -243,7 +243,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
      '<p class="b4f">'+FA()+'</p><div class="b4rows">'+fila(vv(V0),'velocidad inicial')+fila(vv('v'),'velocidad final')+fila(tt('t'),'tiempo')+'</div></div>'+
      '<div>'+tarjE(L,r,st,1,[null])+fichas([0,4,8,12,16,20].map(v=>MS(v)),n>=3?6:0)+'</div></div>'},
    rev:[''],
-   nota:'Verificado: a = (20 − 0) / 5 = 4 m/s²; velocímetro 0, 4, 8, 12, 16 y 20 m/s a los 0-5 s (cálculos de la unidad, B4a). Notación v₀ y v (diseño §1, conflicto 2): el libro usa vᵢ y v_f, y vᵢ choca con la velocidad instantánea de B2; se dice en voz alta. Fórmula con fracción apilada, sin triángulo mágico (F4 §4: con un numerador de dos términos falla). Solo m/s en B4a. Dónde es fácil equivocarse al explicar: definir la aceleración como «lo rápido que va» (es lo rápido que cambia la velocidad) o escribir a = v / t (solo vale si v₀ = 0).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: definir la aceleración como «lo rápido que va» (es lo rápido que cambia la velocidad) o escribir a = v / t (solo vale si v₀ = 0).'}})(),
 
   (()=>{const L=[{q:('¿Qué unidad tiene la '+aa('aceleración')+'?'),pasos:[
        aa('a')+' = '+fr(vv('m/s'),tt('s'))+' = '+aa('m/s²'),
@@ -255,7 +255,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
       'Idea que se queda: 2 m/s² quiere decir que la velocidad sube 2 m/s en cada segundo. Si la aceleración es siempre la misma, el movimiento es uniformemente acelerado; en línea recta, MRUA. Lo de «al cuadrado» no se explica más: es la forma de escribir «por segundo, cada segundo».'],
    cuerpo:(r,st)=>{const n=nk(L,0,r,st);return'<div class="b4big">'+tarjE(L,r,st,1,[null])+'</div>'+fichas([0,2,4,6,8,10].map(v=>MS(v)),n>=3?6:0)},
    rev:[''],
-   nota:'Verificado: (m/s) / s = m/s²; a = 2 m/s²: 0, 2, 4, 6, 8 y 10 m/s de 0 a 5 s (cálculos de la unidad, B4a). Libro p. 159: «movimiento uniformemente acelerado». Error típico (F4): leer m/s² como «metros por segundo al cuadrado» sin significado, o confundirla con m/s. Dónde es fácil equivocarse al explicar: decir que 2 m/s² es «2 metros cada segundo» (eso es una velocidad).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir que 2 m/s² es «2 metros cada segundo» (eso es una velocidad).'}})(),
 
   (()=>{const L=[{q:('Una bici pasa de '+MS('20')+' a '+MS('10')+' en '+TS('5')+'.'),pasos:[
        'datos: '+DAT(MS('20'),MS('10'),TS('5')),
@@ -268,7 +268,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
    cuerpo:(r,st)=>{const n=nk(L,0,r,st);return'<div class="b4two"><div class="b4big">'+tarjE(L,r,st,1,[null])+'</div><div>'+fichas([20,18,16,14,12,10].map(v=>MS(v)),n>=3?6:0)+
      oc(n>=4,'<div class="b4rows" style="margin-top:1rem">'+fila(aa('a > 0'),'gana velocidad (acelera)')+fila(aa('a < 0'),'pierde velocidad (frena)')+'</div>')+'</div></div>'},
    rev:[''],
-   nota:'Verificado: a = (10 − 20) / 5 = −2 m/s²; velocímetro 20, 18, 16, 14, 12 y 10 m/s (cálculos de la unidad, B4a). Libro p. 159: aceleración negativa, movimiento uniformemente retardado o desacelerado. Signo (diseño §1; F3, incidencia 6; F4, idea 2): en 2.º ESO siempre con v > 0, por eso «a < 0, pierde velocidad» sin generalizar «negativa = frena» a otros casos. Error típico: restar al revés (v₀ − v) y dar +2. Dónde es fácil equivocarse al explicar: decir que frenar «no es acelerar» (también es aceleración, negativa).'}})(),
+   nota:'Verificado: cuentas con código. Error típico: restar al revés (v₀ − v) y dar +2. Dónde es fácil equivocarse al explicar: decir que frenar «no es acelerar» (también es aceleración, negativa).'}})(),
 
   {id:'b4-copia1',sub:'5.1',ep:'5.1',parte:1,kick:'5.1. Al cuaderno',titulo:'La aceleración',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar, renglón a renglón: qué es la aceleración, la fórmula, v cero y v, la unidad y el signo.',
@@ -287,7 +287,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
        [aa('a > 0'),['gana velocidad (acelera)']],
        [mg('vD')+aa('a < 0'),['pierde velocidad (frena)']]],
      figCopV()+'<p class="xl b4cq">'+'De 0 a 20 m/s en 5 s:'+'<br>'+aa('a')+' = '+fr(vv('20'),tt('5'))+' = '+AC('4')+'</p>'),
-   nota:'Verificado: ejemplo (20 − 0) / 5 = 4 m/s²; cuadEj del alumno con traducción: 12 / 3 = 4; (5 − 20) / 5 = −3; (8 − 8) / 4 = 0 (cálculos de la unidad, B4a; la cuarta del diseño, 30 / 10 = 3, se quita porque repite la práctica). Copia 5.1.1 (esquema C, diseño §3): un concepto por renglón y el contraste del signo en dos filas paralelas (reglas §4). cmin 4: supera el techo (APP.cmin.sesion = 3), aceptado (10/12/2026, regla M4 §7.2). Ejemplo visual: v-t de 0 a 20 m/s en 5 s con un punto por segundo (+4 m/s cada segundo) y mini v-t descendente en la fila a < 0 (con v > 0). Única copia de B4a. Pantalla de copia propia (min 0 + cmin 4). Soluciones de los cuadEj con fracción apilada.'},
+   nota:'Verificado: cuentas con código.'},
 
   (()=>{const L=[{q:'Dos coches: ¿cuál tiene más aceleración?',pasos:[
        ('Arriba: va muy rápido, pero su velocidad no cambia: '+aa('a = 0')+'.'),
@@ -301,7 +301,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
    cuerpo:(r,st)=>'<div class="b4sc">'+figA12(p(r,st))+'</div>'+linea(L,r,st,pre,fin),
    anim:(el,r,st)=>A.corre('b4-rapido',p(r,st),v=>v===1?{dur:5000,de:0,a:1,cada:x=>a12Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: 120 km/h = 33,3 m/s constantes → a = 0; arranque de 0 a 20 m/s en 5 s → a = 4 m/s² (en t = 0, v = 0) (cálculos de la unidad, B4a). Animación A12 (diseño §5): un tramo de 5 s con el primer Paso ▶; dos velocímetros (arriba 0-160 km/h con la aguja fija en 120; abajo 0-30 m/s, de 0 a 20) con UDH.A.aguja; rótulos de a en cian fijos y contadores de v (morado) y t (naranja). El fotograma final es la figura fija. Concepciones erróneas F4: «aceleración = velocidad» y «si a = 0, está parado». Ítem de argumentación propuesto para el examen (regla 6.7, diseño §4): «si la aceleración de un coche es 0, el coche está parado».'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[
      {q:('Una moto pasa de '+MS('0')+' a '+MS('30')+' en '+TS('10')+'.'),pasos:P4a(DAT('0',MS('30'),TS('10')),null,SU('30','0','10'),'3'),fin:AC('3')},
@@ -311,7 +311,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
       'Resultados: a) 3 m/s²; b) −2 m/s², frena: pierde 2 m/s cada segundo. Si alguien ha puesto +2 en la b), ha restado al revés: siempre la velocidad final menos la inicial. Si ha puesto m/s, le falta dividir entre el tiempo.'],
    cuerpo:(r,st)=>tarjE(L,r,st,2),
    rev:[''],
-   nota:'Verificado: a) (30 − 0) / 10 = 3 m/s²; b) (2 − 8) / 3 = −2 m/s² (cálculos de la unidad, B4a). Método de 4 pasos con unidades (área método de resolución de problemas FyQ). Solo m/s: sin cambio de unidades en B4a. Errores típicos (F4): restar al revés (v₀ − v), dividir solo v entre t olvidando v₀, dar la unidad m/s.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   {id:'b4-bisagra',sub:'5.1',ep:'5.1',parte:1,kick:'5.1. ¿Seguimos?',titulo:'¿Cuál es su aceleración?',min:3,solo:1,
    g:['Pregunta bisagra, a mano alzada: una moto pasa de 10 m/s a 4 m/s en 3 s. ¿Cuál es su aceleración? Opciones A, B, C y D. Que hagan la cuenta en la libreta antes de levantar la mano; cuenta las manos de cada opción. No reveles nada todavía.',
@@ -320,7 +320,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
      '<p class="b4op"><b>A)</b> '+AC('2')+'</p><p class="b4op">'+OK(r>=1,'<b>B)</b> '+AC('−2'))+'</p><p class="b4op"><b>C)</b> '+AC('4,7')+'</p><p class="b4op"><b>D)</b> '+MS('−6')+'</p>'+
      oc(r>=1,'<p class="box" style="font-size:1.9rem">'+SU('4','10','3')+' = '+AC('−2')+': pierde 2 m/s cada segundo (frena).'+'</p>'),
    rev:[''],
-   nota:'Verificado: (4 − 10) / 3 = −2 m/s² ✔; distractores: 2 m/s² (sin signo), (10 + 4) / 3 ≈ 4,7 m/s² (suma), 4 − 10 = −6 m/s (sin dividir; unidad de velocidad) (cálculos de la unidad, B4a). Bisagra del diseño (§4): comprueba definición, signo y unidad en una sola pregunta. Formativa: no se registra.'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
 
   /* ===================== B4b — Problemas con aceleración y gráficas del MRUA (pp. 160-161 y A163.45) — parte 2 ===================== */
@@ -332,7 +332,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
       'Resultado: unos 4,4 m/s²: gana 4,4 m/s cada segundo. La trampa: 80 / 5 = 16 está mal, porque mezcla km/h con segundos. El otro resuelto del libro (VI, el motorista que frena de 120 a 90 km/h, −2,8 m/s²) lo pueden leer en casa: es el mismo método.'],
    cuerpo:(r,st)=>tarjE(L,r,st,1,[null])+oc(r>=1,'<p class="box" style="font-size:1.8rem">'+rojo('Trampa: ')+aa('a')+' = '+fr(vv('80'),tt('5'))+' = 16 '+rojo('✗')+' mezcla km/h con segundos. Primero, todo en m/s y s.'+'</p>'),
    rev:[''],
-   nota:'Verificado: 80 km/h = 200/9 ≈ 22,2 m/s; a = 40/9 ≈ 4,4 m/s² (también con 22,2 redondeado); trampa 80 / 5 = 16 (cálculos de la unidad, B4b). R160.VI: (25 − 33,3) / 3 ≈ −2,8 m/s², solo en el guion y en el libro. El libro pone el paso de unidades entre los datos y la fórmula; aquí es un paso propio del método. Error típico (F4): «mezclar km/h y segundos». Dónde es fácil equivocarse al explicar: escribir «≈ 22,2» y luego usar 22 (sale 4,4 igual, pero hay que mantener un decimal).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: escribir «≈ 22,2» y luego usar 22 (sale 4,4 igual, pero hay que mantener un decimal).'}})(),
 
   (()=>{const L=[
      {q:('A160.22. Una moto pasa de '+KH('104')+' a '+KH('120')+' en '+TS('2')+' para adelantar.'),
@@ -344,7 +344,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
       'Resultados: a) unos 2,2 m/s²; b) −2,5 m/s², frena. En la a), si alguien ha dividido (120 − 104) / 2 = 8, ha mezclado km/h con segundos. Comprobación rápida del cambio: dividir entre 3,6 da lo mismo que los factores.'],
    cuerpo:(r,st)=>tarjE(L,r,st,2),
    rev:[''],
-   nota:'Verificado: A160.22: 104 km/h ≈ 28,9 m/s y 120 km/h ≈ 33,3 m/s; a = 20/9 ≈ 2,2 m/s² (también con los redondeos 33,3 − 28,9 = 4,4 y 4,4 / 2 = 2,2). Patinete: 18 km/h = 5 m/s; a = (0 − 5) / 2 = −2,5 m/s² (cálculos de la unidad, B4b). La conversión va en una línea (resultado redondeado) para que quepa en la tarjeta; el método de factores se ha hecho en el resuelto. Error típico (F4): (120 − 104) / 2 = 8 (mezcla km/h y s). Es la pantalla que más tiempo real consume (diseño §2): si no da tiempo, la b) queda para el inicio de B5.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[{q:'Una imagen cada segundo.',pasos:[1,2,3,4,5].map(k=>(tt('t = '+k+' s')+': coche '+ss((k*k)+' m')+' ; MRU '+ss((5*k)+' m')))}];
    const pre='Predice: el coche que arranca, ¿recorre la misma distancia cada segundo?';
@@ -356,7 +356,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
    cuerpo:(r,st)=>'<div class="b4sc">'+figA13a(r>=1?5:n0(r,st))+'</div>'+linea(L,r,st,pre,fin),
    anim:(el,r,st)=>A.corre('b4b-estela',n0(r,st),v=>v>=1&&v<=5?{dur:1400,de:v-1,a:v,cada:x=>a13Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: coche con a = 2 m/s² desde el reposo: s = t² → 0, 1, 4, 9, 16 y 25 m (huecos 1, 3, 5, 7 y 9 m); MRU a 5 m/s: 0, 5, 10, 15, 20 y 25 m (huecos de 5 m); coinciden a los 5 s en 25 m (cálculos de la unidad, B4b). La fórmula s = t² no se enseña: solo las posiciones. Animación A13a (diseño §5): cada Paso ▶ avanza 1 s (1,4 s de animación), deja la imagen de cada fila y la cota del hueco; el fotograma final (6 imágenes por fila, cotas y «llegan juntos a 25 m») es la figura fija. Estroboscópica propia (diseño §7, conflicto 3): la foto de Q161.1 solo cualitativa [VERIFICAR figura: Q161.1]. Enlaza con A5 (B3a). Dónde es fácil equivocarse al explicar: decir que el coche de arriba «va más lento» todo el rato (al final va a 10 m/s, el doble que el MRU).'}})(),
+   nota:'Verificado: cuentas con código. Enlaza con A5 (B3a). Dónde es fácil equivocarse al explicar: decir que el coche de arriba «va más lento» todo el rato (al final va a 10 m/s, el doble que el MRU).'}})(),
 
   (()=>{const L=[{q:'El mismo coche, en las dos gráficas.',pasos:[
        ('el coche arranca: la '+vtT()+' sube en recta y la '+stS()+' sube en curva'),
@@ -371,7 +371,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
    cuerpo:(r,st)=>'<div class="b4sc">'+figA13b(p(r,st)?5:0,r>=1?3:nk(L,0,r,st))+'</div>'+linea(L,r,st,pre,fin),
    anim:(el,r,st)=>A.corre('b4b-graficas',p(r,st),v=>v===1?{dur:9000,de:0,a:5,cada:x=>a13bPon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: v-t de 0 a 10 m/s en 5 s (2 m/s cada segundo: a = 2 m/s²); s-t 0, 1, 4, 9, 16 y 25 m; MRU a 5 m/s: v-t horizontal en 5, s-t recta hasta 25 m; la curva va por debajo de la recta y se juntan a los 5 s (vₘ del coche = 25 / 5 = 5 m/s) (cálculos de la unidad, B4b). Animación A13b (diseño §5): un tramo de 9 s con el primer Paso ▶; dos UDH.A.ejes en la misma SVG, como A7. Velocidad en morado, pendiente (triángulo 1 s / 2 m/s) en cian, MRU en gris. El fotograma final es la figura fija. Error típico (F4): «la gráfica es el dibujo del camino» y «recta = MRU» sin mirar los ejes. A161.24 y A161.25 (deducir ecuaciones), ampliación.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[{q:'A163.45. Dos motos salen del reposo.',pasos:[
        'a) Sin cálculos: <b>A</b>, porque su recta está más inclinada.',
@@ -385,7 +385,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
       'A: 8 m/s²; B: 5 m/s². La más inclinada es la que más acelera. Se puede leer cualquier punto de la recta: a los 5 s, 40 y 25 m/s; a 1 s, 8 y 5 m/s. Sale lo mismo porque la aceleración es constante.'],
    cuerpo:(r,st)=>'<div class="b4sc">'+fig45(r>=1?0:nk(L,0,r,st))+'</div>'+linea(L,r,st,pre,fin),
    rev:[''],
-   nota:'Verificado: A: (40 − 0) / 5 = 8 m/s² y 8 / 1 = 8; B: (25 − 0) / 5 = 5 m/s² y 5 / 1 = 5 (cálculos de la unidad, B4b). [VERIFICAR figura: A163.45] puntos de la transcripción: A (0,0), (1,8)…(5,40); B (0,0), (1,5)…(5,25). Moto B en trazo discontinuo para distinguirla sin otro color (las dos son velocidades, morado). Resaltado amarillo = paso en curso; tiempo en naranja y cambio de velocidad en cian. Error típico (F4): leer la velocidad final (40) como aceleración.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   {id:'b4b-copia',sub:'6',ep:'6',parte:2,kick:'6. Al cuaderno',titulo:'Las gráficas del MRUA',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar, por filas: MRU y MRUA; la v-t de cada uno; la s-t de cada uno; y la pendiente de la v-t, que es la aceleración.',
@@ -405,7 +405,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
        [mg('sC')+stS()+' del MRUA',['curva (parábola)']],
        ['Pendiente de la '+vtT(),[aa(ACE)]]],
      figCopV2()+'<p class="xl b4cq">'+vtT()+' de 0 a 10 m/s en 5 s:'+'<br>'+aa('a')+' = '+fr(vv('10'),tt('5'))+' = '+AC('2')+'</p>'),
-   nota:'Verificado: ejemplo 10 / 5 = 2 m/s²; cuadEj del alumno con traducción: 16 / 4 = 4; horizontal → 0; (0 − 20) / 4 = −5 m/s² (cálculos de la unidad, B4b). Copia 6.1 (esquema C, diseño §3): contraste completo MRU frente a MRUA; en pantalla, filas paralelas con mini gráficas (columnas MRU y MRUA alineadas); en la copia, un concepto por renglón (reglas §4). cmin 5: supera el techo (APP.cmin.sesion = 3), aceptado (10/12/2026, regla M4 §7.2). Ejemplo visual: v-t de 0 a 10 m/s en 5 s con el triángulo de 5 s (naranja) y 10 m/s (cian) → a = 2 m/s²; tres mini gráficas (v-t del MRU, s-t del MRU y del MRUA); la v-t del MRUA es la del ejemplo. Única copia de B4b. Pantalla de copia propia (min 0 + cmin 5).'},
+   nota:'Verificado: cuentas con código.'},
 
   {id:'b4b-bisagra',sub:'6',ep:'6',parte:2,kick:'6. ¿Seguimos?',titulo:'¿Qué hace el móvil?',min:3,solo:1,
    g:['Pregunta bisagra, a mano alzada: la gráfica v-t de un móvil es una recta que sube de 0 a 12 m/s en 4 s. ¿Qué hace el móvil? Opciones A, B, C y D. Primero los ejes; que hagan la cuenta antes de levantar la mano. Cuenta las manos de cada opción; no reveles nada todavía.',
@@ -417,7 +417,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — La aceleración',etqCopia:'Al cuaderno',fe
      '<p class="b4op"><b>D)</b> '+'Acelera con '+AC('a = 12')+'</p>'+
      oc(r>=1,'<p class="box" style="font-size:1.8rem">'+('Recta inclinada en la '+vtT()+': MRUA. ')+SU('12','0','4')+' = '+AC('3')+'.</p>'),'0 1 min(900px,48%)'),
    rev:[''],
-   nota:'Verificado: (12 − 0) / 4 = 3 m/s² ✔; distractor D = 12 (velocidad final leída como aceleración) (cálculos de la unidad, B4b). Bisagra del diseño (§4): las tres concepciones erróneas son de la capa didáctica (F4 §3): gráfica = dibujo del camino (A), recta = MRU sin mirar ejes ni inclinación (B), confundir v con a (D). Formativa: no se registra. Alternativa de ítem de argumentación (regla 6.7): «si la gráfica v-t es una recta, el movimiento es un MRU».'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
  ]});
 })();

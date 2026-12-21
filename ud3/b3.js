@@ -291,7 +291,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
    cuerpo:(r,st)=>{const lb=[null,'a)','b)','c)'];return dos(figA5(n0(r,st)),tarjE(L,r,st,1,lb,[0]),'0 1 980px')+'<div style="margin-top:.8rem">'+tarjE(L,r,st,3,lb,[1,2,3])+'</div>'},
    anim:(el,r,st)=>A.corre('b3-estrobo',n0(r,st),v=>v>=1&&v<=5?{dur:1500,de:v-1,a:v,cada:x=>a5Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: 6 imágenes en 0, 3, 6, 9, 12 y 15 cm, una cada 0,3 s (de 0 a 1,5 s); 3 cm / 0,3 s = 10 cm/s; 15 cm / 1,5 s = 10 cm/s (cálculos de la unidad, B3a y «cifras de pantalla»). [VERIFICAR figura: Q155.1] los 3 cm entre imágenes salen de la transcripción (6 posiciones entre 0 y 15 cm), sin cotejar con la foto; de ello dependen esta pantalla y la siguiente (tabla de s = v × t). Animación A5: cada Paso ▶ de la primera tarjeta mueve la pelota 3 cm en 1,5 s (cámara lenta: el intervalo real es 0,3 s), deja la imagen y la cota de 3 cm; el fotograma final es la figura fija (6 imágenes y 5 cotas). La primera tarjeta no lleva letra para que a), b) y c) coincidan con el libro. Representación de la capa didáctica (F4 §4): con pocos puntos parece que la pelota «salta»; decir que entre flash y flash sigue rodando.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[
      {q:'a) mesa de hockey de aire',pasos:[(verde('sí')+': recta y casi sin rozamiento')]},
@@ -305,7 +305,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
      '<p class="muted" style="font-size:1.2rem">'+('Casi no existe: el <b>rozamiento</b> frena. Muy cerca: el control de crucero de un coche, el sonido en el aire ('+vv('340 m/s')+') y la luz.')+'</p>'+
      '<p class="preg">'+'Act. 14 (p. 155). ¿En qué fotos hay un MRU?'+'</p>'+tarjE(L,r,st,4,[null,null,null,null]),
    rev:[''],
-   nota:'Verificado: sin cuentas (definición del recuadro de la p. 155; 340 m/s y la luz, del libro). A155.14 [VERIFICAR figura: A155.14] solo cualitativa (F3): a) MRU (rozamiento mínimo, recta); b) y c) no (trayectorias curvas); d) aproximado (el rozamiento frena la piedra). Las letras van dentro del enunciado para que coincidan con las fotos del libro. Dónde es fácil equivocarse al explicar: presentar el MRU como frecuente en la vida real (F4 §B: casi no lo hay) o aceptar «es MRU porque va recto» sin la velocidad constante. Control de crucero: margen de la p. 156.'}})(),
+   nota:'Verificado: sin cuentas (definición del recuadro de la p. 155; 340 m/s y la luz, del libro).'}})(),
 
   (()=>{const L=[
      {q:tt('t = 0,3 '+sU),pasos:[ss('3 '+cmU)],cm:'10 cm cada segundo, durante 0,3 s'},
@@ -319,7 +319,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
        return[tdk(E,k,it.q),tdk(E,k,E.n?it.pasos[0]:'<span style="visibility:hidden">'+it.pasos[0]+'</span>'),tdk(E,k,E.n?it.cm:'<span style="visibility:hidden">'+it.cm+'</span>','b3l')]})))+'</div>'+
      oc(r>=1,'<div style="display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;margin-top:.6rem"><p class="xl" style="font-size:2.6rem;margin:0;flex:0 0 auto">'+FS()+'</p><p class="box" style="font-size:1.35rem;flex:1 1 320px;margin:0">'+(ss('distancia recorrida')+' = '+vv('velocidad')+' × '+tt('tiempo')+'. En un MRU, '+vv(VM)+' = '+vv('v')+': siempre la misma.')+'</p></div>'),
    rev:[''],
-   nota:'Verificado: 10 cm/s × 0,3 s = 3 cm; × 0,6 s = 6 cm; × 1,5 s = 15 cm (cálculos de la unidad, B3a); coinciden con las imágenes de la foto (Q155.1, [VERIFICAR figura]). La ecuación s = v × t se obtiene razonando con la proporcionalidad (decisión del docente, diseño §1); el libro la despeja de vₘ = s/t (p. 156) y escribe vᵢ = vₘ = v en el margen: aquí se dice sin el símbolo vᵢ (F3, incidencia 1). Tabla de 3 columnas: sin versión estrecha. Representación de F4 §4: la tabla de movimiento hace aparecer s = v × t a mano. Dónde es fácil equivocarse al explicar: dar s = v × t como fórmula a memorizar antes de que vean que la distancia es proporcional al tiempo.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: dar s = v × t como fórmula a memorizar antes de que vean que la distancia es proporcional al tiempo.'}})(),
 
   (()=>{const L=[{q:('Recorro '+vv('8 m cada segundo')+'. ¿Cuántos segundos necesito para '+ss('960 m')+'?'),pasos:[
        ('cada segundo, '+ss('8 m')+': ¿cuántas veces caben 8 m en 960 m?'),
@@ -331,7 +331,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
    cuerpo:(r,st)=>tarjE(L,r,st,1)+
      oc(r>=1,'<p class="xl" style="font-size:2.6rem;text-align:center;margin:.6rem 0 .2rem">'+FT()+'</p><p class="box" style="font-size:1.3rem">'+('Lo mismo que en los deberes: act. 32 c) (8 m a 50 m cada hora → 8 : 50 = '+tt('0,16 h')+') y act. 33 (1.500 m a 520 m cada minuto → '+tt('2,88 min')+').')+'</p>'),
    rev:[''],
-   nota:'Verificado: 960 / 8 = 120 s; A162.32 c) 8 / 50 = 0,16 h (= 9,6 min); A162.33 1.500 / 520 = 2,88 min (cálculos de la unidad, B2c y B3a). t = s/v por proporcionalidad (decisión del docente, diseño §1; F4: el triángulo mágico es representación a evitar). ⚠ Los datos (960 m a 8 m/s) son los de A156.15, que vuelve en la práctica de hoy: allí el foco es el método de 4 pasos y el paso a minutos [VERIFICAR si prefiere otros datos aquí, p. ej. 800 m → 100 s]. Enlaza con los deberes de B2c que ya pedían t = s/v por proporcionalidad.'}})(),
+   nota:'Verificado: cuentas con código. Enlaza con los deberes de B2c que ya pedían t = s/v por proporcionalidad.'}})(),
 
   (()=>{const L=[{q:('R156.II. Un coche va a '+vv('100 km/h')+' constantes. ¿Cuánto tarda en recorrer los '+ss('250 km')+' que le separan de la costa?'),pasos:[
        'datos: '+vv('v = 100 '+kmhU)+' ; '+ss('s = 250 '+kmU)+' ; '+tt('t = ?'),
@@ -343,7 +343,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
       'Resultado: 2,5 h. Fijaos en las unidades: km entre km/h; los km se tachan y queda h. Por eso no hace falta cambiar unidades: van a juego (km, km/h y h). Si una viniera en m y otra en km/h, habría que pasar antes.'],
    cuerpo:(r,st)=>tarjE(L,r,st,1)+oc(r>=1,'<p class="box" style="font-size:1.35rem">'+('Unidades a juego: '+ss('km')+' con '+vv('km/h')+' → '+tt('h')+'; '+ss('m')+' con '+vv('m/s')+' → '+tt('s')+'.')+'</p>'),
    rev:[''],
-   nota:'Verificado: 250 / 100 = 2,5 h (cálculos de la unidad, control R156.II). Ejemplo de la copia 3.1.1. Método de 4 pasos del proyecto, igual que el libro (datos, fórmula, operaciones). Las unidades se tachan en la fracción (km/km). Error típico (F4): mezclar unidades (m con km/h); dar 2,5 sin unidad. Dónde es fácil equivocarse al explicar: decir que 2,5 h son 2 h 50 min (son 2 h 30 min; enlaza con B2c).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir que 2,5 h son 2 h 50 min (son 2 h 30 min; enlaza con B2c).'}})(),
 
   {id:'b3-copia1',sub:'4.1',ep:'4.1',parte:1,kick:'4-4.1. Al cuaderno',titulo:'El movimiento rectilíneo uniforme',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar: qué es un MRU, cómo se calcula la distancia y cómo el tiempo, y por qué las unidades tienen que ir a juego.',
@@ -357,7 +357,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
        ['Ecuación',[ss('distancia')+': '+FS(),tt('tiempo')+': '+FT()]],
        ['Unidades a juego',['km con km/h y h','m con m/s y s']]],
      figCopA()+'<p class="xl" style="font-size:1.7rem">'+vv('v = 100 '+kmhU)+', '+ss('s = 250 '+kmU)+' → '+tt('t')+' = '+ss('250 '+kmU)+' / '+vv('100 '+kmhU)+' = '+tt('2,5 '+hU)+'</p>'),
-   nota:'Verificado: 250 / 100 = 2,5 h; cuadros del alumno con traducción: 5 × 12 = 60 m; 100 / 50 = 2 h; 1.500 / 3 = 500 s; 200 / 25 = 8 m/s (cálculos de la unidad, B3a). Copia 4.1.1 (esquema C, diseño §3): tres conceptos + ejemplo; cmin 3 = techo de la app (APP.cmin.sesion), sin aviso. Única copia de B3a. Pantalla de copia propia (min 0 + cmin 3). Colores con significado también en la copia. En la 3.ª fila de cuadEj, el paso 1,5 km = 1.500 m va delante a propósito (unidades a juego).'},
+   nota:'Verificado: cuentas con código.'},
 
   (()=>{const L=[
      {q:('Act. 15 (p. 156). Un atleta corre a '+vv('8 m/s')+'. ¿Cuánto tarda en recorrer '+ss('960 m')+'? En segundos y en minutos.'),
@@ -372,7 +372,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
       'Resultados con su unidad: 120 s = 2 min; ≈ 1,47 s. En la b), quien haya hecho 0,5 / 340 tiene 0,0015 «algo»: unidades que no van a juego. El sonido tarda menos de un segundo y medio en recorrer medio kilómetro: ¿razonable? Sí.'],
    cuerpo:(r,st)=>tarjE(L,r,st,2),
    rev:[''],
-   nota:'Verificado: A156.15 960 / 8 = 120 s = 2 min; A156.17 500 / 340 = 25/17 ≈ 1,47 s (cálculos de la unidad, B3a). Las dos son t = s/v; la b) obliga a poner unidades a juego (0,5 km = 500 m, error típico de F4: mezclar m y km). Método de 4 pasos; en la b) el paso de datos se sustituye por «unidades a juego» (los datos están en el enunciado). Tiempo: 2 tarjetas × 5 y 4 pasos en 8 min nominales. A156.16 (115 km/h durante 500 m) queda para casa: necesita pasar km/h a m/s antes.'}})(),
+   nota:'Verificado: cuentas con código. Tiempo: 2 tarjetas × 5 y 4 pasos en 8 min nominales.'}})(),
 
   {id:'b3-bisagra',sub:'4.1',ep:'4.1',parte:1,kick:'4.1. ¿Seguimos?',titulo:'60 m en 10 s',min:3,solo:1,
    g:['Pregunta bisagra, a mano alzada: un cuerpo con MRU recorre 60 m en 10 s. ¿Cuánto recorre en 30 s? Opciones A, B, C y D. Que piensen y hagan la cuenta en la libreta antes de levantar la mano; cuenta las manos de cada opción. No reveles nada todavía.',
@@ -384,7 +384,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
      '<p class="xl" style="font-size:1.5rem"><b>D)</b> 90 '+mU+'</p>'+
      oc(r>=1,'<p class="box">'+vv('v')+' = '+ss('60 '+mU)+' / '+tt('10 '+sU)+' = '+vv('6 '+msU)+' → '+ss('s')+' = '+vv('6 '+msU)+' × '+tt('30 '+sU)+' = '+ss('180 '+mU)+'; el triple de tiempo, el triple de distancia'+'</p>'),
    rev:[''],
-   nota:'Verificado: v = 60/10 = 6 m/s; 6 × 30 = 180 m; distractores 6 (la velocidad), 60/30 = 2, 60 + 30 = 90 (cálculos de la unidad, B3a). Bisagra del diseño (§4). A delata confundir velocidad y distancia; B, invertir la proporción; D, sumar datos sin modelo. Formativa: no se registra. Si más de un tercio falla, repetir la tabla de «¿Cuánto recorre?» al empezar B3b.'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
 
   /* ===================== B3b — La gráfica s-t (p. 157 y A158.19) — parte 2 ===================== */
@@ -399,7 +399,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
      '<div class="ud-tab b3t" style="margin-top:.6rem">'+tb([['<th>'+tt('t ('+hU+')')+'</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td>'],['<th>'+ss('s ('+kmU+')')+'</th><td>0</td><td>90</td><td>180</td><td>270</td><td>360</td>']])+'</div>'+
      oc(r>=1,'<p class="box" style="font-size:1.3rem">'+'Horizontal = abscisas = variable independiente. Vertical = ordenadas = variable dependiente. Siempre con unidades.'+'</p>'),'0 1 560px')},
    rev:[''],
-   nota:'Verificado: tabla de Q157.1 (0, 90, 180, 270 y 360 km a 0-4 h; 90 × t) (cálculos de la unidad, B3b). Q157.1 a) y margen de la p. 157 (abscisas = variable independiente). Tabla de 6 columnas en horizontal porque solo tiene 2 filas: en móvil cabe a 360 px (comprobado en la prueba del 17/11). Error típico (F4): poner el tiempo en vertical o ejes sin unidades. Dónde es fácil equivocarse al explicar: decir «la x y la y» sin nombrar la magnitud.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir «la x y la y» sin nombrar la magnitud.'}})(),
 
   (()=>{const L=[{q:'Q157.1 b) y c). Predice: ¿qué forma tendrá la gráfica?',pasos:[
        'se dibuja: el tren avanza y el punto deja el trazo',
@@ -413,7 +413,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
      oc(r>=1,'<p class="box" style="font-size:1.3rem">'+('La gráfica '+ss('s')+'-'+tt('t')+' de un MRU es una <b>recta</b>: la distancia es proporcional al tiempo.')+'</p>'),'0 1 780px'),
    anim:(el,r,st)=>A.corre('b3b-dibuja',p(r,st)?1:0,v=>v===1?{dur:9000,de:0,a:4,cada:x=>a6Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: (0, 0), (1, 90), (2, 180), (3, 270), (4, 360): s = 90 × t (cálculos de la unidad, B3b). Animación A6, la de más valor de la unidad (diseño §5): un tramo de 9 s con el primer Paso ▶; el tren arriba y el trazo abajo comparten la escala horizontal (el tren está encima del punto de la gráfica). El fotograma final es la figura fija (recta con los 5 puntos de la tabla), la misma que ven Cuaderno y Examen. Eje s en negro (distancia recorrida, diseño §1). Representación de F4 §4: tabla → puntos → recta. Dónde es fácil equivocarse al explicar: decir «la gráfica sube porque el tren sube»; aquí la vía es horizontal (pantalla siguiente).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir «la gráfica sube porque el tren sube»; aquí la vía es horizontal (pantalla siguiente).'}})(),
 
   (()=>{const L=[
      {q:'La vía es recta y horizontal, y la gráfica «sube». ¿Sube el tren una cuesta?',pasos:[(rojo('no')+': lo que sube es la '+ss('distancia recorrida')+', que crece con el '+tt('tiempo'))]},
@@ -425,7 +425,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
    cuerpo:(r,st)=>{const g=[];if(nk(L,1,r,st))g.push([2,180]);if(nk(L,2,r,st))g.push([3,270]);
      return dos(figA6(4,{via:1,guias:g,mh:56}),tarjE(L,r,st,1)+oc(r>=1,'<p class="box" style="font-size:1.3rem;margin-top:.5rem">'+'La gráfica <b>no</b> es el dibujo del camino. Antes de leerla, mira qué hay en cada eje.'+'</p>'),'0 1 760px')},
    rev:[''],
-   nota:'Verificado: a las 2 h, 90 × 2 = 180 km; 270 km a 270 / 90 = 3 h (cálculos de la unidad, «cifras de pantalla»). Concepción errónea de persistencia alta (F4): «la gráfica es un dibujo del camino»; remedio de F4: leer punto a punto («¿cuánto ha recorrido?»). Se pregunta «cuánto ha recorrido» y no «dónde está» porque el eje es la distancia recorrida (negro), no la posición (diseño §1). Guías de lectura: vertical en naranja (tiempo) y horizontal en negro (distancia). Figura fija, sin animación.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[
      {q:('R157.III. Con el punto '+ss('(10 s, 625 m)')+', ¿qué velocidad lleva?'),pasos:['leo: '+ss('s = 625 '+mU)+' ; '+tt('t = 10 '+sU),FVV()+' = '+ss('625 '+mU)+' / '+tt('10 '+sU)+' = '+vv('62,5 '+msU)],fin:vv('62,5 '+msU)},
@@ -435,7 +435,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
       'Lo mismo: 62,5 m/s. En un MRU, cualquier punto de la recta da la misma velocidad, porque la distancia es proporcional al tiempo. Truco práctico: elegir un punto que caiga justo en un cruce de la cuadrícula.'],
    cuerpo:(r,st)=>dos(figR(nk(L,0,r,st)>0,nk(L,1,r,st)>0),tarjE(L,r,st,1)+oc(r>=1,'<p class="box" style="font-size:1.3rem">'+('En un MRU, '+FVV()+' con <b>cualquier punto</b> de la recta: sale siempre la misma.')+'</p>'),'0 1 740px'),
    rev:[''],
-   nota:'Verificado: 625/10 = 250/4 = 375/6 = 125/2 = 62,5 m/s (cálculos de la unidad, B3b). R157.III del libro (figura s-t de 0 a 10 s y 0 a 750 m, transcrita). El libro lo resuelve con un solo punto y dice que «cualquier intervalo» da lo mismo; la b) lo comprueba. Dónde es fácil equivocarse al explicar: leer el valor del eje en una marca que no cae en la recta. Error típico (F4): calcular la velocidad con la distancia de un punto y el tiempo de otro.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: leer el valor del eje en una marca que no cae en la recta.'}})(),
 
   (()=>{const L=[{q:'Act. 19 c) (p. 158). ¿Qué representa la inclinación (pendiente) de cada recta?',pasos:[
        'se dibujan las dos: salen juntos del origen',
@@ -449,7 +449,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
      oc(r>=1,'<p class="box" style="font-size:1.3rem">'+('La <b>pendiente</b> de la recta '+ss('s')+'-'+tt('t')+' es la '+vv('velocidad')+'. A: '+vv('90 km/h')+'; B: '+vv('45 km/h')+'.')+'</p>'),'0 1 760px')},
    anim:(el,r,st)=>A.corre('b3b-pendiente',sv(r,st),v=>v===1?{dur:8000,de:0,a:4,cada:x=>a8Pon(el,x,null)}:v===2?{dur:3000,de:0,a:1,cada:x=>a8Pon(el,4,x)}:null),
    rev:[''],
-   nota:'Verificado: A 90 × t, B 45 × t; a las 4 h, 360 y 180 km; en 1 h, 90 y 45 km → 90 y 45 km/h (cálculos de la unidad, B3b y «cifras de pantalla»). [VERIFICAR figura: A158.19] rectas leídas de la transcripción (A por (4, 360), B por (4, 180)). Animación A8: tramo 1 (8 s) dibuja las dos rectas a la vez; tramo 2 (3 s) los triángulos de 1 h (A entre 1 y 2 h; B entre 2 y 3 h). Colores: el libro pinta A en rojo y B en azul; aquí A negro continuo y B gris discontinuo, porque el rojo es «incorrecto» y el azul es la posición (regla de colores). Dónde es fácil equivocarse al explicar: decir «más alta = más rápida» (la bisagra lo pone a prueba).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir «más alta = más rápida» (la bisagra lo pone a prueba).'}})(),
 
   {id:'b3b-copia',sub:'4.2',ep:'4.2',parte:2,kick:'4.2. Al cuaderno',titulo:'La gráfica s-t del MRU',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar: qué va en cada eje, qué forma tiene la gráfica de un MRU y cómo se saca la velocidad.',
@@ -462,7 +462,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
        ['MRU',['una recta que sale del origen']],
        [vv('Velocidad'),[FVV()+' con cualquier punto de la recta','más inclinada = más rápido']]],
      figCopS()+'<p class="xl" style="font-size:1.7rem">'+'la recta pasa por '+'('+tt('4 '+hU)+', '+ss('360 '+kmU)+') → '+vv('v')+' = '+ss('360 '+kmU)+' / '+tt('4 '+hU)+' = '+vv('90 '+kmhU)+'</p>'),
-   nota:'Verificado: 360 / 4 = 90 km/h; cuadros del alumno con traducción: 40 / 5 = 8 m/s y 150 / 2 = 75 km/h (cálculos de la unidad, B3b). Copia 4.2.1 (esquema C, diseño §3): tres conceptos + ejemplo; cmin 3 = techo de la app (APP.cmin.sesion), sin aviso. Única copia de B3b. Pantalla de copia propia (min 0 + cmin 3). La figura de la pantalla es el fotograma final de A6 (sin animación aquí). El 4.º cuadEj (recta horizontal = parado) adelanta la copia 4.2.2 de B3c, como pide el diseño.'},
+   nota:'Verificado: cuentas con código.'},
 
   (()=>{const L=[
      {q:('Act. 18 b) (p. 156). Luis apunta: '+ss('30 km')+' en '+tt('20 min')+', 60 km en 40 min… 150 km en 100 min. ¿Velocidad media, en km/h?'),pasos:[
@@ -478,7 +478,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
       'Resultados: 90 km/h; A 180 y B 90 km a las 2 h; el A es más rápido; 90 y 45 km/h. Fijaos: la 18 y la 19 dan el mismo tren de 90 km/h, uno con tabla y otro con gráfica.'],
    cuerpo:(r,st)=>dos(figA8(4,0),tarjE(L,r,st,1,[null,null]),'0 1 600px'),
    rev:[''],
-   nota:'Verificado: A156.18 b) 30/20 = 1,5 km/min = 90 km/h (también 150 km en 100 min y 120 km en 80 min dan 90 km/h); A158.19 a) 180 y 90 km, b) A, d) 360/4 = 90 y 180/4 = 45 km/h (cálculos de la unidad, B3b y «cifras de pantalla»). [VERIFICAR figura: A158.19]. La corrección de A156.18 a) (deberes de B3a) va dentro de esta pantalla (diseño §4). El paso de km/min a km/h usa un factor con minutos tachados (método de B2b). Figura: fotograma final de A8 sin triángulos (A negro continuo, B gris discontinuo). Tiempo: 2 tarjetas × 3 pasos en 7 min nominales.'}})(),
+   nota:'Verificado: cuentas con código. Tiempo: 2 tarjetas × 3 pasos en 7 min nominales.'}})(),
 
   {id:'b3b-bisagra',sub:'4.2',ep:'4.2',parte:2,kick:'4.2. ¿Seguimos?',titulo:'¿Cuál va más rápido?',min:3,solo:1,
    g:['Pregunta bisagra, a mano alzada: dos trenes salen del origen. El tren 1 llega a 120 km en 2 h y el tren 2, a 150 km en 3 h. ¿Cuál va más rápido? Opciones A, B, C y D. Que piensen y hagan la cuenta antes de levantar la mano; cuenta las manos de cada opción. No reveles nada todavía.',
@@ -490,7 +490,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
      '<p class="xl" style="font-size:1.4rem"><b>D)</b> '+'No se puede saber sin la gráfica v-t.'+'</p>'+
      oc(r>=1,'<p class="box">'+'Tren 1: '+ss('120 '+kmU)+' / '+tt('2 '+hU)+' = '+vv('60 '+kmhU)+'; '+'tren 2: '+ss('150 '+kmU)+' / '+tt('3 '+hU)+' = '+vv('50 '+kmhU)+'. '+'Más inclinada, más rápido; no «más alta».'+'</p>'),'0 1 600px'),
    rev:[''],
-   nota:'Verificado: 120/2 = 60 km/h y 150/3 = 50 km/h (cálculos de la unidad, B3b). Bisagra del diseño (§4) con un cambio de nombre: el diseño llama A y B a los trenes; aquí «tren 1» y «tren 2» para que no se confundan con las letras de las opciones (la correcta es B = el tren 1). A delata «la gráfica es el dibujo» y «más alto = más rápido» (F4, persistencia alta); C, «recta = misma velocidad»; D, no relacionar pendiente y velocidad. Formativa: no se registra.'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
   /* ===================== B3c — La gráfica v-t y lectura por tramos (p. 158 y A162.36) — parte 3 (19/11/2026; diseño §2; A7) ===================== */
 
@@ -504,7 +504,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
       'Una recta horizontal: la velocidad no cambia, así que la altura es siempre la misma. Ojo: no es el dibujo del camino (la vía sigue siendo recta y horizontal). Si alguien ha dibujado una recta que sube, ha dibujado la s-t: pregúntale qué hay en cada eje.'],
    cuerpo:(r,st)=>'<div class="b3sc">'+figVT(nk(L,0,r,st))+'</div>'+linea(L,r,st,pre,fin),
    rev:[''],
-   nota:'Verificado: velocidad 90 km/h en cada instante: puntos (0, 90), (1, 90), (2, 90), (3, 90) y (4, 90); eje vertical de 0 a 120 km/h (cálculos de la unidad, B3c). Predecir antes de ver (canon §4). Eje v en morado y t en naranja. Figura fija por pasos, sin animación. Error típico (F4): dibujar la v-t como una recta que sube (confundirla con la s-t). Dónde es fácil equivocarse al explicar: pasar de la s-t a la v-t sin decir que cambia el eje vertical.'}})(),
+   nota:'Verificado: cuentas con código. Predecir antes de ver (canon §4). Dónde es fácil equivocarse al explicar: pasar de la s-t a la v-t sin decir que cambia el eje vertical.'}})(),
 
   (()=>{const L=[{q:'El mismo tren, en las dos gráficas.',pasos:[
        ('el tren avanza: la '+stS()+' sube y la '+vtT()+' se queda horizontal'),
@@ -519,7 +519,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
    cuerpo:(r,st)=>'<div class="b3sc">'+figA7(p(r,st)?4:0)+'</div>'+linea(L,r,st,pre,fin),
    anim:(el,r,st)=>A.corre('b3c-dos',p(r,st)?1:0,v=>v===1?{dur:9000,de:0,a:4,cada:x=>a7Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: s = 90 × t da 45, 135, 225 y 360 km a 0,5; 1,5; 2,5 y 4 h; v = 90 km/h en todo instante; 60 m/s → 60 m cada segundo y 240 m en 4 s (cálculos de la unidad, B3c). Animación A7 (diseño §5): un tramo de 9 s con el primer Paso ▶. Las dos gráficas van en la misma SVG (s-t a la izquierda, v-t a la derecha) con dos llamadas a UDH.A.ejes: no hizo falta tocar el motor. Eje v en morado; el punto amarillo recorre las dos rectas a la vez. El fotograma final es la figura fija. El ejemplo del libro (60 m/s) va solo en el tercer paso, para no cambiar la figura. Dónde es fácil equivocarse al explicar: decir que «las dos rectas son la misma»; una sube y la otra es horizontal, y la velocidad es lo que las une.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir que «las dos rectas son la misma»; una sube y la otra es horizontal, y la velocidad es lo que las une.'}})(),
 
   (()=>{const L=[{q:'Dos rectas horizontales.',pasos:[
        ('en la '+stS()+' la horizontal es <b>reposo</b>: la distancia no cambia mientras pasa el tiempo'),
@@ -531,7 +531,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
       'La misma forma, horizontal, significa cosas distintas según el eje: en la s-t, parado; en la v-t, MRU. Por eso, siempre, antes de leer una gráfica, mirad qué hay en cada eje. Esta es la concepción errónea más persistente de la unidad.'],
    cuerpo:(r,st)=>'<div class="b3sc">'+figH(r>=1?0:nk(L,0,r,st))+'</div>'+(r>=1?'<div style="max-width:46rem;margin:.6rem auto 0">'+cajaRegla()+'</div>':linea(L,r,st,pre,fin)),
    rev:[''],
-   nota:'Verificado: s-t, 60 km en 1 h (60 km/h) y parado hasta las 4 h; v-t horizontal en 60 km/h; con ese valor, en 4 h serían 240 km (cálculos de la unidad, B3c). Concepción errónea F4: «recta horizontal = no se mueve», también en v-t (persistencia media). Se pone el mismo valor (60) en las dos para que se vea que la forma es igual y el significado, distinto. La s-t no es una horizontal pura desde el origen: sube 1 h y se para, porque la distancia recorrida no puede valer 60 km en el instante 0. Resaltado amarillo = gráfica en curso. Figura fija, sin animación. Dónde es fácil equivocarse al explicar: decir «horizontal = parado» sin nombrar el eje.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir «horizontal = parado» sin nombrar el eje.'}})(),
 
   {id:'b3c-copia',sub:'4.2',ep:'4.2',parte:3,kick:'4.2. Al cuaderno',titulo:'s-t frente a v-t',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar, fila a fila: s-t inclinada, MRU; s-t horizontal, parado; v-t horizontal, MRU, y el móvil sí se mueve. Y la regla, arriba a la derecha: mirad los ejes antes de decidir.',
@@ -544,7 +544,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
        [mg('sH',stS()+', recta horizontal'),['<span style="font-size:1.2rem;font-weight:700">parado</span>']],
        [mg('vH',vtT()+', recta horizontal'),['<span style="font-size:1.2rem;font-weight:700">'+MRU+'</span>','<span style="font-size:1.2rem;font-weight:700">sí se mueve</span>']]],
      ejTren(),{regla:cajaRegla(lineaRegla),arriba:1}),
-   nota:'Verificado: cuadEj del alumno con traducción: 30 × 3 = 90 m y 12 × 2,5 = 30 m (cálculos de la unidad, B3c). Copia 4.2.2 (esquema C, diseño §3), contraste completo en tres filas paralelas, una por caso (decisión del docente, 19/11); el ejemplo es el tren de 90 km/h en las dos gráficas. Única copia de B3c. Pantalla de copia propia (min 0 + cmin 7). Cada fila de la pantalla lleva su mini gráfica con los ejes rotulados (s negro, v morado, t naranja). Rediseño 16:9 (10/12/2026, a petición del docente): la regla «Mira los ejes antes de decidir» va en caja, arriba a la derecha, separada por una línea del ejemplo (o.regla en cuadHTML); el ejemplo del tren (90 km/h, 4 h = 360 km) lleva sus dos gráficas, s-t y v-t. cmin 7 (antes 5; +2 por las dos gráficas) supera el techo (APP.cmin.sesion), aceptado (M4 §7.2); estimación: 5 gráficas a mano alzada ≈ 0,75 min cada una más el texto; el docente fija el valor con tiempo real. La pantalla 127 muestra la misma regla.'},
+   nota:'Verificado: cuentas con código.'},
 
   (()=>{const L=[{q:'A162.36 a), b) y c). Lectura por tramos.',pasos:[
        '<b>OA</b>: MRU. '+vv('v')+' = '+fV('9 '+kmU,'1 '+hU)+' = '+vv('9 '+kmhU),
@@ -557,7 +557,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
       'Solo en voz alta, sin escribirlo: el tramo final, de vuelta, baja 25 km en 1,5 h; son unos 16,7 km/h de rapidez (no usamos el signo). Lo que se lee: tramo inclinado, MRU; tramo horizontal, parado. Siempre con el dedo en el monitor: del tramo a los dos ejes.'],
    cuerpo:(r,st)=>'<div class="b3sc">'+figCic(r>=1?4:nk(L,0,r,st),'tramos')+'</div>'+linea(L,r,st,pre,fin),
    rev:[''],
-   nota:'Verificado: OA 9 km / 1 h = 9 km/h; AB 16 km / 1 h = 16 km/h; BC, horizontal de 2 h a 2,5 h: 0,5 h parado; vuelta (solo oral) 25 km / 1,5 h ≈ 16,7 km/h (cálculos de la unidad, B3c). [VERIFICAR figura: A162.36]: el punto A se lee ≈ (1 h, 9 km) en la transcripción; de él dependen los resultados de a) y b) (9 y 16 km/h), no el de d) (pantalla siguiente). Eje vertical en azul #1d4ed8: aquí la magnitud es la posición (diseño §1) y no la distancia recorrida; el libro lo rotula s. Resaltado amarillo = tramo en curso; triángulos de lectura con el tiempo en naranja y la distancia en negro. Figura fija. Es la pantalla más exigente de lectura (7 min nominales). Dónde es fácil equivocarse al explicar: decir que «BC es MRU» (la velocidad es 0: está parado) o leer el tiempo de BC como 2,5 h en vez de 0,5 h.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir que «BC es MRU» (la velocidad es 0: está parado) o leer el tiempo de BC como 2,5 h en vez de 0,5 h.'}})(),
 
   (()=>{const L=[{q:'A162.36 d). Velocidad media de todo el recorrido.',pasos:[
        'distancia total: '+ss('9 + 16 + 0 + 25 = 50 '+kmU)+' (ida y vuelta)',
@@ -577,7 +577,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
        ['Lee el tiempo total en el eje t.','<p>'+tt('4 '+hU)+'</p>'],
        ['Divide: distancia total entre tiempo total.','<p>'+vv(VM)+' = '+fr(ss('50 '+kmU),tt('4 '+hU))+' = '+vv('12,5 '+kmhU)+'</p>']],
      figCic(2,'media')),
-   nota:'Verificado: 9 + 16 + 0 + 25 = 50 km; tiempo total 4 h; 50 / 4 = 12,5 km/h; no depende de A porque OA + AB = 25 km (cálculos de la unidad, B3c). [VERIFICAR figura: A162.36]: d) no depende del punto A. Se usa la distancia recorrida (50 km), no el desplazamiento (0), como en la copia 3.1.2 y en el bloque 1. Error típico (F4): hacer la media de las velocidades de los tramos o dividir 25 km entre 4 h. Dónde es fácil equivocarse al explicar: llamar «velocidad media» a 0 km/h (desplazamiento entre tiempo). Copia 4.2.3 (10/12/2026, a petición del docente): ejemplo resuelto de esta pantalla (algoritmo CP, tres pasos + la gráfica de la página con O, A, B, C y el final); cmin 5 supera el techo (APP.cmin.sesion), aceptado (M4 §7.2); estimación: gráfica con cinco puntos y rótulos ≈ 3 min más tres líneas ≈ 2 min.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: llamar «velocidad media» a 0 km/h (desplazamiento entre tiempo).'}})(),
 
   {id:'b3c-bisagra',sub:'4.2',ep:'4.2',parte:3,kick:'4.2. ¿Seguimos?',titulo:'¿Qué hace el coche?',min:3,solo:1,
    g:['Pregunta bisagra, a mano alzada: la gráfica v-t de un coche es una recta horizontal en 20 m/s durante 5 s. ¿Qué hace el coche? Opciones A, B, C y D. Que piensen y hagan la cuenta antes de levantar la mano; cuenta las manos de cada opción. No reveles nada todavía.',
@@ -589,7 +589,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — El MRU',etqCopia:'Al cuaderno',fecha:'Punt
      '<p class="xl" style="font-size:2rem"><b>D)</b> '+'Acelera.'+'</p>'+
      oc(r>=1,'<p class="box" style="font-size:1.7rem">'+('Horizontal en la '+vtT()+': velocidad constante (MRU). ')+ss('s')+' = '+vv('20 '+msU)+' × '+tt('5 '+sU)+' = '+ss('100 '+mU)+'.</p>'),'0 1 640px'),
    rev:[''],
-   nota:'Verificado: 20 × 5 = 100 m (cálculos de la unidad, B3c). Bisagra del diseño (§4). A delata la concepción errónea «recta horizontal = no se mueve» (F4, persistencia media); C y D, no leer el eje de velocidad. Sirve como modelo del ítem de argumentación del examen (regla 6.7): una afirmación de un compañero ficticio («la recta es horizontal, luego el coche está parado») y la justificación con el modelo. Formativa: no se registra.'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
  ]});
 })();

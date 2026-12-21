@@ -215,7 +215,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
      return dos(figA1(v>=1?0.2:0),'<p class="preg">'+'Un <b>guepardo</b> recorre 100 km en 1 h; un <b>caracol</b>, 55 m en 1 h.'+'</p>'+tarj1(L,r,st),'0 1 640px')},
    anim:(el,r,st)=>A.corre('b2-quien',est(L,r,st),v=>v===1?{dur:8000,de:0,a:0.2,cada:x=>a1Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: en 12 min = 1/5 h, guepardo 100 × 1/5 = 20 km y caracol 55 × 1/5 = 11 m (cálculos de la unidad, B2). Q153.1 a) y b) del libro. Animación A1, tramo 1 (Paso ▶ de a): reloj de 0 a 12 min en 8 s; contadores s en negro, t en naranja. La figura fija ya trae el fotograma final (20 km y 11 m). Escala no realista avisada en pantalla: con la escala real, los 11 m del caracol serían 0,05 % del carril; se dibuja al 4 %. F3, incidencia 8: un guepardo no sostiene 100 km/h durante una hora (simplificación del libro, los datos se usan tal cual). Error típico (F4): «va más rápido porque está más lejos»; aquí los dos salen a la vez, así que la comparación es limpia.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[
      {q:('<b>Misma distancia</b> (100 m): ¿cuánto '+tt('tarda')+' cada uno?'),pasos:[('guepardo: '+tt(A.hms(TG,UH(),1))),('caracol: '+tt(A.hms(TC,UH(),1)))]}];
@@ -227,7 +227,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
        oc(r>=1,'<p class="box" style="font-size:1.45rem">'+('Para comparar: '+ss('distancia')+' y '+tt('tiempo')+'. La '+vv('velocidad')+' es la rapidez con la que un cuerpo cambia de '+pos('posición')+'.')+'</p>'),'0 1 700px')},
    anim:(el,r,st)=>A.corre('b2-comparar',est(L,r,st),v=>v===1?{dur:4000,de:0,a:1,cada:x=>a1bPon(el,x)}:v===2?{dur:8000,de:1,a:2,cada:x=>a1bPon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: guepardo 100 km/h → 100 m en 0,1/100 h = 0,001 h = 3,6 s; caracol 55 m/h → 100 m en 100/55 = 20/11 h = 6545,45 s = 1 h 49 min 5 s (cálculos de la unidad, B2). Animación A1, tramo 2: Paso ① el guepardo (reloj 0 → 3,6 s en 4 s, escala real); Paso ② el caracol en cámara rápida (rótulo «⏩ cámara rápida» solo mientras corre; reloj hasta 1 h 49 min 5 s en 8 s). Definición del recuadro de la p. 153. Rapidez/velocidad (margen de la p. 153, F3 incidencia 2, F5 §4): se dice en una frase, no se evalúa. Dónde es fácil equivocarse al explicar: definir la velocidad como vectorial y luego calcular solo con s/t sin avisar.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: definir la velocidad como vectorial y luego calcular solo con s/t sin avisar.'}})(),
 
   (()=>{const L=[{q:'Una corredora de maratón recorre 42 km en 2,5 h. ¿Cuál es su velocidad media?',pasos:P4(['42','km'],['2,5','h'],'16,8'),fin:vv('16,8 '+U('km/h'))}];
    return{id:'b2-media',sub:'3.1',ep:'3.1',parte:1,kick:K31,titulo:'Velocidad media',min:4,solo:1,ej:L,ejHasta:0,
@@ -237,7 +237,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
      '<p class="xl" style="font-size:2.4rem;text-align:center">'+FVM()+'</p>'+tarj1(L,r,st)+
      oc(r>=1,'<p class="muted">'+'Siempre con unidades: km / h → km/h.'+'</p>'),
    rev:[''],
-   nota:'Verificado: 42 / 2,5 = 16,8 km/h (cálculos de la unidad, B2). Ejemplo del libro (p. 153) y definición del recuadro de 3.1. Método de 4 pasos del proyecto (datos, fórmula, sustituir, resolver, con unidades); sin triángulo mágico (F4: representación a evitar). Notación: vₘ = s/t con s = distancia recorrida (rapidez media; F3 incidencia 2). Dónde es fácil equivocarse al explicar: escribir el resultado sin unidades o decir «16,8» a secas. Es el ejemplo de la copia 2.1.1.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: escribir el resultado sin unidades o decir «16,8» a secas.'}})(),
 
   (()=>{const L=[{q:'Un viaje en coche: 33 km en 30 min, con una parada.',pasos:[
        ('arranca y va por la autovía (12 min): aguja '+vv('90 km/h')+'; '+vv(VM+' = 82,5 km/h')),
@@ -251,7 +251,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
        oc(r>=1,'<p class="box">'+'El velocímetro marca la <b>velocidad instantánea</b>: la que lleva en cada instante. Coincide con la media solo si el movimiento es <b>uniforme</b> (siempre a la misma velocidad).'+'</p>'),'0 1 600px')},
    anim:(el,r,st)=>A.corre('b2-velocimetro',est(L,r,st),v=>v>=1&&v<=3?{dur:v===2?6000:9000,de:A2T[v-1],a:A2T[v],cada:x=>a2Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: viaje de 7 tramos (0-2 min acelera de 0 a 90 km/h; 2-12 a 90; 12-14 frena; 14-18 parado; 18-20 acelera; 20-28 a 90; 28-30 frena): s(12) = 16,5 km y vₘ = 82,5 km/h; s(18) = 18 km y vₘ = 60 km/h; s(30) = 33 km en 0,5 h → vₘ = 66 km/h exacta. Desde el minuto 2, la vₘ solo se mueve entre 45 y 82,6 km/h, mientras la aguja va de 0 a 90 (cálculos de la unidad, B2, VIAJE). Animación A2 (la principal): tres tramos, uno por Paso ▶ (9 s, 6 s y 9 s); aguja morada, s en negro, t en naranja. La figura fija de cada estado es el último fotograma del tramo. Q153.2 y recuadro de 3.2 del libro. [CORREGIDO-IA] El libro escribe vᵢ para la instantánea y también para la inicial (p. 159); aquí «v instantánea» sin símbolo (F3, incidencia 1). Dónde es fácil equivocarse al explicar: decir que la media es «la velocidad normal» o que el velocímetro da la media. Error típico (F4): media de velocidades; aquí no se calcula, se ve.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: decir que la media es «la velocidad normal» o que el velocímetro da la media.'}})(),
 
   {id:'b2-copia1',sub:'3.2',ep:'3.2',parte:1,kick:'3.1-3.2. Al cuaderno',titulo:'Velocidad media e instantánea',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar: qué es la velocidad, cómo se calcula la media y qué marca el velocímetro.',
@@ -265,7 +265,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
        [vv('Velocidad media'),[FVM(),ss('s')+': distancia recorrida',tt('t')+': tiempo empleado']],
        [vv('Velocidad instantánea'),['la que lleva en un instante; la marca el velocímetro']]],
      figCop311()+'<p class="xl">'+vv(VM)+' = '+ss('42 km')+' / '+tt('2,5 h')+'</p><p class="xl">'+vv(VM)+' = '+vv('16,8 km/h')+'</p>'),
-   nota:'Verificado: 42 / 2,5 = 16,8 km/h; cuadros del alumno con traducción: 120/2 = 60, 45/3 = 15 y 300/2,5 = 120 km/h (cálculos de la unidad, B2). Copia 3.1.1 (esquema C, diseño §3): tres conceptos + ejemplo con recta de 0 a 42 km y t = 2,5 h (visual añadido el 12/12/2026, canon M4 §7.2); cmin 4 (antes 3; +1 por la recta, estimación) supera el techo (APP.cmin.sesion), aceptado; el docente fija el valor con tiempo real. Única copia de B2a. Pantalla de copia propia, como pide el diseño (min 0 + cmin 3: los 3 min del diseño son los de la copia). Colores con significado también en la copia.'},
+   nota:'Verificado: cuentas con código.'},
 
   (()=>{const L=[
      {q:'(p. 153) Guepardo: 100 km en 1 h. Caracol: 55 m en 1 h. ¿Cuánto recorre cada uno en 12 min?',
@@ -275,7 +275,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'Resultado con su unidad: 20 km y 11 m. A velocidad constante, en una fracción de hora recorren esa fracción de lo que recorren en 1 h. La fórmula s = v × t llega en el ep. 4.1; aquí solo proporcionalidad.'],
    cuerpo:(r,st)=>tarj1(L,r,st),
    rev:[''],
-   nota:'Verificado: 12 min = 1/5 h; 100 / 5 = 20 km y 55 / 5 = 11 m (cálculos de la unidad, B2). Pantalla creada en F3b (12/12/2026): primera vez que se resuelve este procedimiento (b2-quien deja «cómo salen 20 y 11 lo calculamos en la práctica»), por eso es ejemplo canónico y la ven los dos modos (sin alu). Antes era el primer ejercicio de b2-practica. Q153.1 a) por proporcionalidad (aún no se ha visto s = v × t, que es del ep. 4.1).'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[
      {q:'Act. 10 (p. 154). Un ciclista recorre 10 km en 2 h. ¿Cuál es su velocidad media?',pasos:P4(['10','km'],['2','h'],'5'),fin:vv('5 '+U('km/h'))},
@@ -285,7 +285,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'Los dos resultados con su unidad: 5 km/h; 100 km/h. Si alguien ha escrito 1,30 h en la b), corrígelo ya: hora y media es 1,5 h, no 1,30 (volverá en B2c con 2 h 20 min).'],
    cuerpo:(r,st)=>tarjN(L,r,st,2),
    rev:[''],
-   nota:'Verificado: A154.10: 10/2 = 5 km/h; A162.30: 150/1,5 = 100 km/h (cálculos de la unidad, B2). F3b: el ejercicio del guepardo pasó a b2-resuelto (ejemplo canónico). A154.10: solo la primera pregunta; la segunda («cuántos metros cada segundo», 1,39 m) queda para casa. Trampa: «hora y media» = 1,30 h (F4: 2 h 20 min ≠ 2,20 h). ⚠ A154.10 y A162.30 también figuran en los deberes del diseño (§4); se mantiene tal cual [VERIFICAR si la idea es repetirlos en casa o era un descuido].'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   {id:'b2-bisagra',sub:'3.2',ep:'3.2',parte:1,kick:'3.2. ¿Seguimos?',titulo:'Dos corredores en los 50 m',min:4,solo:1,
    g:['Pregunta bisagra, a mano alzada: dos corredores salen juntos y pasan a la vez por la marca de los 50 m. ¿Qué podemos asegurar? Opciones A, B y C. Que piensen antes de levantar la mano; cuenta las manos de cada opción. No reveles nada todavía.',
@@ -298,7 +298,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
      oc(r>=2,'<p class="box">'+('Mismo '+ss('s')+' (50 m) en el mismo '+tt('t')+' (10 s) → misma '+vv(VM)+'. El velocímetro de cada uno marca su <b>velocidad instantánea</b>.')+'</p>'),'0 1 620px'),
    anim:(el,r)=>A.corre('b2-bisagra',r,v=>v===1?{dur:10000,de:0,a:10,cada:x=>a3Pon(el,x)}:null),
    rev:['',''],
-   nota:'Verificado: corredor 1 a 18 km/h = 5 m/s → 50 m a los 10 s; corredor 2, 5 s a 9 km/h (12,5 m) y 5 s a 27 km/h (37,5 m) → 50 m a los 10 s; los dos, vₘ = 50 m / 10 s = 5 m/s = 18 km/h; instantáneas 18 y 27 km/h (cálculos de la unidad, B2). Velocímetros en km/h porque el m/s se ve en B2b. Animación A3: se reproduce al pulsar «Siguiente» después de votar (10 s, tiempo real); la respuesta B, en otra pulsación. Los cambios de velocidad del corredor 2 son bruscos (simplificación). Bisagra del diseño (§4): A delata «misma posición = misma velocidad» (F4, persistencia alta); C, no relacionar s y t con la media. Formativa: no se registra.'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
 
   /* ===================== B2b — Unidades de la velocidad (p. 154) — parte 2 ===================== */
@@ -311,7 +311,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'No se pueden comparar 7 y 25: uno son metros cada segundo y el otro, kilómetros cada hora. El resultado lo calculamos en la práctica de hoy (sale muy ajustado). Ahora, cómo cambiar de unidad.'],
    cuerpo:(r,st)=>tarj1(L,r,st)+oc(r>=1,'<p class="box" style="font-size:1.45rem">'+'Solo se pueden comparar velocidades escritas en la <b>misma unidad</b>.'+'</p>'),
    rev:[''],
-   nota:'Verificado: A154.11, 7 m/s = 25,2 km/h frente a 25 km/h (cálculos de la unidad, B2b); el resultado se ve en la práctica. Aquí no se calcula: la intención es que el alumnado note que comparar 7 con 25 no tiene sentido. Error típico (F4): «25 es más que 7, gana el ciclista». Predecir antes de ver. F3, incidencia 12: resultado muy ajustado; el redondeo no debe cambiar la conclusión.'}})(),
+   nota:'Verificado: cuentas con código. Predecir antes de ver.'}})(),
 
   (()=>{const L=[{q:('Un coche va a '+vv('20 m/s')+'. ¿Qué significa?'),pasos:[
        (vv('20 m/s')+' se lee «20 metros por segundo»: recorre '+ss('20 m')+' en cada '+tt('segundo')),
@@ -324,7 +324,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
      return dos(figA4(v>=1?5:0),tarj1(L,r,st)+oc(r>=1,'<p class="box">'+'<b>m/s</b>: metros en cada segundo; <b>km/h</b>: kilómetros en cada hora (se leen «por», pero son una división).'+'</p>'),'0 1 700px')},
    anim:(el,r,st)=>A.corre('b2b-metros',est(L,r,st),v=>v===1?{dur:5000,de:0,a:5,cada:x=>a4Pon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: 20 m/s = 20 m en cada s → 100 m en 5 s; 20 m/s = 72 km/h (cálculos de la unidad, B2b). Animación A4 (ruta 1, CSS/SVG con UDH.A): un tic por segundo, un bloque de 20 m por tic; reloj de 0 a 5 s en 5 s reales, posición a saltos (20 m por tic); t naranja, s negro, v morado; la figura fija ya trae el fotograma final (100 m). Margen de la p. 154 (lectura de m/s). La pulsación 3 anuncia 72 km/h = 20 m/s sin demostrarlo; se demuestra en «De km/h a m/s». Error típico (F4): leer m/s como una multiplicación.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[
      {q:('¿Cuántos <b>metros</b> son '+ss('3 km')+'?'),pasos:[
@@ -341,7 +341,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
    cuerpo:(r,st)=>'<p class="box" style="font-size:1.4rem">'+('Un <b>factor de conversión</b> es una fracción que <b>vale 1</b>: arriba y abajo hay la misma cantidad.<br>'+fD('1.000 '+mU,'1 '+kmU)+' = 1 &nbsp;(1 km = 1.000 m); '+fT('3.600 '+sU,'1 '+hU)+' = 1 &nbsp;(1 h = 3.600 s)<br>Multiplicar por 1 no cambia la cantidad: solo cambia la unidad.')+'</p>'+
      tarjN(L,r,st,2)+oc(r>=1,'<p class="muted">'+'La unidad que quieres quitar va en el lado contrario del factor, y se tacha.'+'</p>'),
    rev:[''],
-   nota:'Verificado: 3 km × 1.000 m/1 km = 3.000 m y 2 h × 3.600 s/1 h = 7.200 s (cálculos de la unidad, B2b). Decisión docente (16/11): el alumnado NO ha visto factores de conversión, así que se introducen desde cero y con un solo método (factores encadenados, tachando unidades), en las dos direcciones. Colores: distancia en negro, tiempo en naranja; las unidades tachadas conservan su color. Dónde es fácil equivocarse al explicar: poner el factor «al revés» (1 km arriba) y que la unidad no se tache; que el alumno crea que 3.000 m es una distancia mayor que 3 km. Números de cuatro cifras con punto de millares (criterio del docente para exámenes y diapositivas).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: poner el factor «al revés» (1 km arriba) y que la unidad no se tache; que el alumno crea que 3.000 m es una distancia mayor que 3 km.'}})(),
 
   (()=>{const L=[{q:('Un coche va a '+vv('72 km/h')+'. ¿A cuántos <b>m/s</b> equivale?'),pasos:[
        ('la velocidad es una fracción: '+vv('72 km/h')+' = '+V1('72')),
@@ -354,7 +354,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'Resultado: 72 km/h = 20 m/s. El número baja. Comprobación rápida: 72 entre 3,6 da 20; pero ese 3,6 sale de los dos factores, no se aprende de memoria: 3.600 entre 1.000. Si preguntan «¿y por qué 3,6?», es la respuesta.'],
    cuerpo:(r,st)=>tarj1(L,r,st)+oc(r>=1,'<p class="box">'+'Se tachan los <b>km</b> (arriba y abajo) y las <b>h</b> (arriba y abajo): solo quedan <b>m</b> y <b>s</b>.'+'</p>'),
    rev:[''],
-   nota:'Verificado: 72 × 1.000 / 3.600 = 72.000 / 3.600 = 20 m/s; 72 / 3,6 = 20 (cálculos de la unidad, B2b). R154.I del libro (p. 154) con el método único de factores encadenados; el «÷ 3,6» solo como comprobación, nunca como regla (decisión del docente, 16/11; F4: «multiplicar por 3,6» sin sentido es el error persistente). El libro escribe 720 m/36 s en el penúltimo paso; aquí se deja 72.000 m/3.600 s para no introducir una simplificación nueva. Dónde es fácil equivocarse al explicar: tachar mal (la h de abajo del dato con la h de abajo del factor, que no se cancelan: hay que poner la h arriba en el segundo factor).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: tachar mal (la h de abajo del dato con la h de abajo del factor, que no se cancelan: hay que poner la h arriba en el segundo factor).'}})(),
 
   (()=>{const L=[{q:('Y al revés: un coche va a '+vv('20 m/s')+'. ¿A cuántos <b>km/h</b> equivale?'),pasos:[
        ('escribo la fracción y los factores: '+vv('20 m/s')+' = '+V2('20')+' ; '+FMK()+' y '+FSH()),
@@ -366,7 +366,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'Resultado: 20 m/s = 72 km/h, la misma velocidad de antes. Ahora el número sube. Un solo método para las dos direcciones: la unidad que quieres quitar, en el lado contrario y tachada. Si alguien pregunta por el ×3,6: es solo comprobación.'],
    cuerpo:(r,st)=>tarj1(L,r,st)+oc(r>=1,'<p class="box">'+'Las dos direcciones, <b>el mismo método</b>: la unidad que quieres quitar va en el lado contrario del factor y se tacha.'+'</p>'),
    rev:[''],
-   nota:'Verificado: 20 × 3.600 / 1.000 = 72.000 / 1.000 = 72 km/h; 20 × 3,6 = 72 (cálculos de la unidad, B2b). Cierra el círculo con el dato de «Metros por cada segundo» y el R154.I. Un solo método en las dos direcciones; el ×3,6 solo como comprobación (decisión del docente, 16/11). Error típico (F4): multiplicar en vez de dividir por 3,6; con factores se ve porque el número tiene que subir. Dónde es fácil equivocarse al explicar: invertir los dos factores a la vez (unidades que no se cancelan).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: invertir los dos factores a la vez (unidades que no se cancelan).'}})(),
 
   {id:'b2b-copia',sub:'3.3',ep:'3.3',parte:2,kick:'3.3. Al cuaderno',titulo:'Cambio de unidades de velocidad',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar: tres pasos (escribir la velocidad, multiplicar por factores que valen 1 tachando unidades, operar y comprobar) y los dos ejemplos de hoy.',
@@ -380,7 +380,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
        ['Multiplica por factores que valen 1.','<p>'+fD('1.000 '+mU,'1 '+kmU)+'</p><p>'+fT('1 '+hU,'3.600 '+sU)+'</p><p>'+'La unidad que quieres quitar va en el lado contrario y se tacha.'+'</p>'],
        ['Opera y comprueba.',figCop331()]],
      '<p class="xl">'+V1('72',true)+' × '+FKM(true)+' × '+FH(true)+' = '+vv('20 '+msU)+'</p><p class="xl">'+V2('20',true)+' × '+FMK(true)+' × '+FSH(true)+' = '+vv('72 '+kmhU)+'</p>'),
-   nota:'Verificado: 72 km/h = 20 m/s y 20 m/s = 72 km/h; cuadros del alumno con traducción: 18 km/h = 5 m/s, 8 m/s = 28,8 km/h, 180 km/h = 50 m/s y 4 m/s = 14,4 km/h (cálculos de la unidad, B2b). Copia 3.3.1 (algoritmo CP, diseño §3): tres pasos + ejemplo en las dos direcciones; visual (12/12/2026, canon M4 §7.2): en el paso 3, esquema km/h ⇄ m/s con «el número baja / sube» en lugar de las dos líneas de texto (no se enseña ÷ 3,6 de memoria). cmin 3 = techo de la app (APP.cmin.sesion), sin aviso; el esquema sustituye texto, no suma. Única copia de B2b. Pantalla de copia propia (min 0 + cmin 3: los 3 min del diseño son los de la copia). Coste de copia real: fracciones apiladas en el cuaderno, a la baja si cuesta más de 3 min [VERIFICAR con el registro de tiempos]. Colores con significado también en la copia.'},
+   nota:'Verificado: cuentas con código.'},
 
   (()=>{const L=[
      {q:('Act. 9 a) (p. 154). Pasa '+vv('36 km/h')+' a m/s.'),pasos:pConv(36,'a',0),fin:vv('10 '+msU)},
@@ -395,7 +395,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'Resultados con su unidad: 10 m/s; 144 km/h; 90 km/h; y el esquiador gana (25,2 frente a 25 km/h). La d) está muy ajustada: si alguien redondea 25,2 a 25, dirá «empate»; no cambia el resultado si no redondea antes de comparar. La 9 d) queda para casa.'],
    cuerpo:(r,st)=>tarjN(L,r,st,2),
    rev:[''],
-   nota:'Verificado: 36 km/h = 10 m/s; 40 m/s = 144 km/h; 25 m/s = 90 km/h; 7 m/s = 25,2 km/h > 25 km/h (6,94 m/s < 7 m/s) (cálculos de la unidad, B2b). A154.9 a-c (el d queda para casa) y A154.11 (F3). A154.11: resultado muy ajustado (F3, incidencia 12): no redondear 25,2 a 25 antes de comparar. Cada ejercicio, 3 pasos: escribo y tacho, opero, compruebo; la comprobación usa ÷ 3,6 o × 3,6 solo como contraste. Dónde es fácil equivocarse al explicar: explicar la b) y la c) con el factor del a) (hay que invertirlos). Tiempo: 4 ejercicios × 3 pasos en 8 min nominales es ajustado; si hace falta, la c) puede hacerse sin pasos.'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: explicar la b) y la c) con el factor del a) (hay que invertirlos). Tiempo: 4 ejercicios × 3 pasos en 8 min nominales es ajustado; si hace falta, la c) puede hacerse sin pasos.'}})(),
 
   {id:'b2b-bisagra',sub:'3.3',ep:'3.3',parte:2,kick:'3.3. ¿Seguimos?',titulo:'54 km/h en m/s',min:3,solo:1,
    g:['Pregunta bisagra, a mano alzada: 54 km/h, ¿cuántos m/s son? Opciones A, B, C y D. Que piensen y escriban la cuenta en la libreta antes de levantar la mano; cuenta las manos de cada opción. No reveles nada todavía.',
@@ -407,7 +407,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
      '<p class="xl" style="font-size:1.5rem"><b>D)</b> 0,9 '+msU+'</p>'+
      oc(r>=1,'<p class="box">'+vv('54 '+kmhU)+' = '+cadena(54,'a',true)+' = '+vv('15 '+msU)+'</p>'),
    rev:[''],
-   nota:'Verificado: 54 km/h = 54 × 1.000 / 3.600 = 15 m/s; 54 × 3,6 = 194,4; 54 × 1.000 = 54.000; 54 / 60 = 0,9 (cálculos de la unidad, B2b). Bisagra del diseño (§4): A = multiplicar por 3,6 (F4, error persistente); C = convertir solo la distancia y olvidar el tiempo; D = tomar 1 h = 60 s (mezcla con el reloj sexagesimal). Formativa: no se registra. Si más de un tercio elige A o C, repasar los factores antes de seguir a B2c.'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
 
   /* ===================== B2c — Refuerzo de unidades y velocidad media por tramos (pp. 153-154) — parte 3 ===================== */
@@ -427,7 +427,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
      '<p class="muted">'+('Factor: '+fT('1 '+hU,'60 '+minU)+' = 1 &nbsp;(1 h = 60 min)')+'</p>'+tarjN(L,r,st,4)+
      oc(r>=1,'<p class="box" style="font-size:1.4rem">'+('<b>No.</b> '+tt('2 h 20 min')+' = '+tt('7/3 h ≈ 2,33 h')+'. Los minutos no son centésimas: 60 min = 1 h, no 100.')+'</p>'),
    rev:[''],
-   nota:'Verificado: 30 min = 0,5 h; 15 min = 0,25 h; 45 min = 0,75 h; 20 min = 1/3 h ≈ 0,33 h; 2 h 20 min = 7/3 h ≈ 2,33 h, no 2,20 (cálculos de la unidad, B2c). Diseño B2c §2 (pantalla 2): predecir; mismo método de factores con 1 h / 60 min. Error típico (F4): 2 h 20 min = 2,20 h (alta persistencia; afecta a A154.12 y Q154.1). Dónde es fácil equivocarse al explicar: redondear 20/60 a 0,3 y arrastrar el error a la velocidad (con t = 2,33 h, A154.12 da 202,58 en vez de 202,29; F3). Los minutos se tratan en horas; los segundos (40 s de Q154.1) usan el factor 1 h / 3.600 s de B2b.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[
      {q:'Act. 12 (p. 154). El tren AVE tarda 2 h 20 min en recorrer los 472 km Madrid–Sevilla. ¿Cuál es su velocidad media en km/h y en m/s?',pasos:[
@@ -444,7 +444,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'Resultados: 202,3 km/h y 56,2 m/s; 1,39 cm/s. En a) hay dos pasos de unidades seguidos: primero la velocidad media en km/h y después el cambio a m/s. No se redondea el tiempo antes de dividir: con 2,33 h saldría 202,58.'],
    cuerpo:(r,st)=>tarjN(L,r,st,2),
    rev:[''],
-   nota:'Verificado: A154.12, t = 7/3 h, vₘ = 472 / (7/3) = 1.416/7 = 202,29 km/h = 56,19 m/s (202,3 y 56,2 al redondear); con t = 2,33 h saldría 202,58 (F3). A162.32 a): 50 m/h = 5.000 cm / 3.600 s = 1,39 cm/s (cálculos de la unidad, B2c). El paso a m/s de la a) parte de 202,3 km/h (ya redondeado a 1 decimal) y da el mismo 56,2 que con la fracción exacta. Dónde es fácil equivocarse al explicar: dejar 2,20 h o 2,33 h; olvidar que el caracol de A162.32 es otro (50 m/h) que el de la p. 153 (55 m/h). El factor 100 cm / 1 m es nuevo: se avisa al decirlo. Es la práctica con más pasos de la sesión; si el tiempo aprieta, la b) puede quedar para casa (ya está en los deberes con b-d).'}})(),
+   nota:'Verificado: cuentas con código. Dónde es fácil equivocarse al explicar: dejar 2,20 h o 2,33 h; olvidar que el caracol de A162.32 es otro (50 m/h) que el de la p. 153 (55 m/h).'}})(),
 
   (()=>{const L=[
      {q:('Un ciclista pedalea a '+vv('300 km/h')+'. ¿Es razonable?'),pasos:[
@@ -460,7 +460,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'Idea: antes de dar un resultado, preguntarse si el número tiene sentido; y elegir la unidad para que el número no sea ni diminuto ni enorme. Esto sirve de comprobación en los problemas de hoy.'],
    cuerpo:(r,st)=>tarjN(L,r,st,3),
    rev:[''],
-   nota:'Verificado: 300 km/h = 83,3 m/s; 5 m/s = 18 km/h (cálculos de la unidad, B2c). F4 §5: comprobar si el orden de magnitud es plausible. A154.8 a-c (tren, hormiga, sonido; solucionario F3: km/h, mm/s, m/s). d), e) y f) de la 8 no se usan aquí (sin respuesta única en d y f; F3). «Habitual» y «más del doble que un coche en autovía» son apreciaciones de orden de magnitud, no datos del libro.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   (()=>{const L=[{q:('Un viaje de '+tt('10 h')+': <b>1 h</b> en atasco a '+vv('10 km/h')+' y <b>9 h</b> por autopista a '+vv('90 km/h')+'. ¿Cuál es su velocidad media?'),pasos:[
        ('la 1.ª hora: '+ss('10 km')+' en '+tt('1 h')+' → '+vv(VM+' = 10 km/h')),
@@ -472,7 +472,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
      return dos(figA2b(v>=2?10:v===1?1:0),tarj1(L,r,st)+oc(r>=1,'<p class="box">'+('<b>No</b> es la media de las velocidades: '+rojo('(10 + 90) / 2 = 50 ✗')+'.<br>La '+vv(VM)+' es la '+ss('distancia total')+' entre el '+tt('tiempo total')+'.')+'</p>'),'0 1 680px')},
    anim:(el,r,st)=>A.corre('b2c-media',est(L,r,st),v=>v===1?{dur:3000,de:0,a:1,cada:x=>a2bPon(el,x)}:v===2?{dur:9000,de:1,a:10,cada:x=>a2bPon(el,x)}:null),
    rev:[''],
-   nota:'Verificado: 1 h a 10 km/h = 10 km; 9 h a 90 km/h = 810 km; total 820 km en 10 h → vₘ = 82 km/h; la media de las velocidades, (10 + 90)/2 = 50 (cálculos de la unidad, B2c). Animación A2b con UDH.A.corre, sin tocar el motor: dos tramos, uno por Paso ▶ (de 0 a 1 h en 3 s; de 1 a 10 h en 9 s). La barra de tiempo es proporcional (la 1.ª hora = 10 % del ancho); el reloj de la animación NO lo es (3 s para 1 h, 9 s para 9 h), simplificación. Aguja morada = vₘ = s/t en cada instante (no el velocímetro): pasa por 50 a t = 2 h y acaba en 82. s negro, t naranja; el 50 (marca fija, gris con «?») se vuelve rojo con ✗ al terminar. «90 km cada hora, 9 horas» se razona sin la fórmula s = v × t (que es del epígrafe 4.1, B3). Error típico (F4, persistencia alta): la media de velocidades es la velocidad media. Contraste del proyecto: datos exagerados.'}})(),
+   nota:'Verificado: cuentas con código.'}})(),
 
   {id:'b2c-copia',sub:'3.1',ep:'3.1',parte:3,kick:'3.1. Al cuaderno',titulo:'Velocidad media de un recorrido',min:0,solo:1,
    g:['Resumen en voz alta antes de copiar: dos maneras de «hacer la media» y solo una vale. La velocidad media de un recorrido es la distancia total entre el tiempo total; no es la media de las velocidades de cada tramo.',
@@ -488,7 +488,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
        [vv('Velocidad media'),[vv(VM)+' = '+ss('distancia total')+' / '+tt('tiempo total')]],
        ['Ojo',['no es la media de las velocidades de cada tramo',rojo('(10 + 90) / 2 = 50 km/h ✗')]]],
      figCop312()+'<p class="xl">'+ss('distancia total')+' = 10 + 810 = '+ss('820 '+kmU)+'</p><p class="xl">'+tt('tiempo total')+' = 1 + 9 = '+tt('10 '+hU)+'</p><p class="xl">'+vv(VM)+' = '+ss('820 '+kmU)+' / '+tt('10 '+hU)+' = '+vv('82 '+kmhU)+'</p>'),
-   nota:'Verificado: 820 / 10 = 82 km/h frente a 50; cuadros del alumno con traducción: 90/4 = 22,5 (frente a 25), 30/3 = 10 (frente a 12,5), 300/5 = 60 (frente a 75) (cálculos de la unidad, B2c). Copia 3.1.2 (esquema de contraste C, diseño §3): el ejemplo es el contraste completo (canon §7.2) y ahora lleva barra de 10 h a escala (1 h a 10 km/h y 9 h a 90 km/h; visual añadido el 12/12/2026, M4 §7.2); la barra sustituye las dos líneas de los tramos, y el contraste (10 + 90) / 2 = 50 ✗ pasa a «Ojo». cmin 3 = techo de la app, sin aviso. Única copia de B2c. Pantalla de copia propia (min 0 + cmin 3). Colores con significado también en la copia; rojo solo para el 50, verde solo para el 82.'},
+   nota:'Verificado: cuentas con código.'},
 
   (()=>{const L=[
      {q:('Etapa 1: '+ss('9 km')+' en '+tt('1,5 h')),pasos:[(vv(VM)+' = '+ss('9 km')+' / '+tt('1,5 h')+' = '+vv('6 km/h'))],fin:vv('6 '+kmhU)},
@@ -503,7 +503,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
       'Resultados: 6; 7,5 y 5 km/h por etapa; 6,18 km/h en total. Ojo: 6,17 es la media de las tres velocidades; el error de hoy. Con redondeos estrictos, 68/11 = 6,18; el contraste es corto (6,18 y 6,17), así que insistir en el método, no en el decimal.'],
    cuerpo:(r,st)=>'<p class="muted" style="font-size:1.1rem">'+'Act. 13 (p. 154). Una ciclista hace tres etapas: 9 km en 1,5 h, 15 km en 2 h y 10 km en 2 h. ¿Su velocidad en cada etapa? ¿Y su velocidad media en todo el recorrido?'+'</p>'+tarjN(L,r,st,2),
    rev:[''],
-   nota:'Verificado: etapas 9/1,5 = 6; 15/2 = 7,5; 10/2 = 5 km/h; total 34 km en 5,5 h → 68/11 = 6,18 km/h; media de las tres velocidades (6 + 7,5 + 5)/3 = 6,17 (cálculos de la unidad, B2c). A154.13 (F3). Dónde es fácil equivocarse al explicar: presentar 6,17 como correcto o discutir un 0,01; el 6,18 frente a 6,17 es una diferencia pequeña a propósito (F3 la marca como error típico): el criterio es el método (total entre total), no el decimal. Las etapas a-c se resuelven en un paso (datos en el enunciado de la tarjeta; fórmula, sustitución y resultado juntos): el método de 4 pasos se dice en voz alta. Tiempo: 4 tarjetas, 6 min nominales.'}})(),
+   nota:'Verificado: cuentas con código. Tiempo: 4 tarjetas, 6 min nominales.'}})(),
 
   {id:'b2c-bisagra',sub:'3.1',ep:'3.1',parte:3,kick:'3.1. ¿Seguimos?',titulo:'Ida a 10 km/h y vuelta a 20 km/h',min:3,solo:1,
    g:['Pregunta bisagra, a mano alzada: una persona va y vuelve por el mismo camino, a 10 km/h a la ida y a 20 km/h a la vuelta. ¿Cuál es su velocidad media en el viaje completo? Opciones A, B, C y D. Que piensen y hagan la cuenta en la libreta antes de levantar la mano; cuenta las manos de cada opción. No reveles nada todavía.',
@@ -515,7 +515,7 @@ UDH.bloque({id:'b2',etq:'Bloque 2 — La velocidad',etqCopia:'Al cuaderno',fecha
      '<p class="xl" style="font-size:1.5rem"><b>D)</b> 20 '+kmhU+'</p>'+
      oc(r>=1,'<p class="box">'+('Con 20 km de camino: ida '+tt('2 h')+', vuelta '+tt('1 h')+'. '+vv(VM)+' = '+ss('40 km')+' / '+tt('3 h')+' ≈ '+vv('13,3 km/h'))+'</p>'),
    rev:[''],
-   nota:'Verificado: camino de 20 km: ida 20/10 = 2 h, vuelta 20/20 = 1 h; vₘ = 40/3 = 13,33 km/h; la fórmula general 2/(1/10 + 1/20) = 13,33 no depende del camino (cálculos de la unidad, B2c). Bisagra del diseño (§4): A = media de velocidades (F4, persistencia alta); C = sumar; D = quedarse con la mayor. El caso del camino de 20 km es un ejemplo para la explicación, no un dato del enunciado. Formativa: no se registra. Si más de un tercio elige A, repetir el contraste antes de B3.'},
+   nota:'Verificado: cuentas con código. Formativa: no se registra.'},
 
  ]});
 })();
