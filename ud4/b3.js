@@ -74,7 +74,7 @@ const coche=k=>{const d=k===1?0:k===2?30:10,v=K.velocidad;
 const FOTO=['① Van a '+nb('15 m/s'),'② El coche se para, el cuerpo sigue','③ El cinturón lo frena'];
 
 UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopia:'Al cuaderno',fecha:'Punto 1.5',titulo:'Las fuerzas cambian el movimiento',
- resumen:'Qué le pasa al movimiento según la resultante: las dos primeras leyes de Newton, masa y peso, y el cinturón de seguridad.',
+ resumen:'Qué le pasa al movimiento según la resultante: '+[['1.5.2','la primera ley de Newton'],['1.5.3','la segunda ley de Newton'],['1.5.4','masa y peso'],['1.5.5','el cinturón de seguridad']].filter(x=>!UDH.fuera(x[0])).map(x=>x[1]).join(', ').replace(/, ([^,]*)$/,' y $1')+'.',
  apartados:[['cuaderno','Cuaderno']],
  subs:{'1.5.2':'Primera ley','1.5.3':'Segunda ley','1.5.4':'Masa y peso','1.5.5':'Seguridad vial'},
  pantallas:[

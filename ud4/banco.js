@@ -31,7 +31,7 @@ const e1=r=>{const aps=[];
       {R:'No se aprecia que cambie de forma: rígido.',E:'Se deforma y recupera la forma al soltar: elástico.',P:'Se deforma y no recupera la forma: plástico.'}[k],'defor'))});
   if(!fuera('1.1')){const x=pick(r,P4.TIP);aps.push(sel(cap(x[0])+'. ¿Es una fuerza de contacto o a distancia?',.25,['De contacto','A distancia'],x[1]==='C'?0:1,
     x[1]==='C'?'Los cuerpos se tocan: de contacto.':'Actúa aunque los cuerpos no se toquen: a distancia.','tipos'))}
-  return{t:'Las fuerzas deforman',intro:'',aps}};
+  return{t:fuera('1.4.1')?'Tipos de fuerzas':'Las fuerzas deforman',intro:'',aps}};
 
 /* 2 · Fuerza resultante (1.5.1, 1.5.3): tres fuerzas y una masa, los tres apartados con los mismos datos */
 const e2=r=>{if(fuera('1.5.1'))return null;let ex,F,S,m,a;
