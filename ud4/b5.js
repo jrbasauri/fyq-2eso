@@ -41,7 +41,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
  subs:{'4.1':'La polea fija','4.2.1':'La palanca','4.2.2':'Grados de palanca'},
  pantallas:[
   /* 1. PORTADA */
-  {id:'b5-portada',ep:'-',parte:1,kick:'Bloque 5',titulo:'4. Máquinas simples',min:1,solo:1,
+  {id:'b5-portada',ep:'-',parte:1,kick:'Bloque 5',titulo:'Máquinas simples',min:1,solo:1,
    g:['Sitúa el bloque en el índice. Anuncia las tres copias y señala los deberes.'],
    cuerpo:()=>indice('b5',[['4.1','4.1.1 La polea fija'],['4.2.1','4.2.1 La palanca'],['4.2.2','4.2.2 Grados de palanca']])+
      '<p class="box">Deberes: libro, p. 177, actividad 18; p. 179, actividad 43 (usa '+nb('g = 9,8 m/s²')+').<br>En clase: actividades 16 y 42 (con '+nb('g = 9,8 m/s²')+').</p>',

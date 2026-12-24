@@ -26,7 +26,7 @@ const flecha=(x1,y1,x2,y2,c,w,e)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||
 const escala=L=>{const m=Math.max.apply(null,L.map(Math.abs).concat(1e-9));return v=>v?Math.max(7,Math.abs(v)/m*MAX):0};
 const vel=(x1,y1,x2,y2)=>flecha(x1,y1,x2,y2,VE,3,{'stroke-dasharray':'7 5'});
 /* cota horizontal o vertical con topes */
-const cotaH=(xa,xb,y,t,W)=>{const m=Math.max(t.length*5.2,14);return ln(xa,y,xb,y,DI,2.5)+ln(xa,y-7,xa,y+7,DI,2.5)+ln(xb,y-7,xb,y+7,DI,2.5)+tx(Math.min(W-m-2,Math.max(m+2,(xa+xb)/2)),y-8,t,{c:DI})};
+const cotaH=(xa,xb,y,t,W)=>{const m=Math.max(t.length*5.2,14);return ln(xa,y,xb,y,DI,2.5)+ln(xa,y-7,xa,y+7,DI,2.5)+ln(xb,y-7,xb,y+7,DI,2.5)+tx(Math.min(W-m-2,Math.max(m+2,(xa+xb)/2)),y-12,t,{c:DI})};
 const cotaV=(ya,yb,x,t,izq)=>ln(x,ya,x,yb,DI,2.5)+ln(x-7,ya,x+7,ya,DI,2.5)+ln(x-7,yb,x+7,yb,DI,2.5)+tx(x+(izq?-10:10),(ya+yb)/2+6,t,{c:DI,a:izq?'end':'start'});
 const techo=(x1,x2,y)=>{let s=ln(x1,y,x2,y,INK,3);for(let x=x1+4;x<x2-6;x+=14)s+=ln(x,y,x+9,y-9,INK,1.5);return s};
 const svg=(w,h,inner,lab,mh)=>H.svgF(w,Math.round(h),inner,lab,mh);

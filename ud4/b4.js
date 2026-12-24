@@ -72,7 +72,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
  apartados:[['cuaderno','Cuaderno']],
  subs:{'2':'El rozamiento','3':'El equilibrio'},
  pantallas:[
-  {id:'b4-portada',sub:'portada',ep:'-',parte:1,kick:'UD4 — Las fuerzas y sus efectos',titulo:'Bloque 4. Rozamiento y equilibrio',min:1,
+  {id:'b4-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 4',titulo:'Rozamiento y equilibrio',min:1,
    g:['Página nueva en el cuaderno con el título «Bloque 4. Rozamiento y equilibrio». Los deberes, a la agenda.'],
    cuerpo:U.indice('b4',[['2','2.1 El rozamiento'],['3','3.1 El equilibrio']])+'<p class="muted">En el libro: puntos 2 y 3 (págs. 174-175).</p>'+
      '<p class="box"><b>Deberes</b> (libro, pág. 179): actividades 34, 36 y 39. En la 39, suponed que no hay rozamiento.</p>',
