@@ -101,14 +101,16 @@
      "tipo": [
       "festivo"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": null
     },
     {
      "fecha": "2026-10-13",
      "tipo": [
       "devolucion"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 1
     },
     {
      "fecha": "2026-10-15",
@@ -120,7 +122,8 @@
        "id": "1.1.1",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 2
     },
     {
      "fecha": "2026-10-19",
@@ -140,7 +143,8 @@
        "id": "1.1.3",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 3
     },
     {
      "fecha": "2026-10-20",
@@ -156,7 +160,8 @@
        "id": "2.1.1",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 4
     },
     {
      "fecha": "2026-10-22",
@@ -172,14 +177,16 @@
        "id": "2.2.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 5
     },
     {
      "fecha": "2026-10-26",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 6
     },
     {
      "fecha": "2026-10-27",
@@ -195,7 +202,8 @@
        "id": "2.2.3",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 7
     },
     {
      "fecha": "2026-10-29",
@@ -211,14 +219,16 @@
        "id": "2.3",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 8
     },
     {
      "fecha": "2026-11-02",
      "tipo": [
       "festivo"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": null
     },
     {
      "fecha": "2026-11-03",
@@ -230,7 +240,8 @@
        "id": "2.3.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 9
     },
     {
      "fecha": "2026-11-05",
@@ -242,7 +253,8 @@
        "id": "2.3.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 10
     },
     {
      "fecha": "2026-11-09",
@@ -266,23 +278,27 @@
        "id": "3.2",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 11
     },
     {
      "fecha": "2026-11-10",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 12
     },
     {
      "fecha": "2026-11-12",
      "tipo": [
       "examen"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 13
     }
    ],
+   "previstas": [],
    "estado": {
     "1.1.1": "dado",
     "1.1.2": "dado",
@@ -299,7 +315,8 @@
     "3.3": "pendiente",
     "3.4": "pendiente"
    },
-   "examen": "2026-11-12"
+   "examen": "2026-11-12",
+   "examenFijo": true
   },
   "2ºB": {
    "sesiones": [
@@ -308,7 +325,8 @@
      "tipo": [
       "festivo"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": null
     },
     {
      "fecha": "2026-10-14",
@@ -320,7 +338,8 @@
        "id": "1.1.1",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 1
     },
     {
      "fecha": "2026-10-15",
@@ -340,7 +359,8 @@
        "id": "1.1.3",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 2
     },
     {
      "fecha": "2026-10-19",
@@ -352,7 +372,8 @@
        "id": "2.1.1",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 3
     },
     {
      "fecha": "2026-10-21",
@@ -372,7 +393,8 @@
        "id": "2.2.2",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 4
     },
     {
      "fecha": "2026-10-22",
@@ -392,14 +414,16 @@
        "id": "2.3.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 5
     },
     {
      "fecha": "2026-10-26",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 6
     },
     {
      "fecha": "2026-10-28",
@@ -411,7 +435,8 @@
        "id": "2.3.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 7
     },
     {
      "fecha": "2026-10-29",
@@ -435,14 +460,16 @@
        "id": "3",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 8
     },
     {
      "fecha": "2026-11-02",
      "tipo": [
       "festivo"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": null
     },
     {
      "fecha": "2026-11-04",
@@ -458,14 +485,16 @@
        "id": "3.2",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 9
     },
     {
      "fecha": "2026-11-05",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 10
     },
     {
      "fecha": "2026-11-09",
@@ -481,23 +510,27 @@
        "id": "3.4",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 11
     },
     {
      "fecha": "2026-11-11",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 12
     },
     {
      "fecha": "2026-11-12",
      "tipo": [
       "examen"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 13
     }
    ],
+   "previstas": [],
    "estado": {
     "1.1.1": "dado",
     "1.1.2": "dado",
@@ -514,7 +547,8 @@
     "3.3": "dado",
     "3.4": "dado"
    },
-   "examen": "2026-11-12"
+   "examen": "2026-11-12",
+   "examenFijo": true
   },
   "2ºC": {
    "sesiones": [
@@ -528,7 +562,8 @@
        "id": "1.1.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 1
     },
     {
      "fecha": "2026-10-14",
@@ -548,7 +583,8 @@
        "id": "1.1.3",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 2
     },
     {
      "fecha": "2026-10-16",
@@ -560,7 +596,8 @@
        "id": "1.1.3",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 3
     },
     {
      "fecha": "2026-10-20",
@@ -576,7 +613,8 @@
        "id": "2.1.1",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 4
     },
     {
      "fecha": "2026-10-21",
@@ -596,7 +634,8 @@
        "id": "2.2.2",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 5
     },
     {
      "fecha": "2026-10-23",
@@ -616,7 +655,8 @@
        "id": "2.2.3",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 6
     },
     {
      "fecha": "2026-10-27",
@@ -628,14 +668,16 @@
        "id": "2.3.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 7
     },
     {
      "fecha": "2026-10-28",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 8
     },
     {
      "fecha": "2026-10-30",
@@ -655,7 +697,8 @@
        "id": "2.3.3",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 9
     },
     {
      "fecha": "2026-11-03",
@@ -671,7 +714,8 @@
        "id": "3.1",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 10
     },
     {
      "fecha": "2026-11-04",
@@ -691,7 +735,8 @@
        "id": "3.3",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 11
     },
     {
      "fecha": "2026-11-06",
@@ -703,30 +748,35 @@
        "id": "3.4",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 12
     },
     {
      "fecha": "2026-11-10",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 13
     },
     {
      "fecha": "2026-11-11",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 14
     },
     {
      "fecha": "2026-11-13",
      "tipo": [
       "examen"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 15
     }
    ],
+   "previstas": [],
    "estado": {
     "1.1.1": "dado",
     "1.1.2": "dado",
@@ -743,7 +793,8 @@
     "3.3": "dado",
     "3.4": "dado"
    },
-   "examen": "2026-11-13"
+   "examen": "2026-11-13",
+   "examenFijo": true
   }
  }
 }

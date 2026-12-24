@@ -1,0 +1,597 @@
+{
+ "n": 4,
+ "titulo": "Las fuerzas y sus efectos",
+ "cerrada": false,
+ "bloques": [
+  {
+   "titulo": "Qué es una fuerza",
+   "epigrafes": [
+    {
+     "id": "1",
+     "titulo": "Qué es una fuerza"
+    },
+    {
+     "id": "1.1",
+     "titulo": "Tipos de fuerzas"
+    },
+    {
+     "id": "1.2",
+     "titulo": "Unidad de fuerza"
+    },
+    {
+     "id": "1.3",
+     "titulo": "La fuerza y su flecha"
+    },
+    {
+     "id": "1.5.1",
+     "titulo": "Fuerza resultante"
+    }
+   ]
+  },
+  {
+   "titulo": "Las fuerzas deforman",
+   "epigrafes": [
+    {
+     "id": "1.4.1",
+     "titulo": "Rígido, elástico y plástico"
+    },
+    {
+     "id": "1.4.2",
+     "titulo": "La ley de Hooke"
+    }
+   ]
+  },
+  {
+   "titulo": "Las fuerzas cambian el movimiento",
+   "epigrafes": [
+    {
+     "id": "1.5.2",
+     "titulo": "Primera ley"
+    },
+    {
+     "id": "1.5.3",
+     "titulo": "Segunda ley"
+    },
+    {
+     "id": "1.5.4",
+     "titulo": "Masa y peso"
+    },
+    {
+     "id": "1.5.5",
+     "titulo": "Seguridad vial"
+    }
+   ]
+  },
+  {
+   "titulo": "Rozamiento y equilibrio",
+   "epigrafes": [
+    {
+     "id": "2",
+     "titulo": "El rozamiento"
+    },
+    {
+     "id": "3",
+     "titulo": "El equilibrio"
+    }
+   ]
+  }
+ ],
+ "grupos": {
+  "2ºA": {
+   "sesiones": [],
+   "previstas": [
+    {
+     "fecha": "2027-01-07",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1",
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.5.1"
+     ],
+     "porConfirmar": false,
+     "s": 1
+    },
+    {
+     "fecha": "2027-01-11",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.4.1",
+      "1.4.2"
+     ],
+     "porConfirmar": false,
+     "s": 2
+    },
+    {
+     "fecha": "2027-01-12",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": [
+      "1.4.2"
+     ],
+     "porConfirmar": false,
+     "s": 3
+    },
+    {
+     "fecha": "2027-01-14",
+     "tipo": [
+      "recuperacion"
+     ],
+     "epigrafes": [],
+     "porConfirmar": true,
+     "s": 4
+    },
+    {
+     "fecha": "2027-01-19",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 5
+    },
+    {
+     "fecha": "2027-01-21",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 6
+    },
+    {
+     "fecha": "2027-01-25",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.5.2",
+      "1.5.3"
+     ],
+     "porConfirmar": false,
+     "s": 7
+    },
+    {
+     "fecha": "2027-01-26",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.5.4",
+      "1.5.5"
+     ],
+     "porConfirmar": false,
+     "s": 8
+    },
+    {
+     "fecha": "2027-01-28",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 9
+    },
+    {
+     "fecha": "2027-02-01",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 10
+    },
+    {
+     "fecha": "2027-02-02",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "2"
+     ],
+     "porConfirmar": false,
+     "s": 11
+    },
+    {
+     "fecha": "2027-02-04",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "3"
+     ],
+     "porConfirmar": false,
+     "s": 12
+    },
+    {
+     "fecha": "2027-02-08",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 13
+    },
+    {
+     "fecha": "2027-02-09",
+     "tipo": [
+      "examen"
+     ],
+     "epigrafes": [],
+     "porConfirmar": true,
+     "s": 14
+    }
+   ],
+   "estado": {
+    "1": "pendiente",
+    "1.1": "pendiente",
+    "1.2": "pendiente",
+    "1.3": "pendiente",
+    "1.5.1": "pendiente",
+    "1.4.1": "pendiente",
+    "1.4.2": "pendiente",
+    "1.5.2": "pendiente",
+    "1.5.3": "pendiente",
+    "1.5.4": "pendiente",
+    "1.5.5": "pendiente",
+    "2": "pendiente",
+    "3": "pendiente"
+   },
+   "examen": "2027-02-09",
+   "examenFijo": false
+  },
+  "2ºB": {
+   "sesiones": [],
+   "previstas": [
+    {
+     "fecha": "2027-01-07",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1",
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.5.1"
+     ],
+     "porConfirmar": false,
+     "s": 1
+    },
+    {
+     "fecha": "2027-01-11",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.4.1",
+      "1.4.2"
+     ],
+     "porConfirmar": false,
+     "s": 2
+    },
+    {
+     "fecha": "2027-01-13",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": [
+      "1.4.2"
+     ],
+     "porConfirmar": false,
+     "s": 3
+    },
+    {
+     "fecha": "2027-01-14",
+     "tipo": [
+      "recuperacion"
+     ],
+     "epigrafes": [],
+     "porConfirmar": true,
+     "s": 4
+    },
+    {
+     "fecha": "2027-01-20",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 5
+    },
+    {
+     "fecha": "2027-01-21",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 6
+    },
+    {
+     "fecha": "2027-01-25",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.5.2",
+      "1.5.3"
+     ],
+     "porConfirmar": false,
+     "s": 7
+    },
+    {
+     "fecha": "2027-01-27",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.5.4",
+      "1.5.5"
+     ],
+     "porConfirmar": false,
+     "s": 8
+    },
+    {
+     "fecha": "2027-01-28",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 9
+    },
+    {
+     "fecha": "2027-02-01",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 10
+    },
+    {
+     "fecha": "2027-02-03",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "2"
+     ],
+     "porConfirmar": false,
+     "s": 11
+    },
+    {
+     "fecha": "2027-02-04",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "3"
+     ],
+     "porConfirmar": false,
+     "s": 12
+    },
+    {
+     "fecha": "2027-02-08",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 13
+    },
+    {
+     "fecha": "2027-02-10",
+     "tipo": [
+      "examen"
+     ],
+     "epigrafes": [],
+     "porConfirmar": true,
+     "s": 14
+    }
+   ],
+   "estado": {
+    "1": "pendiente",
+    "1.1": "pendiente",
+    "1.2": "pendiente",
+    "1.3": "pendiente",
+    "1.5.1": "pendiente",
+    "1.4.1": "pendiente",
+    "1.4.2": "pendiente",
+    "1.5.2": "pendiente",
+    "1.5.3": "pendiente",
+    "1.5.4": "pendiente",
+    "1.5.5": "pendiente",
+    "2": "pendiente",
+    "3": "pendiente"
+   },
+   "examen": "2027-02-10",
+   "examenFijo": false
+  },
+  "2ºC": {
+   "sesiones": [],
+   "previstas": [
+    {
+     "fecha": "2027-01-08",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1",
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.5.1"
+     ],
+     "porConfirmar": false,
+     "s": 1
+    },
+    {
+     "fecha": "2027-01-12",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.4.1",
+      "1.4.2"
+     ],
+     "porConfirmar": false,
+     "s": 2
+    },
+    {
+     "fecha": "2027-01-13",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": [
+      "1.4.2"
+     ],
+     "porConfirmar": false,
+     "s": 3
+    },
+    {
+     "fecha": "2027-01-15",
+     "tipo": [
+      "recuperacion"
+     ],
+     "epigrafes": [],
+     "porConfirmar": true,
+     "s": 4
+    },
+    {
+     "fecha": "2027-01-19",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 5
+    },
+    {
+     "fecha": "2027-01-20",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 6
+    },
+    {
+     "fecha": "2027-01-22",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 7
+    },
+    {
+     "fecha": "2027-01-26",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.5.2",
+      "1.5.3"
+     ],
+     "porConfirmar": false,
+     "s": 8
+    },
+    {
+     "fecha": "2027-01-27",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "1.5.4",
+      "1.5.5"
+     ],
+     "porConfirmar": false,
+     "s": 9
+    },
+    {
+     "fecha": "2027-01-29",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 10
+    },
+    {
+     "fecha": "2027-02-02",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 11
+    },
+    {
+     "fecha": "2027-02-03",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "2"
+     ],
+     "porConfirmar": false,
+     "s": 12
+    },
+    {
+     "fecha": "2027-02-05",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      "3"
+     ],
+     "porConfirmar": false,
+     "s": 13
+    },
+    {
+     "fecha": "2027-02-09",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": [],
+     "porConfirmar": false,
+     "s": 14
+    },
+    {
+     "fecha": "2027-02-10",
+     "tipo": [
+      "examen"
+     ],
+     "epigrafes": [],
+     "porConfirmar": true,
+     "s": 15
+    }
+   ],
+   "estado": {
+    "1": "pendiente",
+    "1.1": "pendiente",
+    "1.2": "pendiente",
+    "1.3": "pendiente",
+    "1.5.1": "pendiente",
+    "1.4.1": "pendiente",
+    "1.4.2": "pendiente",
+    "1.5.2": "pendiente",
+    "1.5.3": "pendiente",
+    "1.5.4": "pendiente",
+    "1.5.5": "pendiente",
+    "2": "pendiente",
+    "3": "pendiente"
+   },
+   "examen": "2027-02-10",
+   "examenFijo": false
+  }
+ }
+}

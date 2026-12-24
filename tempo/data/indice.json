@@ -1,5 +1,74 @@
 {
  "asignatura": "Física y Química 2.º ESO",
+ "dias": {
+  "2ºA": [
+   1,
+   2,
+   4
+  ],
+  "2ºB": [
+   1,
+   3,
+   4
+  ],
+  "2ºC": [
+   2,
+   3,
+   5
+  ]
+ },
+ "libres": [
+  {
+   "desde": "2026-10-12",
+   "hasta": "2026-10-12",
+   "titulo": "Fiesta Nacional"
+  },
+  {
+   "desde": "2026-11-02",
+   "hasta": "2026-11-02",
+   "titulo": "Festivo"
+  },
+  {
+   "desde": "2026-12-07",
+   "hasta": "2026-12-07",
+   "titulo": "Puente"
+  },
+  {
+   "desde": "2026-12-08",
+   "hasta": "2026-12-08",
+   "titulo": "Inmaculada"
+  },
+  {
+   "desde": "2026-12-23",
+   "hasta": "2027-01-06",
+   "titulo": "Navidad"
+  },
+  {
+   "desde": "2027-01-18",
+   "hasta": "2027-01-18",
+   "titulo": "Festivo local"
+  },
+  {
+   "desde": "2027-02-18",
+   "hasta": "2027-02-19",
+   "titulo": "No lectivo"
+  },
+  {
+   "desde": "2027-03-25",
+   "hasta": "2027-04-02",
+   "titulo": "Semana Santa"
+  },
+  {
+   "desde": "2027-04-23",
+   "hasta": "2027-04-23",
+   "titulo": "Día de Aragón"
+  },
+  {
+   "desde": "2027-04-26",
+   "hasta": "2027-04-26",
+   "titulo": "No lectivo"
+  }
+ ],
  "uds": [
   {
    "n": 1,
@@ -15,6 +84,11 @@
    "n": 3,
    "titulo": "El movimiento de los cuerpos",
    "app": "ud3/"
+  },
+  {
+   "n": 4,
+   "titulo": "Las fuerzas y sus efectos",
+   "app": "ud4/"
   }
  ]
 }
