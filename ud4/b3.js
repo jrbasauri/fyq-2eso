@@ -42,7 +42,7 @@ const disco=()=>{let s=lin(20,82,240,82,INK,3);[55,120,185].forEach(x=>{s+=rect(
 /* ---------- copia 1.5.3: caja con flecha de fuerza y de aceleración ---------- */
 const figFa=()=>svgF(300,120,lin(20,96,280,96,INK,3)+rect(60,40,90,56,INK,2.5,'var(--surface,#eaf2fb)',4)+T(105,75,'m')+
   flecha(150,68,262,68,K.fuerza,7)+T(215,55,'F',{c:K.fuerza,b:1,s:22})+flecha(105,20,190,20,K.aceleracion,4)+T(200,27,'a',{c:K.aceleracion,b:1,s:22,a:'start'}),
-  'Caja empujada: la fuerza F y la aceleración a van en el mismo sentido',20);
+  'Caja empujada: la fuerza F y la aceleración a van en el mismo sentido',28);
 
 /* ---------- tablas de la segunda ley ---------- */
 const tabla=(cab,filas)=>tb([cab.map((h,i)=>'<th'+(i?'':' class="l"')+'>'+h+'</th>')].concat(filas.map(f=>f.map((h,i)=>i?'<td>'+h+'</td>':'<th class="l">'+h+'</th>'))));
@@ -92,12 +92,63 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
   {id:'b3-bis1',sub:'1.5.2',ep:'1.5.2',parte:1,kick:'1.5.2. ¿Seguimos?',titulo:'Dos fuerzas iguales',min:3,solo:1,
    g:['A mano alzada, las cuatro opciones. No corrijas hasta que todos voten.',
      'C: las dos fuerzas se compensan, la resultante es cero y la caja sigue a 2 m/s. Si han votado A, volver a la tabla: cero no es parado.'],
-   cuerpo:r=>dos('center','0 1 30rem')(F4.caja({F:[20,-20],mov:1,vel:nb('2 m/s')}),
+   cuerpo:r=>dos('center','1 1 30rem')(F4.caja({F:[20,-20],mov:1,vel:nb('2 m/s')}),
      '<p class="preg">Una caja se mueve a '+ve('2 m/s')+', sin rozamiento, con '+fz('20 N')+' hacia cada lado. ¿Qué le pasa?</p>'+
      '<ol class="ops" type="A"><li>Se para.</li><li>Frena poco a poco.</li><li>'+(r>=1?verde('Sigue a 2 m/s.'):'Sigue a 2 m/s.')+'</li><li>Cada vez va más rápido.</li></ol>')+
      oc(r>=1,caja2('<b>C</b>. Las fuerzas se compensan: la resultante es '+fz('0 N')+' y la velocidad no cambia.')),
    rev:[''],
-   nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'}
+   nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'},
+
+  (()=>{const A1=['10 N','20 N','40 N'],A2=['10 kg','20 kg','40 kg'],
+     t1=r=>'<div><p class="preg">Carro de 10 kg. Cambia la fuerza.</p>'+tabla(['Fuerza'].concat(A1.map(x=>fz(x))),[['Aceleración',ac('1 m/s²'),ac('2 m/s²'),r>=1?ac('4 m/s²'):'<b>?</b>']])+'</div>',
+     t2=r=>'<div><p class="preg">Fuerza de '+fz('40 N')+'. Cambia la masa.</p>'+tabla(['Masa'].concat(A2.map(x=>nb(x))),[['Aceleración',ac('4 m/s²'),ac('2 m/s²'),r>=3?ac('1 m/s²'):'<b>?</b>']])+'</div>';
+   return{id:'b3-segabre',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Más fuerza, más masa',min:4,solo:1,
+   g:['Que mire la clase la primera tabla y prediga la casilla que falta antes de destaparla.','4 m/s²: con el doble de fuerza, el doble de aceleración.',
+     'Segunda tabla: ahora la fuerza no cambia. Que predigan la última casilla.','1 m/s²: con el doble de masa, la mitad de aceleración.'],
+   cuerpo:r=>'<div class="b3s">'+t1(r)+oc(r>=2,t2(r))+'</div>'+
+     '<style>.b3s{display:flex;flex-direction:column;gap:1.4rem}.b3s table.t{width:100%;table-layout:fixed;font-size:1.5rem}.b3s table.t th.l{width:12rem}@media (max-width:700px){.b3s table.t{font-size:.85rem}.b3s table.t th,.b3s table.t td{padding:.2rem;min-width:0}.b3s table.t th.l{width:6rem}}</style>',
+   rev:['','',''],
+   nota:'Verificado: con 10 kg, 10, 20, 40 N → 1, 2, 4 m/s²; con 40 N, 10, 20, 40 kg → 4, 2, 1 m/s². Fácil equivocarse: «más fuerza, más velocidad»; es más aceleración.'}})(),
+
+  {id:'b3-segunda',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Fuerza, masa y aceleración',min:5,solo:1,
+   g:['Las tres formas de la misma ley: se elige según lo que se pida. Sin triángulos.','La F de la fórmula es la resultante de todas las fuerzas, no una cualquiera.',
+     '1 newton es la fuerza que da 1 m/s² a 1 kg: por eso la masa va siempre en kilogramos.','Al cuaderno: las tres fórmulas y la caja con las dos flechas.'],
+   cuerpo:r=>'<div class="ud-cards b3f">'+[['Fuerza',fz('F')+' = m × '+ac('a')],['Aceleración',ac('a')+' = '+fr(fz('F'),'m')],['Masa','m = '+fr(fz('F'),ac('a'))]]
+       .map(x=>'<div class="ud-card"><div class="ud-q">'+x[0]+'</div><p class="xl" style="text-align:center">'+x[1]+'</p></div>').join('')+'</div>'+
+     '<style>.b3f .xl{font-size:2.2rem;white-space:nowrap}@media (max-width:700px){.b3f{grid-template-columns:1fr}.b3f .xl{font-size:1.7rem}}</style>'+
+     oc(r>=1,caja2(fz('F')+' es siempre la <b>resultante</b>.'))+oc(r>=2,caja2(fz('1 N')+' da '+ac('1 m/s²')+' a '+nb('1 kg')+': por eso la masa va en <b>kg</b>.')),
+   rev:['',''],cmin:3,
+   cuad:C('1.5.3 Segunda ley de Newton',[
+       ['Fórmulas',[fz('F')+' = m × '+ac('a'),ac('a')+' = '+fz('F')+' / m','m = '+fz('F')+' / '+ac('a')]],
+       ['Recuerda',[fz('F')+': resultante, en N','m: en kg',ac('a')+': en m/s²']]],
+     figFa()),
+   nota:'Verificado: 1 N = 1 kg × 1 m/s². Error típico: usar gramos sin convertir, o una sola fuerza cuando hay dos.'},
+
+  (()=>{const L=[
+     {q:'Caja de 25 kg con '+ac('1,2 m/s²')+'. ¿'+fz('F')+'?',fin:fz('30 N'),pasos:['m = '+nb('25 kg')+' · '+ac('a = 1,2 m/s²'),fz('F')+' = m × '+ac('a'),fz('F')+' = 25 × 1,2',fz('F = 30 N')]},
+     {q:'Fuerza de '+fz('3 N')+' sobre '+nb('400 g')+'. ¿'+ac('a')+'?',fin:ac('7,5 m/s²'),pasos:[nb('400 g')+' × '+fr(nb('1 kg'),nb('1.000 g'))+' = '+nb('0,4 kg'),ac('a')+' = '+fr(fz('F'),'m'),ac('a')+' = '+fr('3','0,4'),ac('a = 7,5 m/s²')]},
+     {q:fz('60 N')+' dan '+ac('1,5 m/s²')+'. ¿m?',fin:nb('40 kg'),pasos:[fz('F = 60 N')+' · '+ac('a = 1,5 m/s²'),'m = '+fr(fz('F'),ac('a')),'m = '+fr('60','1,5'),'m = '+nb('40 kg')]}];
+   return{id:'b3-ejF',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Tres problemas, cuatro pasos',min:6,solo:1,ej:L,ejHasta:0,
+   g:['Paso a paso: datos en unidades del SI, fórmula despejada, sustituir y resolver con unidad. En b) insistir en pasar a kg.','Los tres resueltos.'],
+   cuerpo:(r,st)=>tarjetas(L,r,st),rev:[''],
+   nota:'Verificado: 25 × 1,2 = 30 N; 400 g = 0,4 kg y 3 / 0,4 = 7,5 m/s²; 60 / 1,5 = 40 kg. Error típico: 3 / 400.'}})(),
+
+  {id:'b3-dos',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Dos fuerzas en la misma caja',min:4,solo:1,
+   g:['Que lo intenten: primero la resultante y después la aceleración.','Resultante: 50 − 20 = 30 N hacia la derecha.','Aceleración: 30 entre 10 kg, hacia la derecha.'],
+   cuerpo:r=>dos('center','1 1 30rem')(F4.caja({F:[50,-20],m:10,res:r>=1}),
+     '<p class="preg">¿Qué aceleración lleva la caja?</p>'+
+     oc(r>=1,'<p class="xl">① La resultante va hacia la derecha: <span style="white-space:nowrap">'+fz('50 − 20 = 30 N')+'</span>'+'</p>')+
+     oc(r>=2,'<p class="xl">② '+ac('a')+' = '+fr(fz('30'),'10')+' = '+ac('3 m/s²')+' hacia la derecha</p>')),
+   rev:['',''],
+   nota:'Verificado: 50 − 20 = 30 N; 30 / 10 = 3 m/s². Error típico: a = 50 / 10 = 5 m/s² (olvidan la segunda fuerza) o 70 / 10 = 7 (suman).'},
+
+  {id:'b3-bis2',sub:'1.5.3',ep:'1.5.3',parte:1,kick:'1.5.3. ¿Seguimos?',titulo:'El triple de masa',min:3,solo:1,
+   g:['A mano alzada. Pedir que justifiquen con la fórmula.','C: la misma fuerza, 30 N, con el triple de masa da un tercio de aceleración. A: han multiplicado por 3. B: creen que la masa no influye.'],
+   cuerpo:r=>'<p class="preg">Una caja de 10 kg acelera a '+ac('3 m/s²')+'. Con la <b>misma fuerza</b>, ¿qué aceleración tendrá una caja de 30 kg?</p>'+
+     '<ol class="ops" type="A"><li>'+ac('9 m/s²')+'</li><li>'+ac('3 m/s²')+'</li><li>'+(r>=1?verde('1 m/s²'):ac('1 m/s²'))+'</li><li>'+ac('0 m/s²')+'</li></ol>'+
+     oc(r>=1,caja2(fz('F = 10 × 3 = 30 N')+'. Con 30 kg: '+ac('a = 30 / 30 = 1 m/s²')+'.')),
+   rev:[''],
+   nota:'Verificado: 10 × 3 = 30 N; 30 / 30 = 1 m/s². A: proporcionalidad directa con la masa. B: la masa no cuenta. D: tanta masa que no se mueve.'}
 
  ]});
 })();
