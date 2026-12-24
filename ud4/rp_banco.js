@@ -70,6 +70,9 @@ reg('1.5.5','porque','rec',()=>mk('1.5.5','porque','¿Para qué sirve el <b>cint
   [O('Para anular la fuerza que nos lanza hacia delante','M4','No hay ninguna fuerza que nos lance: seguimos con la velocidad que llevábamos.'),O('Para que no tengamos inercia','M2','La inercia no se quita: depende de la masa.')],
   'Más tiempo de frenado, menos aceleración; y F = m × a, luego menos fuerza.',{k:'teo',v:1}));
 
+/* en móvil, las tres opciones van una debajo de otra (en columnas se cortaban letra a letra) */
+if(root.document&&root.document.head){const st=root.document.createElement('style');st.textContent='@media (max-width:700px){.rp-ov .rp-os{grid-template-columns:minmax(0,1fr)}.rp-ov .rp-oh{min-height:0}.rp-ov .rp-oh .tx{font-size:1.3em}.rp-ov .rp-q{font-size:1.6em}.rp-ov .rp-qs{font-size:1.25em}.rp-ov .rp-tb{font-size:.72em}.rp-ov .rp-tb th,.rp-ov .rp-tb td{padding:.2em .25em}}';root.document.head.appendChild(st)}
+
 const API={EPS:EPS,ETQ:ETQ,GEN:GEN,TCLS:TCLS,pick:pick,shuf:shuf};
 root.RPREG=Object.assign(root.RPREG||{},API);
 if(typeof module!=='undefined'&&module.exports)module.exports=API;

@@ -42,9 +42,9 @@ function genera(id){const t=tipo(id);return{id:id,nom:t.nom,ex:XP.gen1?XP.gen1(t
 
 /* Enunciado en papel: el cuaderno no tiene botones, así que las opciones se escriben en el enunciado */
 const LET='ABCDEFGH';
-function enunciado(it,cor){const ex=it.ex;let h=ex.q();if(cor)return h;
+function enunciado(it,cor){const ex=it.ex;let h=ex.q();if(cor&&ex.kind!=='multi')return h;
   if(ex.kind==='opc'&&ex.opts)h+='<ol class="xp-ops" type="A">'+ex.opts.map(o=>'<li>'+o+'</li>').join('')+'</ol>';
-  else if(ex.kind==='multi'&&ex.rows)h+='<ol class="xp-ops'+(ex.rows.some(w=>w.svg)?' xp-gf':'')+'" type="a">'+ex.rows.map(w=>'<li>'+(w.svg?w.svg+'<span class="xp-m">'+(w.ops||[]).join(' / ')+'</span>':w.txt+'<span class="xp-m"> — '+(w.ops||[]).join(' / ')+'</span>')+'</li>').join('')+'</ol>';
+  else if(ex.kind==='multi'&&ex.rows)h+='<ol class="xp-ops'+(ex.rows.some(w=>w.svg)?' xp-gf':'')+'" type="a">'+ex.rows.map(w=>'<li>'+(w.svg?w.svg+'<span class="xp-m">'+(w.ops||[]).join(' / ')+'</span>':w.txt.replace(/^[a-d]\) /,'')+(cor?'':'<span class="xp-m"> — '+(w.ops||[]).join(' / ')+'</span>'))+'</li>').join('')+'</ol>';
   return h}
 const solucion=it=>{const P=it.ex.pasos();let r=-1;P.forEach((p,i)=>{if(/^Resultado/.test(p.que||''))r=i});if(P.length<2)r=-1;
   const C=r<0?P:P.slice(0,r),D=r<0?[]:P.slice(r+1);

@@ -39,7 +39,7 @@ const e2=r=>{if(fuera('1.5.1'))return null;let ex,F,S,m,a;
   if(!lim(a,2)){m=Math.abs(S)/2;a=2}
   const lado=s=>F.filter(x=>x*s>0).map(x=>u(Math.abs(x),'N')).join(' y ')+' '+SENT[s>0?0:1],A=Math.abs(S),sum=F.reduce((x,y)=>x+Math.abs(y),0),d=S>0?0:1;
   const intro='Sobre '+pick(r,['una caja','un carro','un trineo','un mueble con ruedas'])+' de '+u(m,'kg')+' actúan tres fuerzas horizontales: '+lado(1)+', y '+lado(-1)+'.';
-  const aps=[num(F4.caja({F})+'¿Cuánto vale la fuerza resultante?'+UNIDAD.N,.25,ex),
+  const aps=[num('¿Cuánto vale la fuerza resultante?'+UNIDAD.N+F4.caja({F}),.25,ex),
     sel('¿Hacia dónde va la resultante?',.25,SENT.map(cap),d,'La resultante va hacia el lado que suma más: '+SENT[d]+'.','res_s')];
   if(!fuera('1.5.3'))aps.push(num('¿Qué aceleración adquiere?'+UNIDAD.a,.5,EX('din_2f','a',a,
     [[sum/m,'Has sumado todas las fuerzas. Las que van en sentidos opuestos se restan.'],[A*m,'Se divide: a = F / m.'],[m/A,'Has dividido al revés: a = F / m.']],
@@ -63,7 +63,7 @@ const e4=r=>{if(fuera('1.4.2'))return null;
   const e=pick(r,[.5,1,2,2.5,4,5]),k=100/e,p=e>2.5?1:pick(r,[1,2]),Fs=[1,2,4].map(i=>i*p),xs=Fs.map(F=>cl(F*e)),L0=pick(r,[8,10,12,15,18,20]),Ls=xs.map(x=>cl(L0+x));
   const given=pick(r,[0,1,2]),gaps=[0,1,2].filter(i=>i!==given),F4x=pick(r,[3,5]) * p,x4=cl(F4x*e),L4=cl(L0+x4),j=gaps[0];
   const tb=tabla([[U4.fz('F (N)')].concat(Fs.map(Z)),['longitud (cm)'].concat(Ls.map(Z)),[U4.di('alargamiento x (cm)')].concat(xs.map((x,i)=>i===given?Z(x):'?'))]);
-  const hueco=(i,q)=>num(q+'¿Cuánto vale el alargamiento con '+u(Fs[i],'N')+'?'+UNIDAD.cm,.125,EX('hooke_t','cm',xs[i],
+  const hueco=(i,q)=>num('¿Cuánto vale el alargamiento con '+u(Fs[i],'N')+'?'+UNIDAD.cm+q,.125,EX('hooke_t','cm',xs[i],
     [[Ls[i],'Esa es la longitud del muelle. El alargamiento es lo que se ha estirado: longitud menos longitud sin carga.']],
     ['x = longitud − longitud sin carga','x = '+u(Ls[i],'cm')+' − '+u(L0,'cm'),U4.di('x = '+u(xs[i],'cm'))]));
   const paso=cl(Math.max(1,Math.ceil(xs[2]/5)));
@@ -82,10 +82,10 @@ const e4=r=>{if(fuera('1.4.2'))return null;
 /* 5 · Peso y equilibrio (1.5.4, 3) */
 const COLG=[['Una lámpara','un cable','la lámpara',[1,1.5,2,2.5,3,4]],['Una maceta','una cuerda','la maceta',[2,3.5,4,5,6]],['Un cuadro','un hilo','el cuadro',[1.5,2,3]],['Una mochila','un gancho','la mochila',[3,4,5,6,7]]];
 const e5=r=>{const c=pick(r,COLG),m=pick(r,c[3]),P=cl(m*G),aps=[];
-  if(!fuera('1.5.4'))aps.push(num(F4.colgado({m})+'¿Cuánto pesa '+c[2]+'?'+TG+UNIDAD.N,.5,EX('peso_P','N',P,
+  if(!fuera('1.5.4'))aps.push(num('¿Cuánto pesa '+c[2]+'?'+TG+UNIDAD.N+F4.colgado({m}),.5,EX('peso_P','N',P,
     [[m,'Eso es la masa. El peso es una fuerza: P = m × g, en newtons.'],[m*10,'Usa el valor de g del enunciado: 9,8 m/s².'],[m/G,'Se multiplica: P = m × g.']],
     ['m = '+u(m,'kg')+'; g = 9,8'+NB+'m/s²','P = m × g','P = '+u(m,'kg')+' × 9,8'+NB+'m/s²',U4.fz('P = '+u(P,'N'))])));
-  if(!fuera('3'))aps.push(self((aps.length?'':F4.colgado({m}))+'Dibuja en el cuaderno las fuerzas que actúan sobre '+c[2]+', con su nombre y su valor.',.5,
+  if(!fuera('3'))aps.push(self('Dibuja en el cuaderno las fuerzas que actúan sobre '+c[2]+', con su nombre y su valor.'+(aps.length?'':F4.colgado({m})),.5,
     F4.colgado({m,ver:1})+'El peso, hacia abajo, y la fuerza de '+c[1]+', hacia arriba. Las dos valen '+u(P,'N')+': la resultante es 0'+NB+'N. <b>Autoevaluación:</b> 0,5 = dos flechas iguales y opuestas, con nombre y valor · 0,25 = falta un nombre o un valor · 0 = otra cosa.'));
   return{t:'Peso y equilibrio',intro:c[0]+' de '+u(m,'kg')+' cuelga en reposo de '+c[1]+'.',aps}};
 
