@@ -4,7 +4,7 @@
 'use strict';
 const {C,H}=UDH,{L1,ES,tarjetas}=UDH.L,{indice,K,fz,di,nb,fr}=UDH.U4,F4=UDH.F4,{oc,rojo,verde}=H;
 const dos=H.dos('flex-start');
-const col=(n,L,r,st)=>tarjetas(L,r,st).replace('class="ud-cards"','class="ud-cards" style="grid-template-columns:repeat('+n+',minmax(0,1fr))"');
+const col=(n,L,r,st)=>tarjetas(L,r,st).replace('class="ud-cards"','class="ud-cards" style="grid-template-columns:'+(n>1?'repeat(auto-fit,minmax(max(15rem,30%),1fr))':'minmax(0,1fr)')+'"');
 /* tarjetas compactas, una bajo otra, para acompañar a una figura */
 const compactas=(L,r,st)=>L.map((it,k)=>{const e=ES(L,k,r,st);
   return'<div class="ud-card'+(e.act?' ud-hl':'')+'" data-ek="'+k+'" style="font-size:1.15rem;line-height:1.5;margin-bottom:.6rem"><b>'+'abc'[k]+') '+it.q+'</b>'+
@@ -29,9 +29,9 @@ const rotulada=(n,mh)=>{const x2=80,xf=210,x1=600,Y=100;
 /* los tres grados, una barra bajo otra. n = pasos vistos de cada fila: 1 apoyo, 2 lo de en medio, 3 grado */
 const grados=(n,mh)=>{let s='';const F=[['balancín',320,130,560,1],['carretilla',130,320,560,2],['pinzas',130,560,320,3]];
   F.forEach((g,i)=>{const Y=82+i*155,[nom,a,R,p,gr]=g,v=n[i];
-    s+=tx(8,Y+6,nom,null,21,true,'start')+lin(130,Y,560,Y,null,8)+apoyo(a,Y)+flv(R,Y,Y+44)+(gr===1?flv(p,Y-50,Y-6):flv(p,Y+4,Y-48));
-    s+=tx(a,Y+56,'apoyo',null,19,v>=1)+tx(R,Y+66,'resistencia',K.fuerza,19,v>=2)+tx(p,Y-58,'fuerza',K.fuerza,19,v>=2)+tx(632,Y+8,gr+'.º',null,28,v>=3)});
-  return H.svgF(670,462,s,'Tres barras: en la de 1.er grado el apoyo está en medio; en la de 2.º, la resistencia; en la de 3.er, la fuerza',mh||54)};
+    s+=tx(4,Y+6,nom,null,23,true,'start')+lin(130,Y,560,Y,null,8)+apoyo(a,Y)+flv(R,Y,Y+44)+(gr===1?flv(p,Y-50,Y-6):flv(p,Y+4,Y-48));
+    s+=tx(a,Y+58,'apoyo',null,23,v>=1)+tx(R,Y+68,'resistencia',K.fuerza,23,v>=2)+tx(p,Y-58,'fuerza',K.fuerza,23,v>=2)+tx(632,Y+8,gr+'.º',null,28,v>=3)});
+  return H.svgF(670,462,s,'Tres barras, balancín, carretilla y pinzas, cada una con su apoyo, su resistencia y su fuerza',mh||54)};
 
 const K41='4.1. La polea fija',K421='4.2. La palanca',K422='4.2. Grados de palanca';
 
