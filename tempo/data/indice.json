@@ -1,0 +1,20 @@
+{
+ "asignatura": "Física y Química 2.º ESO",
+ "uds": [
+  {
+   "n": 1,
+   "titulo": "El sonido",
+   "app": null
+  },
+  {
+   "n": 2,
+   "titulo": "La luz",
+   "app": null
+  },
+  {
+   "n": 3,
+   "titulo": "El movimiento de los cuerpos",
+   "app": "ud3/"
+  }
+ ]
+}

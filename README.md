@@ -7,6 +7,11 @@ Al cambiar archivos de una unidad, subir el parámetro `?v=` de sus etiquetas de
 
 Prueba local: `python3 -m http.server` en esta carpeta.
 
+## Qué hemos dado (`tempo/`)
+
+`tempo/index.html` no contiene datos. Lee `tempo/data/indice.json` y un `tempo/data/udN.json` por unidad, con una lista cerrada de campos.
+Los archivos de `tempo/data/` se generan fuera de este repositorio y pasan un control de datos personales antes de subirse: no se editan a mano.
+
 ## Protección de datos
 
 - No escribir en el código, comentarios ni mensajes de commit nombres de alumnado ni datos contextuales (sanciones, idioma materno, adaptaciones, ausencias). Para ejercicios usar nombres ficticios que no coincidan con alumnado real.
