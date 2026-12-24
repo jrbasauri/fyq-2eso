@@ -1,0 +1,749 @@
+{
+ "n": 2,
+ "titulo": "La luz",
+ "cerrada": true,
+ "bloques": [
+  {
+   "titulo": "Qué es la luz",
+   "epigrafes": [
+    {
+     "id": "1.1.1",
+     "titulo": "La velocidad de la luz"
+    },
+    {
+     "id": "1.1.2",
+     "titulo": "Frecuencia de las ondas electromagnéticas"
+    },
+    {
+     "id": "1.1.3",
+     "titulo": "Tipos de ondas electromagnéticas"
+    }
+   ]
+  },
+  {
+   "titulo": "Propagación, sombras y penumbras",
+   "epigrafes": [
+    {
+     "id": "2.1.1",
+     "titulo": "Sombras y penumbras"
+    }
+   ]
+  },
+  {
+   "titulo": "Reflexión",
+   "epigrafes": [
+    {
+     "id": "2.2.1",
+     "titulo": "Las leyes de la reflexión"
+    },
+    {
+     "id": "2.2.2",
+     "titulo": "¿Por qué vemos los objetos?"
+    },
+    {
+     "id": "2.2.3",
+     "titulo": "Imágenes en un espejo plano"
+    }
+   ]
+  },
+  {
+   "titulo": "Refracción y lentes",
+   "epigrafes": [
+    {
+     "id": "2.3",
+     "titulo": "La luz se refracta"
+    },
+    {
+     "id": "2.3.1",
+     "titulo": "Las leyes de la refracción"
+    },
+    {
+     "id": "2.3.2",
+     "titulo": "La dispersión de la luz"
+    },
+    {
+     "id": "2.3.3",
+     "titulo": "Las lentes"
+    }
+   ]
+  },
+  {
+   "titulo": "Color",
+   "epigrafes": [
+    {
+     "id": "3",
+     "titulo": "La luz y la materia: los colores de las cosas"
+    },
+    {
+     "id": "3.1",
+     "titulo": "La mezcla aditiva de los colores"
+    },
+    {
+     "id": "3.2",
+     "titulo": "El color de los cuerpos transparentes"
+    },
+    {
+     "id": "3.3",
+     "titulo": "El color de los cuerpos opacos"
+    },
+    {
+     "id": "3.4",
+     "titulo": "La mezcla sustractiva: los pigmentos"
+    }
+   ]
+  }
+ ],
+ "grupos": {
+  "2ºA": {
+   "sesiones": [
+    {
+     "fecha": "2026-10-12",
+     "tipo": [
+      "festivo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-13",
+     "tipo": [
+      "devolucion"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-15",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.1",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-19",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "1.1.2",
+       "estado": "dado"
+      },
+      {
+       "id": "1.1.3",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-20",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1.1",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-22",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-26",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-27",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.2.2",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-29",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.2.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-02",
+     "tipo": [
+      "festivo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-03",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.3.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-05",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.3.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-09",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.3.2",
+       "estado": "dado"
+      },
+      {
+       "id": "2.3.3",
+       "estado": "dado"
+      },
+      {
+       "id": "3.1",
+       "estado": "dado"
+      },
+      {
+       "id": "3.2",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-10",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-12",
+     "tipo": [
+      "examen"
+     ],
+     "epigrafes": []
+    }
+   ],
+   "estado": {
+    "1.1.1": "dado",
+    "1.1.2": "dado",
+    "1.1.3": "dado",
+    "2.1.1": "dado",
+    "2.2.1": "dado",
+    "2.2.2": "dado",
+    "2.2.3": "dado",
+    "2.3.1": "dado",
+    "2.3.2": "dado",
+    "2.3.3": "dado",
+    "3.1": "dado",
+    "3.2": "dado",
+    "3.3": "pendiente",
+    "3.4": "pendiente"
+   },
+   "examen": "2026-11-12"
+  },
+  "2ºB": {
+   "sesiones": [
+    {
+     "fecha": "2026-10-12",
+     "tipo": [
+      "festivo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-14",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.1",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-15",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "1.1.2",
+       "estado": "dado"
+      },
+      {
+       "id": "1.1.3",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-19",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.1.1",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-21",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.2",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-22",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.3.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-26",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-28",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.3.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-29",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.3.2",
+       "estado": "dado"
+      },
+      {
+       "id": "2.3.3",
+       "estado": "dado"
+      },
+      {
+       "id": "3",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-02",
+     "tipo": [
+      "festivo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-04",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.1",
+       "estado": "dado"
+      },
+      {
+       "id": "3.2",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-05",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-09",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.3",
+       "estado": "dado"
+      },
+      {
+       "id": "3.4",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-11",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-12",
+     "tipo": [
+      "examen"
+     ],
+     "epigrafes": []
+    }
+   ],
+   "estado": {
+    "1.1.1": "dado",
+    "1.1.2": "dado",
+    "1.1.3": "dado",
+    "2.1.1": "dado",
+    "2.2.1": "dado",
+    "2.2.2": "dado",
+    "2.2.3": "dado",
+    "2.3.1": "dado",
+    "2.3.2": "dado",
+    "2.3.3": "dado",
+    "3.1": "dado",
+    "3.2": "dado",
+    "3.3": "dado",
+    "3.4": "dado"
+   },
+   "examen": "2026-11-12"
+  },
+  "2ºC": {
+   "sesiones": [
+    {
+     "fecha": "2026-10-13",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-14",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "1.1.2",
+       "estado": "dado"
+      },
+      {
+       "id": "1.1.3",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-16",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-20",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1.1",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-21",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.2",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-23",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.2",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-27",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.3.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-10-28",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-10-30",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.3.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.3.2",
+       "estado": "dado"
+      },
+      {
+       "id": "2.3.3",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-03",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "2.3.3",
+       "estado": "dado"
+      },
+      {
+       "id": "3.1",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-04",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.1",
+       "estado": "dado"
+      },
+      {
+       "id": "3.2",
+       "estado": "dado"
+      },
+      {
+       "id": "3.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-06",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.4",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-10",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-11",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-13",
+     "tipo": [
+      "examen"
+     ],
+     "epigrafes": []
+    }
+   ],
+   "estado": {
+    "1.1.1": "dado",
+    "1.1.2": "dado",
+    "1.1.3": "dado",
+    "2.1.1": "dado",
+    "2.2.1": "dado",
+    "2.2.2": "dado",
+    "2.2.3": "dado",
+    "2.3.1": "dado",
+    "2.3.2": "dado",
+    "2.3.3": "dado",
+    "3.1": "dado",
+    "3.2": "dado",
+    "3.3": "dado",
+    "3.4": "dado"
+   },
+   "examen": "2026-11-13"
+  }
+ }
+}

@@ -1,0 +1,632 @@
+{
+ "n": 3,
+ "titulo": "El movimiento de los cuerpos",
+ "cerrada": true,
+ "bloques": [
+  {
+   "titulo": "El movimiento y la posición",
+   "epigrafes": [
+    {
+     "id": "1",
+     "titulo": "¿Qué entendemos por movimiento?"
+    },
+    {
+     "id": "2.1",
+     "titulo": "Desplazamiento, trayectoria y distancia recorrida"
+    }
+   ]
+  },
+  {
+   "titulo": "La velocidad",
+   "epigrafes": [
+    {
+     "id": "3.1",
+     "titulo": "Velocidad media"
+    },
+    {
+     "id": "3.2",
+     "titulo": "Velocidad instantánea"
+    },
+    {
+     "id": "3.3",
+     "titulo": "Unidades de la velocidad"
+    }
+   ]
+  },
+  {
+   "titulo": "El movimiento rectilíneo uniforme (MRU)",
+   "epigrafes": [
+    {
+     "id": "4.1",
+     "titulo": "Ecuación del MRU"
+    },
+    {
+     "id": "4.2.1",
+     "titulo": "Gráfica s-t para un MRU"
+    },
+    {
+     "id": "4.2.2",
+     "titulo": "Gráfica v-t para un MRU"
+    }
+   ]
+  },
+  {
+   "titulo": "La aceleración y las gráficas con aceleración constante",
+   "epigrafes": [
+    {
+     "id": "5.1",
+     "titulo": "Unidades de la aceleración"
+    },
+    {
+     "id": "5.2",
+     "titulo": "Problemas de movimientos con aceleración"
+    },
+    {
+     "id": "6",
+     "titulo": "Gráficas de movimientos con aceleración constante"
+    }
+   ]
+  }
+ ],
+ "grupos": {
+  "2ºA": {
+   "sesiones": [
+    {
+     "fecha": "2026-11-17",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [
+      {
+       "id": "1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-19",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.1",
+       "estado": "dado"
+      },
+      {
+       "id": "3.2",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-23",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-24",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [
+      {
+       "id": "1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-26",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-30",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-01",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.1",
+       "estado": "dado"
+      },
+      {
+       "id": "4.1",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-03",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.1",
+       "estado": "dado"
+      },
+      {
+       "id": "4.2.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-07",
+     "tipo": [
+      "festivo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-08",
+     "tipo": [
+      "festivo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-10",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.2.2",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-14",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.2.2",
+       "estado": "dado"
+      },
+      {
+       "id": "5.1",
+       "estado": "dado"
+      },
+      {
+       "id": "5.2",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-15",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "5.2",
+       "estado": "dado"
+      },
+      {
+       "id": "6",
+       "estado": "dado"
+      }
+     ]
+    }
+   ],
+   "estado": {
+    "1": "dado",
+    "2.1": "dado",
+    "3.1": "dado",
+    "3.2": "dado",
+    "3.3": "dado",
+    "4.1": "dado",
+    "4.2.1": "dado",
+    "4.2.2": "dado",
+    "5.1": "dado",
+    "5.2": "dado",
+    "6": "dado"
+   },
+   "examen": "2026-12-17"
+  },
+  "2ºB": {
+   "sesiones": [
+    {
+     "fecha": "2026-11-18",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "3.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-19",
+     "tipo": [
+      "laboratorio",
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-23",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.2",
+       "estado": "dado"
+      },
+      {
+       "id": "3.3",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-25",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-26",
+     "tipo": [
+      "laboratorio",
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-30",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.1",
+       "estado": "dado"
+      },
+      {
+       "id": "3.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-02",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.1",
+       "estado": "dado"
+      },
+      {
+       "id": "4.2.1",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-03",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.2.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-07",
+     "tipo": [
+      "festivo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-09",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-10",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "4.2.2",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-14",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "5.1",
+       "estado": "dado"
+      },
+      {
+       "id": "5.2",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-16",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "6",
+       "estado": "dado"
+      }
+     ]
+    }
+   ],
+   "estado": {
+    "1": "dado",
+    "2.1": "dado",
+    "3.1": "dado",
+    "3.2": "dado",
+    "3.3": "dado",
+    "4.1": "dado",
+    "4.2.1": "dado",
+    "4.2.2": "dado",
+    "5.1": "dado",
+    "5.2": "dado",
+    "6": "dado"
+   },
+   "examen": "2026-12-17"
+  },
+  "2ºC": {
+   "sesiones": [
+    {
+     "fecha": "2026-11-17",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-18",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.1",
+       "estado": "dado"
+      },
+      {
+       "id": "3.2",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-20",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-24",
+     "tipo": [
+      "laboratorio"
+     ],
+     "epigrafes": [
+      {
+       "id": "3.3",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-11-25",
+     "tipo": [
+      "practica"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-11-27",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-01",
+     "tipo": [
+      "sindetalle"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-02",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.1",
+       "estado": "dado"
+      },
+      {
+       "id": "4.2.1",
+       "estado": "dado"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-04",
+     "tipo": [
+      "sinclase"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-08",
+     "tipo": [
+      "festivo"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-09",
+     "tipo": [
+      "repaso"
+     ],
+     "epigrafes": []
+    },
+    {
+     "fecha": "2026-12-11",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "4.2.2",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-15",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "4.2.2",
+       "estado": "dado"
+      },
+      {
+       "id": "5.1",
+       "estado": "dado"
+      },
+      {
+       "id": "5.2",
+       "estado": "medias"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-16",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "5.2",
+       "estado": "dado"
+      },
+      {
+       "id": "6",
+       "estado": "dado"
+      }
+     ]
+    }
+   ],
+   "estado": {
+    "1": "dado",
+    "2.1": "dado",
+    "3.1": "dado",
+    "3.2": "dado",
+    "3.3": "dado",
+    "4.1": "dado",
+    "4.2.1": "dado",
+    "4.2.2": "dado",
+    "5.1": "dado",
+    "5.2": "dado",
+    "6": "dado"
+   },
+   "examen": "2026-12-18"
+  }
+ }
+}
