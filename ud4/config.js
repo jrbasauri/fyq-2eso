@@ -8,5 +8,5 @@ window.APP={
  "colores": {"fuerza":"#c2410c","distancia":"#1d4ed8","aceleracion":"#0e7490","velocidad":"#7e22ce"},
  "leyenda": [["fuerza","fuerza"],["distancia","alargamiento y distancias"],["aceleracion","aceleración"],["velocidad","velocidad"]],
  "cmin": {"def": 2, "sesion": 3},
- "fuera": []
+ "fuera": ["4"]
 };
