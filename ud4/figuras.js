@@ -93,8 +93,8 @@ F4.colgado=d=>{const W=380,cx=170,P=has(d.P)?d.P:(has(d.m)?d.m*G:null),Fa=has(d.
     flecha(cx+36,mid,cx+36,mid+dn,FZ,6)+tx(cx+46,mid+dn-4,'P'+(has(P)?' = '+N(P):''),{c:FZ,a:'start'});
   return svg(W,d.ver?Math.max(T+70,mid+dn+18):T+72,s,'Cuerpo colgado de un cable'+(has(d.m)?', '+d.m+' kg':'')+(d.mov?(d.mov<0?', bajando':', subiendo'):''))};
 
-/* ---------- palanca: g 1|2|3, F2 o m (resistencia), d2, d1, t (tramo resistencia-fuerza), total (barra), F1, ver, sin (solo nombres) ---------- */
-F4.palanca=d=>{const g=d.g||1,d2=d.d2,d1=has(d.d1)?d.d1:(has(d.t)?d2+d.t:(has(d.total)?d.total-d2:d2)),
+/* ---------- palanca: g 1|2|3, F2 o m (resistencia), d2, d1, tr (tramo resistencia-fuerza; también t si es un número), total (barra), F1, ver, sin (solo nombres) ---------- */
+F4.palanca=d=>{const g=d.g||1,d2=d.d2,tr=has(d.tr)?d.tr:(typeof d.t==='number'?d.t:null),d1=has(d.d1)?d.d1:(has(tr)?d2+tr:(has(d.total)?d.total-d2:d2)),
   len=g===1?(has(d.total)?d.total:d1+d2):Math.max(d1,d2),W=520,x0=80,k=360/len,
   xf=g===1?x0+d2*k:x0,xl=g===1?x0:x0+d2*k,xF=g===1?x0+len*k:x0+d1*k,
   F2=has(d.F2)?d.F2:(has(d.m)?d.m*G:null),F1=has(d.F1)?d.F1:(d.ver&&has(F2)?F2*d2/d1:null),
@@ -111,7 +111,7 @@ F4.palanca=d=>{const g=d.g||1,d2=d.d2,d1=has(d.d1)?d.d1:(has(d.t)?d2+d.t:(has(d.
   else s+=flecha(xF,Y,xF,Y-l1,FZ,6)+tx(clx(xF,lab1),Y-l1-10,lab1,{c:FZ});
   let y=Y+Math.max(dn,36)+56;const cota=(a,b,t)=>{s+=cotaH(Math.min(a,b),Math.max(a,b),y,t,W);y+=38};
   cota(xf,xl,d.sin?'d₂':'d₂ = '+CM(d2));
-  if(has(d.t)&&!d.sin){cota(xl,xF,CM(d.t));if(d.ver)cota(xf,xF,'d₁ = '+CM(d1))}
+  if(has(tr)&&!d.sin){cota(xl,xF,CM(tr));if(d.ver)cota(xf,xF,'d₁ = '+CM(d1))}
   else if(has(d.total)&&!d.sin){cota(x0,x0+len*k,'barra: '+CM(d.total));if(d.ver)cota(xf,xF,'d₁ = '+CM(d1))}
   else cota(xf,xF,d.sin?'d₁':'d₁ = '+CM(d1));
   return svg(W,y-22,s,'Palanca de '+g+'.º grado'+(d.sin?'':'. Brazo de la resistencia: '+CM(d2)),56)};
