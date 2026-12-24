@@ -5,7 +5,10 @@
 const {C,H}=UDH,{L1,ES,tarjetas}=UDH.L,{indice,K,fz,di,nb,fr}=UDH.U4,F4=UDH.F4,{oc,rojo,verde}=H;
 const dos=H.dos('flex-start');
 const col=(n,L,r,st)=>tarjetas(L,r,st).replace('class="ud-cards"','class="ud-cards" style="grid-template-columns:repeat('+n+',minmax(0,1fr))"');
-const f=h=>'<span style="display:block;text-align:center">'+h+'</span>';
+/* tarjetas compactas, una bajo otra, para acompañar a una figura */
+const compactas=(L,r,st)=>L.map((it,k)=>{const e=ES(L,k,r,st);
+  return'<div class="ud-card'+(e.act?' ud-hl':'')+'" data-ek="'+k+'" style="font-size:1.15rem;line-height:1.5;margin-bottom:.6rem"><b>'+'abc'[k]+') '+it.q+'</b>'+
+    it.pasos.map((h,j)=>'<div'+(e.n>j?'':' style="visibility:hidden"')+'>'+'①②③'[j]+' '+h+'</div>').join('')+'</div>'}).join('');
 const ancho=(w,h)=>'<div style="width:'+w+';max-width:100%">'+h+'</div>';
 
 /* ---------- figuras locales (solo line, rect, circle, text, g) ---------- */
@@ -25,10 +28,10 @@ const rotulada=(n,mh)=>{const x2=80,xf=210,x1=600,Y=100;
     'Palanca: barra con fulcro, resistencia a un lado y fuerza al otro',mh||40)};
 /* los tres grados, una barra bajo otra. n = pasos vistos de cada fila: 1 apoyo, 2 lo de en medio, 3 grado */
 const grados=(n,mh)=>{let s='';const F=[['balancín',320,130,560,1],['carretilla',130,320,560,2],['pinzas',130,560,320,3]];
-  F.forEach((g,i)=>{const Y=82+i*130,[nom,a,R,p,gr]=g,v=n[i];
+  F.forEach((g,i)=>{const Y=82+i*155,[nom,a,R,p,gr]=g,v=n[i];
     s+=tx(8,Y+6,nom,null,21,true,'start')+lin(130,Y,560,Y,null,8)+apoyo(a,Y)+flv(R,Y,Y+44)+(gr===1?flv(p,Y-50,Y-6):flv(p,Y+4,Y-48));
     s+=tx(a,Y+56,'apoyo',null,19,v>=1)+tx(R,Y+66,'resistencia',K.fuerza,19,v>=2)+tx(p,Y-58,'fuerza',K.fuerza,19,v>=2)+tx(632,Y+8,gr+'.º',null,28,v>=3)});
-  return H.svgF(670,412,s,'Tres barras: en la de 1.er grado el apoyo está en medio; en la de 2.º, la resistencia; en la de 3.er, la fuerza',mh||54)};
+  return H.svgF(670,462,s,'Tres barras: en la de 1.er grado el apoyo está en medio; en la de 2.º, la resistencia; en la de 3.er, la fuerza',mh||54)};
 
 const K41='4.1. La polea fija',K421='4.2. La palanca',K422='4.2. Grados de palanca';
 
@@ -144,6 +147,69 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
      L1('<b>A)</b> '+nb('15 cm')+' &nbsp; <b>B)</b> '+nb('45 cm')+' &nbsp; '+(r>=1?verde('C) '+nb('60 cm')):'<b>C)</b> '+nb('60 cm'))+' &nbsp; <b>D)</b> unos '+nb('4 cm'))+
      oc(r>=2,'<p class="muted"><b>A</b>: la distancia sí importa. <b>B</b>: no se suman distancias. <b>D</b>: menos fuerza pide <b>más</b> distancia.</p>'),
    rev:['',''],
-   nota:'Verificado: 40 × 15 = 10 × 60 = 600. Distractores: 15 (solo cuenta el peso), 45 (suma 30 y 30), 3,75 ≈ 4 (proporción al revés).'}
+   nota:'Verificado: 40 × 15 = 10 × 60 = 600. Distractores: 15 (solo cuenta el peso), 45 (suma 30 y 30), 3,75 ≈ 4 (proporción al revés).'},
+
+  /* 9. GRADOS DE PALANCA + COPIA */
+  (()=>{const L=[
+     {q:'Balancín',pasos:['el apoyo: entre los dos asientos','en medio queda el <b>apoyo</b>','grado: <b>1.º</b>']},
+     {q:'Carretilla',pasos:['el apoyo: la rueda','en medio queda la <b>resistencia</b> (la carga)','grado: <b>2.º</b>']},
+     {q:'Pinzas',pasos:['el apoyo: la unión de las dos varillas','en medio queda la <b>fuerza</b> de los dedos','grado: <b>3.º</b>']}];
+   return{id:'b5-grados',sub:'4.2.2',ep:'4.2.2',parte:2,kick:K422,titulo:'¿Qué queda en medio?',min:6,solo:1,ej:L,ejHasta:0,
+   g:['En cada barra, tres preguntas en este orden: dónde está el apoyo, qué queda en medio y qué grado es. Con «Paso ▶».',
+      'La regla: se mira qué queda en medio. Apoyo, resistencia, fuerza: 1.º, 2.º y 3.º.',
+      'Al cuaderno: las tres barras con sus tres puntos.'],
+   cuerpo:(r,st)=>{const n=L.map((_,k)=>ES(L,k,r,st).n);
+     return dos(ancho('32rem',grados(n)),compactas(L,r,st)+
+       oc(r>=1,'<p class="box">En medio: el <b>apoyo</b>, 1.º grado; la <b>resistencia</b>, 2.º; la <b>fuerza</b>, 3.º.</p>'))},
+   rev:[''],cmin:3,
+   cuad:C('4.2.2 Grados de palanca',[
+       ['1.º grado',['en medio, el <b>apoyo</b>']],
+       ['2.º grado',['en medio, la <b>resistencia</b>']],
+       ['3.º grado',['en medio, la <b>fuerza</b>']]],
+     ancho('26rem',grados([3,3,3],46))),
+   nota:'Verificado: sin cuentas. Fácil equivocarse: decidir el grado por dónde está la fuerza sin localizar antes el apoyo.'}})(),
+
+  /* 10. TERCER GRADO */
+  (()=>{const L=[{q:'El pez tira de la punta de la caña con '+fz('5 N')+', a '+di('200 cm')+' del apoyo. Tu mano tira a '+di('40 cm')+'. ¿Qué fuerza haces?',
+     pasos:['datos: '+fz('F₂ = 5 N')+', '+di('d₂ = 200 cm')+', '+di('d₁ = 40 cm'),'fórmula: '+fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁')),
+       'sustituir: '+fz('F₁')+' = '+fr(fz('5 N')+' × '+di('200 cm'),di('40 cm')),'resolver: '+fr('1.000','40')+' = '+fz('25 N')],fin:fz('25 N')}];
+   return{id:'b5-tercero',sub:'4.2.2',ep:'4.2.2',parte:2,kick:K422,titulo:'Una caña de pescar',min:4,solo:1,ej:L,ejHasta:0,
+   g:['Antes de calcular: ¿harás más o menos de 5 N? Después, paso a paso. Se desprecia el peso de la caña.',
+      'Haces cinco veces más fuerza. A cambio, con un giro pequeño de la mano la punta recorre mucha más distancia y va más deprisa.'],
+   cuerpo:(r,st)=>{const e=ES(L,0,r,st);
+     return dos(ancho('30rem',F4.palanca({g:3,F2:5,d2:200,d1:40,ver:e.ok?1:0})),col(1,L,r,st)+
+       oc(e.ok,'<p class="preg">Haces más fuerza. ¿Para qué sirve?</p>')+
+       oc(r>=1,'<p class="box">La punta recorre <b>más distancia</b> que tu mano.</p>'))},
+   rev:[''],
+   nota:'Verificado: 5 × 200 / 40 = 25 N. Fácil equivocarse: decir que toda máquina ahorra fuerza.'}})(),
+
+  /* 11. CLASIFICA */
+  (()=>{const it=(q,med,gr)=>({q,pasos:['en medio: <b>'+med+'</b>'],fin:gr});
+   const L=[it('Tijeras','el apoyo','1.º'),it('Cascanueces','la resistencia','2.º'),it('Pinzas de hielo','la fuerza','3.º'),
+     it('Alicates','el apoyo','1.º'),it('Exprimidor de brazos','la resistencia','2.º'),it('El antebrazo (bíceps)','la fuerza','3.º')];
+   return{id:'b5-clasifica',sub:'4.2.2',ep:'4.2.2',parte:2,kick:K422,titulo:'¿De qué grado es?',min:4,solo:1,ej:L,ejHasta:0,
+   g:['Cada objeto, una sola pregunta: ¿qué queda en medio? Que respondan con los dedos: 1, 2 o 3.',
+      'Repasa los que hayan fallado. En el bíceps, el apoyo es el codo y el músculo tira entre el codo y la mano.'],
+   cuerpo:(r,st)=>'<p class="preg">¿Qué queda en medio?</p>'+col(3,L,r,st),
+   rev:[''],
+   nota:'Verificado: sin cuentas. Fácil equivocarse: en el exprimidor de brazos y el cascanueces la fuerza y la resistencia están al mismo lado del apoyo.'}})(),
+
+  /* 12. PRÁCTICA (solo alumno) */
+  (()=>{const L=[
+     {q:'Levantas '+fz('200 N')+' a '+di('30 cm')+' del fulcro empujando a '+di('120 cm')+'. ¿Qué fuerza haces?',
+      pasos:['datos: '+fz('F₂ = 200 N')+', '+di('d₂ = 30 cm')+', '+di('d₁ = 120 cm'),fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁')),
+        fz('F₁')+' = '+fr(fz('200 N')+' × '+di('30 cm'),di('120 cm')),fr('6.000','120')+' = '+fz('50 N')],fin:fz('50 N')},
+     {q:'Carretilla con '+nb('20 kg')+': '+di('40 cm')+' del eje a la carga y '+di('60 cm')+' de la carga a las manos. ¿Qué fuerza haces?',
+      pasos:['datos: '+fz('F₂')+' = '+nb('20 kg')+' × '+nb('9,8 m/s²')+' = '+fz('196 N')+'; '+di('d₂ = 40 cm')+'; '+di('d₁')+' = '+di('40 cm')+' + '+di('60 cm')+' = '+di('100 cm'),
+        fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁')),fz('F₁')+' = '+fr(fz('196 N')+' × '+di('40 cm'),di('100 cm')),fr('7.840','100')+' = '+fz('78,4 N')],fin:fz('78,4 N')},
+     {q:'Hay '+fz('90 N')+' a '+di('40 cm')+' del fulcro. ¿A qué distancia equilibran '+fz('60 N')+'?',
+      pasos:['datos: '+fz('F₂ = 90 N')+', '+di('d₂ = 40 cm')+', '+fz('F₁ = 60 N'),di('d₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),fz('F₁')),
+        di('d₁')+' = '+fr(fz('90 N')+' × '+di('40 cm'),fz('60 N')),fr('3.600','60')+' = '+di('60 cm')],fin:di('60 cm')}];
+   return{id:'b5-practica',sub:'4.2.1',ep:'4.2.1',parte:2,alu:1,kick:K421,titulo:'Practica con la palanca',min:8,solo:1,ej:L,ejHasta:0,
+   g:['Solo alumno: hazlo en el cuaderno y comprueba cada paso con «Paso ▶». El resultado es la fuerza o la distancia que equilibra; se desprecia el peso de la barra.',
+      'Todo corregido.'],
+   cuerpo:(r,st)=>col(3,L,r,st),
+   rev:[''],
+   nota:'Verificado: 200 × 30 / 120 = 50 N; 20 × 9,8 = 196 N y 196 × 40 / 100 = 78,4 N; 90 × 40 / 60 = 60 cm.'}})()
  ]});
 })();
