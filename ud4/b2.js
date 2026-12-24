@@ -163,7 +163,7 @@ P.push({id:'b2-dinam',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'El dinamóm
 P.push({id:'b2-bisagra',sub:'1.4.2',ep:'1.4.2',parte:2,kick:'1.4.2. ¿Seguimos?',titulo:'Con tres veces más fuerza',min:3,solo:1,
   g:['A mano alzada: cada uno elige una letra antes de destapar.','La C: el alargamiento con 12 N es 6 cm y la longitud, 16 cm.','Cada respuesta errónea señala un fallo distinto. Si fallan muchos, volver a «Longitud no es alargamiento».'],
   cuerpo:r=>'<p class="preg">'+nb('Un muelle mide ')+di('10 cm')+' sin carga y '+di('12 cm')+' con '+fz('4 N')+'. ¿Cuánto mide con '+fz('12 N')+'?</p>'+
-    L1([['A','36 cm'],['B','20 cm'],['C','16 cm'],['D','6 cm']].map(o=>r>=1&&o[0]==='C'?'<span style="color:var(--ok)"><b>'+o[0]+') '+nb(o[1])+'</b></span>':'<b>'+o[0]+')</b> '+nb(o[1])).join(' &nbsp;&nbsp; '))+
+    L1([['A','36 cm'],['B','20 cm'],['C','16 cm'],['D','6 cm']].map(o=>r>=1&&o[0]==='C'?'<span style="color:var(--ok)"><b>'+o[0]+') '+nb(o[1])+' ✓</b></span>':'<b>'+o[0]+')</b> '+nb(o[1])).join(' &nbsp;&nbsp; '))+
     oc(r>=1,caja('Alargamiento con '+fz('4 N')+': '+di('2 cm')+'. Con '+fz('12 N')+': '+di('6 cm')+'. Longitud: '+di('10 cm + 6 cm = 16 cm')+'.'))+
     oc(r>=2,'<ul class="lista" style="list-style:none;padding-left:0">'+['<b>A</b> multiplica la longitud (12 cm × 3).','<b>B</b> suma a los 12 cm los 8 N de más, como si fueran cm.','<b>D</b> da el alargamiento, no la longitud.'].map(x=>'<li>'+rojo('✗ ')+nb(x)+'</li>').join('')+'</ul>'),
   rev:['',''],
