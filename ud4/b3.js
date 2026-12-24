@@ -1,1 +1,103 @@
-/* pendiente */
+/* UD4 · Bloque 3 — Las fuerzas cambian el movimiento (1.5.2 a 1.5.5, libro pp. 166-167 y 172-173).
+   Pantallas 1-9: primera y segunda ley. 10-15: masa y peso, cinturón y práctica.
+   Colores: APP.colores (fuerza, distancia, aceleración, velocidad). g = 9,8 m/s². */
+(function(){
+'use strict';
+const {C,A}=window.UDH;
+const {L1,tb,ES,tarjetas}=UDH.L;
+const {oc,dos,svgF,lin,txt,verde}=UDH.H;
+const {indice,fz,di,ac,ve,nb,fr,K}=UDH.U4;
+const F4=UDH.F4,INK='currentColor';
+const T=txt(INK,19);
+const rect=(x,y,w,h,c,sw,fill,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" stroke="'+(c||INK)+'" stroke-width="'+(sw==null?2.5:sw)+'" style="fill:'+(fill||'none')+'"/>';
+const circ=(x,y,r,c,sw,fill,id)=>'<circle'+(id?' id="'+id+'"':'')+' cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+(c||INK)+'" stroke-width="'+(sw==null?2.5:sw)+'" style="fill:'+(fill||'none')+'"/>';
+/* flecha con la punta hecha con dos líneas */
+const flecha=(x1,y1,x2,y2,c,w,dash)=>{const a=Math.atan2(y2-y1,x2-x1),h=6+w*1.3,p=s=>lin(x2,y2,Math.round(x2-h*Math.cos(a+s)),Math.round(y2-h*Math.sin(a+s)),c,w,' stroke-linecap="round"');
+  return lin(x1,y1,x2,y2,c,w,dash?' stroke-dasharray="7 5"':'')+p(.55)+p(-.55)};
+const caja2=h=>'<p class="box">'+h+'</p>';
+const K2='1.5.2. Primera ley de Newton',K3='1.5.3. Segunda ley de Newton',K4='1.5.4. Masa y peso',K5='1.5.5. Seguridad vial';
+
+/* ---------- apertura: el mismo balón en cuatro pistas; X = posición final de cada uno ---------- */
+const PISTAS=[['césped',300],['parqué',450],['hielo',600],['sin rozamiento',800]];
+const pistas=r=>{let s='';PISTAS.forEach((p,i)=>{const y=52+i*62;
+  s+=T(10,y+5,p[0],{a:'start',b:1})+lin(170,y+16,720,y+16,INK,3);
+  if(r>i){const fin=i===3?760:p[1];s+=circ(fin,y,14,INK,3,'var(--surface,#eaf2fb)','bal'+i);
+    s+=i<3?lin(p[1],y+16,p[1],y+28,INK,3):T(700,y-20,'no se para →',{a:'end',b:1,c:K.velocidad})}
+  else s+=circ(185,y,14,INK,3,'var(--surface,#eaf2fb)')});
+  return svgF(730,290,s,'El mismo balón en cuatro pistas: césped, parqué, hielo y sin rozamiento. Cada vez llega más lejos; sin rozamiento no se para',52)};
+
+/* ---------- mini gráficas y tabla puente ---------- */
+const graf=(eje,tipo,etq)=>{const c=eje==='s'?K.distancia:K.velocidad,y={h:[30,30],i:[62,14],s:[62,14]}[tipo];
+  return'<svg viewBox="0 0 120 80" role="img" aria-label="'+etq+'" style="width:100%;max-width:9rem;height:auto;vertical-align:middle">'+
+    lin(18,68,114,68,INK,2)+lin(18,68,18,6,INK,2)+T(8,16,eje,{s:15,b:1,c})+T(112,79,'t',{s:13})+lin(19,y[0],106,y[1],c,4)+'</svg>'};
+const FILAS=[['s','h','Gráfica s-t horizontal','Reposo'],['s','i','Gráfica s-t inclinada','Movimiento uniforme (MRU)'],
+  ['v','h','Gráfica v-t horizontal','Movimiento uniforme (MRU)'],['v','s','Gráfica v-t que sube','Gana velocidad']];
+const RES=['0 N','0 N','0 N','a favor del movimiento'];
+const E3=FILAS.map((f,k)=>({q:f[2],pasos:[f[3],fz(RES[k])]}));
+/* dibujos de la copia 1.5.2 */
+const libro=()=>svgF(260,110,lin(20,82,240,82,INK,3)+rect(85,52,90,30,INK,2.5,'var(--surface,#eaf2fb)',3)+T(130,73,'libro',{s:17})+T(130,104,'quieto: sigue quieto',{s:17,b:1}),'Libro quieto sobre una mesa: sigue quieto',20);
+const disco=()=>{let s=lin(20,82,240,82,INK,3);[55,120,185].forEach(x=>{s+=rect(x-22,66,44,16,INK,2.5,'var(--surface,#eaf2fb)',8)+flecha(x-14,50,x+22,50,K.velocidad,3,1)});
+  return svgF(260,110,s+T(120,32,'v igual',{s:17,b:1,c:K.velocidad})+T(130,104,'desliza: sigue igual',{s:17,b:1}),'Disco que desliza sin rozamiento: mantiene la misma velocidad',20)};
+
+/* ---------- copia 1.5.3: caja con flecha de fuerza y de aceleración ---------- */
+const figFa=()=>svgF(300,120,lin(20,96,280,96,INK,3)+rect(60,40,90,56,INK,2.5,'var(--surface,#eaf2fb)',4)+T(105,75,'m')+
+  flecha(150,68,262,68,K.fuerza,7)+T(215,55,'F',{c:K.fuerza,b:1,s:22})+flecha(105,20,190,20,K.aceleracion,4)+T(200,27,'a',{c:K.aceleracion,b:1,s:22,a:'start'}),
+  'Caja empujada: la fuerza F y la aceleración a van en el mismo sentido',20);
+
+/* ---------- tablas de la segunda ley ---------- */
+const tabla=(cab,filas)=>tb([cab.map((h,i)=>'<th'+(i?'':' class="l"')+'>'+h+'</th>')].concat(filas.map(f=>f.map((h,i)=>i?'<td>'+h+'</td>':'<th class="l">'+h+'</th>'))));
+
+UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopia:'Al cuaderno',fecha:'Punto 1.5',titulo:'Las fuerzas cambian el movimiento',
+ resumen:'Qué le pasa al movimiento según la resultante: las dos primeras leyes de Newton, masa y peso, y el cinturón de seguridad.',
+ apartados:[['cuaderno','Cuaderno']],
+ subs:{'1.5.2':'Primera ley','1.5.3':'Segunda ley','1.5.4':'Masa y peso','1.5.5':'Seguridad vial'},
+ pantallas:[
+
+  {id:'b3-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 3',titulo:'Las fuerzas cambian el movimiento',min:1,solo:1,
+   g:['Presenta las cuatro copias del bloque y deja los deberes a la vista.'],
+   cuerpo:()=>indice('b3',[['1.5.2','Primera ley de Newton (inercia)'],['1.5.3','Segunda ley de Newton'],['1.5.4','Masa y peso'],['1.5.5','El cinturón de seguridad']])+
+     caja2('<b>Deberes</b> · libro, p. 173: 12 y 13. p. 179: 32 y 33.'),
+   nota:'Portada sin cuentas. En clase: actividades 8, 10 y 11 del libro. Deberes: p. 173, 12 y 13; p. 179, 32 y 33.'},
+
+  {id:'b3-abre',sub:'1.5.2',ep:'1.5.2',parte:1,kick:K2,titulo:'¿Hasta dónde llega?',min:4,solo:1,
+   g:['Pregunta sin corregir: el balón rueda solo, nadie lo toca. ¿Hasta dónde llega? Deja que propongan de qué depende.',
+     'Césped: se para pronto. ¿Qué fuerza lo frena? El rozamiento.','Parqué: menos rozamiento, llega más lejos.','Hielo: todavía más lejos.',
+     'Sin rozamiento no hay nada que lo frene: no se para. No hace falta ninguna fuerza para que siga.'],
+   cuerpo:r=>'<p class="preg">Chutas un balón y nadie lo vuelve a tocar. ¿Hasta dónde llega?</p>'+pistas(r)+
+     oc(r>=4,caja2('Si ninguna fuerza lo frena, <b>no se para</b>.')),
+   rev:['','','',''],
+   anim:(el,r)=>A.corre('b3-abre',r,v=>{const c=el.querySelector('#bal'+(v-1));if(!c)return null;const fin=v===4?760:PISTAS[v-1][1];
+     return{dur:v===4?3500:2500,de:185,a:fin,ease:v===4?null:u=>u*(2-u),cada:x=>c.setAttribute('cx',x)}}),
+   nota:'Verificado: sin cuentas. Ataca «para moverse hace falta una fuerza». Las distancias son ilustrativas, no medidas.'},
+
+  {id:'b3-primera',sub:'1.5.2',ep:'1.5.2',parte:1,kick:K2,titulo:'¿Cuánto vale la resultante?',min:5,solo:1,ej:E3,ejHasta:0,
+   g:['Fila a fila con «Paso ▶»: primero qué movimiento es la gráfica y después cuánto vale la resultante. Que lo digan antes de destaparlo.',
+     'La idea clave: resultante cero significa parado o a velocidad constante. Las dos.',
+     'Al cuaderno: la primera ley con los dos dibujos, el libro quieto y el disco que desliza.'],
+   cuerpo:(r,st)=>{const S=E3.map((_,k)=>ES(E3,k,r,st)),
+       h=(k,j,x)=>'<td data-ek="'+k+'"'+(S[k].act&&S[k].n===j+1?' style="background:#fff4c2;color:#111"':'')+'>'+(S[k].n>j?x:'')+'</td>';
+     return'<div class="b3t">'+tb([['<th class="l">Gráfica</th>'].concat(FILAS.map((f,k)=>'<td data-ek="'+k+'">'+graf(f[0],f[1],f[2])+'</td>')),
+       ['<th class="l">Movimiento</th>'].concat(FILAS.map((f,k)=>h(k,0,f[3]))),
+       ['<th class="l">Resultante</th>'].concat(FILAS.map((f,k)=>h(k,1,fz(RES[k]))))])+'</div>'+
+       '<style>.b3t table.t{width:100%;table-layout:fixed;font-size:1.4rem}.b3t table.t th.l{width:9rem}.b3t td{height:3.6rem}'+
+       '@media (max-width:700px){.b3t table.t{font-size:.8rem}.b3t table.t th,.b3t table.t td{padding:.2rem;min-width:0;overflow-wrap:anywhere;hyphens:auto}.b3t table.t th.l{width:4.6rem}}</style>'+
+       oc(r>=1,caja2('Resultante cero: parado <b>o</b> a velocidad constante.'))},
+   rev:[''],cmin:3,
+   cuad:C('1.5.2 Primera ley de Newton (inercia)',[
+       ['Si la resultante es cero',['parado: sigue parado','en movimiento: sigue en línea recta a velocidad constante']],
+       ['Inercia',['los cuerpos tienden a mantener su estado de reposo o de movimiento']]],
+     libro()+disco()),
+   nota:'Verificado: s-t horizontal, reposo; s-t inclinada y v-t horizontal, MRU; en las tres la resultante es 0 N. v-t que sube: resultante a favor. Fácil equivocarse: «resultante cero = parado».'},
+
+  {id:'b3-bis1',sub:'1.5.2',ep:'1.5.2',parte:1,kick:'1.5.2. ¿Seguimos?',titulo:'Dos fuerzas iguales',min:3,solo:1,
+   g:['A mano alzada, las cuatro opciones. No corrijas hasta que todos voten.',
+     'C: las dos fuerzas se compensan, la resultante es cero y la caja sigue a 2 m/s. Si han votado A, volver a la tabla: cero no es parado.'],
+   cuerpo:r=>dos('center','0 1 30rem')(F4.caja({F:[20,-20],mov:1,vel:nb('2 m/s')}),
+     '<p class="preg">Una caja se mueve a '+ve('2 m/s')+', sin rozamiento, con '+fz('20 N')+' hacia cada lado. ¿Qué le pasa?</p>'+
+     '<ol class="ops" type="A"><li>Se para.</li><li>Frena poco a poco.</li><li>'+(r>=1?verde('Sigue a 2 m/s.'):'Sigue a 2 m/s.')+'</li><li>Cada vez va más rápido.</li></ol>')+
+     oc(r>=1,caja2('<b>C</b>. Las fuerzas se compensan: la resultante es '+fz('0 N')+' y la velocidad no cambia.')),
+   rev:[''],
+   nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'}
+
+ ]});
+})();
