@@ -14,17 +14,17 @@ const circ=(x,y,r,c,sw,fill,id)=>'<circle'+(id?' id="'+id+'"':'')+' cx="'+x+'" c
 /* flecha con la punta hecha con dos líneas */
 const flecha=(x1,y1,x2,y2,c,w,dash)=>{const a=Math.atan2(y2-y1,x2-x1),h=6+w*1.3,p=s=>lin(x2,y2,Math.round(x2-h*Math.cos(a+s)),Math.round(y2-h*Math.sin(a+s)),c,w,' stroke-linecap="round"');
   return lin(x1,y1,x2,y2,c,w,dash?' stroke-dasharray="7 5"':'')+p(.55)+p(-.55)};
-const PAR='<style>.b3d .ud-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}.b3d .ud-card{font-size:1.05rem}@media (min-width:701px) and (max-width:1200px){.b3d .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:500px){.b3d .ud-cards{grid-template-columns:1fr}.pant .pbody>.b3d{zoom:1}}</style>';
+const PAR='<style>.b3d .ud-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}.b3d .ud-card{font-size:1.05rem}@media (min-width:701px) and (max-width:1200px){.b3d .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:500px){.b3d .ud-cards{grid-template-columns:1fr}.pant .pbody>*:has(.b3d),.pant .pbody>.b3d{zoom:1}}</style>';
 const caja2=h=>'<p class="box">'+h+'</p>';
 const K2='1.5.2. Primera ley de Newton',K3='1.5.3. Segunda ley de Newton',K4='1.5.4. Masa y peso',K5='1.5.5. Seguridad vial';
 
 /* ---------- apertura: el mismo balón en cuatro pistas; X = posición final de cada uno ---------- */
 const PISTAS=[['césped',300],['parqué',450],['hielo',600],['sin rozamiento',800]];
 const pistas=r=>{let s='';PISTAS.forEach((p,i)=>{const y=52+i*62;
-  s+=T(10,y+5,p[0],{a:'start',b:1})+lin(170,y+16,720,y+16,INK,3);
+  s+=T(6,y+9,p[0],{a:'start',b:1,s:26})+lin(196,y+16,720,y+16,INK,3);
   if(r>i){const fin=i===3?760:p[1];s+=circ(fin,y,14,INK,3,'var(--surface,#eaf2fb)','bal'+i);
-    s+=i<3?lin(p[1],y+16,p[1],y+28,INK,3):T(700,y-20,'no se para →',{a:'end',b:1,c:K.velocidad})}
-  else s+=circ(185,y,14,INK,3,'var(--surface,#eaf2fb)')});
+    s+=i<3?lin(p[1],y+16,p[1],y+28,INK,3):T(700,y-20,'no se para →',{a:'end',b:1,s:24,c:K.velocidad})}
+  else s+=circ(212,y,14,INK,3,'var(--surface,#eaf2fb)')});
   return svgF(730,290,s,'El mismo balón en cuatro pistas: césped, parqué, hielo y sin rozamiento. Cada vez llega más lejos; sin rozamiento no se para',52)};
 
 /* ---------- mini gráficas y tabla puente ---------- */
@@ -93,7 +93,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
      oc(r>=4,caja2('Si ninguna fuerza lo frena, <b>no se para</b>.')),
    rev:['','','',''],
    anim:(el,r)=>A.corre('b3-abre',r,v=>{const c=el.querySelector('#bal'+(v-1));if(!c)return null;const fin=v===4?760:PISTAS[v-1][1];
-     return{dur:v===4?3500:2500,de:185,a:fin,ease:v===4?null:u=>u*(2-u),cada:x=>c.setAttribute('cx',x)}}),
+     return{dur:v===4?3500:2500,de:212,a:fin,ease:v===4?null:u=>u*(2-u),cada:x=>c.setAttribute('cx',x)}}),
    nota:'Verificado: sin cuentas. Ataca «para moverse hace falta una fuerza». Las distancias son ilustrativas, no medidas.'},
 
   {id:'b3-primera',sub:'1.5.2',ep:'1.5.2',parte:1,kick:K2,titulo:'¿Cuánto vale la resultante?',min:5,solo:1,ej:E3,ejHasta:0,
