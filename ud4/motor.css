@@ -1,0 +1,616 @@
+/* Layout: banda superior fija con modo Clase/Repaso · portada con bloques y Deberes · cada bloque = pestañas de apartado + visor paso a paso. */
+/* PALETA: guía de diapositivas de FyQ (v2, 21.09.26). Fuera de la guía: --ok, --no, --b (propuesta) y --muted (gris de la guía oscurecido por contraste). */
+:root{
+  --bg:#FFFFFF; --surface:#EAF2FB; --line:#BBD6EF; --rule:#7FA3C4; --fg:#1A2733; --muted:#55626C;
+  --band:#0B2545; --band-fg:#FFFFFF;
+  --a:#1B4F72; --a-bg:#E3EEF7;      /* acento general de FyQ (navy): primera magnitud o elemento destacado */
+  --b:#8A5C1E; --b-bg:#F6ECD9;      /* segunda magnitud en visores y estado «casi» · FUERA DE LA GUÍA: decidir */
+  --cu:#0E7C7B; --cu-bg:#E3F5F1; --cu-line:#B7E4DD;  /* cierre: «Copiar al cuaderno» (teal de la guía) */
+  --ok:#3F7D20; --ok-bg:#EAF4E3; --ok-line:#BBD9A8;  /* SOLO respuestas correctas o verdaderas · FUERA DE LA GUÍA */
+  --no:#B3261E; --no-bg:#FBE9E7;                     /* SOLO respuestas incorrectas o falsas · FUERA DE LA GUÍA */
+  --luz:#C8960C;                                     /* rayos y ondas de luz en las animaciones */
+  --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  /* Escalas comunes (19/12/2026, propuesta para UD4): usar en bloques nuevos en lugar de rem/px sueltos. No cambian nada existente. */
+  --fs-s:.85rem; --fs-m:1rem; --fs-l:1.2rem; --fs-xl:1.5rem; --fs-xxl:2.6rem;  /* texto de apoyo · cuerpo · destacado · pregunta · fórmula grande */
+  --r-s:.3rem; --r-m:.45rem; --r-l:.7rem;                                     /* radios: etiqueta · botón · tarjeta */
+  --sp-1:.35rem; --sp-2:.75rem; --sp-3:1.4rem;                                /* espacios: interno · entre elementos · entre bloques */
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12181F; --surface:#1C2733; --line:#2F4256; --rule:#55708C; --fg:#EEF2F6; --muted:#A3AFBA;
+  --band:#0B2545; --band-fg:#FFFFFF;
+  --a:#8FC1EA; --a-bg:#1B3246; --b:#E0B062; --b-bg:#3B301F;
+  --cu:#5FD0CD; --cu-bg:#12302F; --cu-line:#1F5957;
+  --ok:#9CD67A; --ok-bg:#20331A; --ok-line:#3F6130; --no:#F2A199; --no-bg:#45211E; --luz:#F2C14E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181F; --surface:#1C2733; --line:#2F4256; --rule:#55708C; --fg:#EEF2F6; --muted:#A3AFBA;
+  --band:#0B2545; --band-fg:#FFFFFF;
+  --a:#8FC1EA; --a-bg:#1B3246; --b:#E0B062; --b-bg:#3B301F;
+  --cu:#5FD0CD; --cu-bg:#12302F; --cu-line:#1F5957;
+  --ok:#9CD67A; --ok-bg:#20331A; --ok-line:#3F6130; --no:#F2A199; --no-bg:#45211E; --luz:#F2C14E; color-scheme:dark}
+
+[hidden]{display:none!important}
+html{font-size:17px}
+html.clase{font-size:clamp(17px,min(1.75vw,2.9vh),34px)}
+html.clase main{max-width:none}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:1rem;line-height:1.4}
+*{box-sizing:border-box}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.num,table,input{font-variant-numeric:tabular-nums}
+sup{font-size:.65em;line-height:0}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--band);color:var(--band-fg);
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:.5rem 16px}
+.top .home{background:none;border:0;color:inherit;font-weight:700;font-size:1.1rem;padding:.2rem 0;text-align:left}
+.top .sub{opacity:.85;font-size:.85rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Móvil en vertical (27.10.26): banda en una sola línea; se oculta el subtítulo (repite asignatura y unidad) y el título se recorta con «…» */
+@media (max-width:40rem){.top{flex-wrap:nowrap;gap:.6rem;padding:.35rem 16px}.top .home{flex:1;min-width:0;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .sub{display:none}.seg{flex:0 0 auto}.seg button{padding:.25rem .6rem;font-size:.9rem}}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.6);border-radius:.5rem;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--band-fg);padding:.3rem .8rem;font-weight:700}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:var(--band)}
+
+main{max-width:68rem;margin:0 auto;padding-inline:16px;padding-block:1rem 2rem;display:flex;flex-direction:column;gap:1rem}
+h1{font-size:1.7rem;margin:0;text-wrap:balance}
+h2{font-size:1.3rem;margin:0;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:.7rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.9rem 1rem}
+.sesiones{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.8rem}
+.sesion{display:flex;flex-direction:column;gap:.3rem;text-align:left;width:100%}
+.sesion .f{font-weight:700;color:var(--band);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+:root[data-theme="dark"] .sesion .f{color:var(--a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sesion .f{color:var(--a)}}
+.sesion .t{font-weight:700;font-size:1.15rem}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem}
+ol.uso{margin:0;padding-left:1.3rem}
+
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.2rem}
+.tabs button{white-space:nowrap;background:var(--bg);border:1px solid var(--rule);border-radius:.5rem;padding:.35rem .7rem}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:700}
+
+.ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.5rem .8rem}
+.ctl label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:.15rem}
+.ctl input{width:5.5rem;padding:.3rem .45rem;border:1px solid var(--rule);border-radius:.4rem;background:var(--bg);font-size:1rem}
+.btn{background:var(--bg);border:1px solid var(--rule);border-radius:.45rem;padding:.35rem .75rem}
+.btn.pri{background:var(--band);color:var(--band-fg);border-color:var(--band);font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+.presets{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.9rem}
+.err{color:var(--no);font-weight:700;width:100%}
+
+.work{min-height:9rem;display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;min-width:0}
+.scroll{overflow-x:auto;max-width:100%}
+.explain{display:grid;grid-template-columns:11rem 1fr;gap:.35rem .9rem;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.7rem 1rem;font-size:1.1rem;align-items:baseline}
+.explain b{color:var(--muted);font-size:.9em;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.explain span{min-width:0}
+.explain .acc{font-weight:700}
+.explain .nm{font-weight:700;border-bottom:.15em solid var(--rule)}
+.explain b.ojo{color:var(--band)}
+.explain span.ojo{font-weight:700}
+@media (max-width:30rem){.explain>span{margin-bottom:.4rem}.explain>span:last-child{margin-bottom:0}}
+:root[data-theme="dark"] .explain b.ojo{color:var(--a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .explain b.ojo{color:var(--a)}}
+.bar{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem 0;border-top:1px solid var(--line)}
+.bar .prog{flex:1;text-align:center;color:var(--muted);min-width:7rem}
+
+table.t{border-collapse:collapse;font-size:1.15rem}
+table.t th,table.t td{border:1.5px solid var(--rule);padding:.3rem .6rem;text-align:center;min-width:2.6rem;height:2.2rem}
+table.t th{background:var(--surface);font-weight:700}
+table.t th.l,table.t td.l{text-align:left;white-space:nowrap}
+.ca{color:var(--a)} .cb{color:var(--b)} .cok{color:var(--ok)} .cno{color:var(--no)}
+td.new{background:var(--a-bg);color:var(--a);font-weight:700}
+td.ok,th.ok{background:var(--ok-bg);color:var(--ok);font-weight:700}
+td.best{background:var(--ok);color:var(--bg);font-weight:700}
+td.fa{background:var(--a-bg)} td.fb{background:var(--b-bg)}
+tr.dim td{opacity:.35}
+tr.com td.fa,tr.com td.fb,tr.com td.pr{background:var(--ok-bg)}
+td.pick{box-shadow:inset 0 0 0 .2rem var(--ok)}
+tr.fail td{color:var(--muted)}
+tr.fail td.no{color:var(--no)}
+
+.chip{display:inline-block;border:1.5px solid var(--rule);border-radius:.4rem;padding:.05rem .5rem;margin:.1rem;font-weight:700;background:var(--bg)}
+.chip.a{border-color:var(--a);color:var(--a);background:var(--a-bg)}
+.chip.b{border-color:var(--b);color:var(--b);background:var(--b-bg)}
+.chip.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.chip.best{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+
+.lado{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:flex-start;max-width:100%}
+.lado>*{min-width:0;max-width:100%}
+html.clase .sestitle{display:none}
+.big{font-size:1.35rem;font-weight:700}
+.res{font-size:1.3rem;font-weight:700}
+.res.ok{color:var(--ok)}
+.box{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:.6rem;padding:.5rem .8rem}
+
+
+.item{display:flex;flex-direction:column;gap:.5rem}
+.item .q{font-size:1.1rem;font-weight:700}
+.item form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end}
+.item input{padding:.35rem .5rem;border:1px solid var(--rule);border-radius:.4rem;background:var(--bg);min-width:0;width:100%;max-width:18rem}
+.item label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:.15rem;flex:1 1 9rem;max-width:18rem}
+.fb{border-radius:.5rem;padding:.4rem .7rem}
+.fb.good{background:var(--ok-bg);color:var(--ok);font-weight:700}
+.fb.hint{background:var(--surface);border:1px solid var(--line)}
+.fb.sol{background:var(--surface);border:1px solid var(--line)}
+@media (max-width:30rem){ .explain{grid-template-columns:1fr;gap:.1rem .9rem}}
+/* Pantallas de clase */
+.pant{display:flex;flex-direction:column;gap:.7rem;min-height:calc(100vh - 6rem)}
+.pant .kick{color:var(--band);font-weight:700;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase}
+:root[data-theme="dark"] .pant .kick{color:var(--a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pant .kick{color:var(--a)}}
+.pant h1{font-size:1.6rem}
+.pant header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:center}
+.pant header .kick,.pant header h1{grid-column:1}
+.acs{grid-column:2;grid-row:1 / span 2;width:3.4rem;height:3.4rem;border-radius:50%;background:#2E7D32;color:#FFFFFF;font-weight:700;font-size:1.15rem;display:grid;place-items:center}
+.pbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
+.pbody.con-cuad .pmain{display:none}
+.pant.copia header h1{display:none}
+.pmain{display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.pant .bar{display:none}
+.pant .work{min-height:0}
+.pant .explain{grid-template-columns:1fr;gap:.1rem}
+.pant .explain>span{margin-bottom:.5rem}
+.pant .explain>span:last-child{margin-bottom:0}
+@media (min-width:901px){.pant .p{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1rem;align-items:start}}
+.pcuad{background:var(--cu-bg);border:1px solid var(--cu-line);border-radius:.7rem;padding:.7rem 1.2rem;min-width:0}
+/* Lo que se copia: título del punto o subpunto · esquema con llave (qué es + qué significa) · EJEMPLO visual */
+.pcuad .ct{font-size:1.35rem;margin:0 0 .35rem}
+.pant.copia .acs{width:2.4rem;height:2.4rem;font-size:.95rem}
+.pant.copia .alc{margin-bottom:.3rem}
+.esq{display:flex;flex-direction:column;gap:.45rem;font-size:1.15rem}
+.esq .g{display:grid;grid-template-columns:fit-content(22rem) minmax(0,1fr);align-items:center;column-gap:.9rem}
+.esq .g.solo{grid-template-columns:minmax(0,1fr)}
+.esq .k{font-weight:700}
+.esq .ll{position:relative;display:flex;flex-direction:column;gap:.2rem;min-width:0;border-left:.17rem solid var(--cu);border-radius:.8rem 0 0 .8rem;padding:.15rem 0 .15rem .9rem}
+.esq .g:not(.solo) .ll::before{content:"";position:absolute;left:-.6rem;top:50%;width:.5rem;border-top:.17rem solid var(--cu)}
+.esq .ej{display:flex;flex-direction:column;gap:.4rem;align-items:flex-start;border-top:1px solid var(--cu-line);padding-top:.4rem;min-width:0}
+.esq .eg{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.esq .ej>*{max-width:100%}
+@media (min-width:60rem){.esq{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:1.6rem;align-items:center}
+.esq .ej{border-top:0;border-left:1px solid var(--cu-line);padding:0 0 0 1.4rem;align-self:stretch;justify-content:center}}
+table.guion .esq{display:flex!important;flex-direction:column}
+.esq .ejt{color:var(--cu);font-weight:700;letter-spacing:.06em}
+.esq table.t{background:var(--bg);font-size:1em}
+.esq table.t th,.esq table.t td{height:1.8em;padding:.1rem .6rem}
+.cuaderno .esq{font-size:1.05rem}
+table.guion .esq{font-size:.9rem}
+table.guion .esq .g{grid-template-columns:minmax(0,1fr)}
+table.guion .esq .ll::before{display:none}
+@media (max-width:40rem){.esq .g{grid-template-columns:minmax(0,1fr)}.esq .g:not(.solo) .ll::before{display:none}}
+/* Ejemplo debajo de la teoría (20.10.26): opción C(…,{abajo:1}). Teoría a todo el ancho y, debajo, tira de regiones .cad con flechas y escala .esc */
+@media (min-width:60rem){.esq.arr{align-items:start}.esq.arr .eg{gap:1.6rem}}
+.esq.abajo{display:flex;flex-direction:column;gap:.6rem;align-items:stretch}
+.esq.abajo .ej{border-left:0;border-top:1px solid var(--cu-line);padding:.5rem 0 0;align-self:auto;align-items:stretch;justify-content:flex-start;gap:.5rem}
+.esq .cad{display:flex;align-items:stretch;gap:.3rem;width:100%}
+.esq .rg{flex:1 1 0;min-width:5.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;text-align:center;line-height:1.2;background:var(--bg);border:1.5px solid var(--cu-line);border-radius:.5rem;padding:.4rem .3rem}
+.esq .rg b{display:block;font-weight:700}
+.esq .rg b::first-letter{text-transform:uppercase}
+.esq .rg span{font-size:.92em}
+.esq .rg.vis{border:3px solid var(--cu)}
+.esq .fl{flex:0 0 auto;align-self:center;color:var(--cu);font-weight:700;font-size:1.2em;line-height:1}
+.esq .esc{display:flex;align-items:center;gap:.7rem;margin:0}
+.esq .esc i{flex:1 1 auto;height:.17rem;background:var(--cu);position:relative;border-radius:2px}
+.esq .esc i::after{content:"";position:absolute;right:-.1rem;top:50%;transform:translateY(-50%);border-top:.45rem solid transparent;border-bottom:.45rem solid transparent;border-left:.75rem solid var(--cu)}
+.esq .esc span{flex:0 1 auto;min-width:0}
+table.guion .esq .fl{display:none}
+@media (max-width:40rem){.esq .fl{display:none}.esq .esc i{display:none}}
+.alc{color:var(--cu);font-weight:700;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.6rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem}
+.tmin{text-transform:none;letter-spacing:0}
+.tmin{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+.tm-t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--fg);font-size:1.4rem}
+.tm-t.big{font-size:3rem;line-height:1}
+.tm-t.fin{color:var(--band);animation:tmf .6s steps(2,start) infinite}
+:root[data-theme="dark"] .tm-t.fin{color:var(--a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tm-t.fin{color:var(--a)}}
+@keyframes tmf{to{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.tm-t.fin{animation:none}}
+#tmr{position:fixed;right:.8rem;bottom:5rem;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;background:var(--surface);border:2px solid var(--rule);border-radius:.7rem;padding:.4rem .7rem;max-width:calc(100vw - 1.6rem)}
+#tmr[hidden]{display:none}
+.rgst{font-size:.95rem;flex:0 0 auto;white-space:nowrap;color:var(--band);font-weight:700}
+.regpan{margin-bottom:.5rem}
+.rgclk.ya{background:var(--band);color:var(--band-fg);border-radius:.4rem}
+.rgclk{font-weight:700;color:var(--band);white-space:nowrap;align-self:center;padding:0 .3rem;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .rgclk{color:var(--a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rgclk{color:var(--a)}}
+.regrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;border-top:1px solid var(--line);padding-top:.4rem}
+.regrow .grp{display:inline-flex;gap:.3rem}
+.rgok{flex:1 1 100%;text-align:right}
+.regtxt{width:100%;font:inherit;font-size:.85rem}
+.gsel{display:inline-flex;gap:.25rem}
+.real{font-size:.8rem;white-space:nowrap}
+
+.ct{font-weight:700;font-size:1.25rem;margin:.3rem 0 .4rem}
+.pnav{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--bg);display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.pnav .btn{padding:.3rem .65rem;white-space:nowrap}
+.pnav .grp{display:inline-flex;gap:.3rem;flex:0 0 auto;align-items:center}
+@media (max-width:1000px){.pnav{flex-wrap:wrap}}
+.pnav .pprog{flex:0 1 auto;text-align:center;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnav .pcen{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.pnav .pcen .btn{padding:.15rem .5rem;font-size:.95em;line-height:1.1;flex:0 0 auto}
+/* Botón ⇄: invierte de lado los grupos de botones inferiores (navegación ↔ registro/índice) para monitores montados al revés */
+.pnav.inv{flex-direction:row-reverse}
+.grp{display:inline-flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.btn.ico{font-size:1.15em;line-height:1;padding:.3rem .65rem}
+.pidx{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start}
+.pidx .btn{text-align:left}
+.preg{font-size:1.5rem;font-weight:700;max-width:34em;text-wrap:balance}
+ol.ops{margin:0;padding-left:1.6rem;font-size:1.3rem;display:flex;flex-direction:column;gap:.45rem}
+ol.ops li::marker{font-weight:700;color:var(--muted)}
+.sol{color:var(--ok);font-weight:700}
+.sol.no{color:var(--no)}
+td.no{background:var(--no-bg);color:var(--no);font-weight:700}
+ul.bloqs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem;font-size:1.15rem;max-width:36em}
+ul.bloqs>li{display:grid;grid-template-columns:3rem 1fr;gap:.4rem;padding:.2rem .7rem;border-radius:.6rem;border:1px solid transparent}
+ul.bloqs .rn{font-weight:700;color:var(--band)}
+ul.bloqs>li.act{font-size:1.15em}
+:root[data-theme="dark"] ul.bloqs .rn{color:var(--a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ul.bloqs .rn{color:var(--a)}}
+ul.bloqs>li.act{background:var(--surface);border-color:var(--line);font-weight:700}
+ul.bloqs>li.off{color:var(--muted)}
+ul.bloqs>li.off .rn{color:var(--muted)}
+ul.bloqs ul{margin:.3rem 0 .2rem;padding-left:1.2rem;font-weight:400;font-size:.9em;display:flex;flex-direction:column;gap:.2rem}
+.rev{font-size:1.2rem}
+table.t.wrap{font-size:1.05rem}
+table.t.wrap td.l{white-space:normal;min-width:9rem}
+table.guion{font-size:.95rem}
+table.guion td{vertical-align:top}
+table.guion td.l{white-space:normal;min-width:11rem}
+table.guion td.nota{min-width:18rem}
+.cuaderno .blq{border-top:1px solid var(--line);padding-top:.5rem}
+@media (prefers-reduced-motion:no-preference){td.new,td.best,.chip.best{transition:background .25s}}
+/* Deberes */
+select{font:inherit;color:inherit}
+.fb.casi{background:var(--b-bg);color:var(--b);font-weight:700}
+.vacio{max-width:40rem}
+.ident{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:flex-end}
+.ident label,label.lab{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:.15rem;flex:1 1 12rem;max-width:20rem;min-width:0}
+label.lab{max-width:none}
+.ident input,.ident select,input.cod{padding:.35rem .5rem;border:1px solid var(--rule);border-radius:.4rem;background:var(--bg);color:var(--fg);font-size:1rem;min-width:0;width:100%}
+input.cod{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.8rem}
+.inicio{display:grid;grid-template-columns:minmax(0,2fr) minmax(14rem,1fr);gap:.8rem;align-items:stretch}
+.inicio .sesion{border:.15rem solid var(--band);justify-content:center}
+.inicio .sesion .t{font-size:1.5rem}
+@media (max-width:44rem){.inicio{grid-template-columns:minmax(0,1fr)}}
+a.btn{display:inline-block;text-decoration:none;color:inherit}
+a.btn.pri{color:var(--band-fg)}
+a.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.item label.chk{flex-direction:row;align-items:center;gap:.5rem;font-size:1rem;color:var(--fg);max-width:none;margin-top:.5rem}
+.item label.chk input{width:auto}
+/* Animaciones (Bloque 1 en adelante): se reinician en cada pulsación; con «reducir movimiento» quedan quietas en su estado final */
+@keyframes pulso{from{transform:translateX(0)}to{transform:translateX(var(--d))}}
+@keyframes bob{0%,100%{transform:translateY(-12px)}50%{transform:translateY(12px)}}
+@keyframes destello{0%,12%{opacity:1}35%,100%{opacity:.15}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+
+/* MODO CLASE A PANTALLA FIJA (16:9). La pantalla de clase ocupa exactamente el alto visible del artefacto: 100dvh se mide dentro del marco,
+   así que ya descuenta la banda superior de Claude. Nada se desplaza: si el contenido no cabe, ajusta() reduce --fit (zoom) hasta 0,6;
+   solo por debajo de eso aparece una barra de desplazamiento dentro de la zona de contenido. */
+html.enpant .top{display:none}
+html.enpant main{padding-block:0}
+html.enpant body{overflow:hidden}
+/* padding-top de 46 px: deja libre la franja donde Claude superpone el botón ✕ centrado en la parte alta del artefacto */
+.pant{height:100vh;height:100dvh;min-height:0;gap:.45rem;padding-top:46px}
+.pant header{flex:none}
+.pant .pidx,.pant .regpan{flex:none;max-height:45vh;overflow:auto}
+.pant .pbody{flex:1 1 auto;min-height:0;overflow:hidden;align-content:start}
+.pant .pbody>*{zoom:var(--fit,1)}
+.pant .pnav{flex:none;position:static}
+.pant .pmain.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.pant .pcuerpo.visor{display:block}
+/* En clase la explicación la da el docente de viva voz (evita la redundancia texto proyectado + narración); solo se proyecta el término del paso */
+.term{display:none}
+.pant .explain{display:none}
+.pant .term,.mi .term{display:block;align-self:center;font-size:1.7rem;font-weight:700;color:var(--a);border-bottom:.15em solid var(--rule);margin:0}
+.pant svg{width:100%!important;min-width:0!important;max-height:58vh}
+.pant .pmain.dos svg{max-height:30vh}
+.pant .work{align-items:stretch}.pant .work>.scroll{width:100%}
+@media (max-aspect-ratio:4/3){.pant .pmain.dos{grid-template-columns:minmax(0,1fr)}}
+/* Guion del docente: cada pulsación = miniatura de lo proyectado + lo que se dice */
+.gscr{display:flex;flex-direction:column;gap:.6rem}
+.gscr h2{font-size:1.25rem}
+.grow{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1rem;align-items:start;border-top:1px solid var(--line);padding-top:.6rem}
+@media (max-width:44rem){.grow{grid-template-columns:minmax(0,1fr)}}
+.gtxt{display:flex;flex-direction:column;gap:.3rem;font-size:1.05rem;line-height:1.5;max-width:44em}
+.gtxt .gq{color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.mini{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1.5px solid var(--rule);border-radius:.4rem;background:var(--bg)}
+.mi{position:absolute;left:0;top:0;width:64rem;height:36rem;padding:1rem 1.2rem;transform-origin:0 0;display:flex;flex-direction:column;gap:.6rem;overflow:hidden}
+.mi *{animation:none!important}
+.mi svg{width:100%!important;min-width:0!important;max-height:22rem}
+.mi .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.mi .kick{color:var(--band);font-weight:700;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.mi h1{font-size:1.5rem}
+.mi .work{min-height:0;align-items:stretch}
+.mi .pcuad{flex:1}
+.gnota{font-size:.9rem}
+/* PIZARRA FIJA (visores teóricos, 18.10.26). Toda la estructura existe desde la 1.ª pulsación (visibility:hidden); cada pulsación solo destapa,
+   resalta o atenúa. Arriba, la lista con lo que se copia; a la izquierda la pizarra (~65 %) y a la derecha el panel (~35 %), también en modo Clase. */
+.pz{width:100%;display:flex;flex-direction:column;gap:.6rem}
+.pz .preg{font-size:1.15rem;max-width:none}
+.pzg{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;width:100%;align-items:start}
+@media (min-width:56rem){.pzg{grid-template-columns:minmax(0,65fr) minmax(0,35fr)}}
+.pzl{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.pzlis{list-style:none;margin:0;padding:.4rem .6rem;display:flex;flex-direction:column;gap:.25rem;font-size:.95rem;border:1px solid var(--cu-line);border-radius:.6rem;background:var(--cu-bg)}
+.pzlis li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.5rem;align-items:baseline;color:var(--muted)}
+.pzlis li.fut>span:last-child{visibility:hidden}
+.pzlis li.fut .pzc{border-style:dashed;opacity:.6}
+.pzlis li.act{color:var(--fg);-webkit-text-stroke:.035em currentColor}
+.pzc{display:inline-block;border:1.5px solid currentColor;border-radius:.4rem;padding:0 .3em;font-weight:700;font-size:.85em;white-space:nowrap;text-align:center}
+.pzlis li.act .pzc,.pzpan .pzc{background:var(--a);color:var(--bg);border-color:var(--a)}
+.pzpan{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.7rem 1rem;display:flex;flex-direction:column;gap:.55rem;font-size:1rem;min-width:0}
+.pzpan .pzh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:1.15rem;margin:0}
+.pzpan .pznom{font-weight:700;color:var(--a);border-bottom:.15em solid var(--rule)}
+.pzpan p{margin:0}
+.pzpan b{display:block;color:var(--muted);font-size:.78em;letter-spacing:.05em;text-transform:uppercase}
+.pzpan .ojo b{color:var(--band)}
+.pzpan .ojo span{font-weight:700}
+:root[data-theme="dark"] .pzpan .ojo b{color:var(--a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pzpan .ojo b{color:var(--a)}}
+.pz svg{width:100%;height:auto;display:block}
+.pzsv{overflow-x:auto;max-width:100%}
+@media (max-width:56rem){.pzsv svg{min-width:40rem}}
+.pant .pz svg{max-height:56vh}
+.mi .pz svg{max-height:16rem}
+/* PIZARRA «UNA LÍNEA» (19.10.26, piloto en Sombras y penumbras): sin panel lateral ni franja de lo que se copia. Arriba, una sola línea con el paso actual
+   (se sustituye en cada pulsación) y el dibujo ocupa todo el resto del alto. La pregunta del arranque solo se ve en la 1.ª pulsación, pero reserva su sitio
+   para que el dibujo no se mueva. En Repaso, la explicación del paso queda en un «ⓘ» plegable; en Clase no se proyecta. */
+.pz.una{gap:.35rem}
+.pz.una .preg{margin:0;font-size:1.15rem}
+.pzline{display:flex;align-items:baseline;gap:.7rem;margin:0;font-size:1.3rem;line-height:1.3;font-weight:700;min-height:1.3em}
+.pzline .pzc{background:var(--a);color:var(--bg);border-color:var(--a);font-size:.8em}
+.pzmas{font-size:1rem}
+.pzmas summary{cursor:pointer;color:var(--a);font-weight:700}
+.pzmas .pzpan{margin-top:.4rem}
+.pant.una header h1{display:none}
+.pz.una .pzsv{overflow:visible}
+html:not(.enpant) .pz.una .pzsv svg{max-width:62rem;margin-inline:auto}
+.pant .pz.una svg{max-height:none;height:calc(100vh - 12.5rem);height:calc(100dvh - 12.5rem)}
+
+
+/* ---- Portado de Matemáticas UD2 (26.10.26): barra del día, «aquí nos quedamos» y modo prueba ---- */
+.pant .objpan{flex:none;max-height:45vh;overflow:auto}
+.quedapan{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;padding:.4rem .7rem}
+.plbar{flex:none;position:relative;height:2.4rem;margin:0 2.2rem 0 1.6rem}
+.plbar.prov{opacity:.55}
+.pl-sep{flex:none;width:2px;background:var(--bg)}
+.pl-ini,.pl-fl{position:absolute;top:1.15rem;font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.pl-ini{left:-1.4rem}.pl-fl{right:-2.1rem}
+.pl-m b,.pl-d b,.pl-t b{position:absolute;top:-.95rem;left:50%;transform:translateX(-50%);font-size:.7rem;white-space:nowrap;color:var(--muted)}
+.pl-m b{color:var(--fg)}
+.pl-tr{position:absolute;left:0;right:0;top:1.2rem;height:.6rem;display:flex}
+.pl-tr span{height:100%;border-radius:2px;min-width:2px}
+.pl-v{background:var(--a);opacity:.45}.pl-c{background:var(--ok);opacity:.6}.pl-p{background:var(--b);opacity:.55}.pl-f{background:var(--rule);opacity:.6}
+.pl-h{position:absolute;left:0;top:1.2rem;height:.6rem;background:var(--fg);opacity:.2;border-radius:2px 0 0 2px}
+.pl-m{position:absolute;top:.95rem;width:3px;height:1.1rem;background:var(--fg);transform:translateX(-50%)}
+.pl-d{position:absolute;top:.95rem;height:1.1rem;border-left:2px dashed var(--muted)}
+.pl-t{position:absolute;top:1rem;width:.6rem;height:1rem;border:2px solid var(--no);border-radius:3px;transform:translateX(-50%)}
+.pl-t.ok{border-color:var(--ok)}
+
+.plchip{font-weight:700;padding:0 .4rem;border-radius:.4rem;white-space:nowrap;font-variant-numeric:tabular-nums;align-self:center}
+.plchip.v{background:var(--ok-bg);color:var(--ok)}.plchip.a{background:var(--b-bg);color:var(--b)}.plchip.r{background:var(--no-bg);color:var(--no)}
+.testpan{border:2px dashed var(--b)}
+/* ---- Deberes: cajitas, opciones, gemelos y clave ---- */
+.cjw{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;font-size:.8rem;color:var(--muted)}
+.cj{display:inline-flex;align-items:center;gap:.3rem;color:var(--fg);font-size:1.25rem;font-weight:700}
+.item .cj input{width:3.1rem;max-width:none;text-align:center;font-size:1.15rem;font-weight:700;padding:.25rem .2rem}
+.cj-frac{flex-direction:column;gap:.2rem;align-items:stretch}
+.cj-bar{display:block;border-top:.16rem solid var(--fg)}
+.enun{font-size:1.05rem;margin:0}
+.cj-sgw{display:inline-flex;align-items:center;gap:.45rem}.item .cj-sg{font-size:1.2rem;font-weight:700;padding:.2rem .6rem;min-width:2.6rem;min-height:2.6rem}
+.opc{display:flex;flex-direction:column;gap:.35rem;width:100%;font-size:1.05rem}.cjw:has(.opc){flex:1 1 100%;width:100%}.item label.op{flex-direction:row;align-items:center;gap:.6rem;font-size:1.05rem;color:var(--fg);max-width:40rem;flex:0 0 auto;border:1px solid var(--rule);border-radius:.5rem;padding:.45rem .7rem;background:var(--bg);cursor:pointer}.item label.op input{width:auto;flex:0 0 auto;margin:0}.item label.op:has(input:checked){border-color:var(--band);box-shadow:inset 0 0 0 1px var(--band)}.dgem{border-left:6px solid #0B5CAD}.dgt{font-weight:700;color:#0B5CAD;margin:0}
+.dclave{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:flex-end}.dclave label{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem;flex:1 1 14rem;max-width:24rem}
+.dclave input{padding:.4rem .55rem;border:1px solid var(--rule);border-radius:.4rem;background:var(--bg);color:var(--fg);font-size:1rem}
+/* ---- Plazo, entrega y soluciones de los deberes (rompe a propósito el diseño: tiene que verse) ---- */
+.dcard{cursor:pointer;gap:.5rem}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;flex-wrap:wrap}
+.dchip{display:inline-block;border-radius:.4rem;padding:.25rem .65rem;font-weight:800;font-size:.95rem;letter-spacing:.04em;color:#fff;white-space:nowrap}
+.dchip.venc{background:#B3261E}.dchip.sin{background:#9A5B00}.dchip.ab{background:#0B5CAD}
+.dsol{display:block;width:100%;box-sizing:border-box;background:#1B7F3B;color:#fff;border:0;border-radius:.5rem;padding:.6rem .8rem;font:inherit;font-weight:800;font-size:1.05rem;letter-spacing:.06em;text-align:center;cursor:pointer;text-decoration:none}
+.dsol:hover{background:#166A31}
+.dplz{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;border:3px solid var(--fg);border-radius:.6rem;padding:.5rem .7rem;background:var(--bg);color:var(--fg)}
+.dplz>span{display:flex;flex-direction:column;min-width:0}
+.dplz small{font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.dplz b{font-size:1.2rem;line-height:1.15}
+.dplz em{font-style:normal;font-weight:800;font-size:.9rem}
+.dplz .dar{font-size:1.6rem;font-weight:800;align-items:center}
+.dplz .lim b{color:var(--no)}
+.dplz.ab{background:#FFD84D;color:#141413;border-color:#141413}
+.dplz.ab small,.dplz.ab b,.dplz.ab em{color:#141413}
+.dplz.venc{border-color:#B3261E}.dplz.sin{border-color:#9A5B00}
+.dsolo{display:block;background:#B3261E;color:#fff;border-radius:.4rem;padding:.45rem .7rem;font-weight:800;line-height:1.3}.dsolo.no{background:#141413;color:#FFD84D}.dsolo small{display:block;font-weight:600;font-size:.95rem;margin-top:.15rem}.dhome .dsolo{font-size:1.05rem}
+.dnuevo{display:inline-block;margin-left:.5rem;background:#FFD84D;color:#141413;border-radius:.3rem;padding:.05rem .45rem;font-weight:900;letter-spacing:.04em}
+.dfila{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.dsl{border:1px solid var(--line);border-radius:.6rem;background:var(--surface);padding:.5rem .8rem}
+.dsl>summary{cursor:pointer;display:flex;gap:.8rem;flex-wrap:wrap;align-items:baseline;font-weight:700}
+.dsl .ans{color:var(--ok);font-weight:800}
+.dsl .dpr{margin-top:.6rem}
+/* tarjeta «Deberes» de la portada: todo el aviso dentro del tamaño de la tarjeta original */
+.dhome{gap:.4rem}
+.dhome .dplz b{font-size:1rem}.dhome .dplz{padding:.35rem .6rem}
+/* ---- Deberes cerrados (RP1): dibujos como opciones, casillas, ordenar, seguridad ---- */
+.cfb{display:flex;flex-wrap:wrap;gap:.5rem}
+.dex{display:block;font-weight:400;margin-top:.3rem;color:var(--fg)}
+.opc.dib{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
+.item .opc.dib label.op{max-width:none;align-items:flex-start}.aut{margin-top:.6rem}.aut .autq{margin:0 0 .4rem}.aut .autt{color:var(--fg);font-weight:400}
+.fr{color:var(--muted);font-style:italic;font-weight:400}
+.cjw:has(.ord){flex:1 1 100%;width:100%}
+.ord{display:flex;flex-direction:column;gap:.5rem;width:100%}
+.ord-seq{display:flex;flex-wrap:wrap;gap:.25rem;min-height:2.4rem;align-items:center;color:var(--muted);font-size:1rem}
+.ord-seq .chip{font-size:1rem;color:var(--a)}
+.ord-pool{display:flex;flex-wrap:wrap;gap:.4rem}
+.item .ord-b{padding:.45rem .8rem;font-size:1.05rem;min-height:2.6rem}
+.item .ord-x{align-self:flex-start}
+
+.dhome .dsol{padding:.45rem .8rem;font-size:1rem}
+.dhome.ab{background:#FFD84D;color:#141413;border:3px solid #141413}
+.dhome.ab .f,.dhome.ab .t{color:#141413}
+.dhome.venc{border:3px solid #B3261E}.dhome.sin{border:3px solid #9A5B00}
+.dhome.ab .dplz{background:#fff}
+.dhome.ab .dnuevo{background:#141413;color:#FFD84D}
+@media (max-width:30rem){.dplz{grid-template-columns:1fr;gap:.2rem}.dplz .dar{display:none}}
+/* ---- Móvil / iOS ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Nada ensancha la página: lo ancho (recta numérica, tablas de comparar) se desplaza dentro de su caja */
+#app>*,#vista,#vista .stack,.sestitle{min-width:0;max-width:100%}
+html:not(.enpant) .work{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* iOS amplía la página al enfocar un campo con letra menor de 16 px */
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1rem)!important}}
+/* El botón «Entregar deberes» nunca se queda gris sin explicación: al pulsarlo dice qué falta */
+a.btn[aria-disabled="true"]{opacity:1;pointer-events:auto}
+/* «Empezar desde cero» en los deberes: color propio (morado, fuera de la guía) para que no se confunda con ningún otro botón; pide un segundo toque */
+.btn.dborra{background:#F1EAFB;color:#5B2E91;border:2px solid #6B3FA0;font-weight:700}
+.btn.dborra[data-ok]{background:#6B3FA0;color:#FFFFFF}
+:root[data-theme="dark"] .btn.dborra{background:#2E2240;color:#D9C2F5;border-color:#B48DE6}
+:root[data-theme="dark"] .btn.dborra[data-ok]{background:#B48DE6;color:#12181F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.dborra{background:#2E2240;color:#D9C2F5;border-color:#B48DE6}:root:not([data-theme="light"]) .btn.dborra[data-ok]{background:#B48DE6;color:#12181F}}
+.dfalta{font-weight:700;border-left:6px solid #9A5B00;border-radius:.3rem;padding:.4rem .7rem;background:var(--bg)}
+/* ---- Cuaderno y Preparar el examen (04.11.26) ---- */
+.exq{font-size:1.1rem}
+.item label.exnum{flex-direction:row;align-items:center;gap:.5rem;font-size:1.05rem;color:var(--fg);max-width:none;flex:0 1 auto}
+.item label.exnum input{width:12rem;max-width:60vw}
+.exc form>p,.exc form>.cjw{flex:1 1 100%}
+.expz .bar{position:static;border-top:0}
+.expz h3{margin:0}
+.simbar{position:sticky;top:3.6rem;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+.simt{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.simt.ext{color:var(--b)}
+.simap{display:flex;flex-direction:column;gap:.45rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.simap:first-of-type{border-top:0}
+.simap select,.cjw select{font:inherit;padding:.35rem .5rem;border:1px solid var(--rule);border-radius:.4rem;background:var(--bg);color:var(--fg);max-width:100%}
+.simnota{font-size:2.4rem;font-weight:800;line-height:1.1}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;flex:1 1 100%;align-self:stretch;padding:.4rem 0;border-top:1px solid var(--line)}
+.mrow:first-of-type{border-top:0}
+.mrow span{flex:1 1 18rem}
+.mrow select{flex:0 1 16rem}
+.mrow:has(.mfig){justify-content:flex-start;align-items:flex-end;gap:.4rem 1.5rem}
+.mfig{flex:0 0 auto;display:flex;flex-direction:column;gap:.2rem}
+.mfig svg.gsvg{display:block;width:210px;max-width:100%;height:auto}
+.mdesc summary{cursor:pointer;color:var(--muted);font-size:.95rem}
+.simap select{align-self:flex-start;min-width:14rem;max-width:100%}
+
+/* ===== Portado del motor de Mt (15/11/2026). Todo son clases nuevas o reglas bajo .top.ud-l: UD2 FyQ se ve igual. ===== */
+/* Barra de 4 botones de la clase (Ant. · ◀ Paso · Paso ▶ · Sig.) */
+.pnav .navg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.25rem;width:17rem;flex:0 0 auto}
+.pnav .navg .btn{text-align:center;padding:.35rem .4rem}
+.pnav .navg .sh{display:none}
+.pnav .navg.cuatro .lg{display:none}.pnav .navg.cuatro .sh{display:inline}
+.pnav .ps-b{border-color:var(--a);color:var(--a);background:var(--a-bg);font-weight:700}
+.pnav .ps-b.ps-n{background:var(--a);color:var(--bg)}
+.pnav .navg .btn:disabled{opacity:.35}
+@media (max-width:640px){.pnav .navg{width:auto;flex:1 1 100%}}
+/* Copia de algoritmo (CP): pasos numerados en círculo con flecha */
+.esq .pasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.esq .pasos li{position:relative;display:grid;grid-template-columns:2rem minmax(0,1fr);column-gap:.7rem;align-items:start;padding-bottom:1.35rem}
+.esq .pasos li:last-child{padding-bottom:0}
+.esq .pasos .pn{display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:var(--ok);color:#fff;font-weight:700;line-height:1}
+.esq .pasos li:not(:last-child)::after{content:"↓";position:absolute;left:0;width:2rem;top:2.05rem;text-align:center;color:var(--ok);font-weight:700;line-height:1.1}
+.esq .pasos .pt>p{margin:0;padding-top:.2rem}
+.esq .pasos table.t{margin-top:.35rem}
+.esq .pasos table.t td.l{text-align:left}
+.esq .pq{margin:.1rem 0 0}
+/* Librería de pantallas UD (UDH.L) */
+ul.bloqs.w>li{grid-template-columns:3.6rem 1fr}
+.xl{font-size:1.7rem}
+.ud-hl{background:#fff4c2!important;box-shadow:inset 0 0 0 3px #f2b705;border-radius:.4rem}
+.ud-it{padding:.25rem .6rem;margin:.35rem 0;border-radius:.4rem;cursor:pointer}
+.ud-p{display:inline-block;margin-left:.9rem;color:#333}
+.ud-new{background:#fff4c2;border-radius:.3rem;padding:0 .3rem}
+.ud-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ud-card{border:1px solid #ddd;border-radius:.6rem;padding:.6rem .9rem;cursor:pointer;font-size:1.45rem}
+.ud-q{font-size:1.9rem;margin-bottom:.4rem}
+.ud-st{display:flex;align-items:center;gap:.5rem;margin:.25rem 0;padding:.1rem .3rem;border-radius:.3rem}
+.ud-oc{visibility:hidden}
+.ud-n{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#555;color:#fff;font-size:1rem;font-weight:700;flex:none}
+.ud-tab td.ud-hl,.ud-tab th.ud-hl{background:#fff4c2}
+@media (max-width:700px){
+ .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.ud-card{min-width:0}.ud-st{flex-wrap:wrap}.ud-card{font-size:.95rem;padding:.35rem .5rem}.ud-q{font-size:1.1rem;margin-bottom:.2rem}.ud-n{width:1.3rem;height:1.3rem;font-size:.8rem}.ud-p{display:block;margin-left:.6rem}
+}
+.ud-st .muted{white-space:nowrap}
+.ud-sx{flex:1;min-width:0}
+/* Tableta en vertical (701-1000 px): tablas en versión estrecha y tarjetas a 2 columnas */
+@media (min-width:701px) and (max-width:1000px){.ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Leyenda de colores con significado en la portada (APP.leyenda) */
+.ud-ley .chip{background:var(--bg)}
+
+/* ===== Página absoluta (16/11/2026): casilla arriba a la izquierda y índice de la unidad ===== */
+.pant .kick{display:flex;align-items:center;gap:.8rem}
+.pant .kick .kt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pant .kick .pgn{flex:none;font:inherit;font-size:1.55em;font-weight:800;letter-spacing:0;line-height:1;min-width:2.5em;padding:.2em .45em;text-align:center;
+  color:inherit;background:transparent;border:3px solid currentColor;border-radius:.5em;cursor:pointer;font-variant-numeric:tabular-nums}
+.pant .kick .pgn:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.pidx .pgir{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .3rem}
+.pidx .pgin{width:5.5rem;font-size:1.1rem;padding:.3rem .5rem}
+.pidx .pgb{display:flex;align-items:baseline;gap:.7rem;margin:.55rem 0 .1rem}
+.pidx .pgrow{display:flex;align-items:baseline;gap:.7rem;width:100%}
+.pidx .pgr-n{flex:none;min-width:2.4rem;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}
+.pidx .pgrow.act{outline:2px solid var(--band)}
+/* Animaciones de pantalla (UDH.A, 16/11/2026): cifras de ancho fijo para que los contadores no bailen */
+.ud-an text{font-variant-numeric:tabular-nums}
+.pant header .acs{width:2.7rem;height:2.7rem;font-size:1rem}
+
+/* ===== Espaciado de las copias «Al cuaderno» (10/12/2026): entre conceptos ≈ 2-3× dentro del concepto (proximidad) ===== */
+.pcuad .esq:not(.arr) .eg{--gc:.9rem;gap:var(--gc)}
+.pcuad .esq:not(.arr) .eg:has(>.g:nth-child(6)){--gc:.7rem}
+.pcuad .esq .ll{gap:.3rem}
+.pcuad .esq .ej{gap:.6rem}
+.pcuad .esq:not(.arr) .eg>.g.solo{margin-top:calc(.3rem - var(--gc))}
+
+/* ===== Arreglos estéticos del motor (10/12/2026): barra inferior, barra del día al borde, bloque verde, temporizador ===== */
+/* Barra del día (plbar): encima de la barra de mando, más baja y pegada a ella */
+.pant .plbar{margin-top:0;margin-bottom:-.3rem;height:1.5rem}
+.pant .pl-tr,.pant .pl-h{top:.85rem}
+.pant .pl-m,.pant .pl-d{top:.8rem;height:1rem}.pant .pl-t{top:.8rem;height:.9rem}
+.pant .pl-ini,.pant .pl-fl{top:.8rem}
+.pant .pl-m b,.pant .pl-d b,.pant .pl-t b{top:-.8rem}
+/* Bloque verde («Al cuaderno»): ocupa todo el alto libre y el título queda pegado a la etiqueta */
+.pant .pbody.con-cuad{grid-template-rows:minmax(0,1fr);align-content:stretch}
+.pant .pbody.con-cuad>.pcuad{box-sizing:border-box;align-self:stretch;min-height:0}
+.pant.copia .alc{margin-bottom:.1rem;align-items:center}
+.pant.copia .pcuad{padding-top:.45rem}
+@media (min-width:60rem){.pant.copia .esq{align-items:start}}
+/* Temporizador más pequeño (en el bloque y flotante) */
+.pcuad .alc .tmin{gap:.3rem .5rem}
+.pcuad .alc .tmin .btn{font-size:.9rem;padding:.2rem .6rem;min-height:0;line-height:1.2}
+.pcuad .alc .tm-t.big{font-size:1.8rem}
+#tmr{font-size:.85rem;padding:.25rem .5rem;gap:.25rem .4rem}
+#tmr .tm-t{font-size:1.15rem}
+html.enpant #tmr{bottom:calc(env(safe-area-inset-bottom,0px) + 4.5rem)}
+/* Barra de mando inferior: una fila que no desborda; el centro cede espacio; ⇄ nunca queda tapado */
+.pnav{gap:.4rem;padding:.3rem 0 .25rem}
+.pnav .pcen{flex:1 1 0;overflow:hidden;gap:.4rem}
+.pnav .pcen>*{min-width:0}
+.pnav .pcen .rgst{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav .pcen [data-n=swap]{flex:0 0 auto;min-width:44px;min-height:44px}
+.pnav>.grp:last-child{flex:0 1 auto;min-width:0;gap:.25rem;flex-wrap:nowrap}
+.pnav>.grp:last-child .btn{padding:.3rem .5rem;min-height:44px;min-width:44px}
+.pnav>.grp:last-child .gsel .btn{padding:.3rem .6rem}
+.pnav .rgclk{white-space:nowrap;font-weight:700}
+@media (min-width:1001px){.pnav{flex-wrap:nowrap}.pnav .btn{min-height:44px}.pnav .navg{width:15rem}.pnav:has(.gsel) .navg{width:13rem}.pnav:has(.gsel) .navg .btn{padding:.3rem .25rem;font-size:.9em}.pnav>.grp:last-child .btn{font-size:.8em;padding:.3rem .4rem}.pnav .rgclk{font-size:.8em}.pnav .pcen{font-size:.8em}.pnav .pcen .pprog{flex:0 1 auto;min-width:5rem}}
+/* Modo docente (barra con grupos, 🎯 ⚑ 📤): por debajo de 1300 px pasa a dos filas en vez de desbordar */
+@media (min-width:1001px) and (max-width:1300px){.pnav:has(.gsel){flex-wrap:wrap}.pnav:has(.gsel)>.grp:last-child{flex:1 1 100%;flex-wrap:nowrap}.pnav:has(.gsel)>.grp:last-child .btn{flex:1 1 0}.pnav:has(.gsel)>.grp:last-child .gsel{flex:2 1 0;display:flex}.pnav:has(.gsel)>.grp:last-child .rgclk{flex:1 1 auto;text-align:center}}
+@media (max-width:1000px){
+ .pnav{flex-wrap:wrap}
+ .pnav>.grp:last-child{flex:1 1 100%;flex-wrap:wrap;justify-content:stretch}
+ .pnav>.grp:last-child .btn{flex:1 1 0}
+ .pnav>.grp:last-child .gsel{flex:1 1 100%;display:flex}
+ .pnav>.grp:last-child .gsel .btn{flex:1 1 0}
+ .pnav>.grp:last-child .rgclk,.pnav>.grp:last-child .plchip{flex:1 1 auto;text-align:center}
+ .pnav .btn{min-height:44px}
+}
+/* Móvil (≤640 px): solo Anterior · Siguiente · página + botón ⋯; el resto (grupo, 🎯 ⚑ 📤, ⇤ ⌂ ☰, barra del día) en un menú desplegable (clase .menu en .pant) */
+.pnav .mmenu{display:none}
+@media (max-width:640px){
+ .pnav{gap:.3rem;padding:.3rem 0 .2rem}
+ .pnav .mmenu{display:inline-flex;align-items:center;justify-content:center;order:2;flex:0 0 52px;min-height:44px;font-size:1.4em;line-height:1;padding:0}
+ .pnav .navg{order:1;flex:1 1 0;width:auto;min-width:0}
+ .pnav .pcen{order:0;flex:1 1 100%;justify-content:center;font-size:.9em}
+ .pnav [data-n=swap]{display:none}
+ .pnav>.grp:last-child{order:3}
+ .pnav .navg .btn,.pnav .mmenu{min-height:44px}
+ .pant:not(.menu) .pnav .pcen>:not(.pprog){display:none}
+ .pant:not(.menu) .pnav>.grp:last-child{display:none}
+ .pant:not(.menu) .plbar{display:none}
+ .pant.menu .pnav .mmenu{background:var(--a);color:var(--bg)}
+ #tmr{bottom:calc(env(safe-area-inset-bottom,0px) + 4.2rem)}
+}
