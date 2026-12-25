@@ -1,5 +1,6 @@
 /* Botón de vídeo y juego en la cabecera de una página. Sin nada de ninguna asignatura.
-   RECS.pon(cabecera, id, lista, visible), con lista={id:{video:{url,titulo,pregunta,inicio,aviso},juego:{url,titulo,pregunta}}}.
+   RECS.pon(cabecera, id, lista, paso), con lista={id:{video:{url,titulo,pregunta,inicio,aviso},juego:{url,titulo,pregunta},tras}}.
+   Con «tras», el botón sale a partir de ese paso de la página (para no adelantar la respuesta).
    El vídeo se abre en otra pestaña. El juego, en un <iframe> que se cierra cuando la página del juego envía {tipo:'recurso-volver'}. */
 (function(){
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
@@ -39,8 +40,8 @@ function panel(r,vuelta){
   d.appendChild(boton('btn','Cerrar',()=>d.close()));d.showModal();
 }
 /* Idempotente: solo toca la cabecera cuando cambia la página o la visibilidad */
-function pon(cab,id,lista,visible){
-  if(!cab)return;const r=visible!==false&&lista&&lista[id],v=cab.querySelector('.rec-btn');
+function pon(cab,id,lista,paso){
+  if(!cab)return;const x=lista&&lista[id],r=x&&!(x.tras&&paso<x.tras)&&x,v=cab.querySelector('.rec-btn');
   if(!r||(!r.video&&!r.juego)){if(v)v.remove();return}
   if(v){if(v.dataset.rec===id)return;v.remove()}
   estilo();
