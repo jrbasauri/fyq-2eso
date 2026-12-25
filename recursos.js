@@ -8,6 +8,7 @@ function estilo(){
   if(document.getElementById('rec-css'))return;const s=el('style');s.id='rec-css';
   s.textContent='.rec-btn{grid-column:2;grid-row:1 / span 2;justify-self:end;min-height:44px;white-space:nowrap}'+
    '.pant header .acs{grid-column:3}'+
+   '@media(max-width:700px){.pant header:has(.rec-btn) .kick{grid-column:1 / -1}.rec-btn{grid-row:2}}'+
    '.rec-dlg{box-sizing:border-box;width:min(34rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:1.1rem;background:var(--bg);color:var(--fg);border:1px solid var(--rule);border-radius:.7rem}'+
    '.rec-dlg::backdrop{background:rgba(0,0,0,.55)}'+
    '.rec-dlg section{margin:0 0 1.2rem}.rec-dlg h2{font-size:1rem;margin:0 0 .35rem}.rec-dlg p{margin:0 0 .75rem}.rec-dlg .rec-q{font-size:1.35rem;font-weight:700;line-height:1.25}'+
