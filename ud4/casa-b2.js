@@ -1,6 +1,44 @@
 UDH.casa({
+'b2-portada':[
+'¿Qué le pasa a un objeto cuando haces fuerza sobre él? En este bloque verás que puede cambiar de forma, y aprenderás a calcular cuánto se estira un muelle.'],
+'b2-abre':[
+'Imagina que aprietas con el dedo cada una de estas cosas y luego lo apartas. Antes de seguir, di en voz baja cómo crees que quedará cada una.',
+'Recorre cada objeto de izquierda a derecha y compara el primer dibujo con el último. Mientras se aprietan, dos cambian de forma. ¿En qué se diferencian esos dos cuando la fuerza desaparece?',
+'La plastilina y el muelle se deforman mientras empujas, pero solo el muelle recupera su forma. Por eso no basta con mirar cuánto se aplasta algo: hay que esperar a quitar la fuerza.'],
+'b2-tipos':[
+'A los tres objetos se les hace lo mismo, en orden. Primero mira si se nota que cambian al hacerles fuerza. Solo si se nota, fíjate en qué pasa al soltar. Contesta tú antes de pulsar cada paso.',
+'La segunda pregunta es la que separa la goma de la arcilla. Si pensabas que plástico es cualquier cosa hecha de plástico, o que elástico es lo que más se estira, fíjate en el chicle.',
+'Al dibujar, mira que el rígido y el elástico terminan igual que empezaron. La diferencia está en medio: el rígido no llegó a cambiar, y el elástico cambió y volvió.'],
 'b2-hookeabre':[
-'El muelle es el mismo en los dos dibujos: a la izquierda, sin nada colgado; a la derecha, con una fuerza de 6 N. Solo ha cambiado el largo. Antes de seguir, piensa cuánto se alargará con 18 N y escríbelo.',
-'Baja por la tabla fila a fila. De 6 N a 12 N la fuerza se hace el doble. ¿Qué le ha pasado al alargamiento? Usa la misma idea para completar la última fila.',
-'18 N son tres veces 6 N, así que el alargamiento también es tres veces mayor: 3 × 3 = 9 cm. La fuerza y el alargamiento crecen a la vez y en la misma proporción.']
+'El muelle es el mismo en los dos dibujos: a la izquierda, sin nada colgado; a la derecha, con una fuerza de 600A0N. Solo ha cambiado el largo. Antes de seguir, piensa cuánto se alargará con 1800A0N y escríbelo.',
+'Baja por la tabla fila a fila. De 600A0N a 1200A0N la fuerza se hace el doble. ¿Qué le ha pasado al alargamiento? Usa la misma idea para completar la última fila.',
+'1800A0N son tres veces 600A0N, así que el alargamiento también es tres veces mayor: 3 × 3 = 900A0cm. La fuerza y el alargamiento crecen a la vez y en la misma proporción.'],
+'b2-alarg':[
+'Hay dos medidas azules fáciles de confundir: la larga, de 15 cm, va del techo al final del muelle cargado; la pequeña, x, solo marca lo que ha bajado. ¿Cómo sacarías x?',
+'Al largo con carga le quitas el largo que ya tenía, y queda solo lo que se ha alargado. Si pensabas que x eran 15 cm, estabas contando también el muelle de antes de colgar nada.'],
+'b2-hooke':[
+'La tabla y la gráfica cuentan lo mismo: cada columna es un punto. Recuerda el muelle que se alargaba cada vez más al colgarle más fuerza, y predice cada F antes de pulsar el paso.',
+'Elige dos columnas y haz tú la división: salen 2 N por cada cm las dos veces. Por eso los puntos quedan en una recta que empieza en cero. Si conocieras k y x, ¿cómo sacarías F?',
+'Es la misma división, despejada: multiplicas k por lo que se ha alargado el muelle. Ojo a las unidades: la gráfica está en cm, pero para usar k en N/m tienes que pasar x a metros.',
+'Copia la gráfica con cuidado en los ejes: x va en horizontal y F en vertical. La recta sale del cero porque, sin fuerza, el muelle no se alarga nada.'],
+'b2-k':[
+'Buscas el número propio de este muelle. Lo primero es apuntar qué dos datos te dan y mirar sus unidades, porque una no sirve tal como está. Resuélvelo antes de ir pulsando.',
+'Ese resultado quiere decir que harían falta 200 N por cada metro de alargamiento. Si te salió un número cien veces más pequeño, dividiste entre centímetros sin pasarlos antes a metros.'],
+'b2-xF':[
+'El muelle no cambia, pero la incógnita sí. Antes de calcular, decide en cada apartado qué te piden y qué te dan: de ahí sale qué fórmula usar. Inténtalo y compara paso a paso.',
+'Las dos salen de la misma ley: solo cambia qué letra dejas sola para calcularla. Si en b) te salió cien veces más, metiste los 4 cm sin convertirlos a metros.'],
+'b2-trampa':[
+'Lee despacio la pregunta: pide cuánto <b>mide</b> el muelle, que no es lo mismo que cuánto se alarga. Decide qué tienes que calcular primero y prueba antes de ver los pasos.',
+'La cuenta tachada es muy tentadora: parece una regla de tres normal. Falla porque esos 15 cm incluyen el muelle sin carga, que no crece al colgarle peso. Solo crece en proporción lo alargado.'],
+'b2-dinam':[
+'Este aparato es un muelle metido en un tubo, con números al lado. Relaciónalo con la gráfica que acabas de ver y responde con tus palabras antes de seguir.',
+'Gracias a eso puedes fiarte de todas las marcas: entre dos seguidas hay siempre el mismo salto de fuerza. ¿Crees que una balanza mide lo mismo que este aparato?',
+'Si quieres saber con cuánta fuerza tiras de algo, usa el dinamómetro y lee newtons. La balanza responde a otra cosa, la masa, y la da en kg. No son dos nombres para lo mismo.'],
+'b2-bisagra':[
+'Fíjate en que te dan dos largos y una fuerza, y preguntan por un largo con otra fuerza. Elige una letra, escribe la cuenta que te lleva a ella y después pulsa.',
+'Primero se saca lo que se alarga, se triplica porque la fuerza se triplica, y al final se suma el largo sin carga. Antes de seguir, intenta descubrir qué fallo lleva a cada una de las otras letras.',
+'La A es la que más atrae: triplica los 12 cm enteros, como si el muelle sin carga también creciera con la fuerza. Si elegiste otra, busca su fallo en la lista.'],
+'b2-practica':[
+'Ahora te toca a ti. Haz los cuatro en el cuaderno, escribiendo datos, fórmula, sustitución y resultado. En cada uno mira las unidades, y en el último, si piden alargamiento o longitud.',
+'Compara línea por línea, no solo el resultado. Si falla a) o c), revisa el cambio de cm a metros; en b), qué divides entre qué. En d) no hace falta k: basta con la proporción, y sumar al final.']
 });
