@@ -14,7 +14,7 @@ UDH.casa({
 'b1-flecha':[
 'Ya sabes reconocer una fuerza; ahora hay que dibujarla. Mira el punto, la línea, la punta y el largo, y piensa qué dato te da cada uno antes de destaparlo.',
 'Haz la prueba: sostén en la mano algo de unos 100\u00a0g y nota cómo tira hacia abajo. Eso es, más o menos, 1\u00a0N. La flecha del dibujo vale 30 veces más.',
-'Al copiar, dibuja la flecha con cuadros del mismo tamaño y marca el punto donde empieza. Escribe cada parte junto a la flecha, no suelta en una lista aparte.'],
+'Al copiar el ejemplo, usa cuadros del mismo tamaño y marca el punto donde empieza la flecha. Fíjate en que ocupa tres cuadros: por eso vale 30\u00a0N.'],
 'b1-escala':[
 'La escala dice cuántos newtons representa cada centímetro. Antes de dar el primer paso, decide qué te piden: un largo para la flecha. Piensa cómo pasarías de newtons a centímetros.'],
 'b1-resabre':[
