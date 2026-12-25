@@ -26,7 +26,7 @@ UDH.casa({
 'Al copiar, deja cada letra junto a su unidad. En el dibujo, fíjate en que la flecha de la aceleración apunta hacia el mismo lado que la de la fuerza.'],
 'b3-ejF':[
 'Cada problema pide una letra distinta. Antes de pulsar Paso\u00a0▶, decide qué buscas, escribe los datos con sus unidades y comprueba que sirven para la fórmula.',
-'El orden se repite en los tres: datos, fórmula, sustituir y resolver con unidad. Si en b) te salió un número muy pequeño, seguramente dejaste los gramos sin convertir.'],
+'El orden se repite en los tres: datos, fórmula, sustituir y resolver con unidad. Si en c) te salió un número muy pequeño, seguramente dejaste los gramos sin convertir.'],
 'b3-dos':[
 'La caja recibe dos tirones a la vez, en sentidos opuestos y de distinto tamaño. Averigua cuánto vale la resultante y hacia dónde va antes de pasar.',
 'La flecha gruesa de abajo resume las dos y apunta hacia donde tira la mayor. Si las sumaste, recuerda que van en contra. Calcula ahora la aceleración antes de pasar.',
@@ -40,11 +40,11 @@ UDH.casa({
 'Fíjate en la unidad: es la pista más rápida para no confundirlas. Si el dato está en kg, es una masa. Si está en N, es una fuerza, como el peso.',
 'Antes de seguir, mira la fila vacía, la de la Luna: ¿cambiará allí la masa, el peso o las dos cosas? Decide y di por qué.',
 'Imagina que te llevas la mochila a la Luna. Dentro siguen los mismos libros, así que la masa no cambia. La Luna atrae con menos fuerza, y por eso allí pesa menos.',
-'Ya podemos completar el dibujo: 5\u00a0kg de masa, por 9,8, son 49\u00a0N de peso. El valor de g te lo dará siempre el enunciado.',
+'El dinamómetro marca 49\u00a0N. Ese peso también se calcula, con P = m × g, y el valor de g te lo dará siempre el enunciado.',
 'Al copiar, deja masa y peso uno al lado del otro: lo importante es ver en qué se diferencian. En el dibujo, la flecha del peso apunta siempre hacia abajo.'],
 'b3-pesoej':[
-'Esta vez el camino va al revés que con la mochila. Mira la unidad del dato, decide qué letra tienes que dejar sola e inténtalo antes de pulsar Paso\u00a0▶.',
-'Para pasar de peso a masa se divide entre g. Si multiplicaste, piensa en el resultado: una persona con miles de kilos no tiene sentido.'],
+'Hay dos caminos: de masa a peso con la mochila y de peso a masa con una persona. Mira la unidad del dato, decide qué letra tienes que calcular e inténtalo antes de pulsar Paso\u00a0▶.',
+'De masa a peso se multiplica por g y de peso a masa se divide entre g. Si en b) multiplicaste, piensa en el resultado: una persona con miles de kilos no tiene sentido.'],
 'b3-cinturon':[
 'Lo estás viendo desde la acera: el coche y la persona avanzan juntos, a la misma velocidad. Imagina ahora un frenazo y piensa qué le pasará a cada uno.',
 'Compara los dos dibujos. El coche ya está quieto, pero la persona se inclina y conserva su flecha morada. ¿Qué haría falta para que ella también se parara?',

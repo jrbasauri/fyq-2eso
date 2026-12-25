@@ -23,10 +23,9 @@ window.CHULETA={
 '? En cada caso, tres preguntas: *quién hace* la fuerza, *quién la recibe* y *qué efecto* tiene.',
 '- a) El *pie* para el balón: el balón estaba en movimiento y se detiene. Cambia su movimiento.',
 '- b) La *mano* aprieta la esponja y la esponja cambia de forma. La deforma.',
-'- c) Las *zapatas* del freno aprietan la rueda y la bici va más lenta. Cambia su movimiento.',
-'- d) La *raqueta* golpea la pelota: la aplasta un instante y la lanza. Los dos efectos a la vez.',
-'! Con «Paso ▶», pide la respuesta antes de destapar cada línea. Las zapatas son las piezas de goma del freno.'],[
-'- Los cuatro casos se resumen en dos efectos. Una fuerza puede *cambiar el movimiento* de un cuerpo o *deformarlo*.',
+'- c) La *raqueta* golpea la pelota: la aplasta un instante y la lanza. Los dos efectos a la vez.',
+'! Con «Paso ▶», pide la respuesta antes de destapar cada línea.'],[
+'- Los tres casos se resumen en dos efectos. Una fuerza puede *cambiar el movimiento* de un cuerpo o *deformarlo*.',
 '- Cambiar el movimiento no es solo arrancar: también es *frenar, parar o girar*.',
 '= Definición: una fuerza es la acción de un cuerpo sobre otro que puede cambiar su movimiento o deformarlo.']],
 'b1-tipos':[[
@@ -45,7 +44,7 @@ window.CHULETA={
 '1 *Longitud*: dice cuánto vale. Aquí ocupa 3 cuadros de 10 N, o sea, 30 N.',
 '2 *Línea*: es la dirección. Esta es horizontal.',
 '3 *Punta*: es el sentido, hacia qué lado va. Esta va hacia la derecha.',
-'4 *Origen*: es el punto donde actúa la fuerza.',
+'4 *Punto de aplicación*: es donde actúa la fuerza.',
 '! Dirección y sentido se confunden mucho. Horizontal es la dirección, y dentro de ella hay dos sentidos: derecha e izquierda.'],[
 '- Las fuerzas se miden en *newtons*, y el símbolo es una N mayúscula.',
 '- Para haceros una idea: 1 N es más o menos lo que pesa un objeto de *100 g*.',
@@ -310,13 +309,13 @@ window.CHULETA={
 'b3-ejF':[[
 '- Los tres se hacen igual: *datos, fórmula, sustituir y resolver*. Cambia lo que piden.',
 '1 *Piden F*: multiplicamos la masa por la aceleración. 25 × 1,2 son *30 N*.',
-'2 *Piden a*: primero pasamos 400 g a 0,4 kg. Después, fuerza entre masa: 3 entre 0,4 son *7,5 m/s²*.',
-'3 *Piden m*: fuerza entre aceleración. 60 entre 1,5 son *40 kg*.',
+'2 *Piden m*: fuerza entre aceleración. 60 entre 1,5 son *40 kg*.',
+'3 *Piden a*: primero pasamos 400 g a 0,4 kg. Después, fuerza entre masa: 3 entre 0,4 son *7,5 m/s²*.',
 '! Con «Paso ▶», antes de cada uno pregunta: ¿qué me dan, qué me piden y está en kg?'],[
 '- *Repaso de cada uno*: en el a) multiplicamos, y en el b) y el c) dividimos.',
-'- *Comprobamos el b)*: 0,4 kg por 7,5 m/s² son 3 N, que es la fuerza que nos daban.',
+'- *Comprobamos el c)*: 0,4 kg por 7,5 m/s² son 3 N, que es la fuerza que nos daban.',
 '= Al terminar, multiplicad masa por aceleración. Tiene que salir la fuerza.',
-'! Si a alguien le sale 0,0075 en el b), ha dividido entre 400 sin pasar los gramos a kilogramos.']],
+'! Si a alguien le sale 0,0075 en el c), ha dividido entre 400 sin pasar los gramos a kilogramos.']],
 'b3-dos':[[
 '- La caja es de *10 kg*. Tiran de ella con 50 N hacia la derecha y 20 N hacia la izquierda.',
 '? ¿Qué aceleración lleva? ¿Qué hay que calcular primero?',
@@ -357,22 +356,22 @@ window.CHULETA={
 '- *El peso sí*: la Luna atrae con menos fuerza que la Tierra. Pesa unas 6 veces menos.',
 '! Puede que alguien diga que en la Luna no hay gravedad. Sí la hay, pero es menor.'],[
 '- La Tierra tira de cada kilogramo con *9,8 N*. A ese número lo llamamos *g*.',
-'- La mochila tiene 5 kg, así que multiplicamos: 5 × 9,8 son *49 N*. Es lo que marca el dinamómetro.',
+'- La mochila tiene 5 kg y el dinamómetro marca *49 N*. La cuenta la hacemos en el primer ejercicio.',
 '= Peso es masa por g: *P = m × g*.',
 '! g se da siempre en el enunciado. No tienen que aprenderse el 9,8.'],[
 '- Copiad en dos partes: arriba la *masa* y abajo el *peso*, cada uno con su unidad y su aparato.',
 '- En el dibujo, la flecha del peso va *vertical y hacia abajo*.',
 '! Son unos 3 minutos. Comprueba que 5 lleva kg y que 49 lleva N.']],
 'b3-pesoej':[[
-'- Ahora el camino contrario: nos dan el *peso*, 637 N, y piden la *masa*.',
-'1 *Datos*: P = 637 N y g = 9,8 m/s².',
-'2 *Fórmula*: si para ir de masa a peso multiplicamos por g, para volver *dividimos entre g*.',
-'3 *Sustituir*: 637 entre 9,8.',
-'4 *Resolver*: 65 kg.',
-'! Pregunta antes de empezar: el resultado, ¿tiene que salir en newtons o en kilogramos?'],[
+'- Dos caminos. En el a) nos dan la *masa*, 5 kg, y piden el *peso*. En el b) nos dan el *peso*, 637 N, y piden la *masa*.',
+'1 *a) Datos y fórmula*: m = 5 kg, g = 9,8 m/s² y P = m × g.',
+'2 *a) Cuenta*: 5 × 9,8 son *49 N*.',
+'3 *b) Datos y fórmula*: P = 637 N. Para volver, *dividimos entre g*.',
+'4 *b) Cuenta*: 637 entre 9,8 son *65 kg*.',
+'! Pregunta antes de cada uno: el resultado, ¿tiene que salir en newtons o en kilogramos?'],[
 '- *De N a kg: dividir entre g*. Así pasamos del peso a la masa.',
 '- *De kg a N* es al revés: multiplicar por g.',
-'- *Comprobamos*: 65 kg es una masa normal para una persona adulta. El resultado tiene sentido.',
+'- *Comprobamos el b)*: 65 kg es una masa normal para una persona adulta. El resultado tiene sentido.',
 '! Si a alguien le salen más de 6.000 kg, ha multiplicado en vez de dividir.']],
 'b3-cinturon':[[
 '- Miramos el coche *desde la acera*. El coche y la persona que va dentro van a la misma velocidad: 15 m/s.',
@@ -430,7 +429,7 @@ window.CHULETA={
 '= Para mantener la velocidad basta con *igualar* el rozamiento.',
 '- *Superarlo* solo hace falta para arrancar o para ir más rápido.',
 '! El libro, en la página 174, dice que hay que superarlo. No es exacto, y conviene avisarlo.'],[
-'- Copiad *qué es* el rozamiento y las dos frases: *igualarlo* basta para seguir y *superarlo* hace falta para arrancar o acelerar.',
+'- Copiad *qué es* el rozamiento: si algo está quieto, vale lo mismo que el empujón. Y las dos frases: *igualarlo* basta para seguir y *superarlo* hace falta para arrancar o acelerar.',
 '- En el dibujo, las dos flechas de 20 N tienen que medir *lo mismo*.',
 '! Son unos 3 minutos.']],
 'b4-quieto':[[
@@ -515,7 +514,7 @@ window.CHULETA={
 '2 *Mayor*, 1.200 N: sobran 200 N hacia arriba. Acelera hacia arriba.',
 '3 *Menor*, 800 N: quedan 200 N hacia abajo. Acelera hacia abajo.',
 '! Que voten antes de ver los casos. Casi todos dirán que sí, que para subir hace falta más fuerza que el peso.'],[
-'- La respuesta es *no*: si sube a velocidad constante, la fuerza es *igual* al peso.',
+'- La respuesta es *no*: si sube a velocidad constante, la tensión del cable, T, es *igual* al peso.',
 '- Hace falta *más* fuerza que el peso solo al principio, mientras *arranca* y gana velocidad.',
 '= Es la misma idea que con el rozamiento: para seguir igual, basta con igualar.',
 '! Ojo con «acelera hacia abajo»: si la carga estaba subiendo, primero frena.']],

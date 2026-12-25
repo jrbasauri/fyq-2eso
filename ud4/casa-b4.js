@@ -15,7 +15,7 @@ UDH.casa({
 'El rozamiento no tiene un valor fijo: mientras el armario no se mueve, crece a la vez que tu empujón. Eso sí, tiene un tope. Si lo superas, el armario empieza a deslizar.'],
 'b4-amigo':[
 'Acabas de ver el rozamiento frenando cosas, pero piensa en lo que harías sin él. Antes de pulsar Paso\u00a0▶, di en voz alta algo para lo que te ayuda y algo que estropea.',
-'Mira las dos flechas del pie: tú empujas el suelo hacia atrás y el suelo te empuja hacia delante. Si pensabas que el rozamiento siempre va contra tu marcha, aquí impide que el pie resbale y te hace avanzar.'],
+'Mira la flecha del pie: tú empujas el suelo hacia atrás y, con esa flecha, el suelo te empuja hacia delante. Si pensabas que el rozamiento siempre va contra tu marcha, aquí impide que el pie resbale y te hace avanzar.'],
 'b4-bis1':[
 'Comprueba si lo tienes: mira cómo se mueve la caja y qué flecha naranja está ya dibujada. Elige una de las cuatro letras y di por qué antes de pasar.',
 'Ya está dibujado el empujón: su flecha es igual de larga que la del rozamiento y apunta al lado contrario. Antes de seguir, di cuánto vale la resultante.',
