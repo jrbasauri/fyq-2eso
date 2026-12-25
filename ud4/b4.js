@@ -35,13 +35,24 @@ const figCaja=o=>{const W=o.W||440,cx=W/2,T=o.mov?46:26,px=v=>v/o.max*150,n=v=>n
   return H.svgF(W,T+(o.res!=null?140:74),s,lab)};
 
 /* dos superficies vistas a simple vista y, con v, a través de una lupa */
-const figLupa=v=>{let s=rc(70,88,130,52)+ln(20,142,250,142,null,3)+tx(135,180,'a simple vista: lisas',null,null,17);
-  if(v){s+=ln(204,139,318,62,null,1.5,' stroke-dasharray="5 5"')+ln(204,143,330,190,null,1.5,' stroke-dasharray="5 5"');
-    const poli=P=>P.slice(1).map((p,i)=>ln(P[i][0],P[i][1],p[0],p[1],null,3.5)).join('');
-    s+='<circle cx="420" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="6"/>'+ln(500,200,556,252,null,14,' stroke-linecap="round"')+
-      poli([[325,86],[345,112],[362,94],[384,122],[404,98],[424,120],[446,92],[466,116],[488,96],[515,108]])+
-      poli([[322,138],[343,126],[362,146],[383,134],[403,152],[424,132],[445,148],[468,128],[488,150],[514,134]])+tx(420,188,'con lupa: irregulares',null,null,17)}
+const DIENTES=[[[325,86],[345,112],[362,94],[384,122],[404,98],[424,120],[446,92],[466,116],[488,96],[515,108]],
+  [[322,138],[343,126],[362,146],[383,134],[403,152],[424,132],[445,148],[468,128],[488,150],[514,134]]];
+/* a = 0, superficie lisa; a = 1, irregular */
+const poli=(P,a)=>P.slice(1).map((p,i)=>ln(P[i][0],120+(P[i][1]-120)*a,p[0],120+(p[1]-120)*a,null,3.5)).join('');
+const figLupa=v=>{let s='<g class="cj" transform="translate('+(v?0:-40)+' 0)">'+rc(70,88,130,52)+'</g>'+ln(20,142,250,142,null,3)+tx(135,180,'a simple vista: lisas',null,null,17);
+  if(v){s+='<g class="ld">'+ln(204,139,318,62,null,1.5,' stroke-dasharray="5 5"')+ln(204,143,330,190,null,1.5,' stroke-dasharray="5 5"')+'</g>'+
+    '<g class="lp"><circle cx="420" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="6"/>'+ln(500,200,556,252,null,14,' stroke-linecap="round"')+
+      '<g class="p0">'+poli(DIENTES[0],1)+'</g><g class="p1">'+poli(DIENTES[1],1)+'</g><g class="rot">'+tx(420,188,'con lupa: irregulares',null,null,17)+'</g></g>'}
   return H.svgF(580,262,s,v?'Vista con lupa, las dos superficies lisas son irregulares y sus salientes se enganchan':'Una caja sobre el suelo: las dos superficies parecen lisas',45)};
+/* la caja resbala y se para mientras la lupa se acerca al contacto; lo liso se vuelve rugoso y los salientes se enganchan */
+const cuadroLupa=(el,u)=>{const q=c=>el.querySelector('g.'+c),lp=q('lp');if(!lp)return;
+  const frena=(a,b)=>1-Math.pow(1-U.seg(u,a,b),2),z=frena(0,.45),a=U.seg(u,.4,.65);
+  q('cj').setAttribute('transform','translate('+(-40*(1-frena(0,.9)))+' 0)');
+  lp.setAttribute('transform','translate('+(135+285*z)+' '+(141-21*z)+') scale('+(.12+.88*z)+') translate(-420 -120)');
+  q('ld').setAttribute('opacity',U.seg(u,.35,.45));
+  q('p0').innerHTML=poli(DIENTES[0],a);q('p1').innerHTML=poli(DIENTES[1],a);
+  q('p0').setAttribute('transform','translate('+(-14*(1-frena(.55,.9)))+' 0)');
+  q('rot').setAttribute('opacity',U.seg(u,.8,1))};
 
 /* pie que anda hacia la derecha: la fuerza del suelo sobre el pie */
 const figPie=()=>{let s=rc(196,26,46,82)+rc(196,104,126,34)+ln(30,140,470,140,null,3);
@@ -79,8 +90,9 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
 
   {id:'b4-abre',sub:'2',ep:'2',parte:1,kick:K2,titulo:'La caja que resbala',min:3,solo:1,
    g:['Empuja un estuche por la mesa y déjalo ir. Que propongan por qué se para, sin corregir.','La lupa: ninguna superficie es lisa del todo. Los salientes de una se enganchan con los de la otra.','Lee la frase despacio y subraya «deslice»: el rozamiento se opone al deslizamiento entre superficies.'],
-   cuerpo:r=>'<p class="preg">¿Por qué se para una caja que resbala por el suelo?</p>'+figLupa(r>=1)+
+   cuerpo:r=>'<p class="preg">¿Por qué se para una caja que resbala por el suelo?</p>'+figLupa(r>=1)+U.rep(r>=1)+
      oc(r>=2,'<p class="box xl">Aparece una fuerza que se opone a que una superficie <b>deslice</b> sobre la otra: el '+fz('<b>rozamiento</b>')+'.</p>'),
+   anim:(el,r)=>U.anima(el,'b4-abre',r>=1?1:0,2800,cuadroLupa),
    rev:['',''],
    nota:'Verificado: sin cuentas. Dónde es fácil equivocarse al explicar: decir «se opone al movimiento»; al andar, el rozamiento es lo que hace avanzar.'},
 

@@ -11,6 +11,28 @@ const rej=(n,h)=>h.replace('class="ud-cards"','class="ud-cards" style="grid-temp
 const K1='1. Qué es una fuerza',K13='1.3. La fuerza y su flecha',K151='1.5.1. Fuerza resultante';
 const pantallas=[];
 
+/* ---- animaciones 2D (también las usan b2 y b4) ----
+   El cuerpo dibuja siempre el fotograma final; cuadro(el,u) recorre u de 0 a 1 al destapar y con «Repetir». */
+const {A}=window.UDH;
+U.seg=(u,a,b)=>Math.max(0,Math.min(1,(u-a)/(b-a)));
+U.rep=v=>'<p style="text-align:center;margin:.3rem 0 0"><button type="button" class="btn" data-rep style="white-space:nowrap;min-height:'+(innerWidth>700?44:56)+'px'+(v?'':';visibility:hidden')+'">↻ Repetir</button></p>';
+U.anima=(el,id,v,dur,cuadro)=>{const o={dur,cada:u=>cuadro(el,u)},b=el.querySelector('[data-rep]');let parar=A.corre(id,v,()=>v?o:null);
+ if(b)b.onclick=()=>{if(parar)parar(false);parar=A.reloj(o);b.blur()};
+ return f=>{if(parar)parar(f)}};
+
+/* imán que se acerca a un clip: el clip salta antes de que lo toque */
+const clip=ex=>'<path d="M52 66 H84 A6 6 0 0 0 84 54 H46 A10 10 0 0 0 46 74 H86 A14 14 0 0 0 86 46 H52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"'+(ex||'')+'/>';
+const figIman=v=>{const t=(x,s)=>'<text x="'+x+'" y="'+s+'" font-size="20" font-weight="700" text-anchor="middle" fill="currentColor">';
+ const s='<line x1="10" y1="82" x2="290" y2="82" stroke="currentColor" stroke-width="3"/>'+
+  '<g class="hueco"'+(v?'':' opacity="0"')+'>'+clip(' stroke-dasharray="5 5" opacity=".45"')+t(150,112)+'salta antes de tocarlo</text></g>'+
+  '<g class="iman" transform="translate('+(v?0:60)+' 0)"><rect x="170" y="42" width="60" height="38" rx="4" stroke="currentColor" stroke-width="2.5" style="fill:var(--surface,#eaf2fb)"/>'+t(185,68)+'N</text>'+t(215,68)+'S</text><line x1="200" y1="42" x2="200" y2="80" stroke="currentColor" stroke-width="2"/></g>'+
+  '<g class="clip" transform="translate('+(v?70:0)+' 0)">'+clip()+'</g>';
+ return'<svg viewBox="0 0 300 120" role="img" aria-label="'+(v?'El imán se acerca y el clip salta hacia él antes de que lo toque':'Un clip quieto y un imán cerca')+'" style="display:block;width:100%;height:auto">'+s+'</svg>'};
+const cuadroIman=(el,u)=>{const q=c=>el.querySelector('g.'+c),m=U.seg(u,0,.5),j=U.seg(u,.65,.85);if(!q('iman'))return;
+ q('iman').setAttribute('transform','translate('+(60*(1-m)*(1-m))+' 0)');
+ q('clip').setAttribute('transform','translate('+(70*j*j)+' 0)');
+ q('hueco').setAttribute('opacity',U.seg(u,.85,1))};
+
 /* 1. PORTADA */
 pantallas.push({id:'b1-portada',ep:'-',parte:1,kick:'Bloque 1',titulo:'Qué es una fuerza',min:1,solo:1,
  g:['Presenta el bloque: qué es una fuerza, cómo se dibuja y cómo se juntan varias. Señala los deberes.'],
@@ -49,7 +71,9 @@ pantallas.push({id:'b1-tipos',sub:'1.1',ep:'1.1',parte:1,kick:'1.1. Tipos de fue
   'El peso es la atracción de la Tierra: actúa a distancia y todo el rato, también con la manzana sobre la mesa.'],
  cuerpo:(r,st)=>'<div class="scroll"><table class="t wrap" style="width:100%;max-width:60rem;font-size:'+(innerWidth>700?1.5:.95)+'rem"><tr><th class="l">Fuerza</th><th>¿Se tocan?</th><th>¿Cuánto dura?</th></tr>'+
   L.map((it,k)=>{const e=ES(L,k,r,st);return'<tr data-ek="'+k+'" style="cursor:pointer'+(e.act?';background:#fff4c2;color:#111':'')+'"><td class="l" style="min-width:0;white-space:normal">'+it.q+'</td>'+it.pasos.map((p,j)=>'<td>'+si(e.n>j,p)+'</td>').join('')+'</tr>'}).join('')+'</table></div>'+
+  '<div style="display:flex;gap:1rem;align-items:center;justify-content:center;max-width:60rem"><div style="flex:0 1 16rem;min-width:0">'+figIman(ES(L,2,r,st).n>=1)+'</div>'+U.rep(ES(L,2,r,st).n>=1)+'</div>'+
   oc(r>=1,'<p class="box" style="font-size:1.45rem">El <b>peso</b> actúa también sobre lo que está <b>apoyado</b>.</p>'),
+ anim:(el,r,st)=>U.anima(el,'b1-tipos',ES(L,2,r,st).n>=1?1:0,2500,cuadroIman),
  rev:[''],
  nota:'Verificado: sin cuentas. Error frecuente: creer que un objeto apoyado no tiene peso actuando sobre él.'});}
 
