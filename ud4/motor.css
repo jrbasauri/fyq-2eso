@@ -614,3 +614,16 @@ html.enpant #tmr{bottom:calc(env(safe-area-inset-bottom,0px) + 4.5rem)}
  .pant.menu .pnav .mmenu{background:var(--a);color:var(--bg)}
  #tmr{bottom:calc(env(safe-area-inset-bottom,0px) + 4.2rem)}
 }
+
+/* Explicación para casa */
+.pbody.concasa{grid-template-columns:minmax(0,1fr) 18rem;grid-template-rows:minmax(0,1fr)}
+.pant .pbody>.pcasa{zoom:1;background:var(--surface);border-left:.3rem solid var(--band);border-radius:.45rem;padding:.6rem .9rem;font-size:1.05rem;line-height:1.5;max-height:100%;overflow:auto}
+.pcasa p{margin:.3rem 0 0}
+.pcasa-t{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;min-height:1.6rem;font-weight:700}.pcasa-t span{font-weight:400;font-size:.85rem;color:var(--muted);text-decoration:underline}
+.pcasa-t:focus-visible{outline:2px solid var(--a)}
+@media (max-width:999px){.pbody.concasa{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.pant .pbody>.pcasa{max-height:none;overflow:visible}.pant .pbody>.pcasa.mide{height:4rem;overflow:hidden}}
+@media (max-width:999px){.pant .pbody.con-cuad:has(>.pcasa:not([hidden])){grid-template-rows:max-content auto;align-content:start}}
+@media (max-width:999px){.pant .pbody>.pcasa{position:sticky;bottom:min(0px,calc(4rem - var(--alto,4rem)));z-index:2;box-shadow:0 -.3rem .8rem rgba(0,0,0,.12)}}
+.pant .pbody:not(.concasa)>.pcasa{max-height:none;overflow:visible}
+/* Con el recuadro hay menos ancho: la tabla que va al lado de un dibujo no baja de lo que ocupa */
+@media (min-width:1000px){.pbody.concasa .pcuerpo [style*="flex:1 1"]:has(table.t){min-width:min-content!important}}
