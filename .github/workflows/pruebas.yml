@@ -1,0 +1,33 @@
+name: Pruebas
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  basico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 pruebas/basico.py --base origin/main
+  pantallas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Carlito mide igual que Calibri: sin ella el texto ocuparía más que en el aula
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-crosextra-carlito
+      - run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q playwright
+          /tmp/v/bin/playwright install --with-deps chromium
+      - run: /tmp/v/bin/python pruebas/ud4.py todos
