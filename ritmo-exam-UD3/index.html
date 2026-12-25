@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Ritmo del examen · UD3</title>
+<title>Ritmo del examen: UD3</title>
 <style>
 :root{--bg:#f6f5f2;--fg:#2d2d2d;--mut:#a3a19b;--mid:#6f6d68;--line:#e4e2dc;--ac:#1f4e79;--acbg:#e6eef6;--warn:#b3541e;--warnbg:#fbece2}
 body.osc{--bg:#16181b;--fg:#e8e6e1;--mut:#6c6a65;--mid:#a8a6a0;--line:#2a2d31;--ac:#8fb8e0;--acbg:#1f2a36;--warn:#e8a06b;--warnbg:#33261c}
@@ -128,7 +128,7 @@ function tick(){
  const warn=nb&&nb.txt!=='Hasta la siguiente clase'&&rem<=300;
  document.body.classList.toggle('w',!!warn);
  al.style.visibility=warn?'visible':'hidden';
- al.textContent=rem<=60?'Último minuto · entrega':'Quedan menos de 5 minutos';
+ al.textContent=rem<=60?'Último minuto: entrega':'Quedan menos de 5 minutos';
  if(st&&st.av){const r=(st.fin-t)/1000;AVISOS.forEach((x,i)=>{if(!st.av[i]&&r<=x){st.av[i]=true;save();aviso(i);}});}
 const rows=DEF.map((_,i)=>$('r'+i));
  const set=(r,cls,m,c,pc)=>{r.className='row '+cls;r.children[0].textContent=m;r.children[2].textContent=c;r.querySelector('i').style.width=pc+'%';};

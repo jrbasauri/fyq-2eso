@@ -82,7 +82,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
   {id:'b3-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 3',titulo:'Las fuerzas cambian el movimiento',min:1,solo:1,
    g:['Presenta las cuatro copias del bloque y deja los deberes a la vista.'],
    cuerpo:()=>indice('b3',[['1.5.2','Primera ley de Newton (inercia)'],['1.5.3','Segunda ley de Newton'],['1.5.4','Masa y peso'],['1.5.5','El cinturón de seguridad']])+
-     caja2('<b>Deberes</b> · libro, p. 173: 12 y 13. p. 179: 32 y 33.'),
+     caja2('<b>Deberes</b>, libro, p. 173: 12 y 13. p. 179: 32 y 33.'),
    nota:'Portada sin cuentas. En clase: actividades 8, 10 y 11 del libro. Deberes: p. 173, 12 y 13; p. 179, 32 y 33.'},
 
   {id:'b3-abre',sub:'1.5.2',ep:'1.5.2',parte:1,kick:K2,titulo:'¿Hasta dónde llega?',min:4,solo:1,

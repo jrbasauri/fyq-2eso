@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:">
-<link rel="icon" href="data:,"><title>Temporización · Física y Química 2.º ESO</title>
+<link rel="icon" href="data:,"><title>Temporización, Física y Química 2.º ESO</title>
 <style>
 :root{color-scheme:light;--az:#1d4ed8;--az2:#dbe5ff;--l:#d9dce6;--t:#111;--m:#555b6b;--v:#166534;--v2:#dcf3e3;--a:#854d0e;--a2:#fdf0c8;--r:#b42318}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7fb;color:var(--t)}
@@ -80,7 +80,7 @@ const lunes=s=>{const[y,m,d]=s.split('-');return mas(s,-(new Date(y,m-1,d).getDa
 function lee(s,prevista,hoy){
   const ids=s.epigrafes.map(e=>e.id||e),med=s.epigrafes.some(e=>e.estado==='medias'),t=s.tipo[0],tit={},bl=[];
   U.bloques.forEach((b,i)=>b.epigrafes.forEach(e=>{tit[e.id]=e.titulo;if(ids.includes(e.id)&&!bl.includes(i+1))bl.push(i+1)}));
-  const cab=(s.s?'S'+s.s:'')+(bl.length?' · B'+bl.join(' y B'):''),lin=s.tipo.filter(x=>TIPO[x]).map(x=>TIPO[x]).concat(s.epigrafes.map((e,k)=>ids[k]+' '+(tit[ids[k]]||'')+(e.estado==='medias'?' (a medias)':'')));
+  const cab=(s.s?'S'+s.s:'')+(bl.length?', B'+bl.join(' y B'):''),lin=s.tipo.filter(x=>TIPO[x]).map(x=>TIPO[x]).concat(s.epigrafes.map((e,k)=>ids[k]+' '+(tit[ids[k]]||'')+(e.estado==='medias'?' (a medias)':'')));
   const col=/examen|recup/.test(t)?'examen':/^(sin|fes)[^d]/.test(t)&&t!=='sindetalle'?'libre':prevista&&!/repaso|lab/.test(t)?'sin':t==='laboratorio'?'lab':t==='repaso'?'repaso':med?'medias':'dado';
   const est=prevista?(s.porConfirmar?'Fecha por confirmar':s.fecha<hoy?'Prevista, sin actualizar':'Prevista'):col==='libre'?'':med?'A medias':t==='examen'?'Hecho':'Dada';
   return{col:col+(s.porConfirmar?' pte':''),cab,lin,est}}

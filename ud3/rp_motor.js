@@ -111,11 +111,11 @@ function ui(H){
   function tickAll(){if(!ov||!st||!st.t0)return;const n=Date.now(),gc=ov.querySelector('#rp-gc');
     if(gc&&st.pb){const rest=st.pb-ub(),cls=rest<=0?'rojo':rest<=st.pb*0.2?'amb':'';
       gc.className='rp-gc '+cls;
-      gc.textContent='RP · '+(rest>=0?'quedan '+fmt(rest):'+'+fmt(-rest)+' sobre el presupuesto')+(st.dq>30?' · retraso +'+fmt(st.dq):'')}
+      gc.textContent='RP: '+(rest>=0?'quedan '+fmt(rest):'+'+fmt(-rest)+' sobre el presupuesto')+(st.dq>30?', retraso +'+fmt(st.dq):'')}
     const tt=ov.querySelector('#rp-tt');
     if(tt&&st.step==='q'){const el=st.acum+(st.pausa?0:n-st.last),tot=st.pvq+st.extra,rem=tot-el/1000;
-      if(rem>0){tt.className='rp-t cd'+(rem<=Math.max(10,tot*0.2)?' amb':'');tt.textContent=(st.pausa?'En pausa · ':'Tiempo para pensar · ')+fmt(Math.ceil(rem))}
-      else{tt.className='rp-t cd rojo';tt.textContent='Tiempo · +'+fmt(Math.floor(-rem));if(!st.beeped){st.beeped=true;try{H.exBeep()}catch(e){}}}}}
+      if(rem>0){tt.className='rp-t cd'+(rem<=Math.max(10,tot*0.2)?' amb':'');tt.textContent=(st.pausa?'En pausa: ':'Tiempo para pensar: ')+fmt(Math.ceil(rem))}
+      else{tt.className='rp-t cd rojo';tt.textContent='Tiempo: +'+fmt(Math.floor(-rem));if(!st.beeped){st.beeped=true;try{H.exBeep()}catch(e){}}}}}
   function close(){stop();if(ov){ov.remove();ov=null}st=null;document.removeEventListener('keydown',key,true);window.removeEventListener('resize',encaja);
     if(location.hash==='#rp')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   function key(e){if(!ov)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;
@@ -146,9 +146,9 @@ function ui(H){
     '<div class="rp-body"><h1>Preparar la RP</h1>'+
     '<div><p class="rp-m">Grupo</p><div class="rp-row">'+gs.map(g=>'<button type="button" class="rp-b'+(g===st.g?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')+'</div></div>'+
     '<div><p class="rp-m">Alumnado presente que responde</p><div class="rp-row"><input type="number" id="rp-n" min="1" max="40" value="'+(st.g?nGet(st.g):'')+'"><span class="rp-m">Se usa para calcular los «sin respuesta» y el 25 %.</span></div></div>'+
-    '<div><p class="rp-m">Contenido dado hasta (inclusive)</p><div class="rp-row"><select id="rp-h">'+eps().map(e=>'<option value="'+e+'"'+(e===hd.val?' selected':'')+'>'+e+' · '+REG.ETQ[e]+'</option>').join('')+'</select>'+
+    '<div><p class="rp-m">Contenido dado hasta (inclusive)</p><div class="rp-row"><select id="rp-h">'+eps().map(e=>'<option value="'+e+'"'+(e===hd.val?' selected':'')+'>'+e+' '+REG.ETQ[e]+'</option>').join('')+'</select>'+
     '<span class="rp-m" id="rp-hs">'+(hd.sug?'Propuesto por el registro de clase.':'Elígelo a mano.')+'</span></div></div>'+
-    '<p class="rp-m">Tiempo por pregunta (inicial → medido): '+['rec','c1','c2'].map(c=>CL[c]+' '+T0[c]+' s → '+(calN(c)>=N_CAL?tResp(c)+' s (n='+calN(c)+')':'sin calibrar (n='+calN(c)+'/'+N_CAL+')')).join(' · ')+'</p>'+(H.TEST||!H.getReg()?'<p class="rp-warn">Esta sesión no guarda en el registro (modo prueba o navegador sin marcar como docente).</p>':'')+
+    '<p class="rp-m">Tiempo por pregunta (inicial → medido): '+['rec','c1','c2'].map(c=>CL[c]+' '+T0[c]+' s → '+(calN(c)>=N_CAL?tResp(c)+' s (n='+calN(c)+')':'sin calibrar (n='+calN(c)+'/'+N_CAL+')')).join('; ')+'</p>'+(H.TEST||!H.getReg()?'<p class="rp-warn">Esta sesión no guarda en el registro (modo prueba o navegador sin marcar como docente).</p>':'')+
     '</div><div class="rp-nav">'+[5,10].map(m=>'<button type="button" class="'+(m===dur?'rp-main':'rp-sec')+'" id="rp-go'+m+'"'+(st.g?'':' disabled style="opacity:.5"')+'>RP '+m+' min</button>').join('')+'</div>';
     enlaza();
     ov.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.g=b.dataset.g;setup()});
@@ -160,7 +160,7 @@ function ui(H){
       st.step='q';pinta()};
     [5,10].forEach(m=>{const b=ov.querySelector('#rp-go'+m);if(b)b.onclick=()=>lanza(m)})}
 
-  function cabq(sub){return cab('RP de inicio · '+esc(st.g),'Pregunta '+(st.i+1)+' de '+st.items.length+' · ep. '+st.items[st.i].ep+(sub?' · '+sub:''))}
+  function cabq(sub){return cab('RP de inicio: '+esc(st.g),'Pregunta '+(st.i+1)+' de '+st.items.length+', ep. '+st.items[st.i].ep+(sub?', '+sub:''))}
 
   function paso_q(){const it=st.items[st.i],cl=clsDe(it);st.tq=Date.now();st.pvq=tResp(cl);st.extra=0;st.pausa=false;st.acum=0;st.last=Date.now();st.beeped=false;st.dq=Math.round(ub()-st.ec[st.i]);
     ov.innerHTML=cabq('')+'<div class="rp-body"><div class="rp-q">'+it.q+'</div><div class="rp-t cd" id="rp-tt"></div><div class="rp-row" style="justify-content:center"><button type="button" class="rp-sec rp-sm" id="rp-ps">Pausa</button><button type="button" class="rp-sec rp-sm" id="rp-p30">+30 s</button></div>'+(st.i>0&&st.i===st.items.length-1&&st.dq>T_AVISO?'<div class="rp-re" style="text-align:center">Retraso de <b>+'+fmt(st.dq)+'</b>: puede que la última pregunta no quepa. <button type="button" class="rp-sec rp-sm" id="rp-sk">Saltar y ir al resumen</button></div>':'')+'</div>'+
@@ -179,7 +179,7 @@ function ui(H){
     opcs(it,(o,j)=>'<div class="rp-o">'+cabO(o,j)+'<label class="rp-in">Eligen la '+LET[j]+' <input type="number" min="0" max="60" value="'+(st.cnt[j]||0)+'" data-j="'+j+'"></label></div>')+
     '<div class="rp-info"><span>Sin respuesta («?»): <span class="rp-qq" id="rp-q">'+st.pr+'</span></span>'+
     '<span>Presentes: <b id="rp-pr">'+st.pr+'</b> <button type="button" class="rp-sec rp-sm" id="rp-pm">−1</button> <button type="button" class="rp-sec rp-sm" id="rp-pp">+1</button></span>'+
-    '<span class="rp-m">Tarjeta o dedos a la vez · puño o nada = «?»</span></div><p id="rp-w" class="rp-warn"></p></div>'+
+    '<span class="rp-m">Tarjeta o dedos a la vez; puño o nada = «?»</span></div><p id="rp-w" class="rp-warn"></p></div>'+
     '<div class="rp-nav"><button type="button" class="rp-main" id="rp-nx">Ver clave</button><span class="rp-m">Intro en una casilla también pasa a la clave</span></div>';
     enlaza();
     const inp=[].slice.call(ov.querySelectorAll('input[data-j]')),q=ov.querySelector('#rp-q'),w=ov.querySelector('#rp-w'),pr=ov.querySelector('#rp-pr');
@@ -205,15 +205,15 @@ function ui(H){
   const reexp=r=>r.pr>0&&fallan(r)/r.pr>=0.25;
   const masElegido=(it,r)=>{let mx=-1;it.o.forEach((o,j)=>{if(!o.ok&&r.n[j]>0&&(mx<0||r.n[j]>r.n[mx]))mx=j});return mx};
   function paso_k(){const it=st.items[st.i],r=st.res[st.i],tot=r.n[0]+r.n[1]+r.n[2],bad=fallan(r),re=reexp(r),mx=masElegido(it,r),sinMas=r.n[3]>(mx>=0?r.n[mx]:0);st.re=re&&tot>0;st.kt0=Date.now();
-    const cifras='Aciertan <b>'+r.n[r.ci]+'</b> de '+r.pr+' ('+pct(r.n[r.ci],r.pr)+' %) · sin respuesta <b>'+r.n[3]+'</b> ('+pct(r.n[3],r.pr)+' %)';
+    const cifras='Aciertan <b>'+r.n[r.ci]+'</b> de '+r.pr+' ('+pct(r.n[r.ci],r.pr)+' %); sin respuesta <b>'+r.n[3]+'</b> ('+pct(r.n[3],r.pr)+' %)';
     ov.innerHTML=cabq('clave')+'<div class="rp-body"><div class="rp-qs">'+it.q+'</div>'+
     opcs(it,(o,j)=>'<div class="rp-o '+(o.ok?'ok':'no')+'">'+cabO(o,j)+
       '<div class="rp-nn">'+r.n[j]+' ('+pct(r.n[j],r.pr)+' %)<div class="rp-bar"><i style="width:'+pct(r.n[j],r.pr)+'%"></i></div></div>'+
       (o.ok?'<div class="rp-wy"><b>Correcta.</b></div>':'<div class="rp-wy">'+o.w+'</div>')+'</div>')+
     (tot===0?'<p class="rp-m">No has anotado respuestas: este ítem no se guarda.</p>':
-     re?'<div class="rp-re"><b>Reexplicar</b> · '+cifras+' · fallan o no responden '+pct(bad,r.pr)+' % (umbral 25 %). Colchón previsto: '+fmt(T_REEX)+' (no cuenta contra el presupuesto de la RP).'+
+     re?'<div class="rp-re"><b>Reexplicar</b>: '+cifras+'; fallan o no responden '+pct(bad,r.pr)+' % (umbral 25 %). Colchón previsto: '+fmt(T_REEX)+' (no cuenta contra el presupuesto de la RP).'+
        (mx>=0&&!sinMas?' Error más elegido: <b>'+LET[mx]+'</b>.':' La mayoría no responde: probablemente no saben por dónde empezar.')+'<br>'+it.pasos+'</div>':
-     '<div class="rp-ok2"><b>Seguir</b> · '+cifras+' · fallan o no responden '+pct(bad,r.pr)+' % (por debajo del 25 %).</div>')+
+     '<div class="rp-ok2"><b>Seguir</b>: '+cifras+'; fallan o no responden '+pct(bad,r.pr)+' % (por debajo del 25 %).</div>')+
     '</div><div class="rp-nav"><button type="button" class="rp-main" id="rp-nx">'+(st.i+1<st.items.length?'Siguiente →':'Resumen')+'</button></div>';
     enlaza();
     ov.querySelector('#rp-nx').onclick=()=>{if(st.re){const d=Date.now()-st.kt0;st.tre+=d;r.rx=Math.round(d/1000);guardaItem()}st.re=false;if(st.i+1<st.items.length){st.i++;st.step='q'}else st.step='sum';pinta()}}
@@ -223,10 +223,10 @@ function ui(H){
     let rec=null,link='';
     if(!H.TEST&&H.getReg()&&st.reg){try{rec=LS.get(PRE+'reg',{})[st.reg]}catch(e){}}
     if(rec&&H.RG){try{link=H.RG.enlace(rec)}catch(e){}}
-    ov.innerHTML=cab('RP de inicio · '+esc(st.g),'Resumen')+'<div class="rp-body"><h1>Resumen · '+min+' min de aula</h1><p class="rp-m">Presupuesto '+fmt(st.pb)+' · usado '+fmt(ubs)+(st.tre?' · reexplicación '+fmt(st.tre/1000):'')+(st.salto?' · se saltó la última pregunta':'')+'</p>'+
+    ov.innerHTML=cab('RP de inicio: '+esc(st.g),'Resumen')+'<div class="rp-body"><h1>Resumen: '+min+' min de aula</h1><p class="rp-m">Presupuesto '+fmt(st.pb)+', usado '+fmt(ubs)+(st.tre?', reexplicación '+fmt(st.tre/1000):'')+(st.salto?', se saltó la última pregunta':'')+'</p>'+
     '<table class="rp-tb"><tr><th>#</th><th>Epígrafe</th><th>Aciertan</th><th>Sin respuesta</th><th>Error más elegido</th><th>Decisión</th><th>Tiempo real / prev.</th></tr>'+
     rs.map((r,i)=>{const it=st.items[i],mx=masElegido(it,r),re=reexp(r)&&(r.n[0]+r.n[1]+r.n[2]>0);
-      return'<tr class="'+(re?'re':'')+'"><td>'+(i+1)+'</td><td>'+r.ep+' · '+REG.ETQ[r.ep]+'</td><td>'+pct(r.n[r.ci],r.pr)+' %</td><td>'+pct(r.n[3],r.pr)+' %</td><td>'+(mx>=0?esc(it.o[mx].c):'—')+'</td><td>'+(r.n[0]+r.n[1]+r.n[2]===0?'sin datos':re?'Reexplicar':'Seguir')+'</td><td>'+r.s+' s / '+(r.pv!=null?r.pv:'—')+' s</td></tr>'}).join('')+'</table>'+
+      return'<tr class="'+(re?'re':'')+'"><td>'+(i+1)+'</td><td>'+r.ep+' '+REG.ETQ[r.ep]+'</td><td>'+pct(r.n[r.ci],r.pr)+' %</td><td>'+pct(r.n[3],r.pr)+' %</td><td>'+(mx>=0?esc(it.o[mx].c):'—')+'</td><td>'+(r.n[0]+r.n[1]+r.n[2]===0?'sin datos':re?'Reexplicar':'Seguir')+'</td><td>'+r.s+' s / '+(r.pv!=null?r.pv:'—')+' s</td></tr>'}).join('')+'</table>'+
     '<p class="rp-m">'+(H.TEST||!H.getReg()?'Modo prueba / navegador sin marcar como docente: no se ha guardado nada.':'Guardado en el registro de hoy ('+esc(st.g)+'), pendiente de enviar junto con el tiempo de la clase.')+'</p>'+
     '<div class="rp-row">'+(link?'<a class="rp-sec" id="rp-env" target="_blank" rel="noopener" href="'+esc(link)+'">Enviar ahora al registro</a><button type="button" class="rp-sec" id="rp-ya">Ya enviado ✓</button><button type="button" class="rp-sec" id="rp-cp">Copiar registro</button>':'')+'</div><p id="rp-msg" class="rp-m"></p></div>'+
     '<div class="rp-nav"><button type="button" class="rp-main" id="rp-new">Nueva RP</button><button type="button" class="rp-sec" id="rp-end">Cerrar</button></div>';
