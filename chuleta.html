@@ -7,8 +7,8 @@
 <title>Chuleta</title>
 <style>
 /* Ventana del docente: pinta lo que le manda la app (chuleta.js). No carga el motor ni guarda nada. */
-:root{--bg:#fff;--fg:#14202B;--mu:#5A6874;--ln:#D3DCE4;--ac:#0B2545;--ti:#B7791F;--tib:#FBF3E2;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#12181F;--fg:#EEF2F6;--mu:#A3AFBA;--ln:#2F4256;--ac:#8FC1EA;--ti:#E0B062;--tib:#2E2618;color-scheme:dark}}
+:root{--bg:#fff;--fg:#14202B;--mu:#5A6874;--ln:#D3DCE4;--ac:#0B2545;--ti:#B7791F;--tib:#FBF3E2;--a:#1B4F72;--b:#8A5C1E;--bb:#F6ECD9;--ok:#3F7D20;--okb:#EAF4E3;--no:#B3261E;--nob:#FBE9E7;--rule:#7FA3C4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12181F;--fg:#EEF2F6;--mu:#A3AFBA;--ln:#2F4256;--ac:#8FC1EA;--ti:#E0B062;--tib:#2E2618;--a:#8FC1EA;--b:#E0B062;--bb:#3B301F;--ok:#9CD67A;--okb:#20331A;--no:#F2A199;--nob:#45211E;--rule:#55708C;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",sans-serif;line-height:1.4}
 header,footer{display:flex;gap:1rem;align-items:center;padding:.5rem 1.2rem;color:var(--mu);font-size:clamp(16px,1.6vw,26px)}
@@ -27,11 +27,32 @@ main p{margin:0}
 footer{border-top:1px solid var(--ln)}
 button{font:inherit;color:var(--fg);background:none;border:1px solid var(--mu);border-radius:.45rem;min-height:44px;padding:.3rem 1rem;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+/* Barra de tiempos que la app deja de mostrar mientras esta ventana está abierta (mismas clases que motor.css) */
+#barra{padding:.3rem 1.2rem .1rem;border-bottom:1px solid var(--ln);font-size:clamp(16px,1.6vw,26px);font-variant-numeric:tabular-nums}
+#datos{display:flex;gap:1rem;align-items:center;font-weight:700}
+#hora{margin-left:auto;padding:0 .3rem;border-radius:.4rem}#hora.ya{background:var(--ac);color:var(--bg)}
+#chip{padding:0 .4rem;border-radius:.4rem}#chip.v{background:var(--okb);color:var(--ok)}#chip.a{background:var(--bb);color:var(--b)}#chip.r{background:var(--nob);color:var(--no)}
+.plbar{position:relative;height:2.4rem;margin:.2rem 2.2rem 0 1.6rem;font-size:16px}
+.plbar.prov{opacity:.55}
+.pl-sep{flex:none;width:2px;background:var(--bg)}
+.pl-ini,.pl-fl{position:absolute;top:1.15rem;font-size:.8rem;font-weight:700;color:var(--mu);white-space:nowrap}
+.pl-ini{left:-1.4rem}.pl-fl{right:-2.1rem}
+.pl-m b,.pl-d b,.pl-t b{position:absolute;top:-.95rem;left:50%;transform:translateX(-50%);font-size:.7rem;white-space:nowrap;color:var(--mu)}
+.pl-m b{color:var(--fg)}
+.pl-tr{position:absolute;left:0;right:0;top:1.2rem;height:.6rem;display:flex}
+.pl-tr span{height:100%;border-radius:2px;min-width:2px}
+.pl-v{background:var(--a);opacity:.45}.pl-c{background:var(--ok);opacity:.6}.pl-p{background:var(--b);opacity:.55}.pl-f{background:var(--rule);opacity:.6}
+.pl-h{position:absolute;left:0;top:1.2rem;height:.6rem;background:var(--fg);opacity:.2;border-radius:2px 0 0 2px}
+.pl-m{position:absolute;top:.95rem;width:3px;height:1.1rem;background:var(--fg);transform:translateX(-50%)}
+.pl-d{position:absolute;top:.95rem;height:1.1rem;border-left:2px dashed var(--mu)}
+.pl-t{position:absolute;top:1rem;width:.6rem;height:1rem;border:2px solid var(--no);border-radius:3px;transform:translateX(-50%)}
+.pl-t.ok{border-color:var(--ok)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><b id="pg"></b><span id="tit"></span><span id="paso"></span></header>
+<div id="barra" hidden><div id="datos"><span id="chip"></span><span id="hora"></span></div><div class="plbar"></div></div>
 <main aria-live="polite"><div id="ya"></div><p id="ti" hidden></p></main>
 <p id="sig"></p>
 <footer><button type="button" data-f="prev">◀ Anterior</button><button type="button" data-f="next">Siguiente ▶</button><button type="button" data-f="pasoP" class="ps">◀ Paso</button><button type="button" data-f="pasoN" class="ps">Paso ▶</button></footer>
@@ -41,7 +62,13 @@ const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),nom=
 let src='',sin=0;
 /* Letra: la mayor que quepa, entre 48 y 18 px */
 function ajusta(){const m=$('main');let f=Math.min(48,innerWidth*.032);const pon=()=>m.style.setProperty('--f',f+'px');pon();while(m.scrollHeight>m.clientHeight+1&&f>18){f-=1;pon()}}
-function pinta(o){const on=o.t==='pag';
+/* Barra de tiempos: llega cada segundo; solo se reajusta la letra si cambia de alto */
+let alto='';
+function barra(o){const t=$('#barra .plbar'),ch=$('#chip'),h=$('#hora');
+  if(t.innerHTML!==o.tira)t.innerHTML=o.tira||'';t.hidden=!o.tira;t.classList.toggle('prov',!!o.prov);
+  ch.textContent=o.chip||'';ch.className=o.cl||'';ch.title=o.tit||'';ch.hidden=!o.chip;h.textContent=o.hora||'';h.className=o.ya?'ya':'';h.hidden=!o.hora;
+  $('#barra').hidden=!(o.tira||o.chip||o.hora);const a=$('#barra').hidden?'':''+t.hidden;if(a!==alto){alto=a;ajusta()}}
+function pinta(o){const on=o.t==='pag';if(!on)barra({});
   $('#pg').textContent=on?(o.pg?'Pág. '+o.pg+' / '+o.tp:'Repaso'):'Chuleta';$('#tit').innerHTML=on?o.tit:'';$('#paso').textContent=on?o.paso:'';
   const L=on&&((window.CHULETA||{})[o.id]||[])[o.k],nb=h=>h.replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/(\d) (?=(N|N\/m|cm|m|kg|g|s|m\/s|m\/s²)(?![\wáéíóúñ]))/g,'$1\u00a0').replace(/ ([×=−+]) /g,'\u00a0$1\u00a0');
   const S={'-':['','▸'],'?':['q','?'],'=':['r','➜']},ti=L&&L.find(l=>l[0]==='!');
@@ -50,16 +77,17 @@ function pinta(o){const on=o.t==='pag';
     :on?(o.g||'Sin guion en esta página.'):o.t==='espera'?'Entra en un bloque de la app en modo Clase.':'Sin conexión con la app. Ábrela en este mismo navegador, en modo docente.';
   $('#sig').hidden=!on;if(on)$('#sig').innerHTML='<b>Después'+(o.sig&&o.sig.tit?', «'+o.sig.tit+'»':'')+':</b> '+(o.sig?o.sig.g||'Sin guion.':'Fin de la unidad.');
   document.querySelectorAll('button').forEach(b=>b.hidden=!on||(b.className==='ps'&&!o.ej));ajusta()}
-c.onmessage=e=>{const o=e.data||{};if(!o.src||o.t==='hola'||o.t==='ir')return;
+c.onmessage=e=>{const o=e.data||{};if(!o.src||o.t==='hola'||o.t==='ir'||o.t==='adios')return;
+  if(o.t==='barra'){if(o.src===src){sin=0;barra(o)}return}
   if(o.t==='fin'){if(o.src===src){src='';ant='';pinta(o)}return}
-  src=o.src;sin=0;const j=JSON.stringify(o);if(j!==ant){ant=j;pinta(o)}};
+  if(o.src!==src)barra({});src=o.src;sin=0;const j=JSON.stringify(o);if(j!==ant){ant=j;pinta(o)}};
 let ant='';
 /* Pregunta cada 3 s: así se engancha si se abre tarde y avisa si la app deja de responder */
-const hola=()=>{if(++sin>2&&(src||ant)){src='';ant='';pinta({t:'fin'})}c.postMessage({t:'hola',src})};
+const hola=()=>{if(++sin>2&&(src||ant)){src='';ant='';pinta({t:'fin'})}c.postMessage({t:'hola',src,b:1})};
 const ir=f=>c.postMessage({t:'ir',src,f});
 document.querySelectorAll('button').forEach(b=>b.onclick=()=>{ir(b.dataset.f);b.blur()});
 addEventListener('keydown',e=>{const f={ArrowRight:'next',PageDown:'next',ArrowLeft:'prev',PageUp:'prev',ArrowDown:'pasoN',ArrowUp:'pasoP'}[e.key];if(f){e.preventDefault();ir(f)}});
-addEventListener('resize',ajusta);pinta({t:'fin'});
+addEventListener('resize',ajusta);addEventListener('pagehide',()=>c.postMessage({t:'adios',src}));pinta({t:'fin'});
 /* Textos largos de la unidad; si no hay archivo, se queda el guion corto */
 const ya=()=>{hola();setInterval(hola,3000)};
 if(/^ud\d+$/.test(ud)){const s=document.createElement('script');s.src=ud+'/chuleta-textos.js?t='+Date.now();s.onload=s.onerror=ya;document.head.append(s)}else ya();
