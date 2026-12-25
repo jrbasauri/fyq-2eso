@@ -6,14 +6,14 @@ UDH.casa({
 'La puerta recibe un empujón aunque no se mueva, y con eso basta. Si pensabas que sin movimiento no hay fuerza, este caso dice lo contrario. ¿Qué falla en las otras dos frases?',
 'La voluntad no es un empujón entre cuerpos. Y el balón en el aire lleva velocidad, no fuerza: la de la patada se acabó cuando el pie dejó de tocarlo.'],
 'b1-efectos':[
-'Antes de destapar cada caso, busca los dos cuerpos: uno hace la fuerza y otro la recibe. Fíjate solo en el que la recibe para decidir qué le ocurre.',
+'Antes de destapar cada caso, busca los dos cuerpos: uno hace la fuerza y otro la recibe. Para decidir el efecto, mira solo lo que le ocurre al segundo.',
 'Repasa las cuatro tarjetas mirando la segunda línea: o cambia el movimiento, o se deforma, o las dos cosas. Frenar también cuenta como cambiar el movimiento, aunque el resultado sea ir más despacio.'],
 'b1-tipos':[
 'Cada fila se contesta con dos preguntas que no dependen una de otra. Decide primero si los cuerpos se tocan y, aparte, si la fuerza dura un momento o sigue actuando.',
 'Fíjate en la manzana: la Tierra la atrae sin tocarla, y lo hace todo el rato. Si pensabas que el peso solo actúa al caer, piensa que sobre la mesa sigue ahí.'],
 'b1-flecha':[
 'Ya sabes reconocer una fuerza; ahora hay que dibujarla. Mira el punto, la línea, la punta y el largo, y piensa qué dato te da cada uno antes de destaparlo.',
-'La unidad es el newton. Para imaginar cuánto es 1\u00a0N, piensa que sostienes en la mano un objeto de unos 100\u00a0g: ese tirón hacia abajo es, más o menos, lo que notas.',
+'Haz la prueba: sostén en la mano algo de unos 100\u00a0g y nota cómo tira hacia abajo. Eso es, más o menos, 1\u00a0N. La flecha del dibujo vale 30 veces más.',
 'Al copiar, dibuja la flecha con cuadros del mismo tamaño y marca el punto donde empieza. Escribe cada parte junto a la flecha, no suelta en una lista aparte.'],
 'b1-escala':[
 'La escala dice cuántos newtons representa cada centímetro. Antes de dar el primer paso, decide qué te piden: un largo para la flecha. Piensa cómo pasarías de newtons a centímetros.'],
@@ -24,7 +24,7 @@ UDH.casa({
 'b1-resultante':[
 'Ahora la misma idea, caso por caso. La resultante es una sola fuerza que haría lo mismo que las dos. En cada caja, mira primero hacia dónde apunta cada flecha.',
 'En el tercer caso las dos fuerzas siguen empujando la caja, pero se compensan. Si pensabas que desaparecen, vuelve a mirar el dibujo: las dos flechas de 40\u00a0N continúan ahí.',
-'Al copiar el ejemplo, respeta el largo de las flechas: la de 60\u00a0N debe verse claramente mayor que la de 25\u00a0N. La resultante apunta hacia el lado que gana.'],
+'Al copiar el ejemplo, respeta el largo de las flechas: la de 60\u00a0N debe verse claramente mayor que la de 25\u00a0N. La resultante apunta hacia el lado de la mayor.'],
 'b1-bisagra':[
 'Comprueba si puedes hacerlo sin ayuda. Mira hacia dónde apunta cada flecha, calcula en tu cuaderno y elige una sola opción. Explica con una frase por qué la has elegido.',
 'Una resultante es una fuerza, así que necesita valor y también sentido. Compara la opción marcada con la tuya y, antes de pasar, piensa: ¿qué error lleva a responder 42\u00a0N?',

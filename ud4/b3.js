@@ -185,7 +185,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    cuerpo:r=>dos('flex-start','1 1 24rem')(figPeso(r>=5),'<div class="b3m">'+tb([['<th></th>','<th>Masa</th>','<th>Peso</th>']].concat(F.map((f,i)=>
        ['<th class="l">'+f[0]+'</th>','<td>'+(r>i?f[1]:'')+'</td>','<td>'+(r>i?f[2]:'')+'</td>'])))+'</div>')+
      oc(r>=5,caja2(fz('P')+' = m × g = 5 × 9,8 = '+fz('49 N')+' <span class="muted">(g\u00a0=\u00a0'+nb('9,8 m/s²')+')</span>'))+
-     '<style>.b3m table.t{width:100%;table-layout:fixed;font-size:1.25rem}.b3m th.l{width:30%}.b3m table.t th.l{white-space:normal}@media (max-width:700px){.b3m table.t{font-size:.85rem}.b3m table.t th,.b3m table.t td{padding:.2rem;min-width:0;white-space:normal}}</style>',
+     '<style>.b3m table.t{width:100%;table-layout:fixed;font-size:1.25rem}.b3m th.l{width:30%}.concasa .b3m table.t{table-layout:auto}.b3m table.t th.l{white-space:normal}@media (max-width:700px){.b3m table.t{font-size:.85rem}.b3m table.t th,.b3m table.t td{padding:.2rem;min-width:0;white-space:normal}}</style>',
    rev:['','','','',''],cmin:3,
    cuad:C('1.5.4 Masa y peso',[
        ['Masa (m)',['cantidad de materia','en kg, con balanza','no cambia de un sitio a otro']],

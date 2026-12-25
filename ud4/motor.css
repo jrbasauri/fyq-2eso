@@ -625,3 +625,5 @@ html.enpant #tmr{bottom:calc(env(safe-area-inset-bottom,0px) + 4.5rem)}
 @media (max-width:999px){.pant .pbody.con-cuad:has(>.pcasa:not([hidden])){grid-template-rows:max-content auto;align-content:start}}
 @media (max-width:999px){.pant .pbody>.pcasa{position:sticky;bottom:min(0px,calc(4rem - var(--alto,4rem)));z-index:2;box-shadow:0 -.3rem .8rem rgba(0,0,0,.12)}}
 .pant .pbody:not(.concasa)>.pcasa{max-height:none;overflow:visible}
+/* Con el recuadro hay menos ancho: la tabla que va al lado de un dibujo no baja de lo que ocupa */
+@media (min-width:1000px){.pbody.concasa .pcuerpo [style*="flex:1 1"]:has(table.t){min-width:min-content!important}}

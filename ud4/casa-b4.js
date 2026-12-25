@@ -6,15 +6,15 @@ UDH.casa({
 'La lupa enseña lo que tus ojos no ven: las dos superficies están llenas de picos y huecos. Imagina la caja avanzando con esos picos en contacto. ¿Qué crees que le harán?',
 'Los picos se enganchan entre sí, y de ahí sale una fuerza en contra del deslizamiento. Si pensabas que la caja se para porque se le «gasta» algo, fíjate: es el suelo el que la frena.'],
 'b4-tabla':[
-'Ojo con la flecha morada: la caja ya lleva velocidad antes de que la empujes. En cada fila, decide primero la resultante y después qué le ocurre a la velocidad. Apuesta por una respuesta antes de pulsar «Paso».',
+'Ojo con la flecha morada: la caja ya lleva velocidad antes de que la empujes. En cada fila, decide primero la resultante y después qué le ocurre a la velocidad. Apuesta por una respuesta antes de pulsar Paso\u00a0▶.',
 'Detente en la fila de 20\u00a0N. Las dos fuerzas se compensan y la caja no tiene motivo para cambiar su velocidad. Si pensabas que ahí se paraba, ojo: resultante cero no significa quieto, significa que sigue como iba.',
 'Al copiar el dibujo, haz las dos flechas naranjas igual de largas y no olvides la de la velocidad. Juntas cuentan la idea clave: resultante cero y, sin embargo, la caja avanza.'],
 'b4-quieto':[
 'Ahora la situación es otra: empujas y el armario ni se entera. En el dibujo solo aparece tu fuerza, así que falta algo. Elige un valor para el rozamiento y explica por qué antes de pasar.',
-'Si está quieto y sigue quieto, las fuerzas se compensan: las dos flechas son igual de largas. Si pensabas que el rozamiento era cero, con tu fuerza sola habría arrancado. ¿Y cuánto valdrá si empujas con 80\u00a0N?',
+'Si está quieto y sigue quieto, las fuerzas se compensan: las dos flechas son igual de largas. Si pensabas que el rozamiento era cero, con tu fuerza sola habría arrancado. ¿Y si empujas más fuerte y sigue quieto?',
 'El rozamiento no tiene un valor fijo: mientras el armario no se mueve, crece a la vez que tu empujón. Eso sí, tiene un tope. Si lo superas, el armario empieza a deslizar.'],
 'b4-amigo':[
-'Acabas de ver el rozamiento frenando cosas, pero piensa en lo que harías sin él. Antes de destapar cada fila con «Paso», di en voz alta algo para lo que te ayuda y algo que estropea.',
+'Acabas de ver el rozamiento frenando cosas, pero piensa en lo que harías sin él. Antes de destapar cada fila con Paso\u00a0▶, di en voz alta algo para lo que te ayuda y algo que estropea.',
 'Mira las dos flechas del pie: tú empujas el suelo hacia atrás y el suelo te empuja hacia delante. Si pensabas que el rozamiento siempre va contra tu marcha, aquí impide que el pie resbale y te hace avanzar.'],
 'b4-bis1':[
 'Comprueba si lo tienes: mira cómo se mueve la caja y qué flecha naranja está ya dibujada. Elige una de las cuatro letras y di por qué antes de pasar.',
@@ -24,22 +24,22 @@ UDH.casa({
 'Imagina que aprietas un muelle con la mano. Tú empujas hacia abajo, y notas que él te empuja hacia arriba. Quédate con esa sensación.',
 'Ahora el libro hace de mano y la regla hace de muelle. Se dobla un poco y, al doblarse, empuja el libro hacia arriba.',
 'La mesa parece quieta y rígida. ¿Crees que también empuja el libro? Decide sí o no, y piensa por qué, antes de pasar.',
-'La mesa también se dobla, pero tan poco que no se ve. Por eso empuja como la regla. El libro no se mueve porque las dos fuerzas valen lo mismo, 8 N, y se compensan.'],
+'La mesa también se dobla, pero tan poco que no se ve. Por eso empuja como la regla. El libro no se mueve porque las dos fuerzas valen lo mismo, 8\u00a0N, y se compensan.'],
 'b4-equil':[
-'Tres situaciones que parecen distintas. En cada una, busca primero qué tira o empuja el cuerpo y hacia dónde; después decide cuánto suman esas fuerzas. Contesta tú antes de pulsar «Paso».',
-'Los tres casos acaban igual, incluido el bloque que sube. Si pensabas que para subir el cable tiene que tirar más que el peso, recuerda la caja empujada: moverse sin cambiar de velocidad no necesita resultante.',
+'Tres situaciones que parecen distintas. En cada una, busca primero qué tira o empuja el cuerpo y hacia dónde; después decide cuánto vale la resultante. Contesta tú antes de pulsar Paso\u00a0▶.',
+'Los tres casos acaban igual, incluido el bloque que sube. Si pensabas que, para subir, el cable tiene que tirar con más fuerza que el peso, recuerda la caja empujada: moverse sin cambiar de velocidad no necesita resultante.',
 'En el dibujo de la lámpara, las flechas T y P salen en sentidos contrarios y miden lo mismo: cópialas así. Y no te dejes la segunda posibilidad, porque estar en equilibrio no obliga a estar quieto.'],
 'b4-lampara':[
-'Te toca usar lo anterior con números. Mira si la lámpara se mueve, porque eso te dice cómo son entre sí las fuerzas. Intenta calcular la tensión en tu cuaderno y luego compara con «Paso».',
+'Te toca usar lo anterior con números. Decide si la lámpara está en equilibrio, porque eso te dice cómo son entre sí las dos fuerzas. Intenta calcular la tensión en tu cuaderno y luego compara con Paso\u00a0▶.',
 'Las dos flechas actúan sobre la lámpara, y son iguales porque está en equilibrio. Si te salió 2, has tratado la masa como una fuerza: primero hay que calcular el peso, que va en newtons.'],
 'b4-grua':[
-'Antes de entretenerte con los dibujos, contesta a la pregunta de arriba, sí o no, y explica por qué. Después compara las flechas de cada caso y destapa con «Paso».',
+'Antes de entretenerte con los dibujos, contesta a la pregunta de arriba, sí o no, y explica por qué. Después compara las flechas de cada caso y destapa con Paso\u00a0▶.',
 'Si pensabas que el cable debía tirar más, eso ocurre mientras la carga gana velocidad, como en el caso b. Cuando ya sube siempre igual de rápido, las fuerzas se compensan, igual que si colgara quieta.'],
 'b4-bis2':[
 'Otra para comprobar, ahora con el libro. El dibujo solo anota su peso y tú sabes que está quieto. Elige una letra y justifica por qué las otras tres no pueden ser.',
 'La B tienta porque la mesa no parece hacer nada, pero con el peso solo el libro caería. Y en la D quedaría una resultante hacia abajo. Para seguir quieto, la mesa tiene que igualar al peso.'],
 'b4-practica':[
-'Ahora sin ayuda. En cada apartado decide primero si la velocidad cambia o se mantiene, porque de eso depende lo demás. Resuélvelo en el cuaderno y usa «Paso» solo para comprobar.'],
+'Ahora sin ayuda. En cada apartado decide primero si la velocidad cambia o se mantiene, porque de eso depende lo demás. Resuélvelo en el cuaderno y usa Paso\u00a0▶ solo para comprobar.'],
 'b4-practica2':[
-'Fíjate en que te dan kilos y te preguntan por una fuerza. Antes de calcular, decide para cada carga cómo es la fuerza que la sujeta comparada con su peso. Luego comprueba con «Paso».']
+'Fíjate en que te dan kilos y te preguntan por una fuerza. Antes de calcular, decide para cada carga cómo es la fuerza que la sujeta comparada con su peso. Luego comprueba con Paso\u00a0▶.']
 });

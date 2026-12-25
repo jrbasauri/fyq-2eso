@@ -5,7 +5,7 @@ UDH.casa({
 'Las cuatro bolas salen del mismo sitio y nadie vuelve a tocarlas. Lo único distinto es el suelo. Elige en cuál llegará más lejos y piensa por qué antes de pasar.',
 'La bola del césped rueda un poco y se queda junto a la marca, aunque nadie la frene con la mano. ¿Qué crees que la para? Escríbelo y sigue.',
 'Si pensaste que se le acababa la fuerza, cambia la idea: el balón lleva velocidad. Lo frena el rozamiento con el suelo, y en el parqué es menor que en el césped.',
-'Compara las marcas: cuanto más liso es el suelo, más lejos llega. Ahora imagina que quitas el rozamiento del todo. Decide qué hará la última bola antes de pasar.',
+'Compara las marcas: cuanto menor es el rozamiento, más lejos llega. Ahora imagina que quitas el rozamiento del todo. Decide qué hará la última bola antes de pasar.',
 'Sin nada que la frene, la bola sigue y sigue. No necesita que la empujen para continuar: la fuerza hace falta para cambiar su movimiento, no para mantenerlo.'],
 'b3-primera':[
 'Fíjate en la letra del eje vertical: en unas gráficas es s y en otras v. Para cada columna decide primero qué movimiento es y después cuánto vale la resultante, antes de cada Paso\u00a0▶.',
@@ -18,7 +18,7 @@ UDH.casa({
 'El carro es siempre el mismo y lo que cambia es cuánto tiras de él. Mira cómo pasa la fuerza de una columna a la siguiente y predice la casilla que falta.',
 'Cada vez que la fuerza se hace el doble, la aceleración también. Si sumaste lo mismo que en el salto anterior, fíjate en que la fuerza no sube a pasos iguales.',
 'Ahora tiras siempre igual, con 40\u00a0N, y lo que crece es la carga del carro. Mira hacia dónde va la aceleración al pasar de una columna a otra y predice la última.',
-'Aquí va al revés que arriba: doble masa, mitad de aceleración. Un carro más cargado cuesta más de poner en marcha. Si te salió un número mayor que el anterior, revisa ese sentido.'],
+'Aquí va al revés que arriba: doble masa, mitad de aceleración. A un carro más cargado cuesta más cambiarle la velocidad. Si te salió un número mayor que el anterior, revisa ese sentido.'],
 'b3-segunda':[
 'Las tres tarjetas son la misma ley escrita de tres formas. Antes de calcular nada, mira qué te piden y qué datos tienes: eso decide cuál usas.',
 'Cuando tiren varias fuerzas a la vez, no metas una suelta en la fórmula. Primero júntalas en una sola, teniendo en cuenta hacia dónde va cada una.',
@@ -40,7 +40,7 @@ UDH.casa({
 'Fíjate en la unidad: es la pista más rápida para no confundirlas. Si el dato está en kg, es una masa. Si está en N, es una fuerza, como el peso.',
 'La balanza da la masa. El peso se mide con un dinamómetro o se calcula, si conoces la masa, multiplicando por g.',
 'Imagina que te llevas la mochila a la Luna. Dentro siguen los mismos libros, así que la masa no cambia. La Luna atrae con menos fuerza, y por eso allí pesa menos.',
-'Ya podemos completar el dibujo: 5 kg de masa, por 9,8, son 49 N de peso. El valor de g te lo dará siempre el enunciado.',
+'Ya podemos completar el dibujo: 5\u00a0kg de masa, por 9,8, son 49\u00a0N de peso. El valor de g te lo dará siempre el enunciado.',
 'Al copiar, deja masa y peso uno al lado del otro: lo importante es ver en qué se diferencian. En el dibujo, la flecha del peso apunta siempre hacia abajo.'],
 'b3-pesoej':[
 'Esta vez el camino va al revés que con la mochila. Mira la unidad del dato, decide qué letra tienes que dejar sola e inténtalo antes de pulsar Paso\u00a0▶.',
