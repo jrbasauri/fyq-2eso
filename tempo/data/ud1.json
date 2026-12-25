@@ -97,28 +97,32 @@
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 1
     },
     {
      "fecha": "2026-09-15",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 2
     },
     {
      "fecha": "2026-09-17",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 3
     },
     {
      "fecha": "2026-09-21",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 4
     },
     {
      "fecha": "2026-09-22",
@@ -130,7 +134,8 @@
        "id": "3.1",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 5
     },
     {
      "fecha": "2026-09-24",
@@ -146,14 +151,16 @@
        "id": "3.2",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 6
     },
     {
      "fecha": "2026-09-28",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 7
     },
     {
      "fecha": "2026-09-29",
@@ -165,7 +172,8 @@
        "id": "4",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 8
     },
     {
      "fecha": "2026-10-01",
@@ -185,7 +193,8 @@
        "id": "4.3",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 9
     },
     {
      "fecha": "2026-10-05",
@@ -197,23 +206,27 @@
        "id": "5.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 10
     },
     {
      "fecha": "2026-10-06",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 11
     },
     {
      "fecha": "2026-10-08",
      "tipo": [
       "examen"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 12
     }
    ],
+   "previstas": [],
    "estado": {
     "1.1": "dado",
     "1.2": "dado",
@@ -230,7 +243,8 @@
     "4.3": "dado",
     "5.1": "dado"
    },
-   "examen": "2026-10-08"
+   "examen": "2026-10-08",
+   "examenFijo": true
   },
   "2ºB": {
    "sesiones": [
@@ -239,28 +253,32 @@
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 1
     },
     {
      "fecha": "2026-09-16",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 2
     },
     {
      "fecha": "2026-09-17",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 3
     },
     {
      "fecha": "2026-09-21",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 4
     },
     {
      "fecha": "2026-09-23",
@@ -276,7 +294,8 @@
        "id": "3.2",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 5
     },
     {
      "fecha": "2026-09-24",
@@ -288,14 +307,16 @@
        "id": "3.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 6
     },
     {
      "fecha": "2026-09-28",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 7
     },
     {
      "fecha": "2026-09-30",
@@ -315,7 +336,8 @@
        "id": "4.3",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 8
     },
     {
      "fecha": "2026-10-01",
@@ -327,7 +349,8 @@
        "id": "5.1",
        "estado": "medias"
       }
-     ]
+     ],
+     "s": 9
     },
     {
      "fecha": "2026-10-05",
@@ -339,23 +362,27 @@
        "id": "5.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 10
     },
     {
      "fecha": "2026-10-07",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 11
     },
     {
      "fecha": "2026-10-08",
      "tipo": [
       "examen"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 12
     }
    ],
+   "previstas": [],
    "estado": {
     "1.1": "dado",
     "1.2": "dado",
@@ -372,7 +399,8 @@
     "4.3": "dado",
     "5.1": "dado"
    },
-   "examen": "2026-10-08"
+   "examen": "2026-10-08",
+   "examenFijo": true
   },
   "2ºC": {
    "sesiones": [
@@ -381,21 +409,24 @@
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 3
     },
     {
      "fecha": "2026-09-18",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 4
     },
     {
      "fecha": "2026-09-22",
      "tipo": [
       "sindetalle"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 5
     },
     {
      "fecha": "2026-09-23",
@@ -411,7 +442,8 @@
        "id": "3.2",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 6
     },
     {
      "fecha": "2026-09-25",
@@ -423,14 +455,16 @@
        "id": "3.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 7
     },
     {
      "fecha": "2026-09-29",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 8
     },
     {
      "fecha": "2026-09-30",
@@ -450,7 +484,8 @@
        "id": "4.3",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 9
     },
     {
      "fecha": "2026-10-02",
@@ -462,30 +497,35 @@
        "id": "5.1",
        "estado": "dado"
       }
-     ]
+     ],
+     "s": 10
     },
     {
      "fecha": "2026-10-06",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 11
     },
     {
      "fecha": "2026-10-07",
      "tipo": [
       "repaso"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 12
     },
     {
      "fecha": "2026-10-09",
      "tipo": [
       "examen"
      ],
-     "epigrafes": []
+     "epigrafes": [],
+     "s": 13
     }
    ],
+   "previstas": [],
    "estado": {
     "1.1": "dado",
     "1.2": "dado",
@@ -502,7 +542,8 @@
     "4.3": "dado",
     "5.1": "dado"
    },
-   "examen": "2026-10-09"
+   "examen": "2026-10-09",
+   "examenFijo": true
   }
  }
 }
