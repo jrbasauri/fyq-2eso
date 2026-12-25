@@ -42,7 +42,7 @@ const e2=r=>{if(fuera('1.5.1'))return null;let ex,F,S,m,a;
   const aps=[num('¿Cuánto vale la fuerza resultante?'+UNIDAD.N+F4.caja({F}),.25,ex),
     sel('¿Hacia dónde va la resultante?',.25,SENT.map(cap),d,'La resultante va hacia el lado que suma más: '+SENT[d]+'.','res_s')];
   if(!fuera('1.5.3'))aps.push(num('¿Qué aceleración adquiere?'+UNIDAD.a,.5,EX('din_2f','a',a,
-    [[sum/m,'Has sumado todas las fuerzas. Las que van en sentidos opuestos se restan.'],[A*m,'Se divide: a = F / m.'],[m/A,'Has dividido al revés: a = F / m.']],
+    [[sum/m,'Has sumado todas las fuerzas. Las que van en sentidos opuestos se restan.'],[A*m,'Se divide: a = '+fr('F','m')+'.'],[m/A,'Has dividido al revés: a = '+fr('F','m')+'.']],
     ['Datos: F = '+u(A,'N')+' (resultante); m = '+u(m,'kg'),'a = '+fr('F','m'),'a = '+fr(u(A,'N'),u(m,'kg')),U4.ac('a = '+u(a,'m/s²'))+' '+SENT[d]])));
   return{t:'Fuerza resultante',intro,aps}};
 
@@ -53,8 +53,8 @@ const e3=r=>{if(fuera('1.5.3'))return null;let ex,q,a;
   const txt={2:'el doble',3:'el triple',4:'cuatro veces mayor'}[q];
   return{t:'Fuerza, masa y aceleración',intro:'',aps:[num(ex.q(),.5,ex),
     num('Con la <b>misma fuerza</b>, ¿qué aceleración adquiere otro cuerpo cuya masa es '+txt+'?'+UNIDAD.a,.5,EX('din_p','a',a,
-      [[ex.sol*q,'Es al revés: con más masa, menos aceleración.'],[ex.sol,'La masa sí influye: a = F / m.']],
-      ['Misma fuerza: masa y aceleración son inversamente proporcionales.','Masa × '+q+' → aceleración ÷ '+q,U4.ac('a = '+u(ex.sol,'m/s²'))+' ÷ '+q+' = '+U4.ac(u(a,'m/s²'))]))]}};
+      [[ex.sol*q,'Es al revés: con más masa, menos aceleración.'],[ex.sol,'La masa sí influye: a = '+fr('F','m')+'.']],
+      ['Misma fuerza: masa y aceleración son inversamente proporcionales.','Masa multiplicada por '+q+' → aceleración dividida entre '+q,fr(U4.ac(u(ex.sol,'m/s²')),q)+' = '+U4.ac('a = '+u(a,'m/s²'))]))]}};
 
 /* 4 · Ley de Hooke (1.4.2): tabla de longitudes, gráfica, constante y longitud con otra fuerza */
 const TD='style="border:1px solid #94a3b8;padding:.25em .6em;text-align:center"';
@@ -72,19 +72,19 @@ const e4=r=>{if(fuera('1.4.2'))return null;
       'Puntos (x en cm, F en N): '+xs.map((x,i)=>'('+Z(x)+' ; '+Z(Fs[i])+')').join('; ')+'. Están en una recta que pasa por el origen.'+F4.grafFx({k,xmax:Math.ceil(xs[2]/paso)*paso,paso,px:xs[2]})+
       '<b>Autoevaluación:</b> 0,5 = ejes con magnitud y unidad, puntos bien y recta por el origen; 0,25 = algún fallo en los ejes o en un punto; 0 = otra cosa.'),
     num('¿Cuánto vale la constante elástica del muelle, en N/m?',.5,EX('hooke_k','k',k,
-      [[Fs[j]/xs[j],'Has dejado el alargamiento en cm. Para N/m hay que pasarlo a metros.'],[Fs[j]/(Ls[j]/100),'Se usa el alargamiento, no la longitud.'],[xs[j]/100/Fs[j],'Has dividido al revés: k = F / x.']],
+      [[Fs[j]/xs[j],'Has dejado el alargamiento en cm. Para N/m hay que pasarlo a metros.'],[Fs[j]/(Ls[j]/100),'Se usa el alargamiento, no la longitud.'],[xs[j]/100/Fs[j],'Has dividido al revés: k = '+fr('F','x')+'.']],
       ['F = '+u(Fs[j],'N')+'; x = '+u(xs[j],'cm')+' = '+u(cl(xs[j]/100),'m'),'k = '+fr('F','x'),'k = '+fr(u(Fs[j],'N'),u(cl(xs[j]/100),'m')),'k = '+u(k,'N/m')])),
     num('¿Cuánto <b>mide</b> el muelle al colgarle '+u(F4x,'N')+'?'+UNIDAD.cm,.75,EX('hooke_L','cm',L4,
       [[x4,'Eso es el alargamiento. Falta sumarle la longitud sin carga.'],[Ls[0]*F4x/Fs[0],'Lo proporcional a la fuerza es el alargamiento, no la longitud.']],
-      ['Alargamiento: '+U4.di('x = '+u(xs[0],'cm'))+' × '+fr(u(F4x,'N'),u(Fs[0],'N'))+' = '+U4.di(u(x4,'cm')),'Longitud = '+u(L0,'cm')+' + '+u(x4,'cm'),U4.di('L = '+u(L4,'cm'))]))];
+      ['Alargamiento: '+U4.di('x = '+u(xs[0],'cm'))+' · '+fr(u(F4x,'N'),u(Fs[0],'N'))+' = '+U4.di(u(x4,'cm')),'Longitud = '+u(L0,'cm')+' + '+u(x4,'cm'),U4.di('L = '+u(L4,'cm'))]))];
   return{t:'Ley de Hooke',intro:'Un muelle mide '+u(L0,'cm')+' sin carga. Se le cuelgan distintos pesos y se mide su longitud.',aps}};
 
 /* 5 · Peso y equilibrio (1.5.4, 3) */
 const COLG=[['Una lámpara','un cable','la lámpara',[1,1.5,2,2.5,3,4]],['Una maceta','una cuerda','la maceta',[2,3.5,4,5,6]],['Un cuadro','un hilo','el cuadro',[1.5,2,3]],['Una mochila','un gancho','la mochila',[3,4,5,6,7]]];
 const e5=r=>{const c=pick(r,COLG),m=pick(r,c[3]),P=cl(m*G),aps=[];
   if(!fuera('1.5.4'))aps.push(num('¿Cuánto pesa '+c[2]+'?'+TG+UNIDAD.N+F4.colgado({m}),.5,EX('peso_P','N',P,
-    [[m,'Eso es la masa. El peso es una fuerza: P = m × g, en newtons.'],[m*10,'Usa el valor de g del enunciado: 9,8 m/s².'],[m/G,'Se multiplica: P = m × g.']],
-    ['m = '+u(m,'kg')+'; g = 9,8'+NB+'m/s²','P = m × g','P = '+u(m,'kg')+' × 9,8'+NB+'m/s²',U4.fz('P = '+u(P,'N'))])));
+    [[m,'Eso es la masa. El peso es una fuerza: P = m · g, en newtons.'],[m*10,'Usa el valor de g del enunciado: 9,8 m/s².'],[m/G,'Se multiplica: P = m · g.']],
+    ['m = '+u(m,'kg')+'; g = 9,8'+NB+'m/s²','P = m · g','P = '+u(m,'kg')+' · 9,8'+NB+'m/s²',U4.fz('P = '+u(P,'N'))])));
   if(!fuera('3'))aps.push(self('Dibuja en el cuaderno las fuerzas que actúan sobre '+c[2]+', con su nombre y su valor.'+(aps.length?'':F4.colgado({m})),.5,
     F4.colgado({m,ver:1})+'El peso, hacia abajo, y la fuerza de '+c[1]+', hacia arriba. Las dos valen '+u(P,'N')+': la resultante es 0'+NB+'N. <b>Autoevaluación:</b> 0,5 = dos flechas iguales y opuestas, con nombre y valor; 0,25 = falta un nombre o un valor; 0 = otra cosa.'));
   return{t:'Peso y equilibrio',intro:c[0]+' de '+u(m,'kg')+' cuelga en reposo de '+c[1]+'.',aps}};
@@ -101,7 +101,7 @@ const e6=r=>{const g=!fuera('4.2.2'),ex=fuera('4.2.1')?null:P4.gen.pal_2(r);if(!
 const e7=r=>{if(fuera('1.5.5'))return null;const v=pick(r,[50,60,80,90,100]),x=pick(r,[['Un coche','frena de golpe'],['Un autobús','frena bruscamente'],['Un coche','choca contra un obstáculo']]);
   return{t:'Seguridad vial',intro:x[0]+' que circula a '+u(v,'km/h')+' '+x[1]+'.',aps:[
     self('¿Por qué las personas que van dentro siguen hacia delante?',.5,'Nada las empuja: el vehículo se para y ellas siguen a la velocidad que llevaban, hasta que una fuerza las frena. <b>Autoevaluación:</b> 0,5 = siguen con su velocidad y no hay fuerza hacia delante; 0,25 = nombras la inercia sin explicarlo; 0 = «una fuerza las lanza».'),
-    self('¿Por qué el cinturón reduce la fuerza que reciben?',.5,'Hace que el cuerpo tarde más tiempo en frenar: la aceleración es menor y, como F = m × a, la fuerza también. <b>Autoevaluación:</b> 0,5 = más tiempo, menos aceleración, menos fuerza; 0,25 = falta un paso; 0 = otra cosa.')]}};
+    self('¿Por qué el cinturón reduce la fuerza que reciben?',.5,'Hace que el cuerpo tarde más tiempo en frenar: la aceleración es menor y, como F = m · a, la fuerza también. <b>Autoevaluación:</b> 0,5 = más tiempo, menos aceleración, menos fuerza; 0,25 = falta un paso; 0 = otra cosa.')]}};
 
 /* 8 · Verdadero o falso razonado (2, 3, 4.1) y 9 · Argumentación */
 let epVF='';

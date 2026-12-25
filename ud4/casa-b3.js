@@ -40,7 +40,7 @@ UDH.casa({
 'Fíjate en la unidad: es la pista más rápida para no confundirlas. Si el dato está en kg, es una masa. Si está en N, es una fuerza, como el peso.',
 'Antes de seguir, mira la fila vacía, la de la Luna: ¿cambiará allí la masa, el peso o las dos cosas? Decide y di por qué.',
 'Imagina que te llevas la mochila a la Luna. Dentro siguen los mismos libros, así que la masa no cambia. La Luna atrae con menos fuerza, y por eso allí pesa menos.',
-'El dinamómetro marca 49\u00a0N. Ese peso también se calcula, con P = m × g, y el valor de g te lo dará siempre el enunciado.',
+'El dinamómetro marca 49\u00a0N. Ese peso también se calcula, con P = m · g, y el valor de g te lo dará siempre el enunciado.',
 'Al copiar, deja masa y peso uno al lado del otro: lo importante es ver en qué se diferencian. En el dibujo, la flecha del peso apunta siempre hacia abajo.'],
 'b3-pesoej':[
 'Hay dos caminos: de masa a peso con la mochila y de peso a masa con una persona. Mira la unidad del dato, decide qué letra tienes que calcular e inténtalo antes de pulsar Paso\u00a0▶.',

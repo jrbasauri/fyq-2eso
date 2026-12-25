@@ -12,7 +12,7 @@ UDH.casa({
 'b2-hookeabre':[
 'El muelle es el mismo en los dos dibujos: a la izquierda, sin nada colgado; a la derecha, con una fuerza de 6\u00a0N. Solo ha cambiado el largo. Antes de seguir, piensa cuánto se alargará con 18\u00a0N y escríbelo.',
 'Baja por la tabla fila a fila. De 6\u00a0N a 12\u00a0N la fuerza se hace el doble. ¿Qué le ha pasado al alargamiento? Usa la misma idea para completar la última fila.',
-'18\u00a0N son tres veces 6\u00a0N, así que el alargamiento también es tres veces mayor: 3 × 3\u00a0cm = 9\u00a0cm. La fuerza y el alargamiento crecen a la vez y en la misma proporción.'],
+'18\u00a0N son tres veces 6\u00a0N, así que el alargamiento también es tres veces mayor: 3 · 3\u00a0cm = 9\u00a0cm. La fuerza y el alargamiento crecen a la vez y en la misma proporción.'],
 'b2-alarg':[
 'Fíjate en las medidas azules: L₀ es el muelle sin carga, 15\u00a0cm llega al final del muelle cargado y x solo marca lo que ha bajado. ¿Cómo sacarías x?',
 'Al largo con carga le quitas el largo que ya tenía, y queda solo lo que se ha alargado. Si pensabas que x eran 15\u00a0cm, estabas contando también el muelle de antes de colgar nada.'],

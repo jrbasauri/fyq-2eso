@@ -76,7 +76,7 @@ pantallas.push({id:'b1-escala',sub:'1.3',ep:'1.3',parte:1,kick:K13,titulo:'Dibuj
  g:['Ejemplo resuelto. Antes de cada paso, que lo propongan. La flecha aparece al terminar: cada cuadro es 1 cm y vale 10 N.'],
  cuerpo:(r,st)=>{const e=ES(L,0,r,st);return dos('<p class="preg">Dibuja una fuerza de '+fz('35 N')+' hacia la derecha con la escala 1 cm = '+fz('10 N')+'.</p>'+pasos(L,r,st),
    oc(e.ok,'<div style="width:40rem;max-width:100%">'+F4.flecha({F:35,esc:10}).replace(/max-width:\d+px/,'max-width:100%')+'</div>'))},
- nota:'Verificado: 35 / 10 = 3,5 cm. Error frecuente: dibujar la longitud a ojo y no anotar la escala.'});}
+ nota:'Verificado: '+fr('35','10')+' = 3,5 cm. Error frecuente: dibujar la longitud a ojo y no anotar la escala.'});}
 
 /* 7. APERTURA DE LA RESULTANTE */
 pantallas.push({id:'b1-resabre',sub:'1.5.1',ep:'1.5.1',parte:1,kick:K151,titulo:'Tres personas y un armario',min:3,solo:1,

@@ -50,30 +50,30 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
   /* 2. POLEA FIJA + COPIA */
   {id:'b5-polea',sub:'4.1',ep:'4.1',parte:1,kick:K41,titulo:'¿Haces menos fuerza?',min:5,solo:1,
    g:['Lee la pregunta y deja que voten: menos, igual o más fuerza. No corrijas todavía.',
-      'El peso de la carga, con P = m × g. Pregunta: ¿y con cuánta fuerza hay que tirar de la cuerda para sostenerla?',
+      'El peso de la carga, con P = m · g. Pregunta: ¿y con cuánta fuerza hay que tirar de la cuerda para sostenerla?',
       'La misma: 117,6 N. La polea fija no ahorra fuerza; cambia la dirección, y tirar hacia abajo es más cómodo.',
       'Al cuaderno: tres ideas y el dibujo con las dos flechas iguales.'],
    cuerpo:r=>dos(ancho('22rem',F4.polea({m:12,ver:r>=2?1:0})),
      '<p class="preg">Para subir '+nb('12 kg')+' con una polea, ¿haces menos fuerza que sin ella?</p>'+
-     L1(oc(r>=1,'P = m × g = '+nb('12 kg')+' × '+nb('9,8 m/s²')+' = '+fz('117,6 N')))+
+     L1(oc(r>=1,'P = m · g = '+nb('12 kg')+' · '+nb('9,8 m/s²')+' = '+fz('117,6 N')))+
      oc(r>=2,'<p class="box">Para sostenerla: '+fz('F = 117,6 N')+'.<br><b>La misma fuerza, en otra dirección</b>: tiras hacia abajo, y es más cómodo.</p>')),
    rev:['',''],cmin:2,
    cuad:C('4.1.1 La polea fija',[
        ['Polea fija',['rueda fija con una cuerda','cambia la <b>dirección</b> de la fuerza','<b>no</b> ahorra fuerza: '+fz('F')+' = '+fz('P')]],
        ['Ventaja',['tirar hacia abajo es más cómodo']]],
      ancho('12rem',F4.polea({m:12,ver:1}))),
-   nota:'Verificado: 12 × 9,8 = 117,6 N. Fácil equivocarse: decir que toda máquina ahorra fuerza, o dar 12 kg como si fuera una fuerza.'},
+   nota:'Verificado: 12 · 9,8 = 117,6 N. Fácil equivocarse: decir que toda máquina ahorra fuerza, o dar 12 kg como si fuera una fuerza.'},
 
   /* 3. APERTURA DE LA PALANCA */
   {id:'b5-abre',sub:'4.2.1',ep:'4.2.1',parte:1,kick:K421,titulo:'¿Dónde pones la caja?',min:4,solo:1,
    g:['Predicción por parejas: ¿a qué distancia del apoyo hay que poner la caja de 10 N para que no se incline? Apunta las respuestas.',
       'A 20 cm, la misma distancia: la barra cae del lado de 30 N.',
-      'A 60 cm se equilibra: los dos productos fuerza × distancia valen lo mismo.'],
+      'A 60 cm se equilibra: los dos productos fuerza · distancia valen lo mismo.'],
    cuerpo:r=>'<p class="preg">¿Dónde pones la caja de '+fz('10 N')+' para que la barra quede en equilibrio?</p>'+
      ancho('44rem',F4.balancin({F2:30,d2:20,F1:10,d1:r>=2?60:r>=1?20:null}))+
-     L1(oc(r>=1,r>=2?'A '+di('60 cm')+' <b>sí</b> se equilibra: '+fz('30 N')+' × '+di('20 cm')+' = 600 y '+fz('10 N')+' × '+di('60 cm')+' = 600':'A '+di('20 cm')+', la misma distancia, <b>cae hacia el lado de '+nb('30 N')+'</b>')),
+     L1(oc(r>=1,r>=2?'A '+di('60 cm')+' <b>sí</b> se equilibra: '+fz('30 N')+' · '+di('20 cm')+' = 600 y '+fz('10 N')+' · '+di('60 cm')+' = 600':'A '+di('20 cm')+', la misma distancia, <b>cae hacia el lado de '+nb('30 N')+'</b>')),
    rev:['',''],
-   nota:'Verificado: 30 × 20 = 600 y 10 × 60 = 600. Fácil equivocarse: creer que solo cuenta el peso, o que el apoyo va siempre en el centro.'},
+   nota:'Verificado: 30 · 20 = 600 y 10 · 60 = 600. Fácil equivocarse: creer que solo cuenta el peso, o que el apoyo va siempre en el centro.'},
 
   /* 4. PARTES DE LA PALANCA + COPIA */
   (()=>{const L=[{q:'Pon nombre a cada cosa',pasos:['el punto de apoyo: <b>fulcro</b>','lo que quieres mover: '+fz('F₂')+', la resistencia','lo que haces tú: '+fz('F₁'),
@@ -85,33 +85,33 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
       'Al cuaderno: la barra rotulada y la regla. Se desprecia el peso de la barra.'],
    cuerpo:(r,st)=>{const e=ES(L,0,r,st);
      return dos(ancho('36rem',rotulada(e.n)),col(1,L,r,st)+oc(r>=1,'<p class="box">Los brazos se miden <b>desde el fulcro</b>.</p>')+
-       oc(r>=2,'<p class="box" style="font-size:1.6rem">'+fz('F₁')+' × '+di('d₁')+' = '+fz('F₂')+' × '+di('d₂')+'</p>'))},
+       oc(r>=2,'<p class="box" style="font-size:1.6rem">'+fz('F₁')+' · '+di('d₁')+' = '+fz('F₂')+' · '+di('d₂')+'</p>'))},
    rev:['',''],cmin:3,
    cuad:C('4.2.1 La palanca',[
        ['Palanca',['barra que gira en un apoyo: el <b>fulcro</b>']],
        ['Brazo',['distancia desde el <b>fulcro</b> hasta la fuerza']],
-       ['Equilibrio',[fz('F₁')+' × '+di('d₁')+' = '+fz('F₂')+' × '+di('d₂')]]],
+       ['Equilibrio',[fz('F₁')+' · '+di('d₁')+' = '+fz('F₂')+' · '+di('d₂')]]],
      ancho('24rem',rotulada(5,34))),
    nota:'Verificado: sin cuentas. Fácil equivocarse: medir el brazo desde la carga o desde el extremo de la barra.'}})(),
 
   /* 5. EJEMPLO RESUELTO */
   (()=>{const L=[{q:'Levantas '+fz('300 N')+' situados a '+di('40 cm')+' del fulcro. Empujas a '+di('120 cm')+'. ¿Cuánta fuerza haces?',
-     pasos:['datos: '+fz('F₂ = 300 N')+', '+di('d₂ = 40 cm')+', '+di('d₁ = 120 cm'),'fórmula: '+fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁')),
-       'sustituir: '+fz('F₁')+' = '+fr(fz('300 N')+' × '+di('40 cm'),di('120 cm')),'resolver: '+fr('12.000',nb('120'))+' = '+fz('100 N')],fin:fz('100 N')}];
+     pasos:['datos: '+fz('F₂ = 300 N')+', '+di('d₂ = 40 cm')+', '+di('d₁ = 120 cm'),'fórmula: '+fz('F₁')+' = '+fr(fz('F₂')+' · '+di('d₂'),di('d₁')),
+       'sustituir: '+fz('F₁')+' = '+fr(fz('300 N')+' · '+di('40 cm'),di('120 cm')),'resolver: '+fr('12.000',nb('120'))+' = '+fz('100 N')],fin:fz('100 N')}];
    return{id:'b5-ej1',sub:'4.2.1',ep:'4.2.1',parte:1,kick:K421,titulo:'Cuánta fuerza hay que hacer',min:4,solo:1,ej:L,ejHasta:0,
    g:['Primero que identifiquen los datos en el dibujo. Después, paso a paso con «Paso ▶». El resultado es la fuerza que equilibra; se desprecia el peso de la barra.',
       'Comprobación: los dos productos valen lo mismo. Con la tercera parte de la fuerza, porque el brazo es el triple.'],
    cuerpo:(r,st)=>{const e=ES(L,0,r,st);
      return dos(ancho('30rem',F4.palanca({g:1,F2:300,d2:40,d1:120,ver:e.ok?1:0})),col(1,L,r,st)+
-       oc(r>=1,'<p class="box">Comprobación: '+fz('100 N')+' × '+di('120 cm')+' = 12.000 y '+fz('300 N')+' × '+di('40 cm')+' = 12.000.</p>'))},
+       oc(r>=1,'<p class="box">Comprobación: '+fz('100 N')+' · '+di('120 cm')+' = 12.000 y '+fz('300 N')+' · '+di('40 cm')+' = 12.000.</p>'))},
    rev:[''],
-   nota:'Verificado: 300 × 40 / 120 = 100 N; 100 × 120 = 300 × 40 = 12.000. Fácil equivocarse: cambiar de sitio los brazos al despejar.'}})(),
+   nota:'Verificado: '+fr('300 · 40','120')+' = 100 N; 100 · 120 = 300 · 40 = 12.000. Fácil equivocarse: cambiar de sitio los brazos al despejar.'}})(),
 
   /* 6. CARRETILLA: la trampa del brazo */
   (()=>{const L=[{q:'Una carretilla lleva '+nb('40 kg')+' a '+di('50 cm')+' del eje. Las manos están '+di('110 cm')+' más allá de la carga. ¿Qué fuerza haces hacia arriba?',
-     pasos:['peso: '+fz('F₂')+' = m × g = '+nb('40 kg')+' × '+nb('9,8 m/s²')+' = '+fz('392 N'),
+     pasos:['peso: '+fz('F₂')+' = m · g = '+nb('40 kg')+' · '+nb('9,8 m/s²')+' = '+fz('392 N'),
        'brazo desde el eje: '+di('d₁')+' = '+di('50 cm')+' + '+di('110 cm')+' = '+di('160 cm'),
-       fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁'))+' = '+fr(fz('392 N')+' × '+di('50 cm'),di('160 cm')),
+       fz('F₁')+' = '+fr(fz('F₂')+' · '+di('d₂'),di('d₁'))+' = '+fr(fz('392 N')+' · '+di('50 cm'),di('160 cm')),
        'resolver: '+fr('19.600','160')+' = '+fz('122,5 N')],fin:fz('122,5 N')}];
    return{id:'b5-carretilla',sub:'4.2.1',ep:'4.2.1',parte:1,kick:K421,titulo:'La carretilla',min:6,solo:1,ej:L,ejHasta:0,
    g:['Antes de calcular, pregunta: ¿cuánto mide el brazo de tu fuerza? Deja que aparezca el «110». Luego, paso a paso.',
@@ -120,13 +120,13 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
      return dos(ancho('30rem',F4.palanca(e.n>=2?{g:2,m:40,d2:50,d1:160,ver:e.ok?1:0}:{g:2,m:40,d2:50,tr:110})),col(1,L,r,st)+
        oc(r>=1,'<p class="box">'+rojo('<s>d₁ = '+nb('110 cm')+'</s>')+': eso se mide desde la carga. El brazo se mide desde el eje: '+di('160 cm')+'.</p>'))},
    rev:[''],
-   nota:'Verificado: 40 × 9,8 = 392 N; 50 + 110 = 160 cm; 392 × 50 / 160 = 122,5 N. Con el brazo mal medido saldría 178,2 N. Fácil equivocarse: usar los kg como fuerza.'}})(),
+   nota:'Verificado: 40 · 9,8 = 392 N; 50 + 110 = 160 cm; '+fr('392 · 50','160')+' = 122,5 N. Con el brazo mal medido saldría 178,2 N. Fácil equivocarse: usar los kg como fuerza.'}})(),
 
   /* 7. BARRA: se restan los tramos */
   (()=>{const L=[{q:'Una barra de '+di('200 cm')+' tiene el fulcro a '+di('50 cm')+' de una carga de '+nb('100 kg')+'. Empujas en el otro extremo. ¿Qué fuerza haces?',
      pasos:['brazo: '+di('d₁')+' = '+di('200 cm')+' − '+di('50 cm')+' = '+di('150 cm'),
-       'peso: '+fz('F₂')+' = m × g = '+nb('100 kg')+' × '+nb('9,8 m/s²')+' = '+fz('980 N'),
-       fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁'))+' = '+fr(fz('980 N')+' × '+di('50 cm'),di('150 cm')),
+       'peso: '+fz('F₂')+' = m · g = '+nb('100 kg')+' · '+nb('9,8 m/s²')+' = '+fz('980 N'),
+       fz('F₁')+' = '+fr(fz('F₂')+' · '+di('d₂'),di('d₁'))+' = '+fr(fz('980 N')+' · '+di('50 cm'),di('150 cm')),
        'resolver: '+fr('49.000','150')+' ≈ '+fz('326,7 N')],fin:fz('326,7 N')}];
    return{id:'b5-barra',sub:'4.2.1',ep:'4.2.1',parte:1,kick:K421,titulo:'¿Se suman o se restan?',min:4,solo:1,ej:L,ejHasta:0,
    g:['Que miren dónde está el fulcro antes de tocar los números: aquí los 200 cm son toda la barra.',
@@ -135,19 +135,19 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
      return dos(ancho('30rem',F4.palanca({g:1,m:100,d2:50,total:200,ver:e.ok?1:0})),col(1,L,r,st)+
        oc(r>=1,'<p class="box">Fulcro <b>en un extremo</b>: se <b>suman</b> los tramos. Fulcro <b>en medio</b>: se <b>restan</b> al total.</p>'))},
    rev:[''],
-   nota:'Verificado: 200 − 50 = 150 cm; 100 × 9,8 = 980 N; 980 × 50 / 150 = 326,67 N. Fácil equivocarse: poner 200 cm como brazo.'}})(),
+   nota:'Verificado: 200 − 50 = 150 cm; 100 · 9,8 = 980 N; '+fr('980 · 50','150')+' = 326,67 N. Fácil equivocarse: poner 200 cm como brazo.'}})(),
 
   /* 8. BISAGRA */
   {id:'b5-bisagra',sub:'4.2.1',ep:'4.2.1',parte:1,kick:'4.2. ¿Seguimos?',titulo:'¿A qué distancia?',min:3,solo:1,
    g:['Pregunta bisagra: cada uno elige A, B, C o D y lo enseña con los dedos.',
-      'C: 40 × 15 = 600 y 10 × 60 = 600. Cuatro veces menos fuerza, cuatro veces más distancia.',
+      'C: 40 · 15 = 600 y 10 · 60 = 600. Cuatro veces menos fuerza, cuatro veces más distancia.',
       'A: cree que la distancia no importa. B: suma 30 y 30. D: pone la proporción al revés. Si fallan muchos, volver a las dos cajas.'],
    cuerpo:r=>'<p class="preg">A un lado del apoyo hay '+fz('40 N')+' a '+di('15 cm')+'. ¿A qué distancia equilibran '+fz('10 N')+' al otro lado?</p>'+
      ancho('36rem',F4.balancin({F2:40,d2:15,F1:10,d1:null}))+
      L1('<b>A)</b> '+nb('15 cm')+' &nbsp; <b>B)</b> '+nb('45 cm')+' &nbsp; '+(r>=1?verde('C) '+nb('60 cm')):'<b>C)</b> '+nb('60 cm'))+' &nbsp; <b>D)</b> unos '+nb('4 cm'))+
      oc(r>=2,'<p class="muted"><b>A</b>: la distancia sí importa. <b>B</b>: no se suman distancias. <b>D</b>: menos fuerza pide <b>más</b> distancia.</p>'),
    rev:['',''],
-   nota:'Verificado: 40 × 15 = 10 × 60 = 600. Distractores: 15 (solo cuenta el peso), 45 (suma 30 y 30), 3,75 ≈ 4 (proporción al revés).'},
+   nota:'Verificado: 40 · 15 = 10 · 60 = 600. Distractores: 15 (solo cuenta el peso), 45 (suma 30 y 30), 3,75 ≈ 4 (proporción al revés).'},
 
   /* 9. GRADOS DE PALANCA + COPIA */
   (()=>{const L=[
@@ -171,8 +171,8 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
 
   /* 10. TERCER GRADO */
   (()=>{const L=[{q:'El pez tira de la punta de la caña con '+fz('5 N')+', a '+di('200 cm')+' del apoyo. Tu mano tira a '+di('40 cm')+'. ¿Qué fuerza haces?',
-     pasos:['datos: '+fz('F₂ = 5 N')+', '+di('d₂ = 200 cm')+', '+di('d₁ = 40 cm'),'fórmula: '+fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁')),
-       'sustituir: '+fz('F₁')+' = '+fr(fz('5 N')+' × '+di('200 cm'),di('40 cm')),'resolver: '+fr('1.000','40')+' = '+fz('25 N')],fin:fz('25 N')}];
+     pasos:['datos: '+fz('F₂ = 5 N')+', '+di('d₂ = 200 cm')+', '+di('d₁ = 40 cm'),'fórmula: '+fz('F₁')+' = '+fr(fz('F₂')+' · '+di('d₂'),di('d₁')),
+       'sustituir: '+fz('F₁')+' = '+fr(fz('5 N')+' · '+di('200 cm'),di('40 cm')),'resolver: '+fr('1.000','40')+' = '+fz('25 N')],fin:fz('25 N')}];
    return{id:'b5-tercero',sub:'4.2.2',ep:'4.2.2',parte:2,kick:K422,titulo:'Una caña de pescar',min:4,solo:1,ej:L,ejHasta:0,
    g:['Antes de calcular: ¿harás más o menos de 5 N? Después, paso a paso. Se desprecia el peso de la caña.',
       'Haces cinco veces más fuerza. A cambio, con un giro pequeño de la mano la punta recorre mucha más distancia y va más deprisa.'],
@@ -181,7 +181,7 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
        oc(e.ok,'<p class="preg">Haces más fuerza. ¿Para qué sirve?</p>')+
        oc(r>=1,'<p class="box">La punta recorre <b>más distancia</b> que tu mano.</p>'))},
    rev:[''],
-   nota:'Verificado: 5 × 200 / 40 = 25 N. Fácil equivocarse: decir que toda máquina ahorra fuerza.'}})(),
+   nota:'Verificado: '+fr('5 · 200','40')+' = 25 N. Fácil equivocarse: decir que toda máquina ahorra fuerza.'}})(),
 
   /* 11. CLASIFICA */
   (()=>{const it=(q,med,gr)=>({q,pasos:['en medio: <b>'+med+'</b>'],fin:gr});
@@ -197,19 +197,19 @@ UDH.bloque({id:'b5',etq:'Bloque 5 — Máquinas simples',etqCopia:'Al cuaderno',
   /* 12. PRÁCTICA (solo alumno) */
   (()=>{const L=[
      {q:'Levantas '+fz('200 N')+' a '+di('30 cm')+' del fulcro empujando a '+di('120 cm')+'. ¿Qué fuerza haces?',
-      pasos:['datos: '+fz('F₂ = 200 N')+', '+di('d₂ = 30 cm')+', '+di('d₁ = 120 cm'),fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁')),
-        fz('F₁')+' = '+fr(fz('200 N')+' × '+di('30 cm'),di('120 cm')),fr('6.000','120')+' = '+fz('50 N')],fin:fz('50 N')},
+      pasos:['datos: '+fz('F₂ = 200 N')+', '+di('d₂ = 30 cm')+', '+di('d₁ = 120 cm'),fz('F₁')+' = '+fr(fz('F₂')+' · '+di('d₂'),di('d₁')),
+        fz('F₁')+' = '+fr(fz('200 N')+' · '+di('30 cm'),di('120 cm')),fr('6.000','120')+' = '+fz('50 N')],fin:fz('50 N')},
      {q:'Carretilla con '+nb('20 kg')+': '+di('40 cm')+' del eje a la carga y '+di('60 cm')+' de la carga a las manos. ¿Qué fuerza haces?',
-      pasos:['datos: '+fz('F₂')+' = '+nb('20 kg')+' × '+nb('9,8 m/s²')+' = '+fz('196 N')+'; '+di('d₂ = 40 cm')+'; '+di('d₁')+' = '+di('40 cm')+' + '+di('60 cm')+' = '+di('100 cm'),
-        fz('F₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),di('d₁')),fz('F₁')+' = '+fr(fz('196 N')+' × '+di('40 cm'),di('100 cm')),fr('7.840','100')+' = '+fz('78,4 N')],fin:fz('78,4 N')},
+      pasos:['datos: '+fz('F₂')+' = '+nb('20 kg')+' · '+nb('9,8 m/s²')+' = '+fz('196 N')+'; '+di('d₂ = 40 cm')+'; '+di('d₁')+' = '+di('40 cm')+' + '+di('60 cm')+' = '+di('100 cm'),
+        fz('F₁')+' = '+fr(fz('F₂')+' · '+di('d₂'),di('d₁')),fz('F₁')+' = '+fr(fz('196 N')+' · '+di('40 cm'),di('100 cm')),fr('7.840','100')+' = '+fz('78,4 N')],fin:fz('78,4 N')},
      {q:'Hay '+fz('90 N')+' a '+di('40 cm')+' del fulcro. ¿A qué distancia equilibran '+fz('60 N')+'?',
-      pasos:['datos: '+fz('F₂ = 90 N')+', '+di('d₂ = 40 cm')+', '+fz('F₁ = 60 N'),di('d₁')+' = '+fr(fz('F₂')+' × '+di('d₂'),fz('F₁')),
-        di('d₁')+' = '+fr(fz('90 N')+' × '+di('40 cm'),fz('60 N')),fr('3.600','60')+' = '+di('60 cm')],fin:di('60 cm')}];
+      pasos:['datos: '+fz('F₂ = 90 N')+', '+di('d₂ = 40 cm')+', '+fz('F₁ = 60 N'),di('d₁')+' = '+fr(fz('F₂')+' · '+di('d₂'),fz('F₁')),
+        di('d₁')+' = '+fr(fz('90 N')+' · '+di('40 cm'),fz('60 N')),fr('3.600','60')+' = '+di('60 cm')],fin:di('60 cm')}];
    return{id:'b5-practica',sub:'4.2.1',ep:'4.2.1',parte:2,alu:1,kick:K421,titulo:'Practica con la palanca',min:8,solo:1,ej:L,ejHasta:0,
    g:['Solo alumno: hazlo en el cuaderno y comprueba cada paso con «Paso ▶». El resultado es la fuerza o la distancia que equilibra; se desprecia el peso de la barra.',
       'Todo corregido.'],
    cuerpo:(r,st)=>col(3,L,r,st),
    rev:[''],
-   nota:'Verificado: 200 × 30 / 120 = 50 N; 20 × 9,8 = 196 N y 196 × 40 / 100 = 78,4 N; 90 × 40 / 60 = 60 cm.'}})()
+   nota:'Verificado: '+fr('200 · 30','120')+' = 50 N; 20 · 9,8 = 196 N y '+fr('196 · 40','100')+' = 78,4 N; '+fr('90 · 40','60')+' = 60 cm.'}})()
  ]});
 })();
