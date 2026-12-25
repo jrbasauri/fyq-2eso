@@ -128,7 +128,7 @@ F4.balancin=d=>{const W=480,cx=240,Y=100,HB=180,u1=has(d.d1),u2=has(d.d2),m=Math
   const caja=(x,F,known)=>{const y=known?Y-48:Y-92;return rc(x-36,y,72,44,{stroke:FZ,'stroke-dasharray':known?null:'7 5'})+tx(x,y+28,has(F)?N(F):'?',{c:FZ,s:17})};
   s+=caja(x2,d.F2,u2)+caja(x1,d.F1,u1);
   s+=cotaH(x2,cx,Y+78,'d₂ = '+(u2?CM(d.d2):'?'),W)+cotaH(cx,x1,Y+116,'d₁ = '+(u1?CM(d.d1):'?'),W);
-  return svg(W,Y+132,s,'Balancín con dos cajas'+(u2?'. A la izquierda, '+(has(d.F2)?N(d.F2):'una caja')+' a '+CM(d.d2):'')+(u1?'. A la derecha, a '+CM(d.d1):''))};
+  return svg(W,Y+132,s,'Balancín con dos cajas. A la izquierda, '+(has(d.F2)?N(d.F2):'una caja de peso desconocido')+' a '+(u2?CM(d.d2):'una distancia desconocida')+'. A la derecha, '+(has(d.F1)?N(d.F1):'una caja de peso desconocido')+' a '+(u1?CM(d.d1):'una distancia desconocida'))};
 
 /* ---------- polea fija: m, ver ---------- */
 F4.polea=d=>{const W=400,cx=200,Y=78,xa=cx-44,xb=cx+44,yb=190,P=has(d.m)?d.m*G:null,val=has(P)?' = '+N(P):'';
