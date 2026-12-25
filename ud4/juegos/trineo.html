@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El trineo de Newton</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12181f);--surface:light-dark(#eaf2fb,#1c2733);--fg:light-dark(#1a2733,#eef2f6);--muted:light-dark(#55626c,#a3afba);--rule:light-dark(#7fa3c4,#55708c);--band:#0b2545;--ok:light-dark(#3f7d20,#9cd67a);--no:light-dark(#b3261e,#f2a199);--f:light-dark(#c2410c,#ff9a62);--a:light-dark(#0e7490,#5cc8e4);--v:light-dark(#7e22ce,#c99bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(16px,1.05vw,21px)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:1rem/1.35 Calibri,Carlito,Lato,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:.35rem .9rem;border:1px solid var(--rule);border-radius:.45rem;background:var(--bg);font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+header{display:flex;gap:.35rem;padding:0 1rem;background:var(--band)}
+#volver{flex:none;align-self:center;display:inline-flex;align-items:center;min-height:44px;padding:.35rem .9rem;border:1px solid #fff;border-radius:.45rem;background:#fff;color:#0b2545;font-weight:700;text-decoration:none}
+nav{display:flex;flex:1;gap:.35rem;padding:.5rem .25rem;overflow-x:auto}
+nav button{flex:none;background:none;border-color:#7fa3c4;color:#fff}
+nav button[aria-pressed=true]{background:#fff;color:#0b2545}
+#rt{padding:.6rem 1rem;min-height:6.6rem;display:grid;gap:.4rem;align-content:start}
+#rt p{margin:0;max-width:75ch}#que{font-size:1.35rem;font-weight:700;line-height:1.2}
+#ops{display:flex;flex-wrap:wrap;gap:.4rem}
+#fb{font-size:1.1rem}#fb.ok{color:var(--ok)}
+#esc{position:relative;flex:1 1 auto;min-height:290px;background:#bcd9ec;overflow:hidden}
+#esc>canvas:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
+#msj{position:absolute;inset:0;display:grid;place-items:center;color:#0b2545}
+.eti{position:absolute;left:0;top:0;padding:.05em .4em;border-radius:.3em;background:#fff;font-weight:700;white-space:nowrap;visibility:hidden}
+#eF,#eR{color:#c2410c}#eV{color:#7e22ce}
+#graf{position:absolute;right:.6rem;top:.6rem;width:clamp(150px,24vw,360px);aspect-ratio:1.75;background:#fff;border-radius:.45rem}
+#barra{position:absolute;left:0;bottom:0;height:.5rem;width:0;background:#3f7d20}
+footer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:.6rem 1.6rem;padding:.7rem 1rem .8rem;align-items:center}
+#mandos{display:grid;gap:.15rem}
+#mandos label{display:grid;grid-template-columns:6.8rem minmax(0,1fr) 5.2rem;gap:.7rem;align-items:center;font-weight:700}
+#mandos input{width:100%;height:44px;margin:0}
+#mandos output{text-align:right;font-variant-numeric:tabular-nums}
+#mandos label.fijo{color:var(--muted)}.fijo input{opacity:.35}
+#lf,#lr{color:var(--f)}#lf input,#lr input{accent-color:var(--f)}#lm input{accent-color:light-dark(#0b2545,#9cc4ea)}
+#der{display:grid;gap:.5rem}
+#der div{display:flex;gap:.5rem}#emp{flex:2;background:var(--band);color:#fff;font-size:1.25rem;min-height:54px}#emp[aria-pressed=true]{background:#c2410c}#rei{flex:1}
+#num{margin:0;display:grid;gap:.05rem;font-variant-numeric:tabular-nums}
+small{grid-column:1/-1;color:var(--muted);font-size:.85rem}
+@media(max-width:700px){footer{grid-template-columns:minmax(0,1fr);padding-block:.3rem .6rem;gap:.3rem}#der{order:-1}#num{display:flex;flex-wrap:wrap;gap:0 1rem}#rt{min-height:8.6rem}#que{font-size:1.15rem}#mandos label{grid-template-columns:5.9rem minmax(0,1fr) 4.2rem;gap:.4rem}#ops button{padding-inline:.6rem}}
+</style></head><body>
+<header><a id="volver" href="../index.html">← Volver</a><nav id="retos" aria-label="Retos"></nav></header>
+<script>
+/* Dentro de la app, «Volver» y Escape avisan a la página que abrió el juego */
+if(parent!==window){const v=()=>parent.postMessage({tipo:'recurso-volver'},location.origin);
+  document.getElementById('volver').onclick=e=>{e.preventDefault();v()};addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();v()}})}
+</script>
+<section id="rt"><p id="que"></p><div id="ops"></div><p id="fb" aria-live="polite"></p></section>
+<div id="esc"><div id="msj">Cargando la escena 3D…</div><span class="eti" id="eF"></span><span class="eti" id="eR"></span><span class="eti" id="eV"></span><canvas id="graf" role="img" aria-label="Gráfica de la velocidad en los últimos 10 segundos"></canvas><div id="barra"></div></div>
+<footer>
+<div id="mandos">
+<label id="lf">Fuerza<input id="iF" type="range" min="0" max="300" step="10"><output></output></label>
+<label id="lr">Rozamiento<input id="iR" type="range" min="0" max="100" step="10"><output></output></label>
+<label id="lm">Masa<input id="iM" type="range" min="20" max="100" step="10"><output></output></label></div>
+<div id="der"><p id="num"><b style="color:var(--f)" id="nr"></b><b style="color:var(--a)" id="na"></b></p><div><button id="emp" type="button" aria-pressed="false">Empujar</button><button id="rei" type="button">Reiniciar</button></div></div>
+<small>Modelo simplificado: aquí el rozamiento se elige aparte; en la realidad también aumenta con la masa.</small>
+</footer>
+<script type="module" src="trineo.js?v=20261228a"></script>
+</body></html>
