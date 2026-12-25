@@ -1365,6 +1365,9 @@ UDH.A=(()=>{
 })();
 UDH.arranca=function(){UDH.init.forEach(f=>f());const h0=(location.hash||'').slice(1).split('-');
 if(h0[0]==='deberes')deberes(h0[1],h0[2]);
+else if(h0[0]==='ep'){const e=(location.hash||'').slice(4),al=(APP.irEp||{})[e];let s,i=-1;
+  for(s of SESIONES){i=s.pantallas.findIndex(p=>al?p.id===al:String(p.ep)===e);if(i>=0)break}
+  if(i<0)home();else{MODO='clase';document.documentElement.classList.add('clase');XP.pinta();ENT={i};abrir(s.id)}}
 else if(h0[0]==='cuaderno')XP.cuaderno(h0[1]);
 else if(h0[0]==='examen'){if(h0[1]==='sim')XP.sim(h0[2]);else if(h0[1]&&XP.EXT.some(t=>t.id===h0[1]))XP.tipo(h0[1]);else XP.examen()}
 else if(h0[0]&&SESIONES.some(s=>s.id===h0[0])){if(h0[1]==='cuaderno'&&MODO!=='clase')XP.cuaderno(h0[0]);else abrir(h0[0],h0[1])}

@@ -1,5 +1,6 @@
 /* Configuración de la unidad (se carga ANTES que motor.js). Es lo único que cambia entre unidades además del contenido. */
 window.APP={
+ "irEp": {"4.2.1": "b3b-ejes", "4.2.2": "b3c-forma"},
  "id": "fq-ud3",
  "titulo": "UD3: El movimiento de los cuerpos",
  "sub": "Física y Química 2.º ESO · Unidad 3",
