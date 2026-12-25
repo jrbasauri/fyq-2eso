@@ -22,16 +22,27 @@ const rc=(x,y,w,h,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" r
 const zig=(cx,y0,y1)=>{let s='',px=cx-18,py=y0;const n=6;s+=H.lin(cx-18,y0,cx+18,y0,INK,2.5);
   for(let i=1;i<=n;i++){const qx=cx+(i%2?18:-18),qy=y0+i*(y1-y0)/n;s+=H.lin(px,py,qx,qy,INK,2.5);px=qx;py=qy}return s+H.lin(cx-18,y1,cx+18,y1,INK,2.5)};
 const punta=(x,y)=>H.lin(x,y-26,x,y,FZ,4)+H.lin(x,y,x-7,y-9,FZ,4)+H.lin(x,y,x+7,y-9,FZ,4);
-/* cada cuerpo: [forma antes, forma apretado, forma después, altura del borde superior apretado] */
+/* cada cuerpo: forma(cx, s) con s = cuánto está apretado (0 a 1), altura de su borde superior y s que queda al soltar */
 const BASE=120;
 const bola=(cx,r)=>'<circle cx="'+cx+'" cy="'+(BASE-r)+'" r="'+r+'" stroke="'+INK+'" stroke-width="2.5" style="fill:var(--surface,#eaf2fb)"/>';
 const CUERPOS={
-  plastilina:{nom:'Plastilina',f:[c=>bola(c,28),c=>rc(c-38,BASE-24,76,24,12),c=>rc(c-38,BASE-24,76,24,12)],top:BASE-24},
-  muelle:{nom:'Muelle',f:[c=>zig(c,BASE-66,BASE),c=>zig(c,BASE-34,BASE),c=>zig(c,BASE-66,BASE)],top:BASE-34},
-  canica:{nom:'Canica',f:[c=>bola(c,20),c=>bola(c,20),c=>bola(c,20)],top:BASE-40}};
+  plastilina:{nom:'Plastilina',forma:(c,s)=>rc(c-28-10*s,BASE-56+32*s,56+20*s,56-32*s,28-16*s),top:s=>BASE-56+32*s,queda:1},
+  muelle:{nom:'Muelle',forma:(c,s)=>zig(c,BASE-66+32*s,BASE),top:s=>BASE-66+32*s,queda:0},
+  canica:{nom:'Canica',forma:c=>bola(c,20),top:()=>BASE-40,queda:0}};
 const momentos=(k,todo)=>{const o=CUERPOS[k];let s=H.lin(8,BASE+2,352,BASE+2,INK,3);
-  ['antes','apretando','después'].forEach((m,i)=>{if(i&&!todo)return;const cx=60+i*120;s+=o.f[i](cx)+(i===1?punta(cx,o.top-6):'')+T(cx,BASE+26,m,{s:18})});
-  return H.svgF(360,154,s,o.nom+(todo?': antes, apretando y después de soltar':': antes de apretar'),18)};
+  ['antes','apretando','después'].forEach((m,i)=>{if(i&&!todo)return;const cx=60+i*120;
+    s+='<g class="m'+i+'"><g class="fo">'+o.forma(cx,i===1?1:i===2?o.queda:0)+'</g>'+
+      (i?'<g class="fl"'+(i===2?' opacity="0"':'')+'>'+punta(cx,o.top(1)-6)+'</g>':'')+T(cx,BASE+26,m,{s:18})+'</g>'});
+  return H.svgF(360,154,'<g data-c="'+k+'">'+s+'</g>',o.nom+(todo?': antes, apretando y después de soltar':': antes de apretar'),18)};
+/* la flecha baja y aprieta; después sube, suelta y se ve qué queda de cada cuerpo */
+const cuadroAprieta=(el,u)=>{const seg=U4.seg;
+  Object.keys(CUERPOS).forEach(k=>{const o=CUERPOS[k],g=el.querySelector('[data-c="'+k+'"]');if(!g||!g.querySelector('.m1'))return;
+    const q=c=>g.querySelector(c),pon=(m,cx,s,sube,op)=>{q('.m'+m+' .fo').innerHTML=o.forma(cx,s);const f=q('.m'+m+' .fl');
+      f.setAttribute('transform','translate(0 '+(o.top(s)-o.top(1)-sube)+')');f.setAttribute('opacity',op)};
+    const b=seg(u,.65,.92);
+    pon(1,180,seg(u,.15,.45),12*(1-seg(u,0,.15)),seg(u,0,.08));
+    pon(2,300,1+(o.queda-1)*b,12*b,1-b);
+    q('.m2').setAttribute('opacity',seg(u,.5,.6))})};
 const tresCuerpos=todo=>'<div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">'+
   Object.keys(CUERPOS).map(k=>'<div style="flex:1 1 280px;max-width:30rem;text-align:center"><p class="preg" style="margin:0">'+CUERPOS[k].nom+'</p>'+momentos(k,todo)+'</div>').join('')+'</div>';
 
@@ -45,8 +56,9 @@ P.push({id:'b2-portada',sub:'1.4',ep:'-',parte:1,kick:'Bloque 2',titulo:'Las fue
 /* 2. APERTURA */
 P.push({id:'b2-abre',sub:'1.4.1',ep:'1.4.1',parte:1,kick:K1,titulo:'Aprieta y suelta',min:3,solo:1,
   g:['Pregunta antes de destapar: ¿qué queda de cada uno cuando apartas la mano?','Las tres historias, de antes a después. Deja que describan el dibujo.','Lo que separa un caso de otro no es cuánto se deforma, sino qué pasa al soltar.'],
-  cuerpo:r=>'<p class="preg">Aprietas estas tres cosas y las sueltas. ¿Qué queda?</p>'+tresCuerpos(r>=1)+
+  cuerpo:r=>'<p class="preg">Aprietas estas tres cosas y las sueltas. ¿Qué queda?</p>'+tresCuerpos(r>=1)+U4.rep(r>=1)+
     oc(r>=2,'<p class="box xl" style="margin-top:.7rem">Lo que decide es qué pasa <b>al soltar</b>.</p>'),
+  anim:(el,r)=>U4.anima(el,'b2-abre',r>=1?1:0,2800,cuadroAprieta),
   rev:['',''],
   nota:'Verificado: sin cuentas. Dónde es fácil equivocarse: la canica sí se deforma muy poco, pero no se aprecia.'});
 
