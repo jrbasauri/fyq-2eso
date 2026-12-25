@@ -730,7 +730,7 @@ function deberesSol(d){
 /* ================= 5. NAVEGACIÓN ================= */
 const app=$('#app');let ruta={ses:null,ap:null};let XSEC=null;
 function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){try{location.hash=h}catch(_){}}}
-function limpia(){animPara();DT.stop();activo=null;NAV=null;hookPaso=null;AJUSTA=null;document.documentElement.classList.remove('enpant');TM.close();RG.stop();XSEC=null;XP.pinta()}
+function limpia(){animPara();DT.stop();CH.espera();activo=null;NAV=null;hookPaso=null;AJUSTA=null;document.documentElement.classList.remove('enpant');TM.close();RG.stop();XSEC=null;XP.pinta()}
 /* Leyenda de la portada: APP.leyenda=[['posicion','posición'],…] con los colores de APP.colores. Sin APP.leyenda, nada. */
 function leyendaHTML(){const L=APP.leyenda;if(!Array.isArray(L)||!L.length)return'';const K=APP.colores||{};
   return'<p class="legend ud-ley">'+L.map(x=>'<span class="chip" style="color:'+(K[x[0]]||'inherit')+';border-color:'+(K[x[0]]||'currentColor')+'">'+UDH.T(x[1])+'</span>').join('')+'</p>'}
@@ -801,6 +801,8 @@ function pgIndice(){
   return h}
 
 /* Modo Clase: secuencia lineal de pantallas. Cada pulsación avanza: pasos del visor → revelados → «Copiar al cuaderno» → pantalla siguiente */
+/* Chuleta del docente (../chuleta.js y ../chuleta.html): solo con REGISTRO. Sin ese archivo, no hace nada */
+const CH=window.CHU?CHU({nom:ID+(TEST?'-test':'')+'-chuleta',on:()=>REGISTRO,nav:()=>NAV}):{di(){},espera(){},abre(){}};
 const CASA={};UDH.casa=o=>Object.assign(CASA,o);
 function clase(ses){
   const P=ses.pantallas,N=P.length;let i=0,r=0,pl=null,enIr=false,pgRef=null,ejS=null,ejTxt='';
@@ -819,7 +821,7 @@ function clase(ses){
    (REGISTRO?'<span class="rgst" aria-live="polite"></span>':'')+
    '<button type="button" class="btn" data-n="swap" title="Intercambiar de lado los botones inferiores (para monitores con otra orientación)" aria-label="Intercambiar de lado los botones inferiores">⇄</button></span>'+
    '<span class="grp">'+(REGISTRO?'<span class="plchip" hidden></span><span class="rgclk" title="Hora actual y minutos hasta el timbre" hidden></span><span class="gsel" role="group" aria-label="Grupo">'+APP.grupos.map(g=>'<button type="button" class="btn" data-gr="'+g+'">'+g+'</button>').join('')+'</span>'+
-   '<button type="button" class="btn" data-n="obj" title="Objetivo del día y previsión" aria-label="Objetivo del día">🎯</button><button type="button" class="btn" data-n="int" title="Interrupción: aparta del tiempo de la pantalla lo que dure" aria-label="Interrupción">⚑</button><button type="button" class="btn" data-n="reg" title="Registro de tiempos: enviar las clases al formulario">📤</button>':'')+
+   '<button type="button" class="btn" data-n="chu" title="Chuleta: abre en otra ventana lo que hay que explicar en cada página (con la pantalla en «Extender»)" aria-label="Abrir la chuleta">📋</button><button type="button" class="btn" data-n="obj" title="Objetivo del día y previsión" aria-label="Objetivo del día">🎯</button><button type="button" class="btn" data-n="int" title="Interrupción: aparta del tiempo de la pantalla lo que dure" aria-label="Interrupción">⚑</button><button type="button" class="btn" data-n="reg" title="Registro de tiempos: enviar las clases al formulario">📤</button>':'')+
    '<button type="button" class="btn ico" data-n="ini" title="Volver a la primera pantalla de la clase" aria-label="Volver a la primera pantalla">⇤</button>'+
    '<button type="button" class="btn ico" data-n="home" aria-label="Salir a la portada de la app" title="Salir a la portada de la app">⌂</button>'+
    '<button type="button" class="btn" data-n="idx" title="Ir a una pantalla" aria-label="Índice">☰</button></span></footer></section>';
@@ -833,7 +835,12 @@ function clase(ses){
   const vis=()=>P[i].visor&&activo;
   /* Página actual (absoluta) y paso a otro bloque de la unidad */
   function pgActual(){const m=pgMapa(),b=m.B.find(x=>x.id===ses.id);if(!b)return 0;const L=pgLen(ses,P[i]);
-    const k=P[i].visor?(r>0?L-1+r:(activo?activo.pos():0)):r;return b.S[i].p+k}
+    return b.S[i].p+kAct(L)}
+  /* Pulsación en curso dentro de la pantalla: el mismo índice que usa el guion (g) */
+  const kAct=L=>P[i].visor?(r>0?L-1+r:(activo?activo.pos():0)):r;
+  function chuleta(pg,tp){if(!REGISTRO)return;const p=P[i],L=pgLen(ses,p),k=kAct(L);let q=p,k2=k+1;
+    if(k2>=L+R()){const j=otra(1);k2=0;if(j>=0)q=P[j];else{const m=pgMapa(),x=m.B.findIndex(b=>b.id===ses.id),y=x>=0&&m.B[x+1];q=y?y.ses.pantallas.find(z=>!soloAlu(z)):null}}
+    CH.di({id:p.id,k,pg,tp,tit:p.titulo,paso:ejTxt,g:(p.g||[])[k]||'',ej:!!p.ej,sig:q?{tit:q===p?'':q.titulo,g:(q.g||[])[k2]||''}:null})}
   const vecinoHay=d=>{const m=pgMapa(),x=m.B.findIndex(b=>b.id===ses.id);return x>=0&&!!m.B[x+d]};
   /* alu:1: pantalla solo alumno; con REGISTRO (docente) Siguiente/Anterior la saltan. pgMapa la sigue contando */
   const soloAlu=p=>REGISTRO&&!!(p&&p.alu),otra=d=>{let j=i+d;while(j>=0&&j<N&&soloAlu(P[j]))j+=d;return j>=0&&j<N?j:-1};
@@ -856,7 +863,7 @@ function clase(ses){
     e.p.textContent=[REGISTRO&&pg?'pág. '+pg+' / '+tp:'',REGISTRO?(i+1)+' / '+N:'',vis()?'paso '+(activo.pos()+1)+'/'+activo.len():'',ejTxt].filter(Boolean).join(' · ');e.p.title='Pantalla '+(i+1)+' de '+N;
     e.bp.disabled=otra(-1)<0&&r===0&&(!vis()||activo.atStart())&&!vecinoHay(-1);
     e.bn.disabled=otra(1)<0&&r===R()&&(!vis()||activo.atEnd())&&!vecinoHay(1);
-    ajusta();plan();
+    ajusta();plan();chuleta(pg,tp);
   }
   /* Barra del día: desde la pantalla con la que empezó hoy el grupo hasta el objetivo. Estás · deberías · timbre */
   function plan(){
@@ -979,7 +986,7 @@ function clase(ses){
   {const pn=$('.pnav',app),sw=$('[data-n=swap]',app);pn.classList.toggle('inv',LS.get(ID+'-inv',0)===1);
    sw.onclick=()=>{const on=!pn.classList.contains('inv');pn.classList.toggle('inv',on);LS.set(ID+'-inv',on?1:0);sw.blur()}}
   {const mm=$('[data-n=mm]',app),pa=$('.pant',app);mm.onclick=()=>{const on=pa.classList.toggle('menu');mm.setAttribute('aria-expanded',on?'true':'false');mm.blur();ajusta()}}
-  if(REGISTRO){const pr=$('.regpan',app);
+  if(REGISTRO){const pr=$('.regpan',app),cb=$('[data-n=chu]',app);cb.onclick=()=>{CH.abre(cb);cb.blur()};
     const pintaG=()=>{app.querySelectorAll('[data-gr]').forEach(b=>b.classList.toggle('pri',b.dataset.gr===RG.grupo()));const bi=$('[data-n=int]',app);bi.classList.toggle('pri',RG.enInter());bi.textContent=RG.enInter()?'⚑ Fin':'⚑';bi.title=RG.enInter()?'Pulsa para terminar la interrupción':'Interrupción: aparta del tiempo de la pantalla lo que dure';
       const ck=$('.rgclk',app),rl=RG.reloj();if(ck){ck.hidden=!rl;if(rl){ck.textContent=rl.hora+(rl.quedan!==null?' · quedan '+rl.quedan+' min':'');ck.title=rl.fin?'Hora actual y minutos hasta el timbre de las '+rl.fin:'Hora actual (fuera de franja de clase)';ck.classList.toggle('ya',rl.quedan!==null&&rl.quedan<=5)}}const st=$('.rgst',app);if(st){st.textContent=RG.grupo()?'':RG.cerrada()?'⏹ Registro cerrado: pulsa el grupo para seguir':'⚠ Elige grupo';st.hidden=!!RG.grupo()}
       const n=RG.pendientes().filter(d=>d.id!==RG.actual()).length,br=$('[data-n=reg]',app);br.textContent=n?'📤 '+n:'📤';br.title=n?n+(n===1?' clase anterior sin enviar':' clases anteriores sin enviar'):'Registro de tiempos'};

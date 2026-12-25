@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chuleta</title>
+<style>
+/* Ventana del docente: pinta lo que le manda la app (chuleta.js). No carga el motor ni guarda nada. */
+:root{--bg:#fff;--fg:#14202B;--mu:#5A6874;--ln:#D3DCE4;--ac:#0B2545;--ti:#B7791F;--tib:#FBF3E2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12181F;--fg:#EEF2F6;--mu:#A3AFBA;--ln:#2F4256;--ac:#8FC1EA;--ti:#E0B062;--tib:#2E2618;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",sans-serif;line-height:1.4}
+header,footer{display:flex;gap:1rem;align-items:center;padding:.5rem 1.2rem;color:var(--mu);font-size:clamp(16px,1.6vw,26px)}
+header b{color:var(--fg)}
+#paso{margin-left:auto}
+main{flex:1;min-height:0;overflow:auto;padding:0 1.2rem;font-size:var(--f,40px)}
+main p{margin:0}
+#ya{max-width:46em}
+.li{display:flex;gap:.55em;margin:0 0 .5em}
+.li>i{flex:0 0 1.5em;height:1.5em;font-style:normal;font-weight:700;text-align:center;line-height:1.5em;color:var(--ac)}
+.li.n>i{font-size:.85em;flex-basis:1.76em;height:1.76em;line-height:1.76em;border-radius:50%;background:var(--ac);color:var(--bg)}
+.li.q{font-weight:600}.li.q>i,.li.r>i{font-size:.85em;flex-basis:1.76em;height:1.76em;line-height:1.76em;border-radius:.35em;background:var(--ln)}
+#ti{margin-top:.6em!important;padding:.35em .7em;border-left:.25em solid var(--ti);background:var(--tib);font-size:.82em;max-width:56em}
+#sig{padding:.4rem 1.2rem;border-top:1px solid var(--ln);font-size:clamp(16px,1.6vw,26px);color:var(--mu);margin:0}
+#sig b{color:var(--ac)}
+footer{border-top:1px solid var(--ln)}
+button{font:inherit;color:var(--fg);background:none;border:1px solid var(--mu);border-radius:.45rem;min-height:44px;padding:.3rem 1rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b id="pg"></b><span id="tit"></span><span id="paso"></span></header>
+<main aria-live="polite"><div id="ya"></div><p id="ti" hidden></p></main>
+<p id="sig"></p>
+<footer><button type="button" data-f="prev">◀ Anterior</button><button type="button" data-f="next">Siguiente ▶</button><button type="button" data-f="pasoP" class="ps">◀ Paso</button><button type="button" data-f="pasoN" class="ps">Paso ▶</button></footer>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),nom=Q.get('c')||'',ud=Q.get('u')||'',c=new BroadcastChannel(nom);
+let src='',sin=0;
+/* Letra: la mayor que quepa, entre 48 y 18 px */
+function ajusta(){const m=$('main');let f=Math.min(48,innerWidth*.032);const pon=()=>m.style.setProperty('--f',f+'px');pon();while(m.scrollHeight>m.clientHeight+1&&f>18){f-=1;pon()}}
+function pinta(o){const on=o.t==='pag';
+  $('#pg').textContent=on?(o.pg?'Pág. '+o.pg+' / '+o.tp:'Repaso'):'Chuleta';$('#tit').innerHTML=on?o.tit:'';$('#paso').textContent=on?o.paso:'';
+  const L=on&&((window.CHULETA||{})[o.id]||[])[o.k],nb=h=>h.replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/(\d) (?=(N|N\/m|cm|m|kg|g|s|m\/s|m\/s²)(?![\wáéíóúñ]))/g,'$1\u00a0').replace(/ ([×=−+]) /g,'\u00a0$1\u00a0');
+  const S={'-':['','▸'],'?':['q','?'],'=':['r','➜']},ti=L&&L.find(l=>l[0]==='!');
+  $('#ti').hidden=!ti;$('#ti').innerHTML=ti?'<b>Para ti:</b> '+nb(ti.slice(2)):'';
+  $('#ya').innerHTML=L?L.filter(l=>l[0]!=='!').map(l=>{const x=S[l[0]]||['n',l[0]];return'<div class="li '+x[0]+'"><i>'+x[1]+'</i><span>'+nb(l.slice(2))+'</span></div>'}).join('')
+    :on?(o.g||'Sin guion en esta página.'):o.t==='espera'?'Entra en un bloque de la app en modo Clase.':'Sin conexión con la app. Ábrela en este mismo navegador, en modo docente.';
+  $('#sig').hidden=!on;if(on)$('#sig').innerHTML='<b>Después'+(o.sig&&o.sig.tit?', «'+o.sig.tit+'»':'')+':</b> '+(o.sig?o.sig.g||'Sin guion.':'Fin de la unidad.');
+  document.querySelectorAll('button').forEach(b=>b.hidden=!on||(b.className==='ps'&&!o.ej));ajusta()}
+c.onmessage=e=>{const o=e.data||{};if(!o.src||o.t==='hola'||o.t==='ir')return;
+  if(o.t==='fin'){if(o.src===src){src='';ant='';pinta(o)}return}
+  src=o.src;sin=0;const j=JSON.stringify(o);if(j!==ant){ant=j;pinta(o)}};
+let ant='';
+/* Pregunta cada 3 s: así se engancha si se abre tarde y avisa si la app deja de responder */
+const hola=()=>{if(++sin>2&&(src||ant)){src='';ant='';pinta({t:'fin'})}c.postMessage({t:'hola',src})};
+const ir=f=>c.postMessage({t:'ir',src,f});
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{ir(b.dataset.f);b.blur()});
+addEventListener('keydown',e=>{const f={ArrowRight:'next',PageDown:'next',ArrowLeft:'prev',PageUp:'prev',ArrowDown:'pasoN',ArrowUp:'pasoP'}[e.key];if(f){e.preventDefault();ir(f)}});
+addEventListener('resize',ajusta);pinta({t:'fin'});
+/* Textos largos de la unidad; si no hay archivo, se queda el guion corto */
+const ya=()=>{hola();setInterval(hola,3000)};
+if(/^ud\d+$/.test(ud)){const s=document.createElement('script');s.src=ud+'/chuleta-textos.js?t='+Date.now();s.onload=s.onerror=ya;document.head.append(s)}else ya();
+})();
+</script>
+</body>
+</html>
