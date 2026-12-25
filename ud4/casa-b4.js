@@ -7,14 +7,14 @@ UDH.casa({
 'Los picos se enganchan entre sí, y de ahí sale una fuerza en contra del deslizamiento. Si pensabas que la caja se para porque se le «gasta» algo, fíjate: es el suelo el que la frena.'],
 'b4-tabla':[
 'Ojo con la flecha morada: la caja ya lleva velocidad antes de que la empujes. En cada fila, decide primero la resultante y después qué le ocurre a la velocidad. Apuesta por una respuesta antes de pulsar Paso\u00a0▶.',
-'Detente en la fila de 20\u00a0N. Las dos fuerzas se compensan y la caja no tiene motivo para cambiar su velocidad. Si pensabas que ahí se paraba, ojo: resultante cero no significa quieto, significa que sigue como iba.',
+'El dibujo es el caso de 30\u00a0N. Busca en la tabla la fila de 20\u00a0N: ahí las dos fuerzas se compensan. Si pensabas que la caja se paraba, ojo: resultante cero significa que sigue como iba.',
 'Al copiar el dibujo, haz las dos flechas naranjas igual de largas y no olvides la de la velocidad. Juntas cuentan la idea clave: resultante cero y, sin embargo, la caja avanza.'],
 'b4-quieto':[
 'Ahora la situación es otra: empujas y el armario ni se entera. En el dibujo solo aparece tu fuerza, así que falta algo. Elige un valor para el rozamiento y explica por qué antes de pasar.',
 'Si está quieto y sigue quieto, las fuerzas se compensan: las dos flechas son igual de largas. Si pensabas que el rozamiento era cero, con tu fuerza sola habría arrancado. ¿Y si empujas más fuerte y sigue quieto?',
 'El rozamiento no tiene un valor fijo: mientras el armario no se mueve, crece a la vez que tu empujón. Eso sí, tiene un tope. Si lo superas, el armario empieza a deslizar.'],
 'b4-amigo':[
-'Acabas de ver el rozamiento frenando cosas, pero piensa en lo que harías sin él. Antes de destapar cada fila con Paso\u00a0▶, di en voz alta algo para lo que te ayuda y algo que estropea.',
+'Acabas de ver el rozamiento frenando cosas, pero piensa en lo que harías sin él. Antes de pulsar Paso\u00a0▶, di en voz alta algo para lo que te ayuda y algo que estropea.',
 'Mira las dos flechas del pie: tú empujas el suelo hacia atrás y el suelo te empuja hacia delante. Si pensabas que el rozamiento siempre va contra tu marcha, aquí impide que el pie resbale y te hace avanzar.'],
 'b4-bis1':[
 'Comprueba si lo tienes: mira cómo se mueve la caja y qué flecha naranja está ya dibujada. Elige una de las cuatro letras y di por qué antes de pasar.',
