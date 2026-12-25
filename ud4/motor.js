@@ -801,6 +801,7 @@ function pgIndice(){
   return h}
 
 /* Modo Clase: secuencia lineal de pantallas. Cada pulsación avanza: pasos del visor → revelados → «Copiar al cuaderno» → pantalla siguiente */
+const CASA={};UDH.casa=o=>Object.assign(CASA,o);
 function clase(ses){
   const P=ses.pantallas,N=P.length;let i=0,r=0,pl=null,enIr=false,pgRef=null,ejS=null,ejTxt='';
   /* Barra de 4 botones (Ant. · ◀ Paso · Paso ▶ · Sig.) solo en las apps nuevas (UD3+: config con colores o idiomas) o si el bloque tiene ejercicios por pasos */
@@ -810,7 +811,7 @@ function clase(ses){
   limpia();ruta={ses:ses.id,ap:'clase'};setHash(ses.id);RG.begin(ses.id);document.documentElement.classList.add('enpant');
   app.innerHTML='<section class="pant"><header><p class="kick"><button type="button" class="pgn" aria-label="Página" title="Ir a una página"></button><span class="kt"></span></p><h1></h1><span class="acs" hidden></span></header>'+
    '<div class="pidx card" hidden></div><div class="regpan card stack" hidden></div>'+(REGISTRO?'<div class="objpan card stack" hidden></div><div class="quedapan card" hidden></div>':'')+(TEST?'<div class="quedapan card testpan"><b>Modo prueba</b><span class="muted">franja simulada '+FRANJAS[0].join('-')+'</span><button type="button" class="btn" data-t="1">+1 min</button><button type="button" class="btn" data-t="5">+5 min</button><button type="button" class="btn" data-t="r">Reiniciar prueba</button><button type="button" class="btn" data-t="x">Salir</button></div>':'')+
-   '<div class="pbody"><div class="pmain"><div class="pcuerpo stack"></div><div class="prevs stack"></div></div><aside class="pcuad" hidden></aside><div class="ptras stack" hidden></div></div>'+
+   '<div class="pbody"><div class="pmain"><div class="pcuerpo stack"></div><div class="prevs stack"></div></div><aside class="pcuad" hidden></aside><div class="ptras stack" hidden></div>'+(REGISTRO?'':'<aside class="pcasa" aria-label="Explicación" hidden></aside>')+'</div>'+
    (REGISTRO?'<div class="plbar" hidden></div>':'')+'<footer class="pnav">'+(NV4?'<span class="grp navg"><button type="button" class="btn" data-n="prev">◀ <span class="lg">Anterior</span><span class="sh">Ant.</span></button><button type="button" class="btn ps-b" data-e="p" style="display:none">◀ Paso</button><button type="button" class="btn ps-b ps-n" data-e="n" style="display:none">Paso ▶</button><button type="button" class="btn pri" data-n="next"><span class="lg">Siguiente</span><span class="sh">Sig.</span> ▶</button></span>'
     :'<span class="grp"><button type="button" class="btn" data-n="prev">◀ Anterior</button><button type="button" class="btn pri" data-n="next">Siguiente ▶</button></span>')+
    '<button type="button" class="btn mmenu" data-n="mm" aria-label="Más opciones" title="Más opciones" aria-expanded="false">⋯</button>'+
@@ -823,7 +824,11 @@ function clase(ses){
    '<button type="button" class="btn ico" data-n="home" aria-label="Salir a la portada de la app" title="Salir a la portada de la app">⌂</button>'+
    '<button type="button" class="btn" data-n="idx" title="Ir a una pantalla" aria-label="Índice">☰</button></span></footer></section>';
   const e={k:$('.kick .kt',app),g:$('.pgn',app),h:$('.pant h1',app),b:$('.pbody',app),c:$('.pcuerpo',app),v:$('.prevs',app),a:$('.pcuad',app),p:$('.pprog',app),x:$('.pidx',app),
-    bp:$('[data-n=prev]',app),bn:$('[data-n=next]',app),s:$('.acs',app),t:$('.ptras',app)};
+    bp:$('[data-n=prev]',app),bn:$('[data-n=next]',app),s:$('.acs',app),t:$('.ptras',app),q:$('.pcasa',app)};
+  /* Explicación para casa: texto de CASA[id][pulsación], solo sin modo docente. Plegada, queda una barra */
+  function casa(){const q=e.q;if(!q)return;const h=(CASA[P[i].id]||[])[r]||'',ab=LS.get(ID+'-casa',1)===1;q.hidden=!h;e.b.classList.toggle('concasa',!!h&&ab);if(!h)return;
+    q.innerHTML='<button type="button" class="pcasa-t" aria-expanded="'+ab+'">Explicación <span>'+(ab?'ocultar':'mostrar')+'</span></button>'+(ab?'<p>'+h+'</p>':'');
+    $('.pcasa-t',q).onclick=()=>{LS.set(ID+'-casa',ab?0:1);casa();ajusta()}}
   const R=()=>(P[i].rev?P[i].rev.length:0)+(P[i].cuad?1:0)+(P[i].tras?1:0);
   const vis=()=>P[i].visor&&activo;
   /* Página actual (absoluta) y paso a otro bloque de la unidad */
@@ -919,10 +924,10 @@ function clase(ses){
       if(k<0){try{localStorage.removeItem(NS+kk)}catch(e){}}else LS.set(kk,{ses:ses.id,hasta:infoPant(ses.id).pid[k]});op.hidden=true;plan()})}
   /* Encaja el contenido en el alto disponible: si sobra sitio, amplía hasta 1,3 (no en los visores, para que no cambie de tamaño a cada paso);
      si no cabe, reduce de 0,05 en 0,05 hasta que no desborde (mínimo 0,6) */
-  function ajusta(){const b=e.b,cabe=()=>b.scrollHeight<=b.clientHeight+2,pon=x=>b.style.setProperty('--fit',String(x));pon(1);b.style.overflowY='hidden';let f=1;
+  function ajusta(){const b=e.b,q=e.q&&!e.q.hidden?e.q:null,mov=!!q&&innerWidth<1000,mn=mov?.8:.6;if(q)q.classList.add('mide');const cabe=()=>b.scrollHeight<=b.clientHeight+2,pon=x=>b.style.setProperty('--fit',String(x));pon(1);b.style.overflowY='hidden';let f=1;
     if(cabe()&&!(P[i].visor&&r===0)){while(f<1.3){const g=Math.round((f+0.05)*100)/100;pon(g);if(!cabe()){pon(f);break}f=g}}
-    while(!cabe()&&f>0.6){f=Math.round((f-0.05)*100)/100;pon(f)}
-    if(b.scrollHeight>b.clientHeight+2)b.style.overflowY='auto'}
+    while(!cabe()&&f>mn){f=Math.round((f-0.05)*100)/100;pon(f)}
+    if(q)q.classList.remove('mide');if(q)q.style.setProperty('--alto',q.offsetHeight+'px');if(b.scrollHeight>b.clientHeight+2)b.style.overflowY='auto'}
   AJUSTA=ajusta;
   function pinta(){
     const p=P[i],nr=p.rev?p.rev.length:0;animPara();
@@ -945,7 +950,7 @@ function clase(ses){
     e.s.hidden=!UDH.marcaCod(p)||r<UDH.marcaUmbral(p);
     RG.fase(i,tr?'comp':cu?'copia':(r>0||(ejS&&ejS.n.some(x=>x>0)))?'resp':'exp');
     TM.mira(cu?ses.id+'-'+i:null);
-    prog();
+    casa();prog();if(e.b.dataset.k!==i+'-'+r){e.b.dataset.k=i+'-'+r;e.b.scrollTop=0}
   }
   function ir(j,fin){
     i=j;r=0;const p=P[i];ejS=p.ej?{n:p.ej.map(()=>0),cur:0,nuevo:null}:null;try{localStorage.setItem(NS+ID+'-pos-'+ses.id,i)}catch(_){}
@@ -1030,7 +1035,7 @@ function guion(ses){
     const E=estados(p),g=p.g||[];
     return'<section class="card gscr"><div><p class="muted">'+p.kick+(p.alu?' · <b>solo alumno</b> (en modo docente, Siguiente y Anterior la saltan)':'')+'</p><h2>'+(j+1)+'. '+p.titulo+'</h2><p class="muted">'+(p.min||'')+' min'+(p.cuad?' + '+p.cmin+' min de copia ('+w+' palabras)'+medida(ses.id+'-'+j):'')+' <span class="real" data-j="'+j+'"></span></p></div>'+
       E.map((x,k)=>'<div class="grow"><div class="mini"><div class="mi">'+(k===0||x.cu?'':'')+'<p class="kick">'+p.kick+'</p>'+(x.cu?'':'<h1>'+p.titulo+'</h1>')+x.html+'</div></div>'+
-        '<div class="gtxt"><span class="gq">'+(pgDe(ses.id,j,k)?'Pág. '+pgDe(ses.id,j,k)+' · ':'')+'Pulsación '+(k+1)+' · '+x.et+'</span><p>'+(g[k]||'<span class="muted">Sin texto de guion para esta pulsación.</span>')+'</p></div></div>').join('')+
+        '<div class="gtxt"><span class="gq">'+(pgDe(ses.id,j,k)?'Pág. '+pgDe(ses.id,j,k)+' · ':'')+'Pulsación '+(k+1)+' · '+x.et+'</span><p>'+(g[k]||'<span class="muted">Sin texto de guion para esta pulsación.</span>')+'</p>'+((CASA[p.id]||[])[k]?'<p class="muted"><b>En casa:</b> '+CASA[p.id][k]+'</p>':'')+'</div></div>').join('')+
       (p.nota?'<p class="muted gnota"><b>Notas de diseño:</b> '+p.nota+'</p>':'')+'</section>'}).join('');
   app.innerHTML='<div><p class="muted">Guion del docente</p><h1>'+ses.titulo+'</h1></div>'+
    '<p>'+Object.keys(tot).map(k=>'<b>Parte '+k+'</b>: '+tot[k].m+' min estimados · '+tot[k].w+' palabras al cuaderno · '+tot[k].c+' min de copia de media'+(APP.cmin&&APP.cmin.sesion!=null&&tot[k].c>APP.cmin.sesion?' <b class="no">⚠ supera el techo de copia de la app ('+APP.cmin.sesion+' min)</b>':'')).join(' &nbsp;|&nbsp; ')+'</p>'+
