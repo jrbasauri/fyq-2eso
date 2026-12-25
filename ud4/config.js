@@ -1,5 +1,6 @@
 /* Configuración de la unidad (se carga ANTES que motor.js). fuera: epígrafes que no entran; quita sus pantallas, copias, tipos de práctica y preguntas. */
 window.APP={
+ "irEp": {"1.2": "b1-flecha"},
  "id": "fq-ud4",
  "titulo": "UD4: Las fuerzas y sus efectos",
  "sub": "Física y Química 2.º ESO · Unidad 4",

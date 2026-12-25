@@ -22,7 +22,11 @@ ol,ul{list-style:none;margin:0;padding:0}
 .dia p,.ep p{margin:0}.nota{border-left:3px solid var(--az);padding-left:10px}
 .ep{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #eceef4}
 .n{color:var(--m);font-variant-numeric:tabular-nums;margin-right:6px}
-.e{align-self:start;white-space:nowrap;font-size:.875rem;border-radius:6px;padding:1px 8px;background:#eceef4;color:#3d4352}.e.dado{background:var(--v2);color:var(--v)}.e.medias{background:var(--a2);color:var(--a)}
+.fil p,.ep p{min-width:0;flex:1;overflow-wrap:anywhere}@media(max-width:620px){.ep .fin{flex-direction:column;align-items:flex-end}.dia{grid-template-columns:minmax(0,1fr);gap:4px}.dia time b{display:inline;margin-right:8px}.fil{margin-bottom:4px}}
+.fil{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.fin{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.ir{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;min-width:6rem;padding:0 12px;border:1px solid var(--az);border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.e{align-self:center;white-space:nowrap;font-size:.875rem;border-radius:6px;padding:1px 8px;background:#eceef4;color:#3d4352}.e.dado{background:var(--v2);color:var(--v)}.e.medias{background:var(--a2);color:var(--a)}
 .pie{color:var(--m);font-size:.9rem}.error{color:var(--r);font-weight:600}
 .vistas{display:flex;gap:4px;border-bottom:2px solid var(--l);margin-bottom:16px}
 .vistas button{background:none;border:0;border-bottom:4px solid transparent;border-radius:0;margin-bottom:-2px;color:var(--m);font-weight:600}
@@ -64,8 +68,10 @@ let I,U,n,g=G[0],v='dias',fut=false;try{const x=localStorage.getItem('tempo-grup
 const leer=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('no se encuentra '+p);return r.json()});
 const fallo=e=>{$('#vista').innerHTML='<p class="error" role="alert">No se han podido cargar los datos ('+esc(e.message)+'). Comprueba la conexión y vuelve a abrir la página.</p>'};
 const boton=(k,t,on)=>'<button type="button" data-k="'+esc(k)+'" aria-pressed="'+on+'">'+esc(t)+'</button>';
+/* Enlace «Repasar» al inicio del epígrafe en la app de la unidad */
+function repasar(id){const u=I.uds.find(u=>u.n===n),a=u&&u.app;return a&&/^ud\d+\/$/.test(a)?'<a class="ir" href="../'+a+'#ep-'+encodeURIComponent(id)+'">Repasar<span class="vh"> '+esc(id)+'</span></a>':''}
 function dia(s,tit){
-  const eps=s.epigrafes.map(e=>'<p><span class="n">'+esc(e.id)+'</span>'+esc(tit[e.id]||'')+(e.estado==='medias'?' <span class="e medias">a medias</span>':'')+'</p>').join('');
+  const eps=s.epigrafes.map(e=>'<div class="fil"><p><span class="n">'+esc(e.id)+'</span>'+esc(tit[e.id]||'')+(e.estado==='medias'?' <span class="e medias">a medias</span>':'')+'</p>'+repasar(e.id)+'</div>').join('');
   const tp=s.tipo.filter(t=>TIPO[t]).map(t=>'<p class="'+(/^(sin|fes)/.test(t)?'off':'')+'">'+TIPO[t]+'</p>').join('');
   return'<li class="dia"><time datetime="'+esc(s.fecha)+'"><b>'+f(s.fecha,{day:'numeric',month:'short'})+'</b>'+f(s.fecha,{weekday:'long'})+'</time><div>'+tp+eps+(s.nota?'<p class="nota">'+esc(s.nota)+'</p>':'')+'</div></li>'}
 const iso=d=>d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),mas=(s,k)=>{const[y,m,d]=s.split('-');return iso(new Date(y,m-1,+d+k))};
@@ -125,7 +131,7 @@ function pinta(){
     (U.cerrada?'<p>Estado<b>Unidad terminada</b></p>':ult?'<p>Datos hasta<b>'+larga(ult)+'</b></p>':'')+
     (app&&/^ud\d+\/$/.test(app)?'<a class="app" href="../'+app+'">Repasar en la app</a>':'')+'</section>'+
     '<div class="cols"><section class="caja"><h2>Día a día</h2>'+(ult?'<ol>'+d.sesiones.slice().reverse().map(s=>dia(s,tit)).join('')+'</ol>':'<p>Todavía no hay clases registradas.</p>')+'</section>'+
-    '<section class="caja"><h2>Índice de la unidad: '+dados+' de '+E.length+' dados</h2>'+U.bloques.map(b=>'<h3>'+esc(b.titulo)+'</h3><ul>'+b.epigrafes.filter(e=>d.estado[e.id]).map(e=>{const x=et(d.estado[e.id],e.id);return'<li class="ep"><p><span class="n">'+esc(e.id)+'</span>'+esc(e.titulo)+'</p><span class="e '+x[0]+'">'+x[1]+'</span></li>'}).join('')+'</ul>').join('')+'</section></div>'+
+    '<section class="caja"><h2>Índice de la unidad: '+dados+' de '+E.length+' dados</h2>'+U.bloques.map(b=>'<h3>'+esc(b.titulo)+'</h3><ul>'+b.epigrafes.filter(e=>d.estado[e.id]).map(e=>{const x=et(d.estado[e.id],e.id);return'<li class="ep"><p><span class="n">'+esc(e.id)+'</span>'+esc(e.titulo)+'</p><span class="fin"><span class="e '+x[0]+'">'+x[1]+'</span>'+(d.estado[e.id]==='pendiente'?'':repasar(e.id))+'</span></li>'}).join('')+'</ul>').join('')+'</section></div>'+
     '<p class="pie">El número de cada punto es el del índice de la unidad.</p>'}
 const abre=k=>leer('data/ud'+k+'.json').then(u=>{U=u;n=k;pinta();marca()}).catch(fallo);
 const foco=(id,k)=>{const b=document.querySelector(id+' [data-k="'+k+'"]');if(b)b.focus()};
