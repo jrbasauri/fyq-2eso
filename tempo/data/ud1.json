@@ -95,33 +95,77 @@
     {
      "fecha": "2026-09-14",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "1.2",
+       "estado": "medias"
+      }
+     ],
      "s": 1
     },
     {
      "fecha": "2026-09-15",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "1.2",
+       "estado": "dado"
+      },
+      {
+       "id": "1.3",
+       "estado": "dado"
+      },
+      {
+       "id": "1.4",
+       "estado": "medias"
+      }
+     ],
      "s": 2
     },
     {
      "fecha": "2026-09-17",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "1.4",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2",
+       "estado": "dado"
+      }
+     ],
      "s": 3
     },
     {
      "fecha": "2026-09-21",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "2.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.4",
+       "estado": "dado"
+      }
+     ],
      "s": 4
     },
     {
@@ -251,33 +295,77 @@
     {
      "fecha": "2026-09-14",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "1.2",
+       "estado": "medias"
+      }
+     ],
      "s": 1
     },
     {
      "fecha": "2026-09-16",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "1.2",
+       "estado": "dado"
+      },
+      {
+       "id": "1.3",
+       "estado": "dado"
+      },
+      {
+       "id": "1.4",
+       "estado": "medias"
+      }
+     ],
      "s": 2
     },
     {
      "fecha": "2026-09-17",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "1.4",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2",
+       "estado": "dado"
+      }
+     ],
      "s": 3
     },
     {
      "fecha": "2026-09-21",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "2.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.4",
+       "estado": "dado"
+      }
+     ],
      "s": 4
     },
     {
@@ -405,27 +493,88 @@
   "2ºC": {
    "sesiones": [
     {
+     "fecha": "2026-09-11",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1",
+       "estado": "medias"
+      }
+     ],
+     "s": 1
+    },
+    {
+     "fecha": "2026-09-15",
+     "tipo": [
+      "clase"
+     ],
+     "epigrafes": [
+      {
+       "id": "1.1",
+       "estado": "dado"
+      },
+      {
+       "id": "1.2",
+       "estado": "medias"
+      }
+     ],
+     "s": 2
+    },
+    {
      "fecha": "2026-09-16",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "1.2",
+       "estado": "dado"
+      }
+     ],
      "s": 3
     },
     {
      "fecha": "2026-09-18",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "1.3",
+       "estado": "dado"
+      },
+      {
+       "id": "1.4",
+       "estado": "dado"
+      },
+      {
+       "id": "2.1",
+       "estado": "dado"
+      },
+      {
+       "id": "2.2",
+       "estado": "dado"
+      }
+     ],
      "s": 4
     },
     {
      "fecha": "2026-09-22",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "2.3",
+       "estado": "dado"
+      },
+      {
+       "id": "2.4",
+       "estado": "dado"
+      }
+     ],
      "s": 5
     },
     {

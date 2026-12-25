@@ -284,9 +284,18 @@
     {
      "fecha": "2026-11-10",
      "tipo": [
-      "sindetalle"
+      "clase"
      ],
-     "epigrafes": [],
+     "epigrafes": [
+      {
+       "id": "3.3",
+       "estado": "dado"
+      },
+      {
+       "id": "3.4",
+       "estado": "dado"
+      }
+     ],
      "s": 12
     },
     {
@@ -312,8 +321,8 @@
     "2.3.3": "dado",
     "3.1": "dado",
     "3.2": "dado",
-    "3.3": "pendiente",
-    "3.4": "pendiente"
+    "3.3": "dado",
+    "3.4": "dado"
    },
    "examen": "2026-11-12",
    "examenFijo": true
@@ -516,7 +525,7 @@
     {
      "fecha": "2026-11-11",
      "tipo": [
-      "sindetalle"
+      "repaso"
      ],
      "epigrafes": [],
      "s": 12
@@ -762,7 +771,7 @@
     {
      "fecha": "2026-11-11",
      "tipo": [
-      "sindetalle"
+      "repaso"
      ],
      "epigrafes": [],
      "s": 14
