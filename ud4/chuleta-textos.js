@@ -139,7 +139,7 @@ window.CHULETA={
 '= No estamos sumando una cantidad: estamos *multiplicando* las dos columnas por el mismo número.',
 '? Con esa idea, ¿qué ponemos en la fila de 18 N?',
 '! Si alguien se atasca, pregúntale cuántas veces cabe 6 en 18.'],[
-'- 18 N es *tres veces* 6 N, así que el muelle se alarga tres veces más: 3 × 3 cm son 9 cm.',
+'- 18 N es *tres veces* 6 N, así que el muelle se alarga tres veces más: 3 · 3 cm son 9 cm.',
 '- Cuando al triplicar una cantidad se triplica la otra, decimos que son *directamente proporcionales*.',
 '= La fuerza y el alargamiento de un muelle son directamente proporcionales.',
 '! Decir «a más fuerza, más se estira» es verdad, pero se queda corto. Lo importante es que crecen en la misma proporción.']],
@@ -164,7 +164,7 @@ window.CHULETA={
 '- Eso significa que este muelle necesita *2 N por cada centímetro*, tenga colgado lo que tenga.',
 '= Como ese número no cambia, lo llamamos *constante del muelle, k*. Cuanto mayor es k, más cuesta estirarlo.',
 '! La columna del cero no sirve para esta cuenta, porque no se puede dividir entre cero.'],[
-'- Si F entre x da siempre k, entonces F es k multiplicado por x. Esa es la *ley de Hooke: F = k × x*.',
+'- Si F entre x da siempre k, entonces F es k multiplicado por x. Esa es la *ley de Hooke: F = k · x*.',
 '- Con palabras: el alargamiento es *proporcional a la fuerza*, y k dice lo difícil que es estirar ese muelle.',
 '- En los problemas, k irá en newtons por metro. Por eso el alargamiento tendrá que estar *en metros*.',
 '! 2 N por cada cm son 200 N por cada metro, porque un metro tiene 100 cm. La ley deja de cumplirse si lo estiras tanto que ya no vuelve.'],[
@@ -291,7 +291,7 @@ window.CHULETA={
 '- Una va *hacia arriba* y la otra *hacia abajo*: más fuerza acelera más, más masa acelera menos.',
 '! La masa mide cuánto cuesta cambiar el movimiento. También cuesta más frenar el carro lleno.']],
 'b3-segunda':[[
-'- Las dos tablas se resumen en una sola ley: *F = m × a*. Es la segunda ley de Newton.',
+'- Las dos tablas se resumen en una sola ley: *F = m · a*. Es la segunda ley de Newton.',
 '- Si busco la *fuerza*, multiplico la masa por la aceleración.',
 '- Si busco la *aceleración*, divido la fuerza entre la masa.',
 '- Si busco la *masa*, divido la fuerza entre la aceleración.',
@@ -308,7 +308,7 @@ window.CHULETA={
 '! Son unos 3 minutos. La fuerza y la aceleración llevan colores distintos porque no son lo mismo.']],
 'b3-ejF':[[
 '- Los tres se hacen igual: *datos, fórmula, sustituir y resolver*. Cambia lo que piden.',
-'1 *Piden F*: multiplicamos la masa por la aceleración. 25 × 1,2 son *30 N*.',
+'1 *Piden F*: multiplicamos la masa por la aceleración. 25 · 1,2 son *30 N*.',
 '2 *Piden m*: fuerza entre aceleración. 60 entre 1,5 son *40 kg*.',
 '3 *Piden a*: primero pasamos 400 g a 0,4 kg. Después, fuerza entre masa: 3 entre 0,4 son *7,5 m/s²*.',
 '! Con «Paso ▶», antes de cada uno pregunta: ¿qué me dan, qué me piden y está en kg?'],[
@@ -332,7 +332,7 @@ window.CHULETA={
 '? ¿Qué aceleración tendrá? Antes de calcular, ¿será mayor o menor que 3?',
 '! A mano alzada, y que lo justifiquen con la fórmula.'],[
 '- *Triple de masa, un tercio de aceleración*. Un tercio de 3 m/s² es 1 m/s².',
-'1 *Con la fórmula*, primero la fuerza: 10 × 3 son 30 N.',
+'1 *Con la fórmula*, primero la fuerza: 10 · 3 son 30 N.',
 '2 Es la misma fuerza para la caja de 30 kg: 30 entre 30 son *1 m/s²*.',
 '= La correcta es la *C*.',
 '! Quien dice A ha multiplicado por 3 en vez de dividir. Quien dice B cree que la masa no influye.']],
@@ -357,15 +357,15 @@ window.CHULETA={
 '! Puede que alguien diga que en la Luna no hay gravedad. Sí la hay, pero es menor.'],[
 '- La Tierra tira de cada kilogramo con *9,8 N*. A ese número lo llamamos *g*.',
 '- La mochila tiene 5 kg y el dinamómetro marca *49 N*. La cuenta la hacemos en el primer ejercicio.',
-'= Peso es masa por g: *P = m × g*.',
+'= Peso es masa por g: *P = m · g*.',
 '! g se da siempre en el enunciado. No tienen que aprenderse el 9,8.'],[
 '- Copiad en dos partes: arriba la *masa* y abajo el *peso*, cada uno con su unidad y su aparato.',
 '- En el dibujo, la flecha del peso va *vertical y hacia abajo*.',
 '! Son unos 3 minutos. Comprueba que 5 lleva kg y que 49 lleva N.']],
 'b3-pesoej':[[
 '- Dos caminos. En el a) nos dan la *masa*, 5 kg, y piden el *peso*. En el b) nos dan el *peso*, 637 N, y piden la *masa*.',
-'1 *a) Datos y fórmula*: m = 5 kg, g = 9,8 m/s² y P = m × g.',
-'2 *a) Cuenta*: 5 × 9,8 son *49 N*.',
+'1 *a) Datos y fórmula*: m = 5 kg, g = 9,8 m/s² y P = m · g.',
+'2 *a) Cuenta*: 5 · 9,8 son *49 N*.',
 '3 *b) Datos y fórmula*: P = 637 N. Para volver, *dividimos entre g*.',
 '4 *b) Cuenta*: 637 entre 9,8 son *65 kg*.',
 '! Pregunta antes de cada uno: el resultado, ¿tiene que salir en newtons o en kilogramos?'],[
@@ -395,8 +395,8 @@ window.CHULETA={
 '2 *Fuerza*: la masa por esa aceleración.',
 '? Con cinturón tarda más en pararse. ¿La fuerza será mayor o menor?',
 '! Los tiempos son supuestos: 0,1 s y 0,02 s. Son realistas, pero no salen de un choque medido.'],[
-'- *Con cinturón*: 15 entre 0,1 son 150 m/s², y 60 × 150 son *9.000 N*.',
-'- *Sin cinturón*: 15 entre 0,02 son 750 m/s², y 60 × 750 son *45.000 N*.',
+'- *Con cinturón*: 15 entre 0,1 son 150 m/s², y 60 · 150 son *9.000 N*.',
+'- *Sin cinturón*: 15 entre 0,02 son 750 m/s², y 60 · 750 son *45.000 N*.',
 '= Cinco veces menos tiempo, *cinco veces más fuerza*. El cinturón protege porque alarga la frenada.',
 '! Para comparar: 9.000 N es como el peso de unos 900 kg; 45.000 N, como el de unos 4.600 kg.'],[
 '- Copiad las dos ideas. *En un frenazo*, el cuerpo sigue a la velocidad que llevaba y nadie lo empuja.',
@@ -500,7 +500,7 @@ window.CHULETA={
 '- Una lámpara de *2 kg* cuelga de un cable. La *tensión* es la fuerza con la que el cable tira de ella hacia arriba.',
 '1 *Datos*: 2 kg de masa y g = 9,8 m/s².',
 '2 *Fórmula*: calculamos el peso, masa por g.',
-'3 *Sustituir*: 2 × 9,8 son 19,6 N.',
+'3 *Sustituir*: 2 · 9,8 son 19,6 N.',
 '4 *Equilibrio*: está quieta, así que el cable tira lo mismo que el peso. T = 19,6 N hacia arriba.',
 '! Deja un minuto antes de empezar. Lo que se les escapa es el último paso: por qué T es igual a P.'],[
 '- La tensión es igual al peso porque la lámpara *está en equilibrio*.',

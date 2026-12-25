@@ -1,5 +1,5 @@
 /* RP de inicio · banco FyQ UD4 «Las fuerzas y sus efectos». Preguntas sacadas de plantillas.js.
-   Formato del ítem: {ep, tp, q, o:[{h, p, c, w, ok}×3], pasos, chk}. chk = datos para la prueba independiente (no se muestra).
+   Formato del ítem: {ep, tp, q, o:[{h, p, c, w, ok}·3], pasos, chk}. chk = datos para la prueba independiente (no se muestra).
    Los epígrafes de APP.fuera no se registran. */
 (function(root){
 'use strict';
@@ -65,10 +65,10 @@ teo('1.5.2','frenazo','En un frenazo','Falso: seguimos a la velocidad que llevá
 teo('1.5.2','inercia','La inercia es una fuerza','Falso: es la tendencia a seguir como estaba',
   ['Verdadero: es la fuerza que mantiene el movimiento','Para mantener la velocidad no hace falta ninguna fuerza resultante.','M2'],['Falso: es la fuerza que detiene los cuerpos','La inercia no es ninguna fuerza. Lo que detiene suele ser el rozamiento.','M2']);
 teo('1.5.5','cinturon','El cinturón hace','Verdadero: más tiempo de frenado, menos aceleración y menos fuerza',
-  ['Falso: el cinturón frena el cuerpo antes y con más fuerza','El cinturón cede un poco y alarga el frenado.','M4'],['Falso: la fuerza solo depende de la masa de la persona','F = m × a: también depende de la aceleración.','M6']);
+  ['Falso: el cinturón frena el cuerpo antes y con más fuerza','El cinturón cede un poco y alarga el frenado.','M4'],['Falso: la fuerza solo depende de la masa de la persona','F = m · a: también depende de la aceleración.','M6']);
 reg('1.5.5','porque','rec',()=>mk('1.5.5','porque','¿Para qué sirve el <b>cinturón de seguridad</b> en un choque?',O('Para frenarnos en más tiempo y con menos fuerza'),
   [O('Para anular la fuerza que nos lanza hacia delante','M4','No hay ninguna fuerza que nos lance: seguimos con la velocidad que llevábamos.'),O('Para que no tengamos inercia','M2','La inercia no se quita: depende de la masa.')],
-  'Más tiempo de frenado, menos aceleración; y F = m × a, luego menos fuerza.',{k:'teo',v:1}));
+  'Más tiempo de frenado, menos aceleración; y F = m · a, luego menos fuerza.',{k:'teo',v:1}));
 
 /* en móvil, las tres opciones van una debajo de otra (en columnas se cortaban letra a letra) */
 if(root.document&&root.document.head){const st=root.document.createElement('style');st.textContent='@media (max-width:700px){.rp-ov .rp-os{grid-template-columns:minmax(0,1fr)}.rp-ov .rp-oh{min-height:0}.rp-ov .rp-oh .tx{font-size:1.3em}.rp-ov .rp-q{font-size:1.6em}.rp-ov .rp-qs{font-size:1.25em}.rp-ov .rp-tb{font-size:.72em}.rp-ov .rp-tb th,.rp-ov .rp-tb td{padding:.2em .25em}}';root.document.head.appendChild(st)}

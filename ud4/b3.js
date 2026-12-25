@@ -141,25 +141,25 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
   {id:'b3-segunda',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Fuerza, masa y aceleración',min:5,solo:1,
    g:['Las tres formas de la misma ley: se elige según lo que se pida. Sin triángulos.','La F de la fórmula es la resultante de todas las fuerzas, no una cualquiera.',
      '1 newton es la fuerza que da 1 m/s² a 1 kg: por eso la masa va siempre en kilogramos.','Al cuaderno: las tres fórmulas y la caja con las dos flechas.'],
-   cuerpo:r=>'<div class="ud-cards b3f">'+[['Fuerza',fz('F')+' = m × '+ac('a')],['Aceleración',ac('a')+' = '+fr(fz('F'),'m')],['Masa','m = '+fr(fz('F'),ac('a'))]]
+   cuerpo:r=>'<div class="ud-cards b3f">'+[['Fuerza',fz('F')+' = m · '+ac('a')],['Aceleración',ac('a')+' = '+fr(fz('F'),'m')],['Masa','m = '+fr(fz('F'),ac('a'))]]
        .map(x=>'<div class="ud-card"><div class="ud-q">'+x[0]+'</div><p class="xl" style="text-align:center">'+x[1]+'</p></div>').join('')+'</div>'+
      '<style>.b3f .xl{font-size:2.2rem;white-space:nowrap}@media (max-width:700px){.b3f{grid-template-columns:1fr}.b3f .xl{font-size:1.7rem}}</style>'+
      oc(r>=1,idea(fz('F')+' es siempre la <b>resultante</b>.'))+oc(r>=2,idea(fz('1 N')+' da '+ac('1 m/s²')+' a '+nb('1 kg')+': por eso la masa va en <b>kg</b>.')),
    rev:['',''],cmin:3,
    cuad:C('1.5.3 Segunda ley de Newton',[
-       ['Fórmulas',[fz('F')+' = m × '+ac('a'),ac('a')+' = '+fz('F')+' / m','m = '+fz('F')+' / '+ac('a')]],
+       ['Fórmulas',[fz('F')+' = m · '+ac('a'),ac('a')+' = '+fr(fz('F'),'m'),'m = '+fr(fz('F'),ac('a'))]],
        ['Recuerda',[fz('F')+': resultante, en N','m: en kg',ac('a')+': en m/s²']]],
      figFa()),
-   nota:'Verificado: 1 N = 1 kg × 1 m/s². Error típico: usar gramos sin convertir, o una sola fuerza cuando hay dos.'},
+   nota:'Verificado: 1 N = 1 kg · 1 m/s². Error típico: usar gramos sin convertir, o una sola fuerza cuando hay dos.'},
 
   (()=>{const L=[
-     {q:'Caja de 25 kg con '+ac('1,2 m/s²')+'. ¿'+fz('F')+'?',fin:fz('30 N'),pasos:['m = '+nb('25 kg')+'; '+ac('a = 1,2 m/s²'),fz('F')+' = m × '+ac('a'),fz('F')+' = 25 × 1,2',fz('F = 30 N')]},
+     {q:'Caja de 25 kg con '+ac('1,2 m/s²')+'. ¿'+fz('F')+'?',fin:fz('30 N'),pasos:['m = '+nb('25 kg')+'; '+ac('a = 1,2 m/s²'),fz('F')+' = m · '+ac('a'),fz('F')+' = 25 · 1,2',fz('F = 30 N')]},
      {q:'Una fuerza de '+fz('60 N')+' da a una caja '+ac('1,5 m/s²')+'. ¿Qué masa tiene?',fin:nb('40 kg'),pasos:[fz('F = 60 N')+'; '+ac('a = 1,5 m/s²'),'m = '+fr(fz('F'),ac('a')),'m = '+fr('60','1,5'),'m = '+nb('40 kg')]},
-     {q:'Fuerza de '+fz('3 N')+' sobre '+nb('400 g')+'. ¿'+ac('a')+'?',fin:ac('7,5 m/s²'),pasos:[nb('400 g')+' × '+fr(nb('1 kg'),nb('1.000 g'))+' = '+nb('0,4 kg'),ac('a')+' = '+fr(fz('F'),'m'),ac('a')+' = '+fr('3','0,4'),ac('a = 7,5 m/s²')]}];
+     {q:'Fuerza de '+fz('3 N')+' sobre '+nb('400 g')+'. ¿'+ac('a')+'?',fin:ac('7,5 m/s²'),pasos:[nb('400 g')+' · '+fr(nb('1 kg'),nb('1.000 g'))+' = '+nb('0,4 kg'),ac('a')+' = '+fr(fz('F'),'m'),ac('a')+' = '+fr('3','0,4'),ac('a = 7,5 m/s²')]}];
    return{id:'b3-ejF',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Tres problemas, cuatro pasos',min:6,solo:1,ej:L,ejHasta:0,
    g:['Paso a paso: datos en unidades del SI, fórmula despejada, sustituir y resolver con unidad. En c) insistir en pasar a kg.','Los tres resueltos.'],
    cuerpo:(r,st)=>tarjetas(L,r,st),rev:[''],
-   nota:'Verificado: 25 × 1,2 = 30 N; 60 / 1,5 = 40 kg; 400 g = 0,4 kg y 3 / 0,4 = 7,5 m/s². Error típico: 3 / 400.'}})(),
+   nota:'Verificado: 25 · 1,2 = 30 N; '+fr('60','1,5')+' = 40 kg; 400 g = 0,4 kg y '+fr('3','0,4')+' = 7,5 m/s². Error típico: '+fr('3','400')+'.'}})(),
 
   {id:'b3-dos',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Dos fuerzas en la misma caja',min:4,solo:1,
    g:['Que lo intenten: primero la resultante y después la aceleración.','Resultante: 50 − 20 = 30 N hacia la derecha.','Aceleración: 30 entre 10 kg, hacia la derecha.'],
@@ -168,41 +168,41 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
      oc(r>=1,'<p class="xl">① La resultante va hacia la derecha: <span style="white-space:nowrap">'+fz('50 − 20 = 30 N')+'</span>'+'</p>')+
      oc(r>=2,'<p class="xl">② '+ac('a')+' = '+fr(fz('30'),'10')+' = '+ac('3 m/s²')+' hacia la derecha</p>')),
    rev:['',''],
-   nota:'Verificado: 50 − 20 = 30 N; 30 / 10 = 3 m/s². Error típico: a = 50 / 10 = 5 m/s² (olvidan la segunda fuerza) o 70 / 10 = 7 (suman).'},
+   nota:'Verificado: 50 − 20 = 30 N; '+fr('30','10')+' = 3 m/s². Error típico: a = '+fr('50','10')+' = 5 m/s² (olvidan la segunda fuerza) o '+fr('70','10')+' = 7 (suman).'},
 
   {id:'b3-bis2',sub:'1.5.3',ep:'1.5.3',parte:1,kick:'1.5.3. ¿Seguimos?',titulo:'El triple de masa',min:3,solo:1,
    g:['A mano alzada. Pedir que justifiquen con la fórmula.','C: la misma fuerza, 30 N, con el triple de masa da un tercio de aceleración. A: han multiplicado por 3. B: creen que la masa no influye.'],
    cuerpo:r=>'<p class="preg">Una caja de 10 kg acelera a '+ac('3 m/s²')+'. Con la <b>misma fuerza</b>, ¿qué aceleración tendrá una caja de 30 kg?</p>'+
      '<ol class="ops" type="A"><li>'+ac('9 m/s²')+'</li><li>'+ac('3 m/s²')+'</li><li>'+(r>=1?verde('1 m/s²'):ac('1 m/s²'))+'</li><li>'+ac('0 m/s²')+'</li></ol>'+
-     oc(r>=1,idea('<b>Triple de masa, un tercio de aceleración.</b> '+fz('F = 10 × 3 = 30 N')+'. Con 30 kg: '+ac('a = 30 / 30 = 1 m/s²')+'.')),
+     oc(r>=1,idea('<b>Triple de masa, un tercio de aceleración.</b> '+fz('F = 10 · 3 = 30 N')+'. Con 30 kg: '+ac('a = '+fr('30','30')+' = 1 m/s²')+'.')),
    rev:[''],
-   nota:'Verificado: 10 × 3 = 30 N; 30 / 30 = 1 m/s². A: proporcionalidad directa con la masa. B: la masa no cuenta. D: tanta masa que no se mueve.'},
+   nota:'Verificado: 10 · 3 = 30 N; '+fr('30','30')+' = 1 m/s². A: proporcionalidad directa con la masa. B: la masa no cuenta. D: tanta masa que no se mueve.'},
 
   (()=>{const F=[['Qué es','cantidad de materia','fuerza con que la Tierra lo atrae'],['Unidad',nb('kg'),fz('N')],
        ['Con qué se obtiene','balanza','dinamómetro'],['En la Luna','la misma','menor: unas 6 veces menos']];
    return{id:'b3-peso',sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4,titulo:'¿Cuánto pesa la mochila?',min:6,solo:1,
    g:['Pregunta: «¿cuánto pesa tu mochila?». Contestarán en kilos. Hoy se separan dos cosas que en la calle se mezclan.',
      'Qué es cada una.','Las unidades: kilogramo para la masa, newton para el peso.','Cómo se obtiene cada una.','En la Luna la mochila tiene la misma materia y pesa menos.',
-     'P = m × g. La g se da siempre en el enunciado.','Al cuaderno: masa, peso y la flecha del peso hacia abajo.'],
+     'P = m · g. La g se da siempre en el enunciado.','Al cuaderno: masa, peso y la flecha del peso hacia abajo.'],
    cuerpo:r=>dos('flex-start','0 1 24rem')(figPeso(r>=5),'<div class="b3m">'+tb([['<th></th>','<th>Masa</th>','<th>Peso</th>']].concat(F.map((f,i)=>
        ['<th class="l">'+f[0]+'</th>','<td>'+(r>i?f[1]:'')+'</td>','<td>'+(r>i?f[2]:'')+'</td>'])))+'</div>')+
-     oc(r>=5,idea(fz('P')+' = m × g'))+
+     oc(r>=5,idea(fz('P')+' = m · g'))+
      '<style>.b3m table.t{width:100%;table-layout:fixed;font-size:1.25rem}.b3m th.l{width:30%}.concasa .b3m table.t{table-layout:auto}.b3m table.t th.l{white-space:normal}@media (max-width:700px){.b3m table.t{font-size:.85rem}.b3m table.t th,.b3m table.t td{padding:.2rem;min-width:0;white-space:normal}}</style>',
    rev:['','','','',''],cmin:3,
    cuad:C('1.5.4 Masa y peso',[
        ['Masa (m)',['cantidad de materia','en kg, con balanza','no cambia de un sitio a otro']],
-       [fz('Peso (P)'),['fuerza de atracción de la Tierra','en N, con dinamómetro',fz('P')+' = m × g','en la Luna es menor']]],
-     figP()+'<p>'+fz('P')+' = 5 × 9,8 = '+fz('49 N')+'<br><span class="muted">g = '+nb('9,8 m/s²')+'</span></p>'),
-   nota:'Verificado: 5 × 9,8 = 49 N. Error típico: dar el peso en kg. En la Luna g es unas 6 veces menor.'}})(),
+       [fz('Peso (P)'),['fuerza de atracción de la Tierra','en N, con dinamómetro',fz('P')+' = m · g','en la Luna es menor']]],
+     figP()+'<p>'+fz('P')+' = 5 · 9,8 = '+fz('49 N')+'<br><span class="muted">g = '+nb('9,8 m/s²')+'</span></p>'),
+   nota:'Verificado: 5 · 9,8 = 49 N. Error típico: dar el peso en kg. En la Luna g es unas 6 veces menor.'}})(),
 
   (()=>{const L=[{q:'Una mochila de '+nb('5 kg')+'. ¿Cuánto pesa? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:fz('49 N'),
-       pasos:['m = '+nb('5 kg')+'; g = '+nb('9,8 m/s²'),fz('P')+' = m × g',fz('P')+' = 5 × 9,8',fz('P = 49 N')]},
+       pasos:['m = '+nb('5 kg')+'; g = '+nb('9,8 m/s²'),fz('P')+' = m · g',fz('P')+' = 5 · 9,8',fz('P = 49 N')]},
      {q:'Una persona pesa '+fz('637 N')+'. ¿Qué masa tiene? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:nb('65 kg'),
        pasos:[fz('P = 637 N')+'; g = '+nb('9,8 m/s²'),'m = '+fr(fz('P'),'g'),'m = '+fr('637','9,8'),'m = '+nb('65 kg')]}];
    return{id:'b3-pesoej',sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4,titulo:'De la masa al peso y al revés',min:3,solo:1,ej:L,ejHasta:0,
    g:['Primero la mochila: de kilogramos a newtons, se multiplica por g. Después el camino contrario. Paso a paso.','Resueltos: 49 N y 65 kg. De kilogramos a newtons se multiplica por g; de newtons a kilogramos se divide entre g.'],
-   cuerpo:(r,st)=>clave(r>=1,'De kg a N, <b>× g</b>. De N a kg, <b>÷ g</b>','<div class="b3u">'+tarjetas(L,r,st)+'</div>')+'<style>.b3u .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:700px){.b3u .ud-cards{grid-template-columns:1fr}}</style>',rev:[''],
-   nota:'Verificado: 5 × 9,8 = 49 N; 637 / 9,8 = 65 kg. Error típico: multiplicar 637 × 9,8.'}})(),
+   cuerpo:(r,st)=>clave(r>=1,'De kg a N, <b>multiplicar por g</b>. De N a kg, <b>dividir entre g</b>','<div class="b3u">'+tarjetas(L,r,st)+'</div>')+'<style>.b3u .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:700px){.b3u .ud-cards{grid-template-columns:1fr}}</style>',rev:[''],
+   nota:'Verificado: 5 · 9,8 = 49 N; '+fr('637','9,8')+' = 65 kg. Error típico: multiplicar 637 · 9,8.'}})(),
 
   {id:'b3-cinturon',sub:'1.5.5',ep:'1.5.5',parte:2,kick:K5,titulo:'El coche frena de golpe',min:6,solo:1,
    g:['Coche y ocupante vistos desde la acera. Van juntos. Deja la pregunta en el aire: ¿quién te empuja hacia delante?',
@@ -231,25 +231,25 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
        ['En un frenazo',['el cuerpo sigue a la velocidad que llevaba','nadie lo empuja hacia delante']],
        ['El cinturón',['hace una fuerza hacia atrás','más tiempo en parar: menos fuerza']]],
      coche(3)),
-   nota:'Verificado: 15 / 0,1 = 150 m/s²; 15 / 0,02 = 750 m/s²; 60 × 150 = 9.000 N; 60 × 750 = 45.000 N. Los tiempos son supuestos.'}})(),
+   nota:'Verificado: '+fr('15','0,1')+' = 150 m/s²; '+fr('15','0,02')+' = 750 m/s²; 60 · 150 = 9.000 N; 60 · 750 = 45.000 N. Los tiempos son supuestos.'}})(),
 
   (()=>{const L=[
-     {q:nb('12 kg')+' con '+ac('0,5 m/s²')+'. ¿'+fz('F')+'?',fin:fz('6 N'),pasos:['m = '+nb('12 kg')+'; '+ac('a = 0,5 m/s²'),fz('F')+' = m × '+ac('a'),fz('F')+' = 12 × 0,5',fz('F = 6 N')]},
-     {q:fz('2 N')+' sobre '+nb('250 g')+'. ¿'+ac('a')+'?',fin:ac('8 m/s²'),pasos:[nb('250 g')+' × '+fr(nb('1 kg'),nb('1.000 g'))+' = '+nb('0,25 kg'),ac('a')+' = '+fr(fz('F'),'m'),ac('a')+' = '+fr('2','0,25'),ac('a = 8 m/s²')]},
+     {q:nb('12 kg')+' con '+ac('0,5 m/s²')+'. ¿'+fz('F')+'?',fin:fz('6 N'),pasos:['m = '+nb('12 kg')+'; '+ac('a = 0,5 m/s²'),fz('F')+' = m · '+ac('a'),fz('F')+' = 12 · 0,5',fz('F = 6 N')]},
+     {q:fz('2 N')+' sobre '+nb('250 g')+'. ¿'+ac('a')+'?',fin:ac('8 m/s²'),pasos:[nb('250 g')+' · '+fr(nb('1 kg'),nb('1.000 g'))+' = '+nb('0,25 kg'),ac('a')+' = '+fr(fz('F'),'m'),ac('a')+' = '+fr('2','0,25'),ac('a = 8 m/s²')]},
      {q:fz('45 N')+' dan '+ac('1,5 m/s²')+'. ¿m?',fin:nb('30 kg'),pasos:[fz('F = 45 N')+'; '+ac('a = 1,5 m/s²'),'m = '+fr(fz('F'),ac('a')),'m = '+fr('45','1,5'),'m = '+nb('30 kg')]},
      {q:nb('20 kg')+' con '+fz('90 N')+' a la derecha y '+fz('40 N')+' a la izquierda. ¿'+ac('a')+'?',fin:ac('2,5 m/s²')+' derecha',pasos:['Resultante: '+fz('90 − 40 = 50 N')+' a la derecha',ac('a')+' = '+fr(fz('F'),'m'),ac('a')+' = '+fr('50','20'),ac('a = 2,5 m/s²')+' a la derecha']}];
    return{id:'b3-practica',sub:'1.5.3',ep:'1.5.3',parte:2,alu:1,kick:K3,titulo:'Ahora tú',min:7,solo:1,ej:L,ejHasta:0,
    g:['Resuelve cada apartado en el cuaderno y comprueba paso a paso.','Los cuatro resueltos.'],
    cuerpo:(r,st)=>'<div class="b3d">'+tarjetas(L,r,st)+'</div>'+PAR,rev:[''],
-   nota:'Verificado: 12 × 0,5 = 6 N; 0,25 kg y 2 / 0,25 = 8 m/s²; 45 / 1,5 = 30 kg; (90 − 40) / 20 = 2,5 m/s².'}})(),
+   nota:'Verificado: 12 · 0,5 = 6 N; 0,25 kg y '+fr('2','0,25')+' = 8 m/s²; '+fr('45','1,5')+' = 30 kg; '+fr('90 − 40','20')+' = 2,5 m/s².'}})(),
 
   (()=>{const L=[
-     {q:'Maleta de '+nb('15 kg')+'. ¿Cuánto pesa? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:fz('147 N'),pasos:['m = '+nb('15 kg')+'; g = '+nb('9,8 m/s²'),fz('P')+' = m × g',fz('P')+' = 15 × 9,8',fz('P = 147 N')]},
+     {q:'Maleta de '+nb('15 kg')+'. ¿Cuánto pesa? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:fz('147 N'),pasos:['m = '+nb('15 kg')+'; g = '+nb('9,8 m/s²'),fz('P')+' = m · g',fz('P')+' = 15 · 9,8',fz('P = 147 N')]},
      {q:'Un dinamómetro marca '+fz('98 N')+'. ¿Qué masa cuelga? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:nb('10 kg'),pasos:[fz('P = 98 N')+'; g = '+nb('9,8 m/s²'),'m = '+fr(fz('P'),'g'),'m = '+fr('98','9,8'),'m = '+nb('10 kg')]}];
    return{id:'b3-practica2',sub:'1.5.4',ep:'1.5.4',parte:2,alu:1,kick:K4,titulo:'Ahora tú: masa y peso',min:4,solo:1,ej:L,ejHasta:0,
    g:['Resuelve los dos en el cuaderno y comprueba paso a paso.','Los dos resueltos.'],
    cuerpo:(r,st)=>'<div class="b3e">'+tarjetas(L,r,st)+'</div><style>.b3e .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:500px){.b3e .ud-cards{grid-template-columns:1fr}}</style>',rev:[''],
-   nota:'Verificado: 15 × 9,8 = 147 N; 98 / 9,8 = 10 kg.'}})()
+   nota:'Verificado: 15 · 9,8 = 147 N; '+fr('98','9,8')+' = 10 kg.'}})()
 
  ]});
 })();
