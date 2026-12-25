@@ -61,7 +61,7 @@ const pistaB=(x,E)=>FB.pasa(E)?DEFORMADO(E):x.pista(E);
 /* ---------- escena: 1 unidad = 5 cm; el cero de la regla, en el enganche (y = 0) ---------- */
 const esc=$('esc');
 /* en el móvil, las cuentas van debajo de la escena para no tapar el muelle */
-const estrecho=matchMedia('(max-width:700px)'),coloca=()=>{const c=$('cuentas');if(estrecho.matches)esc.after(c);else $('arriba').prepend(c)};estrecho.addEventListener('change',coloca);coloca();
+const estrecho=matchMedia('(max-width:700px)'),coloca=()=>{const c=$('cuentas'),d=$('datos');if(estrecho.matches)esc.after(d,c);else{$('arriba').prepend(c);esc.append(d)}};estrecho.addEventListener('change',coloca);coloca();
 let R;
 try{R=new T.WebGLRenderer({antialias:true})}catch(e){$('msj').textContent='Este equipo no puede mostrar gráficos 3D.';throw e}
 R.setPixelRatio(Math.min(devicePixelRatio,2));esc.prepend(R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Muelle colgado junto a una regla');$('msj').remove();R.shadowMap.enabled=true;
