@@ -192,9 +192,9 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
 
   ...(()=>{const B={sub:'3',ep:'3',parte:2,kick:K3,alu:1},G=['Primero en el cuaderno; después se comprueba con «Paso ▶».','Resuelto.'],g=' (g = '+nb('9,8 m/s²')+')';
    return[{id:'b4-practica2-a',titulo:'Equilibrio (1 de 2)',q:'Una maceta de '+nb('3 kg')+' cuelga quieta. ¿Qué fuerza hace la cuerda?'+g,fig:()=>F4.colgado({m:3}),
-       pasos:['m = '+nb('3 kg')+', g = '+nb('9,8 m/s²'),'quieta: la cuerda iguala al peso, P = m · g','P = '+nb('3 kg')+' · '+nb('9,8 m/s²'),fz('29,4 N')+' hacia arriba'],nota:'Verificado: 3 · 9,8 = 29,4 N.'},
+       pasos:['m = '+nb('3 kg')+', g = '+nb('9,8 m/s²'),'cuerda = P = m · g (está quieta)','P = '+nb('3 kg')+' · '+nb('9,8 m/s²'),fz('29,4 N')+' hacia arriba'],nota:'Verificado: 3 · 9,8 = 29,4 N.'},
      {id:'b4-practica2-b',titulo:'Equilibrio (2 de 2)',q:'Un bloque de '+nb('300 kg')+' sube a '+ve('velocidad constante')+'. ¿Qué fuerza hace el cable?'+g,fig:()=>F4.colgado({m:300,mov:1}),
-       pasos:['m = '+nb('300 kg')+', g = '+nb('9,8 m/s²'),'velocidad constante: el cable iguala al peso, P = m · g','P = '+nb('300 kg')+' · '+nb('9,8 m/s²'),fz('2.940 N')+' hacia arriba'],nota:'Verificado: 300 · 9,8 = 2.940 N.'}]
+       pasos:['m = '+nb('300 kg')+', g = '+nb('9,8 m/s²'),'cable = P = m · g (velocidad constante)','P = '+nb('300 kg')+' · '+nb('9,8 m/s²'),fz('2.940 N')+' hacia arriba'],nota:'Verificado: 300 · 9,8 = 2.940 N.'}]
      .map(e=>U.ejPag(B,Object.assign({min:2,g:G},e)))})()
 
  ]});

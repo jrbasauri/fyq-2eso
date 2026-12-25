@@ -117,21 +117,20 @@ P.push({id:'b2-hooke',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'La ley de H
 })();
 
 /* 7. EJEMPLO RESUELTO: k */
-(()=>{const L=[{q:'¿Cuánto vale k?',pasos:['Datos: '+fz('F = 6 N')+' y '+di('x = 3 cm')+' · '+fr('1 m','100 cm')+' = '+di('0,03 m'),'Fórmula: k = '+fr(fz('F'),di('x')),'Sustituir: k = '+fr(fz('6 N'),di('0,03 m')),'Resolver: <b>k = 200 N/m</b>'],fin:'200 N/m'}];
-P.push({id:'b2-k',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'¿Cuánto vale k?',min:4,solo:1,ej:L,ejHasta:0,
+P.push(U4.ejPag({sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2},{id:'b2-k',titulo:'¿Cuánto vale k?',min:4,
+  q:fz('6 N')+' alargan un muelle '+di('3 cm')+'. ¿Cuánto vale k?',
+  pasos:[fz('F = 6 N')+', '+di(U4.cv('x = 3','cm','1\u00a0m','100'))+' = '+di('0,03 m'),'k = '+fr(fz('F'),di('x')),'k = '+fr(fz('6 N'),di('0,03 m')),'<b>k = 200 N/m</b>'],
+  mas:r=>H.clave(r>=1,'<b>200 N</b> por cada metro'),
   g:['Los cuatro pasos: datos (con la conversión), fórmula, sustituir y resolver. Con «Paso ▶».','El resultado dice que hacen falta 200 N por cada metro que se alarga.'],
-  cuerpo:(r,st)=>H.clave(r>=1,'<b>200 N</b> por cada metro','<p class="preg">'+fz('6 N')+' alargan un muelle '+di('3 cm')+'.</p>')+rejilla(tarjetas(L,r,st),'100%'),
-  rev:[''],
-  nota:'Verificado: 3 cm = 0,03 m; '+fr('6','0,03')+' = 200 N/m. Dónde es fácil equivocarse: dejar x en cm y obtener 2 N/m.'});
-})();
+  nota:'Verificado: 3 cm = 0,03 m; '+fr('6','0,03')+' = 200 N/m. Dónde es fácil equivocarse: dejar x en cm y obtener 2 N/m.'}));
 
 /* 8. x y F: un ejercicio por página y cierre */
 (()=>{const B={sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2},q='Un muelle de <b>k = 200 N/m</b>. ';
 P.push(U4.ejPag(B,{id:'b2-xF-a',titulo:'¿Cuánto se alarga?',min:2,q:q+'¿Cuánto se alarga con '+fz('10 N')+'?',
-  pasos:[fz('F = 10 N')+', k = 200 N/m',di('x')+' = '+fr(fz('F'),'k'),'x = '+fr(fz('10 N'),'200 N/m'),di('x = 0,05 m')+' · '+fr('100 cm','1 m')+' = '+di('5 cm')],
+  pasos:[fz('F = 10 N')+', k = 200 N/m',di('x')+' = '+fr(fz('F'),'k'),'x = '+fr(fz('10 N'),'200 N/m'),di(U4.cv('x = 0,05','m','100\u00a0cm','1'))+' = '+di('5 cm')],
   g:['Se busca x: la fórmula ya despejada. Con «Paso ▶».','El cambio a cm, con su factor de conversión.'],nota:'Verificado: '+fr('10','200')+' = 0,05 m = 5 cm.'}),
  U4.ejPag(B,{id:'b2-xF-b',titulo:'¿Qué fuerza hace falta?',min:2,q:q+'¿Qué fuerza hace falta para alargarlo '+di('4 cm')+'?',
-  pasos:[di('x = 4 cm')+' · '+fr('1 m','100 cm')+' = '+di('0,04 m')+', k = 200 N/m',fz('F')+' = k · '+di('x'),'F = 200 N/m · '+di('0,04 m'),fz('F = 8 N')],
+  pasos:[di(U4.cv('x = 4','cm','1\u00a0m','100'))+' = '+di('0,04 m')+', k = 200 N/m',fz('F')+' = k · '+di('x'),'F = 200 N/m · '+di('0,04 m'),fz('F = 8 N')],
   g:['Ahora se busca F. Antes, los cm a metros.','Con 800 N en la respuesta, no han convertido.'],nota:'Verificado: 4 cm = 0,04 m; 200 · 0,04 = 8 N.'}),
  U4.ejCierre(B,'b2-xF','El mismo muelle, dos preguntas',[[di('Alargamiento'),di('x')+' = '+fr(fz('F'),'k'),di('5 cm')],[fz('Fuerza'),fz('F')+' = k · '+di('x'),fz('8 N')]],
   'La ley es la misma: se despeja <b>lo que piden</b>.','Compara las dos filas: qué daban, qué pedían y qué fórmula se ha usado.'));
@@ -140,7 +139,7 @@ P.push(U4.ejPag(B,{id:'b2-xF-a',titulo:'¿Cuánto se alarga?',min:2,q:q+'¿Cuán
 /* 9. TRAMPA: cuánto mide */
 (()=>{P.push(U4.ejPag({sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2},{id:'b2-trampa',titulo:'Te piden la longitud',min:5,
   q:'Sin carga mide '+di('12 cm')+'. Con '+fz('6 N')+' mide '+di('15 cm')+'. k = 200 N/m. ¿Cuánto <b>mide</b> con '+fz('10 N')+'?',
-  pasos:['L₀ = '+di('12 cm')+', '+fz('F = 10 N')+', k = 200 N/m',di('x')+' = '+fr(fz('F'),'k')+', y después L = L₀ + x','x = '+fr(fz('10 N'),'200 N/m')+' = '+di('0,05 m')+'; '+di('0,05 m')+' · '+fr('100 cm','1 m')+' = '+di('5 cm'),di('L = 12 cm + 5 cm = 17 cm')],
+  pasos:['L₀ = '+di('12 cm')+', '+fz('F = 10 N')+', k = 200 N/m',di('x')+' = '+fr(fz('F'),'k')+', y después L = L₀ + x','x = '+fr(fz('10 N'),'200 N/m')+' = '+di('0,05 m')+'; '+di(U4.cv('0,05','m','100\u00a0cm','1'))+' = '+di('5 cm'),di('L = 12 cm + 5 cm = 17 cm')],
   g:['Sin carga mide 12 cm y k = 200 N/m. Primero el alargamiento, después se suma la longitud sin carga. Con «Paso ▶».','El atajo tachado: multiplicar la longitud no vale, solo el alargamiento es proporcional a la fuerza.'],
   mas:r=>oc(r>=1,'<p class="box xl" style="background:none;border-color:var(--no)">'+rojo('✗ ')+'<s style="text-decoration-color:var(--no);text-decoration-thickness:3px">'+nb('15 cm · '+fr('10 N','6 N')+' = 25 cm')+'</s><br><span style="font-size:.7em">'+rojo('La longitud no es proporcional a la fuerza.')+'</span></p>'),
   nota:'Verificado: '+fr('10','200')+' = 0,05 m = 5 cm; 12 + 5 = 17 cm; con 6 N, 12 + 3 = 15 cm. Error tachado: multiplicar la longitud (25 cm).'}));
@@ -173,11 +172,11 @@ P.push({id:'b2-bisagra',sub:'1.4.2',ep:'1.4.2',parte:2,kick:'1.4.2. ¿Seguimos?'
 /* 12. PRÁCTICA (solo alumno): un ejercicio por página */
 (()=>{const B={sub:'1.4.2',ep:'1.4.2',parte:2,alu:1,kick:K2},G=['Primero en el cuaderno; después se comprueba con «Paso ▶».','Resuelto.'];
 [{id:'b2-practica-a',titulo:'Práctica (1 de 4)',q:'Con '+fz('5 N')+' un muelle se alarga '+di('2 cm')+'. ¿Cuánto vale k?',
-  pasos:[fz('F = 5 N')+', '+di('x = 2 cm')+' · '+fr('1 m','100 cm')+' = '+di('0,02 m'),'k = '+fr(fz('F'),di('x')),'k = '+fr(fz('5 N'),di('0,02 m')),'<b>k = 250 N/m</b>'],nota:'Verificado: '+fr('5','0,02')+' = 250 N/m.'},
+  pasos:[fz('F = 5 N')+', '+di(U4.cv('x = 2','cm','1\u00a0m','100'))+' = '+di('0,02 m'),'k = '+fr(fz('F'),di('x')),'k = '+fr(fz('5 N'),di('0,02 m')),'<b>k = 250 N/m</b>'],nota:'Verificado: '+fr('5','0,02')+' = 250 N/m.'},
  {id:'b2-practica-b',titulo:'Práctica (2 de 4)',q:'Un muelle de k = 400 N/m. ¿Cuánto se alarga con '+fz('12 N')+'?',
   pasos:[fz('F = 12 N')+', k = 400 N/m',di('x')+' = '+fr(fz('F'),'k'),'x = '+fr(fz('12 N'),'400 N/m'),di('x = 0,03 m')],nota:'Verificado: '+fr('12','400')+' = 0,03 m.'},
  {id:'b2-practica-c',titulo:'Práctica (3 de 4)',q:'Un muelle de k = 50 N/m. ¿Qué fuerza hace falta para alargarlo '+di('6 cm')+'?',
-  pasos:['k = 50 N/m, '+di('x = 6 cm')+' · '+fr('1 m','100 cm')+' = '+di('0,06 m'),fz('F')+' = k · '+di('x'),'F = 50 N/m · '+di('0,06 m'),fz('F = 3 N')],nota:'Verificado: 50 · 0,06 = 3 N.'},
+  pasos:['k = 50 N/m, '+di(U4.cv('x = 6','cm','1\u00a0m','100'))+' = '+di('0,06 m'),fz('F')+' = k · '+di('x'),'F = 50 N/m · '+di('0,06 m'),fz('F = 3 N')],nota:'Verificado: 50 · 0,06 = 3 N.'},
  {id:'b2-practica-d',titulo:'Práctica (4 de 4)',q:'Un muelle mide '+di('15 cm')+' sin carga y '+di('19 cm')+' con '+fz('2 N')+'. ¿Cuánto mide con '+fz('6 N')+'?',
   pasos:['L₀ = '+di('15 cm')+'; con '+fz('2 N')+' mide '+di('19 cm')+'; piden L con '+fz('6 N'),di('x = L − L₀')+', proporcional a '+fz('F')+'; L = L₀ + x','con '+fz('2 N')+', '+di('x = 19 cm − 15 cm = 4 cm')+'; con el triple de fuerza, '+di('x = 3 · 4 cm = 12 cm'),di('L = 15 cm + 12 cm = 27 cm')],nota:'Verificado: x(2 N) = 4 cm, x(6 N) = 12 cm, 15 + 12 = 27 cm. Actividades del libro para clase: 6 y 22.'}]
  .forEach(e=>P.push(U4.ejPag(B,Object.assign({min:2,g:G},e))));
