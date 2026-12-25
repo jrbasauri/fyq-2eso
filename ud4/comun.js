@@ -14,6 +14,8 @@ H.U=k=>k;
 H.nb=h=>h.replace(/(\d) (?=(?:km\/h|m\/s|km|min|cm|h|s|m|g|kg)(?![\wáéíóúñ]))/g,'$1 ');
 /* contenido oculto sin quitar su hueco */
 H.oc=(v,h)=>'<div'+(v?'':' style="visibility:hidden"')+'>'+h+'</div>';
+/* idea clave de 3 a 7 palabras: solo tras destapar la respuesta (v). Con izq, a su derecha y en la misma línea, para no gastar alto */
+H.clave=(v,h,izq)=>{const c='<p class="box" style="margin:0;padding:.1rem .7rem;line-height:1.35;font-size:1.45rem'+(v?'':innerWidth>700?';visibility:hidden':';display:none')+'">'+h+'</p>';return izq?'<div style="display:flex;flex-wrap:wrap;gap:.3rem 1.8rem;align-items:center">'+izq+c+'</div>':c};
 H.lin=(x1,y1,x2,y2,c,w,extra)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"'+(extra||'')+'/>';
 /* texto SVG: TX = color por defecto, def = tamaño por defecto */
 H.txt=(TX,def)=>(x,y,t,o)=>{o=o||{};return'<text'+(o.k?' class="'+o.k+'"':'')+' x="'+x+'" y="'+y+'" font-size="'+(o.s||def)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||TX)+'"'+(o.b?' font-weight="700"':'')+(o.v===false?' visibility="hidden"':o.v===true?' visibility="visible"':'')+'>'+t+'</text>'};

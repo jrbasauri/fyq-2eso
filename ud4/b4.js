@@ -110,7 +110,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
   {id:'b4-quieto',sub:'2',ep:'2',parte:1,kick:K2,titulo:'Empujas y no se mueve',min:4,solo:1,
    g:['Que contesten antes de destapar: ¿cuánto vale el rozamiento? Muchos dirán cero o «más que 50».','Quieto: la resultante es cero, así que el rozamiento vale lo mismo que el empujón, 50 N.','Con 80 N y sigue quieto: ahora vale 80 N. El rozamiento de un cuerpo quieto se ajusta a lo que empujas.'],
    cuerpo:r=>'<p class="preg">Empujas un armario con '+fz('50 N')+' y no se mueve. ¿Cuánto vale el rozamiento?</p>'+
-     dos(figCaja({max:80,F:50,Fr:r>=1?50:null,res:r>=1?0:null,txt:'armario'})+oc(r>=1,'<p class="xl">'+fz('50 N')+': la resultante es 0.</p>'),
+     dos(figCaja({max:80,F:50,Fr:r>=1?50:null,res:r>=1?0:null,txt:'armario'})+oc(r>=1,'<p class="xl">'+fz('50 N')+': la resultante es 0.</p>')+UDH.H.clave(r>=2,'<b>Quieto</b>: el rozamiento iguala al empujón'),
        oc(r>=2,'<p class="preg">Ahora empujas con '+fz('80 N')+' y sigue quieto.</p>'+figCaja({max:80,F:80,Fr:80,res:0,txt:'armario'})+'<p class="xl">Rozamiento: '+fz('80 N')+'.</p>')),
    rev:['',''],
    nota:'Verificado: 50 − 50 = 0 N y 80 − 80 = 0 N. No decir que hay un valor fijo de rozamiento: quieto, iguala al empujón (hasta un límite, sin fórmula en este curso).'},
@@ -139,7 +139,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    cuerpo:r=>{const t=(v,f,c)=>oc(v,f+'<p class="xl" style="text-align:center">'+c+'</p>');
      return'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.4rem;align-items:start">'+
        t(true,figMuelle(),'Aprietas un muelle')+t(r>=1,figRegla(),'La regla se comba')+
-       t(r>=2,r>=3?F4.mesa({P:8,ver:1}):figLibro(),r>=3?'<b>Sí</b>: '+fz('8 N')+' y '+fz('8 N'):'Libro sobre la mesa')+'</div>'},
+       t(r>=2,r>=3?F4.mesa({P:8,ver:1}):figLibro(),r>=3?'<b>Sí</b>: la mesa empuja':'Libro sobre la mesa')+'</div>'},
    rev:['','',''],
    nota:'Verificado: libro de 8 N, la mesa empuja con 8 N. Error típico: «la mesa no hace fuerza, solo estorba». No hace falta el nombre «normal».'},
 
@@ -177,9 +177,9 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    nota:'Verificado: 1.200 − 1.000 = 200 N y 1.000 − 800 = 200 N. Con F menor que P, si la carga iba subiendo, frena.'}})(),
 
   {id:'b4-bis2',sub:'3',ep:'3',parte:2,kick:'3. ¿Seguimos?',titulo:'El libro quieto',min:3,solo:1,
-   g:['Bisagra de reserva, a mano alzada con A, B, C o D.','Respuesta: C. A = «quieto, sin fuerzas»; B = «la mesa no hace fuerza»; D = «el peso tiene que ganar para que no se levante».'],
+   g:['Bisagra de reserva, a mano alzada con A, B, C o D.','Respuesta: C. Quieto: las fuerzas se compensan. A = «quieto, sin fuerzas»; B = «la mesa no hace fuerza»; D = «el peso tiene que ganar para que no se levante».'],
    cuerpo:r=>'<p class="preg">Un libro de '+fz('8 N')+' está quieto en la mesa. ¿Qué fuerzas actúan sobre él?</p>'+
-     dos(ops(['ninguna','solo el peso','el peso y 8 N hacia arriba','el peso y otra menor hacia arriba'],2,r>=1),F4.mesa({P:8,ver:r>=1?1:0}),420,320),
+     dos(ops(['ninguna','solo el peso','el peso y 8 N hacia arriba','el peso y otra menor hacia arriba'],2,r>=1)+UDH.H.clave(r>=1,'<b>Quieto</b>: las fuerzas se compensan'),F4.mesa({P:8,ver:r>=1?1:0}),420,320),
    rev:[''],
    nota:'Verificado: 8 − 8 = 0 N. Formativa: no se registra.'},
 

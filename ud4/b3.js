@@ -5,7 +5,7 @@
 'use strict';
 const {C,A}=window.UDH;
 const {L1,tb,ES,tarjetas}=UDH.L;
-const {oc,dos,svgF,lin,txt,verde}=UDH.H;
+const {oc,dos,svgF,lin,txt,verde,clave}=UDH.H;
 const {indice,fz,di,ac,ve,nb,fr,K}=UDH.U4;
 const F4=UDH.F4,INK='currentColor';
 const T=txt(INK,19);
@@ -126,8 +126,8 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'},
 
   (()=>{const A1=['10 N','20 N','40 N'],A2=['10 kg','20 kg','40 kg'],
-     t1=r=>'<div><p class="preg">Carro de 10 kg. Cambia la fuerza.</p>'+tabla(['Fuerza'].concat(A1.map(x=>fz(x))),[['Aceleración',ac('1 m/s²'),ac('2 m/s²'),r>=1?ac('4 m/s²'):'<b>?</b>']])+'</div>',
-     t2=r=>'<div><p class="preg">Fuerza de '+fz('40 N')+'. Cambia la masa.</p>'+tabla(['Masa'].concat(A2.map(x=>nb(x))),[['Aceleración',ac('4 m/s²'),ac('2 m/s²'),r>=3?ac('1 m/s²'):'<b>?</b>']])+'</div>';
+     t1=r=>'<div>'+clave(r>=1,'<b>Doble</b> de fuerza, <b>doble</b> de aceleración','<p class="preg">Carro de 10 kg. Cambia la fuerza.</p>')+tabla(['Fuerza'].concat(A1.map(x=>fz(x))),[['Aceleración',ac('1 m/s²'),ac('2 m/s²'),r>=1?ac('4 m/s²'):'<b>?</b>']])+'</div>',
+     t2=r=>'<div>'+clave(r>=3,'<b>Doble</b> de masa, <b>mitad</b> de aceleración','<p class="preg">Fuerza de '+fz('40 N')+'. Cambia la masa.</p>')+tabla(['Masa'].concat(A2.map(x=>nb(x))),[['Aceleración',ac('4 m/s²'),ac('2 m/s²'),r>=3?ac('1 m/s²'):'<b>?</b>']])+'</div>';
    return{id:'b3-segabre',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Más fuerza, más masa',min:4,solo:1,
    g:['Que mire la clase la primera tabla y prediga la casilla que falta antes de destaparla.','4 m/s²: con el doble de fuerza, el doble de aceleración.',
      'Segunda tabla: ahora la fuerza no cambia. Que predigan la última casilla.','1 m/s²: con el doble de masa, la mitad de aceleración.'],
@@ -172,7 +172,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    g:['A mano alzada. Pedir que justifiquen con la fórmula.','C: la misma fuerza, 30 N, con el triple de masa da un tercio de aceleración. A: han multiplicado por 3. B: creen que la masa no influye.'],
    cuerpo:r=>'<p class="preg">Una caja de 10 kg acelera a '+ac('3 m/s²')+'. Con la <b>misma fuerza</b>, ¿qué aceleración tendrá una caja de 30 kg?</p>'+
      '<ol class="ops" type="A"><li>'+ac('9 m/s²')+'</li><li>'+ac('3 m/s²')+'</li><li>'+(r>=1?verde('1 m/s²'):ac('1 m/s²'))+'</li><li>'+ac('0 m/s²')+'</li></ol>'+
-     oc(r>=1,caja2(fz('F = 10 × 3 = 30 N')+'. Con 30 kg: '+ac('a = 30 / 30 = 1 m/s²')+'.')),
+     oc(r>=1,caja2('<b>Triple de masa, un tercio de aceleración.</b> '+fz('F = 10 × 3 = 30 N')+'. Con 30 kg: '+ac('a = 30 / 30 = 1 m/s²')+'.')),
    rev:[''],
    nota:'Verificado: 10 × 3 = 30 N; 30 / 30 = 1 m/s². A: proporcionalidad directa con la masa. B: la masa no cuenta. D: tanta masa que no se mueve.'},
 
@@ -196,8 +196,8 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
   (()=>{const L=[{q:'Una persona pesa '+fz('637 N')+'. ¿Qué masa tiene? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:nb('65 kg'),
        pasos:[fz('P = 637 N')+'; g = '+nb('9,8 m/s²'),'m = '+fr(fz('P'),'g'),'m = '+fr('637','9,8'),'m = '+nb('65 kg')]}];
    return{id:'b3-pesoej',sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4,titulo:'Del peso a la masa',min:3,solo:1,ej:L,ejHasta:0,
-   g:['El camino contrario: dan newtons y piden kilogramos. Paso a paso.','Resuelto: 65 kg.'],
-   cuerpo:(r,st)=>'<div class="b3u">'+tarjetas(L,r,st)+'</div><style>.b3u .ud-cards{grid-template-columns:minmax(0,34rem)}</style>',rev:[''],
+   g:['El camino contrario: dan newtons y piden kilogramos. Paso a paso.','Resuelto: 65 kg. De newtons a kilogramos se divide entre g.'],
+   cuerpo:(r,st)=>clave(r>=1,'De N a kg: <b>dividir entre g</b>','<div class="b3u">'+tarjetas(L,r,st)+'</div>')+'<style>.b3u .ud-cards{grid-template-columns:minmax(0,34rem)}</style>',rev:[''],
    nota:'Verificado: 637 / 9,8 = 65 kg. Error típico: multiplicar 637 × 9,8.'}})(),
 
   {id:'b3-cinturon',sub:'1.5.5',ep:'1.5.5',parte:2,kick:K5,titulo:'El coche frena de golpe',min:6,solo:1,

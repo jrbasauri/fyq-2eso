@@ -118,7 +118,7 @@ P.push({id:'b2-hooke',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'La ley de H
 (()=>{const L=[{q:'¿Cuánto vale k?',pasos:['Datos: '+fz('F = 6 N')+' y '+di('x = 3 cm')+' × '+fr('1 m','100 cm')+' = '+di('0,03 m'),'Fórmula: k = '+fr(fz('F'),di('x')),'Sustituir: k = '+fr(fz('6 N'),di('0,03 m')),'Resolver: <b>k = 200 N/m</b>'],fin:'200 N/m'}];
 P.push({id:'b2-k',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'¿Cuánto vale k?',min:4,solo:1,ej:L,ejHasta:0,
   g:['Los cuatro pasos: datos (con la conversión), fórmula, sustituir y resolver. Con «Paso ▶».','El resultado dice que hacen falta 200 N por cada metro que se alarga.'],
-  cuerpo:(r,st)=>'<p class="preg">'+fz('6 N')+' alargan un muelle '+di('3 cm')+'.</p>'+rejilla(tarjetas(L,r,st),'100%'),
+  cuerpo:(r,st)=>H.clave(r>=1,'<b>200 N</b> por cada metro','<p class="preg">'+fz('6 N')+' alargan un muelle '+di('3 cm')+'.</p>')+rejilla(tarjetas(L,r,st),'100%'),
   rev:[''],
   nota:'Verificado: 3 cm = 0,03 m; 6 / 0,03 = 200 N/m. Dónde es fácil equivocarse: dejar x en cm y obtener 2 N/m.'});
 })();
@@ -129,7 +129,7 @@ P.push({id:'b2-k',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'¿Cuánto vale 
   {q:'¿F para '+di('4 cm')+'?',pasos:['Datos: '+di('x = 4 cm')+' = '+di('0,04 m')+', k = 200 N/m','Fórmula: '+fz('F')+' = k × '+di('x'),'Sustituir: F = 200 N/m × '+di('0,04 m'),'Resolver: '+fz('F = 8 N')],fin:fz('8 N')}];
 P.push({id:'b2-xF',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'El mismo muelle, dos preguntas',min:5,solo:1,ej:L,ejHasta:0,
   g:['Muelle de k = 200 N/m. En el primero se busca x; en el segundo, F. Con «Paso ▶».','Se elige la fórmula ya despejada según lo que se pide.'],
-  cuerpo:(r,st)=>'<p class="preg">Un muelle de <b>k = 200 N/m</b>.</p>'+rejilla(tarjetas(L,r,st),'24rem'),
+  cuerpo:(r,st)=>H.clave(r>=1,'Se despeja <b>lo que piden</b>','<p class="preg">Un muelle de <b>k = 200 N/m</b>.</p>')+rejilla(tarjetas(L,r,st),'24rem'),
   rev:[''],
   nota:'Verificado: 10 / 200 = 0,05 m; 200 × 0,04 = 8 N.'});
 })();
