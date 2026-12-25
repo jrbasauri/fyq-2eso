@@ -60,7 +60,7 @@ const esc=$('esc');
 let R;
 try{R=new T.WebGLRenderer({antialias:true})}catch(e){$('msj').textContent='Este equipo no puede mostrar gráficos 3D.';throw e}
 R.setPixelRatio(Math.min(devicePixelRatio,2));esc.prepend(R.domElement);$('msj').remove();
-R.shadowMap.enabled=true;
+R.shadowMap.enabled=true;R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Coche con un maniquí que choca contra un muro');
 const S=new T.Scene(),cam=new T.PerspectiveCamera(),cielo=new T.Color('#cfe3f2'),blanco=new T.Color('#ffffff');S.background=cielo.clone();
 S.add(new T.HemisphereLight('#ffffff','#b9ad98',2.1));
 const sol=new T.DirectionalLight('#fff2dc',2.4);sol.position.set(-3,7,6);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);
@@ -167,9 +167,11 @@ const nom=()=>{const v=E.v,t=nf(E.ts/100);return[
   `Nadie. El coche se para y el maniquí sigue a ${v} m/s, hasta que el ${E.cin?'cinturón':'salpicadero'} lo frena.`,
   E.cin?`La fuerza que lo frena va hacia atrás: la hace el cinturón, durante ${t} s.`:'La fuerza que lo frena va hacia atrás: la hace el salpicadero en solo 0,02 s.'][vista]};
 const AVISO='Modelo simplificado: tiempos supuestos, fuerza constante y sin airbag. Los límites son del juego, no indican que un choque sea seguro.',REAL=' En un coche real no se eligen por separado: con el mismo espacio para frenar, a más velocidad se tarda menos y la fuerza crece aún más.';
+/* con «≈» cuando la división no sale exacta, para que la cuenta escrita cuadre */
+const ig=x=>Math.abs(x*100-Math.round(x*100))<1e-6?'= '+nf(x):'≈ '+nf(x);
 const limite=()=>r===2?7200:r===3?9000:0;
 const cuentas=()=>{const F=FA.F(E),lim=limite(),tope=lim*2;
-  let h=visto?`<p>a = ${q('v','t')} = ${q(E.v+' m/s',nf(FA.ts(E)/100)+' s')} = ${N(FA.a(E))} m/s²</p><p style="color:#c2410c"><b>F = m · a = ${E.m} kg · ${N(FA.a(E))} m/s² = ${N(F)} N</b></p>`:'<p style="color:#c2410c"><b>F = ?</b></p>';
+  let h=visto?`<p>a = ${q('v','t')} = ${q(E.v+' m/s',nf(FA.ts(E)/100)+' s')} ${ig(FA.a(E))} m/s²</p><p style="color:#c2410c"><b>F = m · a = ${E.m} kg · ${nf(FA.a(E))} m/s² ${Math.abs(F-Math.round(F))<1e-6&&Math.abs(FA.a(E)*100-Math.round(FA.a(E)*100))<1e-6?'=':'≈'} ${N(F)} N</b></p>`:'<p style="color:#c2410c"><b>F = ?</b></p>';
   if(lim)h+=`<div id="med" role="img" aria-label="Medidor de fuerza; límite ${N(lim)} N"><i style="width:${visto?Math.min(100,F/tope*100):0}%"></i><b style="left:50%"></b></div><p>Límite: ${N(lim)} N</p>`;
   if(hist.length)h+=hist.map(s=>`<p>${s}</p>`).join('');
   const e=$('cuentas');if(e.innerHTML!==h)e.innerHTML=h};

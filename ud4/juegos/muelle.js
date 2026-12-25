@@ -64,7 +64,7 @@ const esc=$('esc');
 const estrecho=matchMedia('(max-width:700px)'),coloca=()=>{const c=$('cuentas');if(estrecho.matches)esc.after(c);else $('arriba').prepend(c)};estrecho.addEventListener('change',coloca);coloca();
 let R;
 try{R=new T.WebGLRenderer({antialias:true})}catch(e){$('msj').textContent='Este equipo no puede mostrar gráficos 3D.';throw e}
-R.setPixelRatio(Math.min(devicePixelRatio,2));esc.prepend(R.domElement);$('msj').remove();R.shadowMap.enabled=true;
+R.setPixelRatio(Math.min(devicePixelRatio,2));esc.prepend(R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Muelle colgado junto a una regla');$('msj').remove();R.shadowMap.enabled=true;
 const S=new T.Scene();S.background=new T.Color('#dcebf5');const cam=new T.PerspectiveCamera(14,1,1,400);
 S.add(new T.HemisphereLight('#ffffff','#b3bfc9',2.1));const sol=new T.DirectionalLight('#fff2dc',2.2);sol.position.set(-5,4,8);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);Object.assign(sol.shadow.camera,{left:-8,right:8,top:6,bottom:-12,far:35});S.add(sol);
 const mat=(c,r=.7,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o}),pon=(g,m,p,x,y,z)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o},caja=(w,h,d)=>new T.BoxGeometry(w,h,d);
@@ -161,7 +161,7 @@ const pinta=()=>{
   const retira=fase==='colgado'?1:fase==='baja'||sube?Math.max(0,(s-.8)*5):0;mano.position.set(retira*2.4,Y(L)-alto,0);mano.visible=E.F>0&&retira<1;
   if(!colg){pesas.position.set(-2.8,Y(base)-.2,0);mano.visible=false}
   /* marcas */
-  const M=R_[r].M;meta.visible=!!M;if(M)meta.position.y=Y(M);cinta.position.y=Y(E.L0);lim.position.y=Y(E.L0+XL);
+  const M=jugando()?R_[r].M:0;meta.visible=!!M;if(M)meta.position.y=Y(M);cinta.position.y=Y(E.L0);lim.position.y=Y(E.L0+XL);
   /* cotas: cuánto mide sin carga y cuánto se ha alargado */
   const ver=fase==='colgado'||fase==='deformado',x=fase==='deformado'?p:FB.x(E);
   cS(.72,0,E.L0/5,1);cX(1.05,Y(E.L0),ver?x/5:0,1);fP(.66,Y(L)-.2,fase==='colgado'?.35+E.F/14:0);
@@ -173,7 +173,7 @@ const pinta=()=>{
   eti('eC','cinta',1.5,Y(E.L0),W>=600&&fase!=='deformado');eti('eM','marca: '+M+' cm',1.5,Y(M),!!M&&M!==E.L0);eti('eL','límite elástico',1.5,Y(E.L0+XL),M!==E.L0+XL||W>=600);
   eti('eS','sin carga: '+E.L0+' cm',1.2,Y(E.L0/2),true);
   eti('eX',(fase==='deformado'?'queda: ':'se ha alargado: ')+(ver?nf(x)+' cm':'?'),1.45,Y(E.L0+(ver?x/2:2.5)),fase!=='baja'&&!sube&&!(fase==='deformado'&&!p));
-  eti('eP','peso = '+E.F+' N',.85,Y(L)-1.15,fase==='colgado'&&E.F>0);
+  eti('eP','peso = '+E.F+' N',0,Y(L)-alto-.45,fase==='colgado'&&E.F>0,.5);
   R.render(S,cam);
   const dat=fase==='deformado'?[`Sin carga, antes: ${E.L0} cm`,`Ahora mide: ${nf(FB.Lsin(E))} cm`]:[`Sin carga: ${E.L0} cm`,`Se ha alargado: ${fase==='colgado'?nf(FB.x(E))+' cm':'?'}`,`Mide: ${fase==='colgado'?nf(FB.L(E))+' cm':'?'}`];
   const h=dat.map(d=>`<span>${d}</span>`).join('');if($('datos').innerHTML!==h)$('datos').innerHTML=h;
