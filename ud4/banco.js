@@ -69,8 +69,8 @@ const e4=r=>{if(fuera('1.4.2'))return null;
   const paso=cl(Math.max(1,Math.ceil(xs[2]/5)));
   const aps=[hueco(gaps[0],tb),hueco(gaps[1],''),
     self('Dibuja en el cuaderno la gráfica de la fuerza (eje vertical) frente al alargamiento (eje horizontal), con la tabla ya completa.',.5,
-      'Puntos (x en cm, F en N): '+xs.map((x,i)=>'('+Z(x)+' ; '+Z(Fs[i])+')').join(' · ')+'. Están en una recta que pasa por el origen.'+F4.grafFx({k,xmax:Math.ceil(xs[2]/paso)*paso,paso,px:xs[2]})+
-      '<b>Autoevaluación:</b> 0,5 = ejes con magnitud y unidad, puntos bien y recta por el origen · 0,25 = algún fallo en los ejes o en un punto · 0 = otra cosa.'),
+      'Puntos (x en cm, F en N): '+xs.map((x,i)=>'('+Z(x)+' ; '+Z(Fs[i])+')').join('; ')+'. Están en una recta que pasa por el origen.'+F4.grafFx({k,xmax:Math.ceil(xs[2]/paso)*paso,paso,px:xs[2]})+
+      '<b>Autoevaluación:</b> 0,5 = ejes con magnitud y unidad, puntos bien y recta por el origen; 0,25 = algún fallo en los ejes o en un punto; 0 = otra cosa.'),
     num('¿Cuánto vale la constante elástica del muelle, en N/m?',.5,EX('hooke_k','k',k,
       [[Fs[j]/xs[j],'Has dejado el alargamiento en cm. Para N/m hay que pasarlo a metros.'],[Fs[j]/(Ls[j]/100),'Se usa el alargamiento, no la longitud.'],[xs[j]/100/Fs[j],'Has dividido al revés: k = F / x.']],
       ['F = '+u(Fs[j],'N')+'; x = '+u(xs[j],'cm')+' = '+u(cl(xs[j]/100),'m'),'k = '+fr('F','x'),'k = '+fr(u(Fs[j],'N'),u(cl(xs[j]/100),'m')),'k = '+u(k,'N/m')])),
@@ -86,29 +86,29 @@ const e5=r=>{const c=pick(r,COLG),m=pick(r,c[3]),P=cl(m*G),aps=[];
     [[m,'Eso es la masa. El peso es una fuerza: P = m × g, en newtons.'],[m*10,'Usa el valor de g del enunciado: 9,8 m/s².'],[m/G,'Se multiplica: P = m × g.']],
     ['m = '+u(m,'kg')+'; g = 9,8'+NB+'m/s²','P = m × g','P = '+u(m,'kg')+' × 9,8'+NB+'m/s²',U4.fz('P = '+u(P,'N'))])));
   if(!fuera('3'))aps.push(self('Dibuja en el cuaderno las fuerzas que actúan sobre '+c[2]+', con su nombre y su valor.'+(aps.length?'':F4.colgado({m})),.5,
-    F4.colgado({m,ver:1})+'El peso, hacia abajo, y la fuerza de '+c[1]+', hacia arriba. Las dos valen '+u(P,'N')+': la resultante es 0'+NB+'N. <b>Autoevaluación:</b> 0,5 = dos flechas iguales y opuestas, con nombre y valor · 0,25 = falta un nombre o un valor · 0 = otra cosa.'));
+    F4.colgado({m,ver:1})+'El peso, hacia abajo, y la fuerza de '+c[1]+', hacia arriba. Las dos valen '+u(P,'N')+': la resultante es 0'+NB+'N. <b>Autoevaluación:</b> 0,5 = dos flechas iguales y opuestas, con nombre y valor; 0,25 = falta un nombre o un valor; 0 = otra cosa.'));
   return{t:'Peso y equilibrio',intro:c[0]+' de '+u(m,'kg')+' cuelga en reposo de '+c[1]+'.',aps}};
 
 /* 6 · Una palanca (4.2.1, 4.2.2) */
 const e6=r=>{const g=!fuera('4.2.2'),ex=fuera('4.2.1')?null:P4.gen.pal_2(r);if(!ex)return null;
   const txt=ex.qh.split('. ¿Qué fuerza')[0]+'.',aps=[];
   if(g)aps.push(sel(txt+F4.palanca(Object.assign({},ex.fig))+'¿De qué grado es esta palanca?',.25,['1.er grado','2.º grado','3.er grado'],1,'La carga (resistencia) está entre el punto de apoyo y la fuerza que hacemos: 2.º grado.','pal_t'),
-    self('¿Cómo lo sabes?',.25,'Porque la resistencia queda en medio, entre el punto de apoyo y la fuerza. <b>Autoevaluación:</b> 0,25 = dices qué está en medio · 0 = otra cosa.'));
+    self('¿Cómo lo sabes?',.25,'Porque la resistencia queda en medio, entre el punto de apoyo y la fuerza. <b>Autoevaluación:</b> 0,25 = dices qué está en medio; 0 = otra cosa.'));
   aps.push(num(g?'¿Qué fuerza hacia arriba equilibra la carga?'+TG+UNIDAD.N:ex.q(),1,ex));
   return{t:'Una palanca',intro:'',aps}};
 
 /* 7 · Seguridad vial (1.5.5) */
 const e7=r=>{if(fuera('1.5.5'))return null;const v=pick(r,[50,60,80,90,100]),x=pick(r,[['Un coche','frena de golpe'],['Un autobús','frena bruscamente'],['Un coche','choca contra un obstáculo']]);
   return{t:'Seguridad vial',intro:x[0]+' que circula a '+u(v,'km/h')+' '+x[1]+'.',aps:[
-    self('¿Por qué las personas que van dentro siguen hacia delante?',.5,'Nada las empuja: el vehículo se para y ellas siguen a la velocidad que llevaban, hasta que una fuerza las frena. <b>Autoevaluación:</b> 0,5 = siguen con su velocidad y no hay fuerza hacia delante · 0,25 = nombras la inercia sin explicarlo · 0 = «una fuerza las lanza».'),
-    self('¿Por qué el cinturón reduce la fuerza que reciben?',.5,'Hace que el cuerpo tarde más tiempo en frenar: la aceleración es menor y, como F = m × a, la fuerza también. <b>Autoevaluación:</b> 0,5 = más tiempo, menos aceleración, menos fuerza · 0,25 = falta un paso · 0 = otra cosa.')]}};
+    self('¿Por qué las personas que van dentro siguen hacia delante?',.5,'Nada las empuja: el vehículo se para y ellas siguen a la velocidad que llevaban, hasta que una fuerza las frena. <b>Autoevaluación:</b> 0,5 = siguen con su velocidad y no hay fuerza hacia delante; 0,25 = nombras la inercia sin explicarlo; 0 = «una fuerza las lanza».'),
+    self('¿Por qué el cinturón reduce la fuerza que reciben?',.5,'Hace que el cuerpo tarde más tiempo en frenar: la aceleración es menor y, como F = m × a, la fuerza también. <b>Autoevaluación:</b> 0,5 = más tiempo, menos aceleración, menos fuerza; 0,25 = falta un paso; 0 = otra cosa.')]}};
 
 /* 8 · Verdadero o falso razonado (2, 3, 4.1) y 9 · Argumentación */
 let epVF='';
 const e8=r=>{epVF='';const L=P4.TEO.filter(x=>/^(2|3|4\.1)$/.test(x[3])&&!fuera(x[3]));if(!L.length)return null;const x=pick(r,L);epVF=x[3];
   return{t:'Verdadero o falso razonado',intro:'«'+x[0]+'»',aps:[sel('¿Es verdadera o falsa?',.25,['Verdadera','Falsa'],x[1]?0:1,x[2],'teoria'),self('Explica por qué.',.25,x[2])]}};
 const e9=(r,con7)=>{const B=P4.ARG.filter(x=>!fuera(x[4])&&!(con7&&x[4]==='1.5.5')),C=B.filter(x=>x[4]!==epVF),L=C.length?C:B;if(!L.length)return null;const x=pick(r,L);
-  return{t:'Argumentación',intro:'Un compañero dice: «'+x[0]+'».',aps:[self('¿Tiene razón? Justifícalo explicando '+x[1]+'.',1,x[2]+' <br><b>Autoevaluación:</b> 0 = no identificas el error o no justificas · 1 = lo identificas, pero la justificación es incompleta o tiene fallos · 2 = lo justificas bien con el modelo correcto. (Equivale a 0 · 0,5 · 1 punto.)')]}};
+  return{t:'Argumentación',intro:'Un compañero dice: «'+x[0]+'».',aps:[self('¿Tiene razón? Justifícalo explicando '+x[1]+'.',1,x[2]+' <br><b>Autoevaluación:</b> 0 = no identificas el error o no justificas; 1 = lo identificas, pero la justificación es incompleta o tiene fallos; 2 = lo justificas bien con el modelo correcto. (Equivale a 0, 0,5, 1 punto.)')]}};
 
 XP.simGen=code=>{const r=UDH.RNG(XP.hash(code)),ej=[],aps=[];let id=0;
   const add=e=>{if(e&&e.aps.length)ej.push(e)};

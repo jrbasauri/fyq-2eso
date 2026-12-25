@@ -30,7 +30,7 @@ with sync_playwright() as pw:
                 n+=1
                 if s['fuera']:av.append(f"{s['fuera']} elementos fuera de ancho")
                 if w>1000 and (s['f']<.8 or s['alto']):av.append(f"ajuste {s['f']}"+(' y no cabe' if s['alto'] else ''))
-                m=re.search(r'undefined|NaN|\ufffd|\d\s*·\s*\d',s['txt'])
+                m=re.search(r'undefined|NaN|\ufffd|.{0,20}·.{0,20}',s['txt'])
                 if m:av.append('texto «'+m.group(0)+'»')
                 z=(s['t'],'; '.join(av))
                 if av and z not in visto:visto.add(z);bad+=1;print(w,k,'pág.',s['g'],s['t'],'→',z[1])

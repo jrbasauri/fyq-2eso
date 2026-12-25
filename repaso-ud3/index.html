@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Repaso UD3 · El movimiento de los cuerpos</title>
+<title>Repaso UD3; El movimiento de los cuerpos</title>
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -132,7 +132,7 @@ const N=(o)=>Object.assign({k:'num'},o);
 const SELFN=['No lo tenía','A medias','Sí lo tenía'];
 
 const LEVELS=[
-{id:1,name:'1 · Básico',min:12,
+{id:1,name:'1: Básico',min:12,
  intro:`<b>Nivel básico (≈12 min).</b> Con la <b>chuleta</b> a la vista. Una pregunta cada vez: escribe el resultado, pulsa «Comprobar» y, si fallas, usa la pista. Calculadora y papel a mano.`,
  chuleta:true,
  items:[
@@ -144,63 +144,63 @@ const LEVELS=[
   N({q:'¿Qué <b>distancia</b> ha recorrido el robot por el camino?',ans:8,unit:'m',hint:'Suma lo que mide cada tramo: 2, 4 y 2.',trap:[{v:4,msg:'Eso es el desplazamiento (línea recta de A a B). La distancia es todo el camino.'}],sol:['Tramos: 2 m + 4 m + 2 m.','Distancia = <b>8 m</b>.']}),
   N({q:'¿Cuánto mide su <b>desplazamiento</b> (línea recta de A a B)?',ans:4,unit:'m',hint:'A y B están a la misma altura: cuenta los cuadros en línea recta.',trap:[{v:8,msg:'Eso es la distancia recorrida. El desplazamiento va en línea recta de A a B.'}],sol:['A está en x = 2 y B en x = 6, a la misma altura.','Desplazamiento = 6 − 2 = <b>4 m</b>.']})]},
  {t:'Velocidad media',txt:'Un ciclista recorre <b>450 m</b> en <b>90 s</b>.',steps:[
-  N({q:'Calcula su velocidad media.',ans:5,unit:'m/s',hint:'v = s / t',trap:[{v:0.2,msg:'Has dividido al revés (t / s). La velocidad es s / t.'}],sol:['Datos: s = 450 m · t = 90 s.','Fórmula: v = s / t.','Sustitución: v = 450 m / 90 s.','Resultado: <b>v = 5 m/s</b>.']})]},
+  N({q:'Calcula su velocidad media.',ans:5,unit:'m/s',hint:'v = s / t',trap:[{v:0.2,msg:'Has dividido al revés (t / s). La velocidad es s / t.'}],sol:['Datos: s = 450 m; t = 90 s.','Fórmula: v = s / t.','Sustitución: v = 450 m / 90 s.','Resultado: <b>v = 5 m/s</b>.']})]},
  {t:'Cambios de unidades',txt:'Escribe los factores de conversión (en el examen, sin ellos el apartado vale la mitad).',steps:[
-  N({q:'Pasa <b>72 km/h</b> a m/s.',ans:20,unit:'m/s',hint:'1 km = 1.000 m · 1 h = 3.600 s',trap:[{v:259.2,msg:'Has multiplicado por 3,6. De km/h a m/s se <b>divide</b> entre 3,6.'}],sol:['72 km/h · 1.000 m / 1 km · 1 h / 3.600 s.','72 · 1.000 / 3.600 = 72.000 / 3.600.','Resultado: <b>20 m/s</b>.']}),
-  N({q:'Pasa <b>15 m/s</b> a km/h.',ans:54,unit:'km/h',hint:'Al revés: 1 m = 1/1.000 km y 1 s = 1/3.600 h.',trap:[{v:4.17,msg:'Has dividido entre 3,6. De m/s a km/h se <b>multiplica</b> por 3,6.'}],sol:['15 m/s · 1 km / 1.000 m · 3.600 s / 1 h.','15 · 3.600 / 1.000 = 54.','Resultado: <b>54 km/h</b>.']})]},
+  N({q:'Pasa <b>72 km/h</b> a m/s.',ans:20,unit:'m/s',hint:'1 km = 1.000 m; 1 h = 3.600 s',trap:[{v:259.2,msg:'Has multiplicado por 3,6. De km/h a m/s se <b>divide</b> entre 3,6.'}],sol:['72 km/h × 1.000 m / 1 km × 1 h / 3.600 s.','72 × 1.000 / 3.600 = 72.000 / 3.600.','Resultado: <b>20 m/s</b>.']}),
+  N({q:'Pasa <b>15 m/s</b> a km/h.',ans:54,unit:'km/h',hint:'Al revés: 1 m = 1/1.000 km y 1 s = 1/3.600 h.',trap:[{v:4.17,msg:'Has dividido entre 3,6. De m/s a km/h se <b>multiplica</b> por 3,6.'}],sol:['15 m/s × 1 km / 1.000 m × 3.600 s / 1 h.','15 × 3.600 / 1.000 = 54.','Resultado: <b>54 km/h</b>.']})]},
  {t:'MRU: distancia y tiempo',txt:'Un patinador va en MRU a <b>8 m/s</b>.',steps:[
-  N({q:'¿Qué distancia recorre en 25 s?',ans:200,unit:'m',hint:'s = v · t',sol:['Datos: v = 8 m/s · t = 25 s.','Fórmula: s = v · t.','Sustitución: s = 8 · 25.','Resultado: <b>s = 200 m</b>.']}),
+  N({q:'¿Qué distancia recorre en 25 s?',ans:200,unit:'m',hint:'s = v × t',sol:['Datos: v = 8 m/s; t = 25 s.','Fórmula: s = v × t.','Sustitución: s = 8 × 25.','Resultado: <b>s = 200 m</b>.']}),
   N({q:'¿Cuánto tarda en recorrer 600 m?',ans:75,unit:'s',hint:'t = s / v',trap:[{v:4800,msg:'Has multiplicado. Para el tiempo: t = s / v.'}],sol:['Fórmula: t = s / v.','t = 600 m / 8 m/s.','Resultado: <b>t = 75 s</b>.']})]},
  {t:'Tabla del movimiento',txt:'Un móvil va en MRU. Completa:<table class="sum"><tr><th>t (s)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>s (m)</th><td>0</td><td>5</td><td>10</td><td>?</td><td>?</td></tr></table>',steps:[
   {k:'multi',q:'Valores que faltan:',fields:[{l:'s en t = 3 s',ans:15,unit:'m'},{l:'s en t = 4 s',ans:20,unit:'m'}],hint:'En MRU recorre lo mismo cada segundo: ¿cuántos metros por segundo?',sol:['Cada segundo avanza 5 m (de 0 a 5, de 5 a 10…).','t = 3 s → 10 + 5 = <b>15 m</b>.','t = 4 s → 15 + 5 = <b>20 m</b>.']},
   {k:'opt',subs:[{q:'La gráfica s-t de este movimiento es…',o:['una recta inclinada que sale del origen','una recta horizontal','una curva'],ok:0}],hint:'Avanza lo mismo en cada segundo y empieza en s = 0.',sol:['Lo mismo cada segundo → los puntos están alineados.','Sale de s = 0 y va subiendo → <b>recta inclinada que parte del origen</b>.']}]},
  {t:'Aceleración',txt:'Una moto pasa de 0 a 10 m/s en 5 s.',steps:[
-  N({q:'Calcula su aceleración.',ans:2,unit:'m/s²',hint:'a = (v final − v inicial) / t',sol:['Datos: v₀ = 0 · v = 10 m/s · t = 5 s.','Fórmula: a = (v − v₀) / t.','a = (10 − 0) / 5.','Resultado: <b>a = 2 m/s²</b>.']}),
+  N({q:'Calcula su aceleración.',ans:2,unit:'m/s²',hint:'a = (v final − v inicial) / t',sol:['Datos: v₀ = 0; v = 10 m/s; t = 5 s.','Fórmula: a = (v − v₀) / t.','a = (10 − 0) / 5.','Resultado: <b>a = 2 m/s²</b>.']}),
   {k:'opt',subs:[{q:'Si después frena de 10 m/s a 0 en 5 s, su aceleración es…',o:['positiva','negativa','cero'],ok:1}],hint:'Calcula (0 − 10) / 5.',sol:['a = (0 − 10) / 5 = −2 m/s².','Frenar da aceleración <b>negativa</b>.']}]},
  {t:'¿Verdadero o falso?',txt:'Esta es la gráfica v-t de un coche:'+FIG_B8,steps:[
   {k:'opt',subs:[{q:'«Una gráfica v-t horizontal por encima del eje significa que el coche está parado.»',o:['Verdadero','Falso'],ok:1}],hint:'Mira el valor de v: ¿es 0?',sol:['La línea está a v = 6 m/s, no a 0.','Velocidad constante y distinta de 0 → <b>MRU</b>, no parado.','Parado sería una línea horizontal <b>sobre el eje</b> (v = 0).']}]}
  ]},
-{id:2,name:'2 · Examen',min:30,
+{id:2,name:'2: Examen',min:30,
  intro:`<b>Nivel examen (≈30 min).</b> Mismos ejercicios y puntuación que el examen (total 10), con otros números. <b>Sin chuleta</b>, como el día del examen.<br>
  <b>Escribe en papel</b> datos, fórmula, sustitución y resultado con unidades: esta página solo comprueba el resultado, y en el examen el procedimiento cuenta. Si falta la unidad del resultado final, −0,1; los cambios de unidades se hacen con factores de conversión: sin ellos, el apartado vale la mitad.`,
  items:[
- {t:'Ejercicio 1 · Posición y desplazamiento',txt:'Cada cuadro mide 1 m y O es el origen. Nora va del punto A al punto B por el camino del dibujo.'+FIG_E1,steps:[
+ {t:'Ejercicio 1: Posición y desplazamiento',txt:'Cada cuadro mide 1 m y O es el origen. Nora va del punto A al punto B por el camino del dibujo.'+FIG_E1,steps:[
   {k:'multi',pts:0.25,q:'<b>a)</b> Escribe las coordenadas de A y de B.',fields:[{l:'A: x',ans:2},{l:'A: y',ans:3},{l:'B: x',ans:8},{l:'B: y',ans:3}],hint:'Siempre (x, y): primero lo horizontal.',sol:['A está en x = 2, y = 3 → <b>A(2, 3)</b>.','B está en x = 8, y = 3 → <b>B(8, 3)</b>.']},
   N({pts:0.25,units:true,q:'<b>b)</b> El desplazamiento es la flecha recta de A a B. ¿Cuánto mide?',ans:6,unit:'m',hint:'A y B están a la misma altura (y = 3).',trap:[{v:14,msg:'Eso es la distancia recorrida. El desplazamiento es la línea recta de A a B.'}],sol:['Desplazamiento: flecha recta de A a B.','8 − 2 = <b>6 m</b>.']}),
   N({pts:0.25,units:true,q:'<b>c)</b> ¿Qué distancia ha recorrido?',ans:14,unit:'m',hint:'Suma los cinco tramos del camino.',trap:[{v:6,msg:'Eso es el desplazamiento. La distancia es la longitud de todo el camino.'}],sol:['Tramos: 2 + 3 + 4 + 3 + 2.','Distancia = <b>14 m</b>.']}),
   {k:'opt',pts:0.25,q:'<b>d)</b> La mochila que lleva Nora…',subs:[{q:'Respecto a Nora está en…',o:['reposo','movimiento'],ok:0},{q:'Respecto a un banco del parque está en…',o:['reposo','movimiento'],ok:1}],hint:'La mochila se mueve con Nora, pero no con el banco.',sol:['Respecto a Nora: no cambia su posición → <b>reposo</b>.','Respecto al banco: cambia su posición → <b>movimiento</b>.']}]},
- {t:'Ejercicio 2 · Velocidad media y unidades',txt:'Un ciclista recorre <b>2.400 m</b> en <b>400 s</b>.',steps:[
-  N({pts:0.5,units:true,q:'<b>a)</b> Calcula su velocidad media en m/s.',ans:6,unit:'m/s',hint:'v = s / t',sol:['Datos: s = 2.400 m · t = 400 s.','Fórmula: v = s / t.','v = 2.400 m / 400 s.','<b>v = 6 m/s</b>.']}),
-  N({pts:0.5,units:true,q:'<b>b)</b> Pasa esa velocidad a km/h.',ans:21.6,unit:'km/h',hint:'6 m/s · 1 km / 1.000 m · 3.600 s / 1 h',trap:[{v:1.67,msg:'Has dividido entre 3,6. De m/s a km/h se multiplica.'}],sol:['6 m/s · 1 km / 1.000 m · 3.600 s / 1 h.','6 · 3.600 / 1.000 = 21.600 / 1.000.','<b>21,6 km/h</b>.']}),
-  N({pts:0.25,units:true,q:'<b>c)</b> Un patinador va a <b>450 m/min</b>. Pásalo a m/s.',ans:7.5,unit:'m/s',hint:'1 min = 60 s: 450 m/min · 1 min / 60 s',trap:[{v:27000,msg:'Has multiplicado por 60. Un minuto tiene 60 s, así que se divide.'}],sol:['450 m/min · 1 min / 60 s.','450 / 60 = <b>7,5 m/s</b>.']}),
-  {k:'opt',pts:0.25,subs:[{q:'¿Quién va más rápido?',o:['El ciclista (6 m/s)','El patinador (7,5 m/s)'],ok:1}],hint:'Compara las dos velocidades en la misma unidad (m/s).',sol:['Ciclista: 6 m/s · Patinador: 7,5 m/s.','7,5 > 6 → <b>el patinador</b>.']}]},
- {t:'Ejercicio 3 · Un recorrido con dos tramos',txt:'Marta camina a <b>3 m/s</b> durante <b>200 s</b> y luego corre a <b>6 m/s</b> durante <b>100 s</b>.',steps:[
-  N({pts:0.5,units:true,q:'<b>a)</b> ¿Qué distancia total recorre?',ans:1200,unit:'m',hint:'Calcula s = v · t en cada tramo y suma.',sol:['Tramo 1: 3 · 200 = 600 m.','Tramo 2: 6 · 100 = 600 m.','Total: 600 + 600 = <b>1.200 m</b>.']}),
+ {t:'Ejercicio 2: Velocidad media y unidades',txt:'Un ciclista recorre <b>2.400 m</b> en <b>400 s</b>.',steps:[
+  N({pts:0.5,units:true,q:'<b>a)</b> Calcula su velocidad media en m/s.',ans:6,unit:'m/s',hint:'v = s / t',sol:['Datos: s = 2.400 m; t = 400 s.','Fórmula: v = s / t.','v = 2.400 m / 400 s.','<b>v = 6 m/s</b>.']}),
+  N({pts:0.5,units:true,q:'<b>b)</b> Pasa esa velocidad a km/h.',ans:21.6,unit:'km/h',hint:'6 m/s × 1 km / 1.000 m × 3.600 s / 1 h',trap:[{v:1.67,msg:'Has dividido entre 3,6. De m/s a km/h se multiplica.'}],sol:['6 m/s × 1 km / 1.000 m × 3.600 s / 1 h.','6 × 3.600 / 1.000 = 21.600 / 1.000.','<b>21,6 km/h</b>.']}),
+  N({pts:0.25,units:true,q:'<b>c)</b> Un patinador va a <b>450 m/min</b>. Pásalo a m/s.',ans:7.5,unit:'m/s',hint:'1 min = 60 s: 450 m/min × 1 min / 60 s',trap:[{v:27000,msg:'Has multiplicado por 60. Un minuto tiene 60 s, así que se divide.'}],sol:['450 m/min × 1 min / 60 s.','450 / 60 = <b>7,5 m/s</b>.']}),
+  {k:'opt',pts:0.25,subs:[{q:'¿Quién va más rápido?',o:['El ciclista (6 m/s)','El patinador (7,5 m/s)'],ok:1}],hint:'Compara las dos velocidades en la misma unidad (m/s).',sol:['Ciclista: 6 m/s; Patinador: 7,5 m/s.','7,5 > 6 → <b>el patinador</b>.']}]},
+ {t:'Ejercicio 3: Un recorrido con dos tramos',txt:'Marta camina a <b>3 m/s</b> durante <b>200 s</b> y luego corre a <b>6 m/s</b> durante <b>100 s</b>.',steps:[
+  N({pts:0.5,units:true,q:'<b>a)</b> ¿Qué distancia total recorre?',ans:1200,unit:'m',hint:'Calcula s = v × t en cada tramo y suma.',sol:['Tramo 1: 3 × 200 = 600 m.','Tramo 2: 6 × 100 = 600 m.','Total: 600 + 600 = <b>1.200 m</b>.']}),
   N({pts:0.5,units:true,q:'<b>b)</b> ¿Cuál es su velocidad media en todo el recorrido?',ans:4,unit:'m/s',hint:'Distancia total entre tiempo total.',trap:[{v:4.5,msg:'Has hecho la media de las dos velocidades (3 y 6). La velocidad media es distancia total / tiempo total.'},{v:12,msg:'Has dividido entre un solo tiempo. Usa el tiempo total (200 + 100).'}],sol:['Tiempo total: 200 + 100 = 300 s.','v<sub>m</sub> = s total / t total = 1.200 m / 300 s.','<b>v<sub>m</sub> = 4 m/s</b> (no 4,5: no es la media de las velocidades).']})]},
- {t:'Ejercicio 4 · Movimiento rectilíneo uniforme',txt:'Un dron vuela en MRU a <b>15 m/s</b>.',steps:[
-  N({pts:0.5,units:true,q:'<b>a)</b> ¿Qué distancia recorre en 30 s?',ans:450,unit:'m',hint:'s = v · t',sol:['s = v · t = 15 m/s · 30 s.','<b>s = 450 m</b>.']}),
+ {t:'Ejercicio 4: Movimiento rectilíneo uniforme',txt:'Un dron vuela en MRU a <b>15 m/s</b>.',steps:[
+  N({pts:0.5,units:true,q:'<b>a)</b> ¿Qué distancia recorre en 30 s?',ans:450,unit:'m',hint:'s = v × t',sol:['s = v × t = 15 m/s × 30 s.','<b>s = 450 m</b>.']}),
   N({pts:0.5,units:true,q:'<b>b)</b> ¿Cuánto tarda en recorrer 2.100 m?',ans:140,unit:'s',hint:'t = s / v',trap:[{v:31500,msg:'Has multiplicado. Para el tiempo se divide: t = s / v.'}],sol:['t = s / v = 2.100 m / 15 m/s.','<b>t = 140 s</b>.']})]},
- {t:'Ejercicio 5 · Tabla y gráfica s-t',txt:'Un patinete se mueve en MRU. Esta es la tabla de su movimiento:<table class="sum"><tr><th>t (s)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>s (m)</th><td>0</td><td>14</td><td></td><td></td><td></td></tr></table>',steps:[
-  {k:'multi',pts:0.25,q:'<b>a)</b> Completa la tabla.',fields:[{l:'s en 4 s',ans:28,unit:'m'},{l:'s en 6 s',ans:42,unit:'m'},{l:'s en 8 s',ans:56,unit:'m'}],hint:'En 2 s recorre 14 m. ¿Cuánto en cada intervalo de 2 s?',sol:['En cada 2 s recorre 14 m (MRU).','4 s → 28 m · 6 s → 42 m · 8 s → <b>56 m</b>.']},
+ {t:'Ejercicio 5: Tabla y gráfica s-t',txt:'Un patinete se mueve en MRU. Esta es la tabla de su movimiento:<table class="sum"><tr><th>t (s)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>s (m)</th><td>0</td><td>14</td><td></td><td></td><td></td></tr></table>',steps:[
+  {k:'multi',pts:0.25,q:'<b>a)</b> Completa la tabla.',fields:[{l:'s en 4 s',ans:28,unit:'m'},{l:'s en 6 s',ans:42,unit:'m'},{l:'s en 8 s',ans:56,unit:'m'}],hint:'En 2 s recorre 14 m. ¿Cuánto en cada intervalo de 2 s?',sol:['En cada 2 s recorre 14 m (MRU).','4 s → 28 m; 6 s → 42 m; 8 s → <b>56 m</b>.']},
   {k:'self',pts:0.5,q:'<b>b)</b> En tu cuaderno, dibuja la gráfica s-t (t en el eje horizontal). Cuando acabes, mira el modelo.',model:'Puntos (0, 0), (2, 14), (4, 28), (6, 42) y (8, 56), unidos por <b>una recta que sale del origen</b> (el punto (0, 0) es un punto más).',checks:['Ejes con nombre y unidades (t en s, s en m)','Puntos bien situados','Los puntos se unen con una recta que pasa por el origen'],hint:'Marca cada pareja (t, s) como un punto.'},
-  N({pts:0.5,units:true,q:'<b>c)</b> Esta es la gráfica correcta. Calcula la velocidad del patinete leyendo el punto marcado.'+FIG_E5,ans:7,unit:'m/s',hint:'v = s / t con los datos del punto (6 s, 42 m).',trap:[{v:0.143,msg:'Has dividido al revés (t / s).'}],sol:['Punto leído: t = 6 s · s = 42 m.','v = s / t = 42 m / 6 s.','<b>v = 7 m/s</b>.']}),
+  N({pts:0.5,units:true,q:'<b>c)</b> Esta es la gráfica correcta. Calcula la velocidad del patinete leyendo el punto marcado.'+FIG_E5,ans:7,unit:'m/s',hint:'v = s / t con los datos del punto (6 s, 42 m).',trap:[{v:0.143,msg:'Has dividido al revés (t / s).'}],sol:['Punto leído: t = 6 s; s = 42 m.','v = s / t = 42 m / 6 s.','<b>v = 7 m/s</b>.']}),
   {k:'opt',pts:0.25,q:'<b>d)</b> ¿Qué tipo de movimiento es y cómo lo sabes por la gráfica?',subs:[{q:'Tipo de movimiento',o:['MRU','Acelerado','En reposo'],ok:0},{q:'Razón',o:['Es una recta inclinada que sale del origen: recorre lo mismo cada segundo','Es una curva: va cada vez más rápido','Es una recta horizontal: no avanza'],ok:0}],hint:'Fíjate en la forma de la gráfica.',sol:['<b>MRU</b>: velocidad constante.','Recta inclinada que sale del origen → recorre lo mismo cada segundo.']}]},
- {t:'Ejercicio 6 · Gráfica v-t',txt:'La gráfica muestra la velocidad de una moto en cuatro tramos, numerados del 1 al 4.'+FIG_E6,steps:[
-  {k:'opt',pts:0.5,q:'<b>a)</b> Indica qué hace la moto en cada tramo.',subs:[1,2,3,4].map((n,i)=>({q:'Tramo '+n,o:['parada','MRU','acelera','frena'],ok:[2,1,3,0][i]})),hint:'v sube → acelera · v constante y mayor que 0 → MRU · v baja → frena · v = 0 → parada.',sol:['Tramo 1: v sube de 0 a 9 → <b>acelera</b>.','Tramo 2: v constante a 9 m/s → <b>MRU</b> (no está parada).','Tramo 3: v baja de 9 a 0 → <b>frena</b>.','Tramo 4: v = 0 → <b>parada</b>.']},
-  N({pts:0.5,units:true,q:'<b>b)</b> Calcula la aceleración en el tramo 1.',ans:1.5,unit:'m/s²',hint:'El tramo 1 va de t = 0 s (v = 0) a t = 6 s (v = 9 m/s). a = Δv / Δt.',trap:[{v:9,msg:'Has leído la velocidad final. La aceleración es cuánto cambia v en cada segundo: Δv / Δt.'}],sol:['Datos: v₀ = 0 en t = 0 · v = 9 m/s en t = 6 s.','a = (v − v₀) / t = (9 − 0) / 6.','<b>a = 1,5 m/s²</b>.']}),
-  N({pts:0.25,units:true,neg:true,q:'<b>c)</b> Calcula la aceleración en el tramo 3 (con su signo).',ans:-3,unit:'m/s²',hint:'El tramo 3 va de t = 10 s (v = 9) a t = 13 s (v = 0).',trap:[{v:3,msg:'Falta el signo: en el tramo 3 la velocidad disminuye.'}],sol:['Datos: v₀ = 9 m/s en t = 10 s · v = 0 en t = 13 s.','a = (0 − 9) / (13 − 10) = −9 / 3.','<b>a = −3 m/s²</b>.']}),
+ {t:'Ejercicio 6: Gráfica v-t',txt:'La gráfica muestra la velocidad de una moto en cuatro tramos, numerados del 1 al 4.'+FIG_E6,steps:[
+  {k:'opt',pts:0.5,q:'<b>a)</b> Indica qué hace la moto en cada tramo.',subs:[1,2,3,4].map((n,i)=>({q:'Tramo '+n,o:['parada','MRU','acelera','frena'],ok:[2,1,3,0][i]})),hint:'v sube → acelera; v constante y mayor que 0 → MRU; v baja → frena; v = 0 → parada.',sol:['Tramo 1: v sube de 0 a 9 → <b>acelera</b>.','Tramo 2: v constante a 9 m/s → <b>MRU</b> (no está parada).','Tramo 3: v baja de 9 a 0 → <b>frena</b>.','Tramo 4: v = 0 → <b>parada</b>.']},
+  N({pts:0.5,units:true,q:'<b>b)</b> Calcula la aceleración en el tramo 1.',ans:1.5,unit:'m/s²',hint:'El tramo 1 va de t = 0 s (v = 0) a t = 6 s (v = 9 m/s). a = Δv / Δt.',trap:[{v:9,msg:'Has leído la velocidad final. La aceleración es cuánto cambia v en cada segundo: Δv / Δt.'}],sol:['Datos: v₀ = 0 en t = 0; v = 9 m/s en t = 6 s.','a = (v − v₀) / t = (9 − 0) / 6.','<b>a = 1,5 m/s²</b>.']}),
+  N({pts:0.25,units:true,neg:true,q:'<b>c)</b> Calcula la aceleración en el tramo 3 (con su signo).',ans:-3,unit:'m/s²',hint:'El tramo 3 va de t = 10 s (v = 9) a t = 13 s (v = 0).',trap:[{v:3,msg:'Falta el signo: en el tramo 3 la velocidad disminuye.'}],sol:['Datos: v₀ = 9 m/s en t = 10 s; v = 0 en t = 13 s.','a = (0 − 9) / (13 − 10) = −9 / 3.','<b>a = −3 m/s²</b>.']}),
   {k:'opt',pts:0.25,subs:[{q:'¿Qué significa el signo de ese resultado?',o:['Frena: pierde 3 m/s de velocidad cada segundo','Va hacia atrás','Acelera: gana 3 m/s cada segundo','Está parada'],ok:0}],hint:'En el tramo 3 la velocidad baja.',sol:['Aceleración negativa con v positiva → <b>frena</b>.','Pierde 3 m/s cada segundo. No significa que vaya hacia atrás.']}]},
- {t:'Ejercicio 7 · La aceleración',txt:'Un coche pasa de <b>54 km/h</b> a <b>126 km/h</b> en <b>5 s</b>. Calcula su aceleración en la unidad del Sistema Internacional.',steps:[
-  N({pts:0.25,units:true,q:'Paso 1: la velocidad inicial, 54 km/h, en la unidad del SI.',ans:15,unit:'m/s',hint:'54 km/h · 1.000 m / 1 km · 1 h / 3.600 s',sol:['54 km/h · 1.000 m / 1 km · 1 h / 3.600 s = <b>15 m/s</b>.']}),
-  N({pts:0.25,units:true,q:'Paso 2: la velocidad final, 126 km/h, en la unidad del SI.',ans:35,unit:'m/s',hint:'126 km/h · 1.000 m / 1 km · 1 h / 3.600 s',sol:['126 km/h · 1.000 m / 1 km · 1 h / 3.600 s = <b>35 m/s</b>.']}),
+ {t:'Ejercicio 7: La aceleración',txt:'Un coche pasa de <b>54 km/h</b> a <b>126 km/h</b> en <b>5 s</b>. Calcula su aceleración en la unidad del Sistema Internacional.',steps:[
+  N({pts:0.25,units:true,q:'Paso 1: la velocidad inicial, 54 km/h, en la unidad del SI.',ans:15,unit:'m/s',hint:'54 km/h × 1.000 m / 1 km × 1 h / 3.600 s',sol:['54 km/h × 1.000 m / 1 km × 1 h / 3.600 s = <b>15 m/s</b>.']}),
+  N({pts:0.25,units:true,q:'Paso 2: la velocidad final, 126 km/h, en la unidad del SI.',ans:35,unit:'m/s',hint:'126 km/h × 1.000 m / 1 km × 1 h / 3.600 s',sol:['126 km/h × 1.000 m / 1 km × 1 h / 3.600 s = <b>35 m/s</b>.']}),
   N({pts:0.5,units:true,q:'Paso 3: la aceleración.',ans:4,unit:'m/s²',hint:'a = (v − v₀) / t con las velocidades en m/s.',trap:[{v:14.4,msg:'Has restado en km/h ((126 − 54) / 5). Pasa antes a m/s.'}],sol:['a = (v − v₀) / t = (35 − 15) / 5.','a = 20 / 5 = <b>4 m/s²</b>.']})]},
- {t:'Ejercicio 8 · Verdadero o falso razonado',txt:'«Si la velocidad media de un viaje es 60 km/h, el coche marcó 60 km/h en todo momento.»',steps:[
+ {t:'Ejercicio 8: Verdadero o falso razonado',txt:'«Si la velocidad media de un viaje es 60 km/h, el coche marcó 60 km/h en todo momento.»',steps:[
   {k:'opt',pts:0.25,subs:[{q:'¿V o F?',o:['Verdadero','Falso'],ok:1}],hint:'¿La media dice lo que marcó el velocímetro en cada instante?',sol:['<b>Falso</b>.']},
   {k:'self',pts:0.25,q:'Explica por qué en una frase (en tu cuaderno) y compara.',model:'La velocidad media es la distancia total entre el tiempo total; no dice qué marcó el velocímetro en cada momento. El coche pudo ir a 40 km/h en unos tramos y a 80 km/h en otros.',checks:['Dices qué es la velocidad media (distancia total / tiempo total)','Explicas que pudo ir más rápido y más despacio']}]},
- {t:'Ejercicio 9 · Argumentación científica',txt:'Un compañero dice: «Si un coche tiene aceleración negativa, es que va marcha atrás.» ¿Tiene razón? Justifica tu respuesta (3-4 líneas).',steps:[
-  {k:'self',pts:1,q:'Escríbela en tu cuaderno y luego compara con el modelo. <span class="small">Puntúa 2 = lo identifica y lo justifica con el modelo · 1 = lo identifica pero la justificación es incompleta · 0 = no.</span>',model:'<b>No tiene razón.</b> La aceleración mide cuánto cambia la velocidad cada segundo: a = (v − v₀) / t. Si es negativa, la velocidad disminuye: el coche <b>frena</b>, pero puede seguir avanzando (por ejemplo, de 10 m/s a 4 m/s). Ir marcha atrás depende del sentido de la velocidad, no del signo de la aceleración.',checks:['Dice que no tiene razón','Explica qué mide la aceleración (cambio de velocidad por segundo)','Concluye que negativa = pierde velocidad / frena, no «va hacia atrás»']}]}
+ {t:'Ejercicio 9: Argumentación científica',txt:'Un compañero dice: «Si un coche tiene aceleración negativa, es que va marcha atrás.» ¿Tiene razón? Justifica tu respuesta (3-4 líneas).',steps:[
+  {k:'self',pts:1,q:'Escríbela en tu cuaderno y luego compara con el modelo. <span class="small">Puntúa 2 = lo identifica y lo justifica con el modelo; 1 = lo identifica pero la justificación es incompleta; 0 = no.</span>',model:'<b>No tiene razón.</b> La aceleración mide cuánto cambia la velocidad cada segundo: a = (v − v₀) / t. Si es negativa, la velocidad disminuye: el coche <b>frena</b>, pero puede seguir avanzando (por ejemplo, de 10 m/s a 4 m/s). Ir marcha atrás depende del sentido de la velocidad, no del signo de la aceleración.',checks:['Dice que no tiene razón','Explica qué mide la aceleración (cambio de velocidad por segundo)','Concluye que negativa = pierde velocidad / frena, no «va hacia atrás»']}]}
  ]},
-{id:3,name:'3 · Reto',min:10,
+{id:3,name:'3: Reto',min:10,
  intro:`<b>Reto (≈10 min).</b> Más difícil que el examen a propósito: mezcla unidades, trampas y gráficas. Sin chuleta. Si fallas alguno, no pasa nada: es entrenamiento.`,
  items:[
  {t:'Ida y vuelta',txt:'Un ciclista recorre un camino de <b>1.200 m</b> a <b>4 m/s</b> y vuelve por el mismo camino a <b>6 m/s</b>.',steps:[
@@ -208,7 +208,7 @@ const LEVELS=[
   N({units:true,q:'¿Y en la vuelta?',ans:200,unit:'s',hint:'t = s / v',sol:['t = 1.200 m / 6 m/s = <b>200 s</b>.']}),
   N({units:true,q:'Velocidad media de todo el recorrido (ida y vuelta).',ans:4.8,unit:'m/s',hint:'Distancia total (2.400 m) entre tiempo total.',trap:[{v:5,msg:'Has hecho la media de 4 y 6. Usa distancia total / tiempo total.'},{v:2.4,msg:'Has usado solo 1.200 m para el recorrido completo: ida y vuelta son 2.400 m.'}],sol:['Distancia total: 1.200 + 1.200 = 2.400 m.','Tiempo total: 300 + 200 = 500 s.','v<sub>m</sub> = 2.400 / 500 = <b>4,8 m/s</b> (no 5).']})]},
  {t:'Tren contra coche',txt:'Un tren circula a <b>90 km/h</b> y un coche a <b>22 m/s</b>.',steps:[
-  N({units:true,q:'Pasa la velocidad del tren a m/s.',ans:25,unit:'m/s',hint:'Divide entre 3,6 (o usa los factores).',sol:['90 km/h · 1.000 m / 1 km · 1 h / 3.600 s = <b>25 m/s</b>.']}),
+  N({units:true,q:'Pasa la velocidad del tren a m/s.',ans:25,unit:'m/s',hint:'Divide entre 3,6 (o usa los factores).',sol:['90 km/h × 1.000 m / 1 km × 1 h / 3.600 s = <b>25 m/s</b>.']}),
   {k:'opt',subs:[{q:'¿Quién va más rápido?',o:['El tren','El coche'],ok:0}],hint:'Compara en la misma unidad: 25 m/s frente a 22 m/s.',sol:['Tren 25 m/s > coche 22 m/s → <b>el tren</b>.']},
   N({units:true,q:'¿Cuánto tarda el tren en recorrer 4,5 km? (en segundos)',ans:180,unit:'s',hint:'4,5 km = 4.500 m. t = s / v.',trap:[{v:0.05,msg:'Has dejado la distancia en km con la velocidad en m/s. Pasa 4,5 km a 4.500 m.'}],sol:['4,5 km = 4.500 m.','t = s / v = 4.500 / 25 = <b>180 s</b> (3 min).']})]},
  {t:'Frenada',txt:'Un coche circula a <b>72 km/h</b> y frena hasta pararse en <b>8 s</b>.',steps:[
@@ -218,10 +218,10 @@ const LEVELS=[
  {t:'Dos móviles, una gráfica',txt:'Dos móviles salen a la vez del origen en MRU. Observa sus gráficas s-t.'+FIG_R4,steps:[
   N({units:true,q:'Velocidad de M1 (punto marcado).',ans:5,unit:'m/s',hint:'v = s / t con (4 s, 20 m).',sol:['v = 20 m / 4 s = <b>5 m/s</b>.']}),
   N({units:true,q:'Velocidad de M2 (punto marcado).',ans:8,unit:'m/s',hint:'v = s / t con (5 s, 40 m).',sol:['v = 40 m / 5 s = <b>8 m/s</b>.','Más pendiente = más velocidad.']}),
-  N({units:true,q:'¿Qué distancia los separa a los 10 s?',ans:30,unit:'m',hint:'Calcula s = v · t para cada uno y resta.',sol:['M1: 5 · 10 = 50 m · M2: 8 · 10 = 80 m.','Separación: 80 − 50 = <b>30 m</b>.']})]},
+  N({units:true,q:'¿Qué distancia los separa a los 10 s?',ans:30,unit:'m',hint:'Calcula s = v × t para cada uno y resta.',sol:['M1: 5 × 10 = 50 m; M2: 8 × 10 = 80 m.','Separación: 80 − 50 = <b>30 m</b>.']})]},
  {t:'Encuentra el error',txt:'Un compañero resuelve: «Un coche pasa de 36 km/h a 72 km/h en 4 s. a = (72 − 36) / 4 = 9 m/s².»',steps:[
   {k:'opt',subs:[{q:'¿Dónde está el error?',o:['Resta bien, pero no ha pasado las velocidades a m/s antes de calcular','La fórmula de la aceleración es otra','Debería dividir entre 4 y entre 36','No hay error'],ok:0}],hint:'Mira las unidades de las velocidades y las del resultado que da.',sol:['Ha restado en km/h y ha puesto m/s² al resultado.','Hay que pasar antes a m/s.']},
-  N({units:true,q:'Corrige el cálculo: aceleración correcta.',ans:2.5,unit:'m/s²',hint:'36 km/h = 10 m/s · 72 km/h = 20 m/s',trap:[{v:9,msg:'Es el resultado del compañero (con el error).'}],sol:['36 km/h = 10 m/s · 72 km/h = 20 m/s.','a = (20 − 10) / 4 = <b>2,5 m/s²</b>.']})]}
+  N({units:true,q:'Corrige el cálculo: aceleración correcta.',ans:2.5,unit:'m/s²',hint:'36 km/h = 10 m/s; 72 km/h = 20 m/s',trap:[{v:9,msg:'Es el resultado del compañero (con el error).'}],sol:['36 km/h = 10 m/s; 72 km/h = 20 m/s.','a = (20 − 10) / 4 = <b>2,5 m/s²</b>.']})]}
  ]}
 ];
 
@@ -263,8 +263,8 @@ function go(l,i,scr){S.p={l,i,scr:scr||'item'};save();render();window.scrollTo(0
 function pills(){
   $('pills').innerHTML=LEVELS.map((L,l)=>`<button class="pill ${S.p.scr==='item'&&S.p.l===l?'on':''}" data-a="lvl" data-l="${l}">${L.name}</button>`).join('')+`<button class="pill ${S.p.scr==='sum'?'on':''}" data-a="sumv" style="flex:.7">Enviar</button>`;
   let meta='';
-  if(S.p.scr==='item'){const L=LEVELS[S.p.l];meta=`Ejercicio ${S.p.i+1} de ${L.items.length} · ≈${L.min} min el nivel`}
-  else meta='Repaso UD3 · El movimiento de los cuerpos';
+  if(S.p.scr==='item'){const L=LEVELS[S.p.l];meta=`Ejercicio ${S.p.i+1} de ${L.items.length}, ≈${L.min} min el nivel`}
+  else meta='Repaso UD3: El movimiento de los cuerpos';
   $('meta').textContent=meta;
 }
 function stepHTML(l,i,s,st,n){
@@ -308,7 +308,7 @@ function itemScreen(){
   const {l,i}=S.p,L=LEVELS[l],it=L.items[i];
   let h='';
   if(i===0){h+=`<div class="card intro">${L.intro}</div>`;
-    if(L.chuleta) h+=`<div class="card chuleta"><b>Chuleta</b> (solo en este nivel)<br>v = s / t · s = v · t · t = s / v<br>a = (v final − v inicial) / t<br>km/h → m/s: ÷ 3,6 · m/s → km/h: × 3,6<br>Distancia = todo el camino · desplazamiento = línea recta de A a B</div>`}
+    if(L.chuleta) h+=`<div class="card chuleta"><b>Chuleta</b> (solo en este nivel)<br>v = s / t; s = v × t; t = s / v<br>a = (v final − v inicial) / t<br>km/h → m/s: ÷ 3,6; m/s → km/h: × 3,6<br>Distancia = todo el camino; desplazamiento = línea recta de A a B</div>`}
   h+=`<div class="card"><h2>${it.t}</h2><div>${it.txt}</div>`;
   let unlocked=true;
   it.steps.forEach((st,s)=>{ if(unlocked){h+=stepHTML(l,i,s,st,it.steps.length)}
@@ -326,7 +326,7 @@ function summary(){
   const rep=[];
   LEVELS.forEach((L,l)=>L.items.forEach((it,i)=>{let bad=false;it.steps.forEach((st,s)=>{const v=stepVal(S.s[sk(l,i,s)]);if(v!=null&&v<1)bad=true});if(bad)rep.push([l,i,it.t])}));
   h+=`<div class="card"><h2>A repasar</h2>`;
-  if(rep.length) h+=rep.map(r=>`<button class="opt" data-a="goto" data-l="${r[0]}" data-i="${r[1]}">${LEVELS[r[0]].name.slice(4)} · ${r[2]}</button>`).join('');
+  if(rep.length) h+=rep.map(r=>`<button class="opt" data-a="goto" data-l="${r[0]}" data-i="${r[1]}">${LEVELS[r[0]].name.slice(3)}, ${r[2]}</button>`).join('');
   else h+=`<div>Nada marcado como fallo. Si te has dejado apartados sin hacer, vuelve a su nivel con los botones de arriba.</div>`;
   const falt=levelStats(0).n-levelStats(0).done+levelStats(1).n-levelStats(1).done+levelStats(2).n-levelStats(2).done;
   h+=`</div><div class="card"><h2>Enviar respuestas (deberes)</h2><p>Cuando termines, envía tus resultados por el formulario de deberes. Este botón <b>no entrega nada por sí solo</b>: abre el formulario con tu resumen ya escrito; allí escribe tu nombre y primer apellido y pulsa «Enviar».</p>

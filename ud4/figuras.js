@@ -56,9 +56,10 @@ F4.flecha=d=>{const F=d.F,A=Math.abs(F),V=d.dir==='v',sg=F<0?-1:1;let e=d.esc||M
   for(let y=oy-Math.floor((oy-gy0)/c)*c;y<=gy1+.1;y+=c)s+=ln(gx0,y,gx1,y,INK,1,g);
   const x2=V?ox:ox+sg*MAX,y2=V?oy-sg*MAX:oy;
   s+=flecha(ox,oy,x2,y2,FZ,7)+ci(ox,oy,7,{fill:INK,opacity:op(4)});
+  const ve=k=>has(d.n)&&k>d.n?0:op(k);
   const val=N(A),dir='dirección: '+(V?'vertical':'horizontal'),sent='sentido: '+sen,pa='punto de aplicación';
-  if(V){s+=tx(ox+16,(oy+y2)/2+6,val,{c:FZ,a:'start',op:op(1),s:22})+tx(215,oy+6,pa,{a:'start',op:op(4)})+tx(215,100,dir,{a:'start',op:op(2)})+tx(215,140,sent,{a:'start',op:op(3)})}
-  else{s+=tx((ox+x2)/2,oy-14,val,{c:FZ,op:op(1),s:22})+tx(ox,oy+36,pa,{op:op(4)})+tx(120,170,dir,{op:op(2),s:18})+tx(320,170,sent,{op:op(3),s:18})}
+  if(V){s+=tx(ox+16,(oy+y2)/2+6,val,{c:FZ,a:'start',op:ve(1),s:22})+tx(215,oy+6,pa,{a:'start',op:ve(4)})+tx(215,100,dir,{a:'start',op:ve(2)})+tx(215,140,sent,{a:'start',op:ve(3)})}
+  else{s+=tx((ox+x2)/2,oy-14,val,{c:FZ,op:ve(1),s:22})+tx(ox,oy+36,pa,{op:ve(4)})+tx(120,170,dir,{op:ve(2),s:18})+tx(320,170,sent,{op:ve(3),s:18})}
   s+=tx(W/2,V?256:200,'cada cuadro: '+N(e),{b:0,s:17});
   return svg(W,V?266:212,s,'Fuerza de '+val+', '+dir+', '+sent)};
 
@@ -75,23 +76,26 @@ F4.muelle=d=>{const x=d.x,L0=d.L0,con=has(L0),top=24,s0=con?190/(L0+x):0,nat=con
   if(con){s+=cotaV(top,yN,(d.dos?a:b)-42,'L₀ = '+CM(L0),1)+cotaV(top,yE,cx2,CM(L0+x))}
   return svg(W,yE+52,s,'Muelle colgado con una pesa de '+N(d.F)+(con?'. Sin carga mide '+CM(L0)+' y con carga '+CM(L0+x):'. Se alarga '+CM(x)))};
 
+/* En las dos figuras siguientes: l acorta las flechas y hueco:1 guarda su sitio antes de dibujarlas. */
 /* ---------- cuerpo sobre una mesa: m, P, ver ---------- */
-F4.mesa=d=>{const W=360,cx=180,T=d.ver?150:20,mid=T+28,P=has(d.P)?d.P:(has(d.m)?d.m*G:null),val=has(P)?' = '+N(P):'';
+F4.mesa=d=>{const W=360,cx=180,l=d.l||MAX,alto=d.ver||d.hueco,T=alto?Math.max(20,l-30):20,mid=T+28,P=has(d.P)?d.P:(has(d.m)?d.m*G:null),val=has(P)?' = '+N(P):'';
   let s=ln(50,T+57,310,T+57,INK,5)+ln(70,T+58,70,T+130)+ln(290,T+58,290,T+130)+ln(30,T+130,330,T+130,INK,2)+rc(cx-56,T,112,56);
-  const t=has(d.m)?un(d.m,'kg'):(has(d.P)&&!d.ver?'P = '+N(d.P):'');if(t)s+=tx(cx,mid+7,t,{s:17});
-  if(d.ver)s+=flecha(cx-38,mid,cx-38,mid-MAX,FZ,6)+tx(cx-48,mid-MAX+20,'F'+val,{c:FZ,a:'end'})+
-    flecha(cx+38,mid,cx+38,mid+MAX,FZ,6)+tx(cx+48,mid+MAX-4,'P'+val,{c:FZ,a:'start'});
-  return svg(W,d.ver?mid+MAX+18:T+142,s,'Cuerpo apoyado sobre una mesa'+(has(d.m)?', '+d.m+' kg':'')+(d.ver?'. Peso hacia abajo y fuerza de la mesa hacia arriba, iguales':''))};
+  const t=has(d.m)?un(d.m,'kg'):(has(d.P)&&!d.ver?'P = '+N(d.P):'');if(t)s+=tx(d.ver?cx-34:cx,mid+7,t,{s:17});
+  /* la fuerza de la mesa sale de donde se apoya el cuerpo; el peso, de su centro */
+  if(d.ver)s+=flecha(cx-12,T+56,cx-12,T+56-l,FZ,6)+tx(cx-24,T+56-l+20,'F'+val,{c:FZ,a:'end',s:24})+
+    flecha(cx+12,mid,cx+12,mid+l,FZ,6)+ci(cx+12,mid,5,{fill:INK})+tx(cx+24,mid+l-4,'P'+val,{c:FZ,a:'start',s:24});
+  return svg(W,alto?Math.max(T+142,mid+l+18):T+142,s,'Cuerpo apoyado sobre una mesa'+(has(d.m)?', '+d.m+' kg':'')+(d.ver?'. Peso hacia abajo y fuerza de la mesa hacia arriba, iguales':''))};
 
 /* ---------- cuerpo colgado de un cable: m, mov (1 sube, −1 baja), ver, F (tensión), P ---------- */
-F4.colgado=d=>{const W=380,cx=170,P=has(d.P)?d.P:(has(d.m)?d.m*G:null),Fa=has(d.F)?d.F:P,L=escala([P||1,Fa||1]),
-  up=d.ver?(has(P)?L(Fa):MAX):0,dn=d.ver?(has(P)?L(P):MAX):0,T=d.ver?Math.max(96,up+24):100,mid=T+28,nom=d.mov?'F':'T';
-  let s=techo(cx-50,cx+50,16)+ln(cx,16,cx,T)+rc(cx-50,T,100,56);
-  const t=has(d.m)?un(d.m,'kg'):(has(d.P)&&!d.ver?'P = '+N(d.P):'');if(t)s+=tx(cx-6,mid+7,t,{s:17});
+F4.colgado=d=>{const W=380,cx=170,l=d.l||MAX,alto=d.ver||d.hueco,P=has(d.P)?d.P:(has(d.m)?d.m*G:null),Fa=has(d.F)?d.F:P,L=escala([P||1,Fa||1]),
+  k=v=>(has(P)?L(v):MAX)*l/MAX,up=d.ver?k(Fa):0,dn=d.ver?k(P):0,T=alto?Math.max(96,(d.ver?up:l)+24):100,mid=T+28;
+  let s=techo(cx-50,cx+50,16)+ln(cx,16,cx,T)+rc(cx-56,T,112,56);
+  const t=has(d.m)?un(d.m,'kg'):(has(d.P)&&!d.ver?'P = '+N(d.P):'');if(t)s+=tx(d.ver?cx-30:cx-6,mid+7,t,{s:d.ver?16:17});
   if(d.mov){const sg=d.mov<0?-1:1;s+=vel(cx-86,mid+30*sg,cx-86,mid-30*sg)+tx(cx-100,mid+6,'v',{c:VE,a:'end'})}
-  if(d.ver)s+=flecha(cx+36,mid,cx+36,mid-up,FZ,6)+tx(cx+46,mid-up+18,nom+(has(Fa)?' = '+N(Fa):''),{c:FZ,a:'start'})+
-    flecha(cx+36,mid,cx+36,mid+dn,FZ,6)+tx(cx+46,mid+dn-4,'P'+(has(P)?' = '+N(P):''),{c:FZ,a:'start'});
-  return svg(W,d.ver?Math.max(T+70,mid+dn+18):T+72,s,'Cuerpo colgado de un cable'+(has(d.m)?', '+d.m+' kg':'')+(d.mov?(d.mov<0?', bajando':', subiendo'):''))};
+  /* la tensión sale de donde está atado el cable; el peso, del centro del cuerpo */
+  if(d.ver)s+=flecha(cx,T,cx,T-up,FZ,6)+tx(cx+14,T-up+22,'T'+(has(Fa)?' = '+N(Fa):''),{c:FZ,a:'start',s:24})+
+    flecha(cx,mid,cx,mid+dn,FZ,6)+ci(cx,mid,5,{fill:INK})+tx(cx+14,mid+dn-4,'P'+(has(P)?' = '+N(P):''),{c:FZ,a:'start',s:24});
+  return svg(W,alto?Math.max(T+72,mid+(d.ver?dn:l)+18):T+72,s,'Cuerpo colgado de un cable'+(has(d.m)?', '+d.m+' kg':'')+(d.mov?(d.mov<0?', bajando':', subiendo'):''))};
 
 /* ---------- palanca: g 1|2|3, F2 o m (resistencia), d2, d1, tr (tramo resistencia-fuerza; también t si es un número), total (barra), F1, ver, sin (solo nombres) ---------- */
 F4.palanca=d=>{const g=d.g||1,d2=d.d2,tr=has(d.tr)?d.tr:(typeof d.t==='number'?d.t:null),d1=has(d.d1)?d.d1:(has(tr)?d2+tr:(has(d.total)?d.total-d2:d2)),

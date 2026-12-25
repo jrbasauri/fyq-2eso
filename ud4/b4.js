@@ -43,11 +43,10 @@ const figLupa=v=>{let s=rc(70,88,130,52)+ln(20,142,250,142,null,3)+tx(135,180,'a
       poli([[322,138],[343,126],[362,146],[383,134],[403,152],[424,132],[445,148],[468,128],[488,150],[514,134]])+tx(420,188,'con lupa: irregulares',null,null,17)}
   return H.svgF(580,262,s,v?'Vista con lupa, las dos superficies lisas son irregulares y sus salientes se enganchan':'Una caja sobre el suelo: las dos superficies parecen lisas',45)};
 
-/* pie que anda hacia la derecha: la fuerza sobre el pie y la fuerza sobre el suelo */
+/* pie que anda hacia la derecha: la fuerza del suelo sobre el pie */
 const figPie=()=>{let s=rc(196,26,46,82)+rc(196,104,126,34)+ln(30,140,470,140,null,3);
   s+=fl(290,126,404,126,FZ,6)+tx(332,86,'el suelo empuja',FZ,'start',18)+tx(332,108,'el pie: adelante',FZ,'start',18);
-  s+=fl(250,154,136,154,FZ,6)+tx(206,184,'el pie empuja el suelo: atrás',FZ,null,18);
-  return H.svgF(500,200,s,'Al andar, el pie empuja el suelo hacia atrás y el rozamiento del suelo empuja el pie hacia delante')};
+  return H.svgF(500,150,s,'Al andar, el rozamiento del suelo empuja el pie hacia delante')};
 
 /* mano que aprieta un muelle y libro sobre una regla que se comba */
 const figMuelle=()=>{const s=ln(30,232,290,232,null,3)+zig(130,232,132,8)+ln(96,132,164,132,null,4)+rc(88,100,84,30)+rc(172,104,110,22)+
@@ -60,11 +59,11 @@ const figRegla=()=>{const P=[[30,150],[70,163],[110,173],[160,178],[210,173],[25
   return H.svgF(320,245,s,'Un libro sobre una regla apoyada por los extremos: la regla se comba y empuja el libro hacia arriba',40)};
 const figLibro=()=>H.svgF(320,245,rc(112,126,96,30)+ln(40,157,280,157,null,8)+ln(66,160,66,232)+ln(254,160,254,232)+ln(20,232,300,232),'Un libro sobre una mesa',40);
 
-/* carga colgada con escala FIJA (1.200 N = 130 px), para comparar la fuerza del cable con el peso */
+/* carga colgada con escala FIJA (1.200 N = 130 px), para comparar la tensión del cable con el peso */
 const figCable=(F,v)=>{const px=x=>x/1200*130,cx=130,T=165,m=T+28;let s=ln(cx-50,16,cx+50,16,null,3)+ln(cx,16,cx,T)+rc(cx-50,T,100,56);
-  s+=fl(cx+32,m,cx+32,m-px(F),FZ,6)+tx(cx+42,m-px(F)+20,'F = '+nb(miles(F)+' N'),FZ,'start',29)+fl(cx+32,m,cx+32,m+px(1000),FZ,6)+tx(cx+42,m+px(1000)-4,'P = '+nb('1.000 N'),FZ,'start',29);
+  s+=fl(cx,T,cx,T-px(F),FZ,6)+tx(cx+16,T-px(F)+26,'T = '+nb(miles(F)+' N'),FZ,'start',32)+fl(cx,m,cx,m+px(1000),FZ,6)+'<circle cx="'+cx+'" cy="'+m+'" r="5" fill="currentColor"/>'+tx(cx+16,m+px(1000)-4,'P = '+nb('1.000 N'),FZ,'start',32);
   if(v)s+=fl(cx-78,m+30,cx-78,m-30,VE,3,' stroke-dasharray="7 5"')+tx(cx-92,m+6,'v',VE,'end',30);
-  return H.svgF(370,m+px(1000)+14,s,'Carga colgada. Fuerza del cable '+F+' N hacia arriba y peso 1000 N hacia abajo',30)};
+  return H.svgF(370,m+px(1000)+14,s,'Carga colgada. Tensión del cable '+F+' N hacia arriba y peso 1000 N hacia abajo',30)};
 const miles=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 
 UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuaderno',fecha:'Puntos 2 y 3',titulo:'Rozamiento y equilibrio',
@@ -97,12 +96,12 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
          x.pasos.map((p,i)=>'<td>'+oc(S[j].n>i,p,'span')+'</td>').join('')+'</tr>').join('')+'</table></div>';
      return dos(figCaja({W:640,max:30,F:c.F,Fr:R,mov:1,res:e.n>=1?c.F-R:null,dx:e.ok?FIN[k]:INI}),
        '<p class="preg">La caja <b>ya se mueve</b> hacia la derecha. Rozamiento: '+fz('20 N')+'.</p>'+tabla+
-       oc(r>=1,'<p class="box xl">Basta con <b>igualar</b> el rozamiento. En la pág. 174 el libro dice «superar»: eso solo hace falta para <b>arrancar</b> o para <b>acelerar</b>.</p>'),460,500)},
+       oc(r>=1,'<p class="box xl">Para seguir igual, basta con <b>igualar</b> el rozamiento.</p>'),460,500)},
    anim:(el,r,st)=>{if(!st||r>0)return null;const k=st.cur,v=st.n[k],g=el.querySelector('g.mv');
      return A.corre('b4-tabla-'+k,v,()=>v===2&&g?{dur:3500,cada:(x,u)=>g.setAttribute('transform','translate('+(INI+(FIN[k]-INI)*EASE[k](u)).toFixed(1)+' 0)')}:null)},
    rev:[''],
    cuad:C('2.1 El rozamiento',[
-       ['Rozamiento',['se opone a que una superficie <b>deslice</b> sobre otra','las superficies son irregulares']],
+       ['Rozamiento',['se opone a que una superficie <b>deslice</b> sobre otra','si está quieto, vale lo mismo que el empujón']],
        ['Si ya se mueve',['<b>igualarlo</b> basta para seguir a '+ve('velocidad constante'),'superarlo solo hace falta para arrancar o '+ac('acelerar')]]],
      figCaja({max:20,F:20,Fr:20,mov:1,res:0})),
    nota:'Verificado: resultante = F − 20 N → −20, −10, 0 y +10 N. Cuando la caja se para, el rozamiento de deslizamiento desaparece. Error típico: «con 20 N contra 20 N se para». Aquí nace el ítem de argumentación del examen.'}})(),
@@ -122,7 +121,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
      return'<p class="preg">¿El rozamiento es siempre malo?</p>'+dos(
        '<div class="scroll"><table class="t wrap xl" style="width:100%"><tr><th>Nos ayuda a…</th><th>Nos perjudica porque…</th></tr>'+
          L.map((it,j)=>'<tr data-ek="'+j+'"'+(S[j].act?' class="ud-hl"':'')+'>'+it.x.map(t=>'<td>'+oc(S[j].ok,t,'span')+'</td>').join('')+'</tr>').join('')+'</table></div>',
-       oc(r>=1,figPie()+'<p class="box">Sin rozamiento no podrías dar un paso.</p>'),520,420)},
+       oc(r>=1,figPie()+'<p class="box" style="font-size:1.45rem">Sin rozamiento no podrías dar un paso.</p>'),520,420)},
    rev:[''],
    nota:'Verificado: sin cuentas. No hace falta nombrar el par acción-reacción. Error típico: «el rozamiento siempre va en contra del movimiento».'}})(),
 
@@ -130,7 +129,7 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    g:['Pregunta bisagra, a mano alzada con A, B, C o D. No corrijas todavía.','Respuesta: B. A = cree que hace falta más que el rozamiento; C = cree que ya lleva impulso; D = cree que sin acelerar no hay fuerzas.','Resultante cero: sigue igual. Si han fallado muchos, volver a la tabla.'],
    cuerpo:r=>'<p class="preg">Una caja se mueve a '+ve('velocidad constante')+'. El rozamiento es de '+fz('20 N')+'. ¿Con qué fuerza la empujan?</p>'+
      dos(ops(['más de 20 N','20 N','menos de 20 N','0 N'],1,r>=1),figCaja({max:20,F:r>=1?20:null,Fr:20,mov:1,res:r>=2?0:null}),300,420)+
-     oc(r>=2,'<p class="box">'+ve('Velocidad constante')+': la resultante es 0, así que el empujón <b>iguala</b> al rozamiento.</p>'),
+     oc(r>=2,'<p class="box" style="font-size:1.45rem">'+ve('Velocidad constante')+': la resultante es 0, así que el empujón <b>iguala</b> al rozamiento.</p>'),
    rev:['',''],
    nota:'Verificado: 20 − 20 = 0 N. Formativa: no se registra.'},
 
@@ -143,13 +142,13 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    rev:['','',''],
    nota:'Verificado: libro de 8 N, la mesa empuja con 8 N. Error típico: «la mesa no hace fuerza, solo estorba». No hace falta el nombre «normal».'},
 
-  (()=>{const L=[['Lámpara colgada',F4.colgado({}),'peso abajo y cable arriba','resultante 0: se compensan'],
-     ['Libro en la mesa',F4.mesa({}),'peso abajo y mesa arriba','resultante 0: se compensan'],
-     ['Bloque que sube a '+ve('velocidad constante'),F4.colgado({mov:1}),'peso abajo y cable arriba','resultante 0: sigue subiendo igual']]
-     .map(x=>({q:x[0]+x[1],pasos:[x[2],x[3]]}));
+  (()=>{const L=[['Lámpara colgada',v=>F4.colgado({ver:v,l:90,hueco:1}),'peso abajo y cable arriba','resultante 0: se compensan'],
+     ['Libro en la mesa',v=>F4.mesa({ver:v,l:90,hueco:1}),'peso abajo y mesa arriba','resultante 0: se compensan'],
+     ['Bloque que sube a '+ve('velocidad constante'),v=>F4.colgado({mov:1,ver:v,l:90,hueco:1}),'peso abajo y cable arriba','resultante 0: sigue subiendo igual']]
+     .map(x=>({q:x[0],fig:x[1],pasos:[x[2],x[3]]}));
    return{id:'b4-equil',sub:'3',ep:'3',parte:2,kick:K3,titulo:'En equilibrio',min:5,solo:1,ej:L,ejHasta:0,cmin:3,
    g:['Tres casos. Con «Paso ▶»: primero qué fuerzas hay, después cuánto vale la resultante.','Definición. Insiste: en equilibrio se puede estar quieto o moviéndose en línea recta a velocidad constante.','Al cuaderno: la definición y la lámpara con sus dos flechas iguales.'],
-   cuerpo:(r,st)=>'<p class="preg">¿Qué fuerzas actúan y cuánto vale la resultante?</p>'+cols(tarjetas(L,r,st),400)+
+   cuerpo:(r,st)=>'<p class="preg">¿Qué fuerzas actúan y cuánto vale la resultante?</p>'+cols(tarjetas(L.map((x,j)=>({q:x.q+x.fig(ES(L,j,r,st).n?1:0),pasos:x.pasos})),r,st),400)+
      oc(r>=1,'<p class="box xl">Un cuerpo está en <b>equilibrio</b> cuando la resultante es 0. Puede estar quieto <b>o</b> en MRU.</p>'),
    rev:[''],
    cuad:C('3.1 El equilibrio',[
@@ -167,14 +166,14 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    rev:[''],
    nota:'Verificado: 2 × 9,8 = 19,6 N. Error típico: dar la tensión en kg.'}})(),
 
-  (()=>{const L=[[1000,'F = P','resultante 0','velocidad constante o quieto',1],[1200,'F mayor que P','200 N hacia arriba',ac('acelera')+' hacia arriba',0],[800,'F menor que P','200 N hacia abajo',ac('acelera')+' hacia abajo',0]]
+  (()=>{const L=[[1000,'T = P','resultante 0','velocidad constante o quieto',1],[1200,'T mayor que P','200 N hacia arriba',ac('acelera')+' hacia arriba',0],[800,'T menor que P','200 N hacia abajo',ac('acelera')+' hacia abajo',0]]
      .map(x=>({q:x[1]+figCable(x[0],x[4]),pasos:[fz(x[2]),x[3]]}));
    return{id:'b4-grua',sub:'3',ep:'3',parte:2,kick:K3,titulo:'La grúa',min:4,solo:1,ej:L,ejHasta:0,
-   g:['Antes de nada, la pregunta, a mano alzada: ¿la fuerza es mayor que el peso? Luego los tres casos con «Paso ▶».','A velocidad constante la fuerza es igual al peso, también subiendo. Mayor que el peso solo mientras acelera hacia arriba.'],
-   cuerpo:(r,st)=>'<p class="preg">Una grúa sube una carga a '+ve('velocidad constante')+'. ¿La fuerza del cable es mayor que el peso?</p>'+cols(tarjetas(L,r,st),400)+
-     oc(r>=1,'<p class="box" style="font-size:1.3rem">No: <b>igual</b> al peso. Subir a velocidad constante no pide más fuerza que estar quieto.</p>'),
+   g:['Antes de nada, la pregunta, a mano alzada: ¿la tensión es mayor que el peso? Luego los tres casos con «Paso ▶».','A velocidad constante la tensión es igual al peso, también subiendo. Mayor que el peso solo mientras acelera hacia arriba.'],
+   cuerpo:(r,st)=>'<p class="preg">Una grúa sube una carga a '+ve('velocidad constante')+'. ¿La fuerza del cable es mayor que el peso?</p>'+oc(r>=1||!!st&&st.n.some(n=>n>0),cols(tarjetas(L,r,st),400))+
+     oc(r>=1,'<p class="box" style="font-size:1.45rem">No: <b>igual</b> al peso. Subir a velocidad constante no pide más fuerza que estar quieto.</p>'),
    rev:[''],
-   nota:'Verificado: 1.200 − 1.000 = 200 N y 1.000 − 800 = 200 N. Con F menor que P, si la carga iba subiendo, frena.'}})(),
+   nota:'Verificado: 1.200 − 1.000 = 200 N y 1.000 − 800 = 200 N. Con T menor que P, si la carga iba subiendo, frena.'}})(),
 
   {id:'b4-bis2',sub:'3',ep:'3',parte:2,kick:'3. ¿Seguimos?',titulo:'El libro quieto',min:3,solo:1,
    g:['Bisagra de reserva, a mano alzada con A, B, C o D.','Respuesta: C. Quieto: las fuerzas se compensan. A = «quieto, sin fuerzas»; B = «la mesa no hace fuerza»; D = «el peso tiene que ganar para que no se levante».'],

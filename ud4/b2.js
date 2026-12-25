@@ -11,8 +11,10 @@ const P=[];
 const K1='1.4.1. Rígido, elástico y plástico',K2='1.4.2. La ley de Hooke';
 const INK='currentColor',FZ=U4.K.fuerza,DI=U4.K.distancia;
 const T=H.txt(INK,17);
-const fila=(a,b,base)=>H.dos('center','1 1 '+(base||'26rem'))(a,b);
+const fila=(a,b,base)=>H.dos('center','0 1 '+(base||'26rem'))(a,b);
 const caja=h=>'<p class="box" style="margin-top:.7rem">'+nb(h)+'</p>';
+/* idea clave: letra grande */
+const idea=h=>'<p class="box" style="margin-top:.7rem;font-size:1.45rem">'+nb(h)+'</p>';
 const rejilla=(html,min)=>html.replace('class="ud-cards"','class="ud-cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,'+min+'),1fr))"');
 
 /* ---- figuras locales: antes, apretando y después (figuras.js no las tiene) ---- */
@@ -60,7 +62,7 @@ const dib=H.svgF(320,166,antesDespues(130,50,rig,rig,'rígido')+antesDespues(130
   'Antes y después de apretar y soltar: el rígido y el elástico quedan igual; el plástico queda aplastado',48);
 P.push({id:'b2-tipos',sub:'1.4.1',ep:'1.4.1',parte:1,kick:K1,titulo:'Tres comportamientos',min:5,solo:1,ej:L,ejHasta:0,
   g:['Con «Paso ▶»: primero si se nota el cambio; después, qué pasa al soltar.','Cuidado con la palabra «plástico»: aquí describe un comportamiento, no un material.','Al cuaderno: los tres nombres y el dibujo de antes y después. El elástico queda como estaba porque ha vuelto.'],
-  cuerpo:(r,st)=>tarjetas(L,r,st)+oc(r>=1,caja('Un chicle se estira mucho y es <b>plástico</b>. Una botella de plástico no es «plástica» por llamarse así.')),
+  cuerpo:(r,st)=>tarjetas(L,r,st)+oc(r>=1,idea('Un chicle se estira mucho y es <b>plástico</b>.')),
   rev:[''],cmin:2,
   cuad:C('1.4.1 Rígido, elástico y plástico',[
     ['Rígido',['no se aprecia que cambie de forma']],
@@ -76,7 +78,7 @@ P.push({id:'b2-hookeabre',sub:'1.4.2',ep:'1.4.2',parte:1,kick:K2,titulo:'El trip
     '<p class="preg">'+nb('Con ')+fz('6 N')+' se alarga '+di('3 cm')+'. ¿Y con '+fz('18 N')+'?</p>'+
     oc(r>=1,tb([['<th>Fuerza</th>','<th>Alargamiento</th>'],['<td>'+fz('6 N')+'</td>','<td>'+di('3 cm')+'</td>'],
       ['<td>'+fz('12 N')+'</td>','<td>'+di('6 cm')+'</td>'],['<td>'+fz('18 N')+'</td>','<td>'+(r>=2?di('<b>9 cm</b>'):'?')+'</td>']]))+
-    oc(r>=2,caja('Triple de fuerza, triple de alargamiento.'))),
+    oc(r>=2,idea('Triple de fuerza, triple de alargamiento.'))),
   rev:['',''],
   nota:'Verificado: 3 × 3 cm = 9 cm (18 N = 3 × 6 N). Error típico: sumar 12 N más y pedir 12 cm más.'});
 
@@ -102,8 +104,8 @@ P.push({id:'b2-hooke',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'La ley de H
   cuerpo:(r,st)=>{const n=ES(L,0,r,st).n;return fila(graf(n),
     tb([['<th>x (cm)</th>'].concat([0,1,2,3,4,5].map(x=>'<td>'+di(''+x)+'</td>')),
         ['<th>F (N)</th>'].concat([0,1,2,3,4,5].map(x=>'<td>'+(x<=n?fz(''+2*x):'')+'</td>'))])+
-    oc(r>=1,caja('<b>F entre x da siempre lo mismo</b>: '+fr(fz('F'),di('x'))+' = k, la constante del muelle.'))+
-    oc(r>=2,'<p class="box" style="margin-top:.7rem">'+nb('El alargamiento es proporcional a la fuerza: ')+'<b class="xl">'+fz('F')+' = k × '+di('x')+'</b><br>F en N, k en N/m, x en m.</p>'))},
+    oc(r>=1,idea('F entre x: siempre <b>2 N por cada cm</b>. Es k, la constante del muelle.'))+
+    oc(r>=2,'<p class="box" style="margin-top:.7rem;font-size:1.45rem">'+nb('El alargamiento es proporcional a la fuerza: ')+'<b class="xl">'+fz('F')+' = k × '+di('x')+'</b><br>F en N, k en N/m, x en m.<br>'+nb('2 N por cada cm = <b>200 N por cada m</b>')+'</p>'))},
   anim:(el,r,st)=>{const v=ES(L,0,r,st).n,ln=el.querySelector('.f4-recta');return UDH.A.corre('b2-hooke',v,n=>ln&&{dur:900,de:(n-1)/5,a:n/5,
     cada:f=>{ln.setAttribute('x2',66+340*f);ln.setAttribute('y2',290-240*f)}})},
   rev:['',''],cmin:4,
@@ -125,7 +127,7 @@ P.push({id:'b2-k',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'¿Cuánto vale 
 
 /* 8. x y F */
 (()=>{const L=[
-  {q:'¿x con '+fz('10 N')+'?',pasos:['Datos: '+fz('F = 10 N')+', k = 200 N/m','Fórmula: '+di('x')+' = '+fr(fz('F'),'k'),'Sustituir: x = '+fr(fz('10 N'),'200 N/m'),'Resolver: '+di('x = 0,05 m')+' = '+di('5 cm')],fin:di('0,05 m')},
+  {q:'¿Cuánto se alarga con '+fz('10 N')+'?',pasos:['Datos: '+fz('F = 10 N')+', k = 200 N/m','Fórmula: '+di('x')+' = '+fr(fz('F'),'k'),'Sustituir: x = '+fr(fz('10 N'),'200 N/m'),'Resolver: '+di('x = 0,05 m')+' = '+di('5 cm')],fin:di('0,05 m')},
   {q:'¿F para '+di('4 cm')+'?',pasos:['Datos: '+di('x = 4 cm')+' = '+di('0,04 m')+', k = 200 N/m','Fórmula: '+fz('F')+' = k × '+di('x'),'Sustituir: F = 200 N/m × '+di('0,04 m'),'Resolver: '+fz('F = 8 N')],fin:fz('8 N')}];
 P.push({id:'b2-xF',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'El mismo muelle, dos preguntas',min:5,solo:1,ej:L,ejHasta:0,
   g:['Muelle de k = 200 N/m. En el primero se busca x; en el segundo, F. Con «Paso ▶».','Se elige la fórmula ya despejada según lo que se pide.'],
@@ -135,7 +137,7 @@ P.push({id:'b2-xF',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'El mismo muell
 })();
 
 /* 9. TRAMPA: cuánto mide */
-(()=>{const L=[{q:'¿Cuánto <b>mide</b> con '+fz('10 N')+'?',pasos:['Alargamiento: '+di('x = 0,05 m')+' = '+di('5 cm'),'Longitud: '+di('12 cm + 5 cm = 17 cm')],fin:di('17 cm')}];
+(()=>{const L=[{q:'¿Cuánto <b>mide</b> con '+fz('10 N')+'?',pasos:['Alargamiento: '+di('x = 10 / 200 = 0,05 m')+' = '+di('5 cm'),'Longitud: '+di('12 cm + 5 cm = 17 cm')],fin:di('17 cm')}];
 P.push({id:'b2-trampa',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'Te piden la longitud',min:4,solo:1,ej:L,ejHasta:0,
   g:['Sin carga mide 12 cm y k = 200 N/m. Primero el alargamiento, después se suma la longitud sin carga. Con «Paso ▶».','El atajo tachado: multiplicar la longitud no vale, solo el alargamiento es proporcional a la fuerza.'],
   cuerpo:(r,st)=>'<p class="preg">Sin carga mide '+di('12 cm')+'. Con '+fz('6 N')+' mide '+di('15 cm')+'. k = 200 N/m.</p>'+
@@ -153,8 +155,8 @@ P.push({id:'b2-trampa',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'Te piden l
 P.push({id:'b2-dinam',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'El dinamómetro',min:3,solo:1,
   g:['Es un muelle con una escala. ¿Por qué las marcas están igual de separadas? Que respondan antes de destapar.','Porque el alargamiento es proporcional a la fuerza: cada newton, lo mismo.','No confundir con la balanza: una mide fuerza y la otra, masa.'],
   cuerpo:r=>H.dos('center','0 0 14rem')(din,'<p class="preg">¿Por qué las marcas están igual de separadas?</p>'+
-    oc(r>=1,caja('Porque '+fz('F')+' y '+di('x')+' son proporcionales: cada newton alarga el muelle lo mismo.'))+
-    oc(r>=2,'<p class="box" style="margin-top:.7rem"><b>Dinamómetro:</b> mide <b>fuerza</b> (N). <b>Balanza:</b> da la <b>masa</b> (kg).</p>')),
+    oc(r>=1,idea('Porque '+fz('F')+' y '+di('x')+' son proporcionales: cada newton alarga el muelle lo mismo.'))+
+    oc(r>=2,idea('<b>Dinamómetro:</b> mide <b>fuerza</b> (N). <b>Balanza:</b> da la <b>masa</b> (kg).'))),
   rev:['',''],
   nota:'Verificado: sin cuentas. Dónde es fácil equivocarse: decir que el dinamómetro mide «kilos».'});
 })();
@@ -164,7 +166,7 @@ P.push({id:'b2-bisagra',sub:'1.4.2',ep:'1.4.2',parte:2,kick:'1.4.2. ¿Seguimos?'
   g:['A mano alzada: cada uno elige una letra antes de destapar.','La C: el alargamiento con 12 N es 6 cm y la longitud, 16 cm.','Cada respuesta errónea señala un fallo distinto. Si fallan muchos, volver a «Longitud no es alargamiento».'],
   cuerpo:r=>'<p class="preg">'+nb('Un muelle mide ')+di('10 cm')+' sin carga y '+di('12 cm')+' con '+fz('4 N')+'. ¿Cuánto mide con '+fz('12 N')+'?</p>'+
     L1([['A','36 cm'],['B','20 cm'],['C','16 cm'],['D','6 cm']].map(o=>r>=1&&o[0]==='C'?'<span style="color:var(--ok)"><b>'+o[0]+') '+nb(o[1])+' ✓</b></span>':'<b>'+o[0]+')</b> '+nb(o[1])).join(' &nbsp;&nbsp; '))+
-    oc(r>=1,caja('Alargamiento con '+fz('4 N')+': '+di('2 cm')+'. Con '+fz('12 N')+': '+di('6 cm')+'. Longitud: '+di('10 cm + 6 cm = 16 cm')+'.'))+
+    oc(r>=1,idea('Alargamiento con '+fz('4 N')+': '+di('2 cm')+'. Con '+fz('12 N')+': '+di('6 cm')+'. Longitud: '+di('10 cm + 6 cm = 16 cm')+'.'))+
     oc(r>=2,'<ul class="lista" style="list-style:none;padding-left:0">'+['<b>A</b> multiplica la longitud (12 cm × 3).','<b>B</b> suma a los 12 cm los 8 N de más, como si fueran cm.','<b>D</b> da el alargamiento, no la longitud.'].map(x=>'<li>'+rojo('✗ ')+nb(x)+'</li>').join('')+'</ul>'),
   rev:['',''],
   nota:'Verificado: x = 2 cm con 4 N; 6 cm con 12 N; longitud 16 cm. A: 12 × 3 = 36; B: 12 + 8 = 20; D: 6. Formativa: no se registra.'});

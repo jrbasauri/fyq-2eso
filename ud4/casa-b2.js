@@ -7,7 +7,7 @@ UDH.casa({
 'La plastilina y el muelle se deforman mientras empujas, pero solo el muelle recupera su forma. Por eso no basta con mirar cuánto se aplasta algo: hay que esperar a quitar la fuerza.'],
 'b2-tipos':[
 'A los tres objetos se les hace lo mismo, en orden. Primero mira si se nota que cambian al hacerles fuerza y después qué pasa al soltar. Contesta tú antes de pulsar cada paso.',
-'La segunda pregunta es la que separa la goma de la arcilla. Si pensabas que elástico es lo que más se estira, fíjate en el chicle; si creías que plástico es todo lo hecho de plástico, en la botella.',
+'La segunda pregunta es la que separa la goma de la arcilla. Si pensabas que elástico es lo que más se estira, fíjate en el chicle; si creías que plástico es todo lo hecho de plástico, piensa en una botella de plástico: apretada un poco, recupera su forma.',
 'Al dibujar, mira que el rígido y el elástico terminan igual que empezaron. La diferencia está en medio: el rígido no llegó a cambiar, y el elástico cambió y volvió.'],
 'b2-hookeabre':[
 'El muelle es el mismo en los dos dibujos: a la izquierda, sin nada colgado; a la derecha, con una fuerza de 6\u00a0N. Solo ha cambiado el largo. Antes de seguir, piensa cuánto se alargará con 18\u00a0N y escríbelo.',
@@ -18,7 +18,7 @@ UDH.casa({
 'Al largo con carga le quitas el largo que ya tenía, y queda solo lo que se ha alargado. Si pensabas que x eran 15\u00a0cm, estabas contando también el muelle de antes de colgar nada.'],
 'b2-hooke':[
 'La tabla y la gráfica cuentan lo mismo: cada columna es un punto. Destapa la primera casilla vacía y, con lo que ya sabes del doble y el triple, predice cada F antes de pulsar el paso.',
-'Elige dos columnas, menos la del cero, y haz tú la división: salen 2\u00a0N por cada cm las dos veces. Por eso los puntos quedan en una recta que empieza en cero. Si conocieras k y x, ¿cómo sacarías F?',
+'Elige dos columnas, menos la del cero, y haz tú la división: salen 2\u00a0N por cada cm las dos veces. Un metro tiene 100 cm, así que son 200 N por cada metro. Por eso los puntos quedan en una recta que empieza en cero. Si conocieras k y x, ¿cómo sacarías F?',
 'Es la misma división, despejada: multiplicas k por lo que se ha alargado el muelle. Ojo a las unidades: la gráfica está en cm, pero para usar k en N/m tienes que pasar x a metros.',
 'Copia la gráfica con cuidado en los ejes: x va en horizontal y F en vertical. La recta sale del cero porque, sin fuerza, el muelle no se alarga nada.'],
 'b2-k':[

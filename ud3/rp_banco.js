@@ -90,7 +90,7 @@ reg('2.1','def',()=>{const k=pick(['tray','despl','dist']),otros=['tray','despl'
   return mk('2.1','def','¿Cómo se llama '+DEF[k][0]+'?',TO(DEF[k][1]),otros.map(z=>TO(DEF[z][1],z,DEF[z][2])),
     'Trayectoria: el camino. Desplazamiento: segmento de inicio a fin. Distancia recorrida: longitud del camino.',{k:'def',d:k})});
 
-const LIN=(d,s)=>'Desplazamiento '+Z(d)+' m · distancia '+ss(Z(s)+' m');
+const LIN=(d,s)=>'Desplazamiento '+Z(d)+' m; distancia '+ss(Z(s)+' m');
 reg('2.1','vuelta',()=>{const N=rnd(1,3),L=pick([200,250,300,400]),T=N*L;
   const ds=[TO(LIN(T,T),'igual','Acaba donde salió: inicio y final coinciden y el desplazamiento es 0 m. La que suma es la distancia.'),
             TO(LIN(0,0),'dist0','La distancia recorrida es la longitud del camino: '+N+' × '+L+' = '+Z(T)+' m, aunque vuelva al inicio.')];

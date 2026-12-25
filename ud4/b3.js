@@ -16,6 +16,8 @@ const flecha=(x1,y1,x2,y2,c,w,dash)=>{const a=Math.atan2(y2-y1,x2-x1),h=6+w*1.3,
   return lin(x1,y1,x2,y2,c,w,dash?' stroke-dasharray="7 5"':'')+p(.55)+p(-.55)};
 const PAR='<style>.b3d .ud-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}.b3d .ud-card{font-size:1.05rem}@media (min-width:701px) and (max-width:1200px){.b3d .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:500px){.b3d .ud-cards{grid-template-columns:1fr}.pant .pbody>*:has(.b3d),.pant .pbody>.b3d{zoom:1}}</style>';
 const caja2=h=>'<p class="box">'+h+'</p>';
+/* idea clave: letra grande */
+const idea=h=>'<p class="box" style="font-size:1.45rem">'+h+'</p>';
 const K2='1.5.2. Primera ley de Newton',K3='1.5.3. Segunda ley de Newton',K4='1.5.4. Masa y peso',K5='1.5.5. Seguridad vial';
 
 /* ---------- apertura: el mismo balón en cuatro pistas; X = posición final de cada uno ---------- */
@@ -23,7 +25,7 @@ const PISTAS=[['césped',300],['parqué',450],['hielo',600],['sin rozamiento',80
 const pistas=r=>{let s='';PISTAS.forEach((p,i)=>{const y=52+i*62;
   s+=T(6,y+9,p[0],{a:'start',b:1,s:26})+lin(196,y+16,720,y+16,INK,3);
   if(r>i){const fin=i===3?760:p[1];s+=circ(fin,y,14,INK,3,'var(--surface,#eaf2fb)','bal'+i);
-    s+=i<3?lin(p[1],y+16,p[1],y+28,INK,3):T(700,y-20,'no se para →',{a:'end',b:1,s:24,c:K.velocidad})}
+    s+=i<3?lin(p[1],y+16,p[1],y+28,INK,3):T(700,y+44,'no se para →',{a:'end',b:1,s:24,c:K.velocidad})}
   else s+=circ(212,y,14,INK,3,'var(--surface,#eaf2fb)')});
   return svgF(730,290,s,'El mismo balón en cuatro pistas: césped, parqué, hielo y sin rozamiento. Cada vez llega más lejos; sin rozamiento no se para',52)};
 
@@ -68,7 +70,7 @@ const coche=k=>{const d=k===1?0:k===2?30:10,v=K.velocidad;
     /* ocupante: cabeza, tronco y piernas */
     circ(128+d,76,11,INK,3,'var(--surface,#eaf2fb)')+lin(124+d,88,122,126,INK,5)+lin(122,126,166,124,INK,5)+lin(166,124,182,140,INK,5);
   if(k===1)g+=flecha(120,32,200,32,v,3,1)+T(208,38,'v = '+nb('15 m/s'),{a:'start',s:17,b:1,c:v});
-  if(k===2)g+=flecha(150,30,220,30,v,3,1)+T(228,36,'v = '+nb('15 m/s'),{a:'start',s:17,b:1,c:v})+T(300,92,'coche: '+nb('0 m/s'),{a:'end',s:17,b:1});
+  if(k===2)g+=flecha(150,30,220,30,v,3,1)+T(228,36,'v = '+nb('15 m/s'),{a:'start',s:17,b:1,c:v})+T(18,30,'coche: '+nb('0 m/s'),{a:'start',s:17,b:1});
   if(k===3)g+=lin(110,88,142,126,INK,4)+flecha(132,104,58,104,K.fuerza,7)+T(60,32,'F del cinturón',{a:'start',s:17,b:1,c:K.fuerza})+lin(80,40,80,96,K.fuerza,1.5);
   return svgF(340,180,g,['Coche y ocupante van juntos a 15 m/s','El coche se para y el ocupante sigue a 15 m/s','El cinturón frena al ocupante con una fuerza hacia atrás'][k-1],30)};
 const FOTO=['① Van a '+nb('15 m/s'),'② El coche se para, el cuerpo sigue','③ El cinturón lo frena'];
@@ -82,7 +84,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
   {id:'b3-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 3',titulo:'Las fuerzas cambian el movimiento',min:1,solo:1,
    g:['Presenta las cuatro copias del bloque y deja los deberes a la vista.'],
    cuerpo:()=>indice('b3',[['1.5.2','Primera ley de Newton (inercia)'],['1.5.3','Segunda ley de Newton'],['1.5.4','Masa y peso'],['1.5.5','El cinturón de seguridad']])+
-     caja2('<b>Deberes</b> · libro, p. 173: 12 y 13. p. 179: 32 y 33.'),
+     caja2('<b>Deberes</b>, libro, p. 173: 12 y 13. p. 179: 32 y 33.'),
    nota:'Portada sin cuentas. En clase: actividades 8, 10 y 11 del libro. Deberes: p. 173, 12 y 13; p. 179, 32 y 33.'},
 
   {id:'b3-abre',sub:'1.5.2',ep:'1.5.2',parte:1,kick:K2,titulo:'¿Hasta dónde llega?',min:4,solo:1,
@@ -90,7 +92,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
      'Césped: se para pronto. ¿Qué fuerza lo frena? El rozamiento.','Parqué: menos rozamiento, llega más lejos.','Hielo: todavía más lejos.',
      'Sin rozamiento no hay nada que lo frene: no se para. No hace falta ninguna fuerza para que siga.'],
    cuerpo:r=>'<p class="preg">Chutas un balón y nadie lo vuelve a tocar. ¿Hasta dónde llega?</p>'+pistas(r)+
-     oc(r>=4,caja2('Si ninguna fuerza lo frena, <b>no se para</b>.')),
+     oc(r>=4,idea('Si ninguna fuerza lo frena, <b>no se para</b>.')),
    rev:['','','',''],
    anim:(el,r)=>A.corre('b3-abre',r,v=>{const c=el.querySelector('#bal'+(v-1));if(!c)return null;const fin=v===4?760:PISTAS[v-1][1];
      return{dur:v===4?3500:2500,de:212,a:fin,ease:v===4?null:u=>u*(2-u),cada:x=>c.setAttribute('cx',x)}}),
@@ -107,7 +109,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
        ['<th class="l">Resultante</th>'].concat(FILAS.map((f,k)=>h(k,1,fz(RES[k]))))])+'</div>'+
        '<style>.b3t table.t{width:100%;table-layout:fixed;font-size:1.4rem}.b3t table.t th.l{width:9rem}.b3t td{height:3.6rem}'+
        '@media (max-width:700px){.b3t table.t{font-size:.8rem}.b3t table.t th,.b3t table.t td{padding:.2rem;min-width:0;overflow-wrap:anywhere;hyphens:auto}.b3t table.t th.l{width:4.6rem}}</style>'+
-       oc(r>=1,caja2('Resultante cero: parado <b>o</b> a velocidad constante.'))},
+       oc(r>=1,idea('Resultante cero: parado <b>o</b> a velocidad constante.'))},
    rev:[''],cmin:3,
    cuad:C('1.5.2 Primera ley de Newton (inercia)',[
        ['Si la resultante es cero',['parado: sigue parado','en movimiento: sigue en línea recta a velocidad constante']],
@@ -118,10 +120,10 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
   {id:'b3-bis1',sub:'1.5.2',ep:'1.5.2',parte:1,kick:'1.5.2. ¿Seguimos?',titulo:'Dos fuerzas iguales',min:3,solo:1,
    g:['A mano alzada, las cuatro opciones. No corrijas hasta que todos voten.',
      'C: las dos fuerzas se compensan, la resultante es cero y la caja sigue a 2 m/s. Si han votado A, volver a la tabla: cero no es parado.'],
-   cuerpo:r=>dos('center','1 1 30rem')(F4.caja({F:[20,-20],mov:1,vel:nb('2 m/s')}),
+   cuerpo:r=>dos('center','0 1 30rem')(F4.caja({F:[20,-20],mov:1,vel:nb('2 m/s')}),
      '<p class="preg">Una caja se mueve a '+ve('2 m/s')+', sin rozamiento, con '+fz('20 N')+' hacia cada lado. ¿Qué le pasa?</p>'+
      '<ol class="ops" type="A"><li>Se para.</li><li>Frena poco a poco.</li><li>'+(r>=1?verde('Sigue a 2 m/s.'):'Sigue a 2 m/s.')+'</li><li>Cada vez va más rápido.</li></ol>')+
-     oc(r>=1,caja2('<b>C</b>. Las fuerzas se compensan: la resultante es '+fz('0 N')+' y la velocidad no cambia.')),
+     oc(r>=1,idea('<b>C</b>. Las fuerzas se compensan: la resultante es '+fz('0 N')+' y la velocidad no cambia.')),
    rev:[''],
    nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'},
 
@@ -142,7 +144,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    cuerpo:r=>'<div class="ud-cards b3f">'+[['Fuerza',fz('F')+' = m × '+ac('a')],['Aceleración',ac('a')+' = '+fr(fz('F'),'m')],['Masa','m = '+fr(fz('F'),ac('a'))]]
        .map(x=>'<div class="ud-card"><div class="ud-q">'+x[0]+'</div><p class="xl" style="text-align:center">'+x[1]+'</p></div>').join('')+'</div>'+
      '<style>.b3f .xl{font-size:2.2rem;white-space:nowrap}@media (max-width:700px){.b3f{grid-template-columns:1fr}.b3f .xl{font-size:1.7rem}}</style>'+
-     oc(r>=1,caja2(fz('F')+' es siempre la <b>resultante</b>.'))+oc(r>=2,caja2(fz('1 N')+' da '+ac('1 m/s²')+' a '+nb('1 kg')+': por eso la masa va en <b>kg</b>.')),
+     oc(r>=1,idea(fz('F')+' es siempre la <b>resultante</b>.'))+oc(r>=2,idea(fz('1 N')+' da '+ac('1 m/s²')+' a '+nb('1 kg')+': por eso la masa va en <b>kg</b>.')),
    rev:['',''],cmin:3,
    cuad:C('1.5.3 Segunda ley de Newton',[
        ['Fórmulas',[fz('F')+' = m × '+ac('a'),ac('a')+' = '+fz('F')+' / m','m = '+fz('F')+' / '+ac('a')]],
@@ -152,16 +154,16 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
 
   (()=>{const L=[
      {q:'Caja de 25 kg con '+ac('1,2 m/s²')+'. ¿'+fz('F')+'?',fin:fz('30 N'),pasos:['m = '+nb('25 kg')+'; '+ac('a = 1,2 m/s²'),fz('F')+' = m × '+ac('a'),fz('F')+' = 25 × 1,2',fz('F = 30 N')]},
-     {q:'Fuerza de '+fz('3 N')+' sobre '+nb('400 g')+'. ¿'+ac('a')+'?',fin:ac('7,5 m/s²'),pasos:[nb('400 g')+' × '+fr(nb('1 kg'),nb('1.000 g'))+' = '+nb('0,4 kg'),ac('a')+' = '+fr(fz('F'),'m'),ac('a')+' = '+fr('3','0,4'),ac('a = 7,5 m/s²')]},
-     {q:fz('60 N')+' dan '+ac('1,5 m/s²')+'. ¿m?',fin:nb('40 kg'),pasos:[fz('F = 60 N')+'; '+ac('a = 1,5 m/s²'),'m = '+fr(fz('F'),ac('a')),'m = '+fr('60','1,5'),'m = '+nb('40 kg')]}];
+     {q:'Una fuerza de '+fz('60 N')+' da a una caja '+ac('1,5 m/s²')+'. ¿Qué masa tiene?',fin:nb('40 kg'),pasos:[fz('F = 60 N')+'; '+ac('a = 1,5 m/s²'),'m = '+fr(fz('F'),ac('a')),'m = '+fr('60','1,5'),'m = '+nb('40 kg')]},
+     {q:'Fuerza de '+fz('3 N')+' sobre '+nb('400 g')+'. ¿'+ac('a')+'?',fin:ac('7,5 m/s²'),pasos:[nb('400 g')+' × '+fr(nb('1 kg'),nb('1.000 g'))+' = '+nb('0,4 kg'),ac('a')+' = '+fr(fz('F'),'m'),ac('a')+' = '+fr('3','0,4'),ac('a = 7,5 m/s²')]}];
    return{id:'b3-ejF',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Tres problemas, cuatro pasos',min:6,solo:1,ej:L,ejHasta:0,
-   g:['Paso a paso: datos en unidades del SI, fórmula despejada, sustituir y resolver con unidad. En b) insistir en pasar a kg.','Los tres resueltos.'],
+   g:['Paso a paso: datos en unidades del SI, fórmula despejada, sustituir y resolver con unidad. En c) insistir en pasar a kg.','Los tres resueltos.'],
    cuerpo:(r,st)=>tarjetas(L,r,st),rev:[''],
-   nota:'Verificado: 25 × 1,2 = 30 N; 400 g = 0,4 kg y 3 / 0,4 = 7,5 m/s²; 60 / 1,5 = 40 kg. Error típico: 3 / 400.'}})(),
+   nota:'Verificado: 25 × 1,2 = 30 N; 60 / 1,5 = 40 kg; 400 g = 0,4 kg y 3 / 0,4 = 7,5 m/s². Error típico: 3 / 400.'}})(),
 
   {id:'b3-dos',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Dos fuerzas en la misma caja',min:4,solo:1,
    g:['Que lo intenten: primero la resultante y después la aceleración.','Resultante: 50 − 20 = 30 N hacia la derecha.','Aceleración: 30 entre 10 kg, hacia la derecha.'],
-   cuerpo:r=>dos('center','1 1 30rem')(F4.caja({F:[50,-20],m:10,res:r>=1}),
+   cuerpo:r=>dos('center','0 1 30rem')(F4.caja({F:[50,-20],m:10,res:r>=1}),
      '<p class="preg">¿Qué aceleración lleva la caja?</p>'+
      oc(r>=1,'<p class="xl">① La resultante va hacia la derecha: <span style="white-space:nowrap">'+fz('50 − 20 = 30 N')+'</span>'+'</p>')+
      oc(r>=2,'<p class="xl">② '+ac('a')+' = '+fr(fz('30'),'10')+' = '+ac('3 m/s²')+' hacia la derecha</p>')),
@@ -172,19 +174,19 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    g:['A mano alzada. Pedir que justifiquen con la fórmula.','C: la misma fuerza, 30 N, con el triple de masa da un tercio de aceleración. A: han multiplicado por 3. B: creen que la masa no influye.'],
    cuerpo:r=>'<p class="preg">Una caja de 10 kg acelera a '+ac('3 m/s²')+'. Con la <b>misma fuerza</b>, ¿qué aceleración tendrá una caja de 30 kg?</p>'+
      '<ol class="ops" type="A"><li>'+ac('9 m/s²')+'</li><li>'+ac('3 m/s²')+'</li><li>'+(r>=1?verde('1 m/s²'):ac('1 m/s²'))+'</li><li>'+ac('0 m/s²')+'</li></ol>'+
-     oc(r>=1,caja2('<b>Triple de masa, un tercio de aceleración.</b> '+fz('F = 10 × 3 = 30 N')+'. Con 30 kg: '+ac('a = 30 / 30 = 1 m/s²')+'.')),
+     oc(r>=1,idea('<b>Triple de masa, un tercio de aceleración.</b> '+fz('F = 10 × 3 = 30 N')+'. Con 30 kg: '+ac('a = 30 / 30 = 1 m/s²')+'.')),
    rev:[''],
    nota:'Verificado: 10 × 3 = 30 N; 30 / 30 = 1 m/s². A: proporcionalidad directa con la masa. B: la masa no cuenta. D: tanta masa que no se mueve.'},
 
   (()=>{const F=[['Qué es','cantidad de materia','fuerza con que la Tierra lo atrae'],['Unidad',nb('kg'),fz('N')],
-       ['Con qué se obtiene','balanza','dinamómetro, o '+fz('P')+' = m × g'],['En la Luna','la misma','menor: unas 6 veces menos']];
+       ['Con qué se obtiene','balanza','dinamómetro'],['En la Luna','la misma','menor: unas 6 veces menos']];
    return{id:'b3-peso',sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4,titulo:'¿Cuánto pesa la mochila?',min:6,solo:1,
    g:['Pregunta: «¿cuánto pesa tu mochila?». Contestarán en kilos. Hoy se separan dos cosas que en la calle se mezclan.',
      'Qué es cada una.','Las unidades: kilogramo para la masa, newton para el peso.','Cómo se obtiene cada una.','En la Luna la mochila tiene la misma materia y pesa menos.',
      'P = m × g. La g se da siempre en el enunciado.','Al cuaderno: masa, peso y la flecha del peso hacia abajo.'],
-   cuerpo:r=>dos('flex-start','1 1 24rem')(figPeso(r>=5),'<div class="b3m">'+tb([['<th></th>','<th>Masa</th>','<th>Peso</th>']].concat(F.map((f,i)=>
+   cuerpo:r=>dos('flex-start','0 1 24rem')(figPeso(r>=5),'<div class="b3m">'+tb([['<th></th>','<th>Masa</th>','<th>Peso</th>']].concat(F.map((f,i)=>
        ['<th class="l">'+f[0]+'</th>','<td>'+(r>i?f[1]:'')+'</td>','<td>'+(r>i?f[2]:'')+'</td>'])))+'</div>')+
-     oc(r>=5,caja2(fz('P')+' = m × g = 5 × 9,8 = '+fz('49 N')+' <span class="muted">(g\u00a0=\u00a0'+nb('9,8 m/s²')+')</span>'))+
+     oc(r>=5,idea(fz('P')+' = m × g'))+
      '<style>.b3m table.t{width:100%;table-layout:fixed;font-size:1.25rem}.b3m th.l{width:30%}.concasa .b3m table.t{table-layout:auto}.b3m table.t th.l{white-space:normal}@media (max-width:700px){.b3m table.t{font-size:.85rem}.b3m table.t th,.b3m table.t td{padding:.2rem;min-width:0;white-space:normal}}</style>',
    rev:['','','','',''],cmin:3,
    cuad:C('1.5.4 Masa y peso',[
@@ -193,25 +195,27 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
      figP()+'<p>'+fz('P')+' = 5 × 9,8 = '+fz('49 N')+'<br><span class="muted">g = '+nb('9,8 m/s²')+'</span></p>'),
    nota:'Verificado: 5 × 9,8 = 49 N. Error típico: dar el peso en kg. En la Luna g es unas 6 veces menor.'}})(),
 
-  (()=>{const L=[{q:'Una persona pesa '+fz('637 N')+'. ¿Qué masa tiene? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:nb('65 kg'),
+  (()=>{const L=[{q:'Una mochila de '+nb('5 kg')+'. ¿Cuánto pesa? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:fz('49 N'),
+       pasos:['m = '+nb('5 kg')+'; g = '+nb('9,8 m/s²'),fz('P')+' = m × g',fz('P')+' = 5 × 9,8',fz('P = 49 N')]},
+     {q:'Una persona pesa '+fz('637 N')+'. ¿Qué masa tiene? (g\u00a0=\u00a0'+nb('9,8 m/s²')+')',fin:nb('65 kg'),
        pasos:[fz('P = 637 N')+'; g = '+nb('9,8 m/s²'),'m = '+fr(fz('P'),'g'),'m = '+fr('637','9,8'),'m = '+nb('65 kg')]}];
-   return{id:'b3-pesoej',sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4,titulo:'Del peso a la masa',min:3,solo:1,ej:L,ejHasta:0,
-   g:['El camino contrario: dan newtons y piden kilogramos. Paso a paso.','Resuelto: 65 kg. De newtons a kilogramos se divide entre g.'],
-   cuerpo:(r,st)=>clave(r>=1,'De N a kg: <b>dividir entre g</b>','<div class="b3u">'+tarjetas(L,r,st)+'</div>')+'<style>.b3u .ud-cards{grid-template-columns:minmax(0,34rem)}</style>',rev:[''],
-   nota:'Verificado: 637 / 9,8 = 65 kg. Error típico: multiplicar 637 × 9,8.'}})(),
+   return{id:'b3-pesoej',sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4,titulo:'De la masa al peso y al revés',min:3,solo:1,ej:L,ejHasta:0,
+   g:['Primero la mochila: de kilogramos a newtons, se multiplica por g. Después el camino contrario. Paso a paso.','Resueltos: 49 N y 65 kg. De kilogramos a newtons se multiplica por g; de newtons a kilogramos se divide entre g.'],
+   cuerpo:(r,st)=>clave(r>=1,'De kg a N, <b>× g</b>. De N a kg, <b>÷ g</b>','<div class="b3u">'+tarjetas(L,r,st)+'</div>')+'<style>.b3u .ud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:700px){.b3u .ud-cards{grid-template-columns:1fr}}</style>',rev:[''],
+   nota:'Verificado: 5 × 9,8 = 49 N; 637 / 9,8 = 65 kg. Error típico: multiplicar 637 × 9,8.'}})(),
 
   {id:'b3-cinturon',sub:'1.5.5',ep:'1.5.5',parte:2,kick:K5,titulo:'El coche frena de golpe',min:6,solo:1,
    g:['Coche y ocupante vistos desde la acera. Van juntos. Deja la pregunta en el aire: ¿quién te empuja hacia delante?',
      'El coche se para. El cuerpo sigue a la velocidad que llevaba.','El cinturón hace la única fuerza, hacia atrás, y lo frena.',
      'Nadie empuja hacia delante. Si alguien dice «la inercia», precisar: es seguir como iba, no una fuerza.'],
    cuerpo:r=>'<p class="preg">¿Quién te empuja hacia delante?</p><div class="b3c">'+[1,2,3].map(k=>'<div'+(r>=k-1?'':' style="visibility:hidden"')+'><p>'+FOTO[k-1]+'</p>'+coche(k)+'</div>').join('')+'</div>'+
-     oc(r>=3,caja2('<b>Nadie.</b> Tu cuerpo sigue a la velocidad que llevaba.'))+
+     oc(r>=3,idea('<b>Nadie.</b> Tu cuerpo sigue a la velocidad que llevaba.'))+
      '<style>.b3c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}.b3c p{font-weight:700;margin:0 0 .3rem}@media (max-width:700px){.b3c{grid-template-columns:1fr;gap:.6rem}}</style>',
    rev:['','',''],
    nota:'Verificado: sin cuentas. Fácil equivocarse al explicar: dibujar una flecha hacia delante sobre el ocupante.'},
 
-  (()=>{const F=[['Con cinturón',nb('0,1 s'),'15 / 0,1 = '+ac('150 m/s²'),'60 × 150 = '+fz('9.000 N')],
-       ['Sin cinturón',nb('0,02 s'),'15 / 0,02 = '+ac('750 m/s²'),'60 × 750 = '+fz('45.000 N')]];
+  (()=>{const F=[['Con cinturón',nb('0,1 s'),ac('150 m/s²'),fz('9.000 N')],
+       ['Sin cinturón',nb('0,02 s'),ac('750 m/s²'),fz('45.000 N')]];
      const L=F.map(f=>({q:f[0],pasos:[f[2],f[3]]}));
    return{id:'b3-tiempo',sub:'1.5.5',ep:'1.5.5',parte:2,kick:K5,titulo:'Frenar en más tiempo',min:5,solo:1,ej:L,ejHasta:0,
    g:['Persona de 60 kg que va a 15 m/s y se para. Los tiempos son supuestos. Primero la aceleración, después la fuerza.',
@@ -220,7 +224,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
      return'<p class="preg">Una persona de '+nb('60 kg')+' pasa de '+ve('15 m/s')+' a '+ve('0')+'.</p><div class="b3q">'+
        tb([['<th></th>','<th>Tiempo en pararse</th>','<th>'+ac('Aceleración')+' de frenado</th>','<th>'+fz('Fuerza')+'</th>']].concat(F.map((f,k)=>
          ['<th class="l" data-ek="'+k+'">'+f[0]+'</th>','<td>'+f[1]+'</td>',h(k,0,f[2]),h(k,1,f[3])])))+'</div><p class="muted">Tiempos supuestos.</p>'+
-       oc(r>=1,caja2('Más tiempo, menos '+ac('aceleración')+', menos '+fz('fuerza')+'.'))+
+       oc(r>=1,idea('Más tiempo, menos '+ac('aceleración')+', menos '+fz('fuerza')+'.'))+
        '<style>.b3q table.t{width:100%;table-layout:fixed;font-size:1.3rem}.b3q td{height:3.4rem}@media (max-width:700px){.b3q table.t{font-size:.8rem}.b3q table.t th,.b3q table.t td{padding:.2rem;min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto}}</style>'},
    rev:[''],cmin:2,
    cuad:C('1.5.5 El cinturón de seguridad',[

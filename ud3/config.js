@@ -3,7 +3,7 @@ window.APP={
  "irEp": {"4.2.1": "b3b-ejes", "4.2.2": "b3c-forma"},
  "id": "fq-ud3",
  "titulo": "UD3: El movimiento de los cuerpos",
- "sub": "Física y Química 2.º ESO · Unidad 3",
+ "sub": "Física y Química 2.º ESO, Unidad 3",
  "grupos": [
   "2ºA",
   "2ºB",
