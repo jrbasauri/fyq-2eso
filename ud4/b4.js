@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const {C}=window.UDH,{tarjetas,ES}=UDH.L,A=UDH.A,H=UDH.H,F4=UDH.F4,U=UDH.U4;
-const {fz,ve,ac,nb}=U,FZ=U.K.fuerza,VE=U.K.velocidad;
+const {fz,ve,ac,nb,fr}=U,FZ=U.K.fuerza,VE=U.K.velocidad;
 const K2='2. El rozamiento',K3='3. El equilibrio';
 
 /* ---------- maquetación ---------- */
@@ -157,14 +157,13 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
      F4.colgado({ver:1})),
    nota:'Verificado: sin cuentas. Error típico: «si se mueve, no está en equilibrio».'}})(),
 
-  (()=>{const L=[{q:'¿Cuánto vale la tensión T del cable?',pasos:['Datos: m = '+nb('2 kg')+', g = '+nb('9,8 m/s²'),'P = m · g','P = 2 · 9,8 = '+fz('19,6 N'),'Está quieta: T = P = '+fz('19,6 N')+', hacia arriba'],fin:fz('19,6 N')}];
-   return{id:'b4-lampara',sub:'3',ep:'3',parte:2,kick:K3,titulo:'La lámpara',min:4,solo:1,ej:L,ejHasta:0,
+  U.ejPag({sub:'3',ep:'3',parte:2,kick:K3},{id:'b4-lampara',titulo:'La lámpara',min:4,
+   q:'Una lámpara de '+nb('2 kg')+' cuelga quieta de un cable (g = '+nb('9,8 m/s²')+'). ¿Cuánto vale la tensión T del cable?',
+   fig:hecho=>F4.colgado({m:2,ver:hecho?1:0}),
+   pasos:['m = '+nb('2 kg')+', g = '+nb('9,8 m/s²'),'P = m · g; está quieta, así que T = P','P = '+nb('2 kg')+' · '+nb('9,8 m/s²')+' = '+fz('19,6 N'),fz('T = 19,6 N')+', hacia arriba'],
+   mas:r=>oc(r>=1,'<p class="box xl">Si se corta el cable, solo queda el peso: '+ac('acelera')+' hacia abajo.</p>'),
    g:['Lee el enunciado y deja un minuto. Después, los cuatro pasos con «Paso ▶».','¿Y si se corta el cable? Que contesten antes de leer: queda solo el peso y la lámpara acelera hacia abajo.'],
-   cuerpo:(r,st)=>{const e=ES(L,0,r,st);
-     return'<p class="preg">Una lámpara de '+nb('2 kg')+' cuelga de un cable (g = '+nb('9,8 m/s²')+').</p>'+
-       dos(F4.colgado({m:2,ver:e.ok?1:0}),cols(tarjetas(L,r,st),360)+oc(r>=1,'<p class="box xl">Si se corta el cable, solo queda el peso: '+ac('acelera')+' hacia abajo.</p>'),320,520)},
-   rev:[''],
-   nota:'Verificado: 2 · 9,8 = 19,6 N. Error típico: dar la tensión en kg.'}})(),
+   nota:'Verificado: 2 · 9,8 = 19,6 N. Error típico: dar la tensión en kg.'}),
 
   (()=>{const L=[[1000,'T = P','resultante 0','velocidad constante o quieto',1],[1200,'T mayor que P','200 N hacia arriba',ac('acelera')+' hacia arriba',0],[800,'T menor que P','200 N hacia abajo',ac('acelera')+' hacia abajo',0]]
      .map(x=>({q:x[1]+figCable(x[0],x[4]),pasos:[fz(x[2]),x[3]]}));
@@ -182,21 +181,21 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    rev:[''],
    nota:'Verificado: 8 − 8 = 0 N. Formativa: no se registra.'},
 
-  (()=>{const L=[
-     {q:'Un trineo va a '+ve('velocidad constante')+' con '+fz('30 N')+' de rozamiento. ¿Fuerza del tiro?'+F4.caja({F:[-30],n:['Fᵣ'],mov:1}),pasos:['velocidad constante: resultante 0','el tiro iguala al rozamiento','F = '+fz('30 N')],fin:fz('30 N')},
-     {q:'Una caja de '+nb('20 kg')+': '+fz('70 N')+' de empuje y '+fz('40 N')+' de rozamiento. ¿Aceleración?'+F4.caja({F:[70,-40],n:['F','Fᵣ'],m:20,mov:1}),pasos:['resultante = 70 − 40 = '+fz('30 N'),'a = '+U.fr('F','m')+', con F la resultante','a = '+U.fr('30','20')+' = '+ac('1,5 m/s²')],fin:ac('1,5 m/s²')},
-     {q:'Dejas de empujar un carro con '+fz('15 N')+' de rozamiento. ¿Qué pasa?'+F4.caja({F:[-15],n:['Fᵣ'],mov:1}),pasos:['ya solo queda el rozamiento','resultante = '+fz('15 N')+' en contra','frena'],fin:'frena'}];
-   return{id:'b4-practica',sub:'2',ep:'2',parte:2,kick:K2,titulo:'Practica: rozamiento',min:5,alu:1,solo:1,ej:L,ejHasta:0,
-   g:['Práctica para casa o para quien termine: resolver y comprobar paso a paso.'],
-   cuerpo:(r,st)=>cols(tarjetas(L,r,st),400),
-   nota:'Verificado: 30 N; '+U.fr('70 − 40','20')+' = 1,5 m/s²; 15 N en contra. El segundo usa la 2.ª ley.'}})(),
+  ...(()=>{const B={sub:'2',ep:'2',parte:2,kick:K2,alu:1},G=['Primero en el cuaderno; después se comprueba con «Paso ▶».','Resuelto.'];
+   return[{id:'b4-practica-a',titulo:'Rozamiento (1 de 3)',min:2,q:'Un trineo va a '+ve('velocidad constante')+' con '+fz('30 N')+' de rozamiento. ¿Cuánto vale la fuerza del tiro?',fig:()=>F4.caja({F:[-30],n:['Fᵣ'],mov:1}),
+       pasos:[fz('Fᵣ = 30 N')+', '+ve('velocidad constante'),'F = Fᵣ, porque la resultante es '+fz('0 N'),'F = '+fz('30 N'),fz('F = 30 N')+' hacia delante'],nota:'Verificado: 30 N, en el sentido del movimiento.'},
+     {id:'b4-practica-b',titulo:'Rozamiento (2 de 3)',min:2,q:'Una caja de '+nb('20 kg')+' recibe '+fz('70 N')+' de empuje y '+fz('40 N')+' de rozamiento. ¿Qué aceleración lleva?',fig:()=>F4.caja({F:[70,-40],n:['F','Fᵣ'],m:20,mov:1}),
+       pasos:['m = '+nb('20 kg')+', '+fz('F = 70 N')+', '+fz('Fᵣ = 40 N'),ac('a')+' = '+fr('resultante','m'),ac('a')+' = '+fr(fz('70 N')+' − '+fz('40 N'),nb('20 kg')),ac('a')+' = '+fr(fz('30 N'),nb('20 kg'))+' = '+ac('1,5 m/s²')],nota:'Verificado: '+fr('70 − 40','20')+' = 1,5 m/s². Usa la 2.ª ley.'},
+     {id:'b4-practica-c',titulo:'Rozamiento (3 de 3)',min:1,q:'Dejas de empujar un carro que tiene '+fz('15 N')+' de rozamiento. ¿Qué le pasa?',fig:()=>F4.caja({F:[-15],n:['Fᵣ'],mov:1}),
+       pasos:[fz('Fᵣ = 15 N')+', ya no hay empuje','resultante = fuerzas a favor − fuerzas en contra',fz('0 N')+' a favor y '+fz('15 N')+' en contra',fz('15 N')+' en contra: <b>frena</b>'],nota:'Verificado: 15 N en contra del movimiento.'}]
+     .map(e=>U.ejPag(B,Object.assign({g:G},e)))})(),
 
-  (()=>{const L=[
-     {q:'Una maceta de '+nb('3 kg')+' cuelga quieta. ¿Fuerza de la cuerda? (g = '+nb('9,8 m/s²')+')'+F4.colgado({m:3}),pasos:['quieta: la cuerda iguala al peso','P = m · g','P = 3 · 9,8 = '+fz('29,4 N')],fin:fz('29,4 N')},
-     {q:'Un bloque de '+nb('300 kg')+' sube a '+ve('velocidad constante')+'. ¿Fuerza del cable? (g = '+nb('9,8 m/s²')+')'+F4.colgado({m:300,mov:1}),pasos:['velocidad constante: el cable iguala al peso','P = m · g','P = 300 · 9,8 = '+fz('2.940 N')],fin:fz('2.940 N')}];
-   return{id:'b4-practica2',sub:'3',ep:'3',parte:2,kick:K3,titulo:'Practica: equilibrio',min:4,alu:1,solo:1,ej:L,ejHasta:0,
-   g:['Práctica para casa o para quien termine: resolver y comprobar paso a paso.'],
-   cuerpo:(r,st)=>cols(tarjetas(L,r,st),460),
-   nota:'Verificado: 3 · 9,8 = 29,4 N; 300 · 9,8 = 2.940 N.'}})()
+  ...(()=>{const B={sub:'3',ep:'3',parte:2,kick:K3,alu:1},G=['Primero en el cuaderno; después se comprueba con «Paso ▶».','Resuelto.'],g=' (g = '+nb('9,8 m/s²')+')';
+   return[{id:'b4-practica2-a',titulo:'Equilibrio (1 de 2)',q:'Una maceta de '+nb('3 kg')+' cuelga quieta. ¿Qué fuerza hace la cuerda?'+g,fig:()=>F4.colgado({m:3}),
+       pasos:['m = '+nb('3 kg')+', g = '+nb('9,8 m/s²'),'quieta: la cuerda iguala al peso, P = m · g','P = '+nb('3 kg')+' · '+nb('9,8 m/s²'),fz('29,4 N')+' hacia arriba'],nota:'Verificado: 3 · 9,8 = 29,4 N.'},
+     {id:'b4-practica2-b',titulo:'Equilibrio (2 de 2)',q:'Un bloque de '+nb('300 kg')+' sube a '+ve('velocidad constante')+'. ¿Qué fuerza hace el cable?'+g,fig:()=>F4.colgado({m:300,mov:1}),
+       pasos:['m = '+nb('300 kg')+', g = '+nb('9,8 m/s²'),'velocidad constante: el cable iguala al peso, P = m · g','P = '+nb('300 kg')+' · '+nb('9,8 m/s²'),fz('2.940 N')+' hacia arriba'],nota:'Verificado: 300 · 9,8 = 2.940 N.'}]
+     .map(e=>U.ejPag(B,Object.assign({min:2,g:G},e)))})()
+
  ]});
 })();

@@ -29,6 +29,10 @@ UDH.casa({
 'Comprueba si puedes hacerlo sin ayuda. Mira hacia dónde apunta cada flecha, calcula en tu cuaderno y elige una sola opción. Explica con una frase por qué la has elegido.',
 'Una resultante es una fuerza, así que necesita valor y también sentido. Compara la opción marcada con la tuya y, antes de pasar, piensa: ¿qué error lleva a responder 42\u00a0N?',
 'La trampa más fácil es sumar siempre los dos números, pero solo se suman las fuerzas que van hacia el mismo lado. Si te quedaste en 18\u00a0N sin más, faltaba decir hacia dónde.'],
-'b1-practica':[
-'Tres casos para hacerlos tú antes de destaparlos. En cada uno, decide primero qué flechas van juntas y cuáles se oponen. En el último, piensa qué significa que el armario siga quieto.']
+'b1-practica-a':[
+'Antes de destapar, mira hacia dónde apunta cada flecha y cuál es más larga. Haz la cuenta en tu cuaderno y no olvides decir hacia qué lado va la resultante.'],
+'b1-practica-b':[
+'Ahora son tres fuerzas. Agrupa primero las que van hacia el mismo lado y escribe tu resultado, con su sentido, antes de destaparlo con Paso ▶.'],
+'b1-practica-c':[
+'Aquí el dato importante es que el armario sigue quieto. Piensa qué te dice eso sobre la resultante y busca la fuerza que falta antes de destapar.']
 });

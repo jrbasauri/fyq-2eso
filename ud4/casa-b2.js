@@ -24,9 +24,12 @@ UDH.casa({
 'b2-k':[
 'Buscas el número propio de este muelle. Lo primero es apuntar qué dos datos te dan y mirar si sus unidades sirven tal como están. Resuélvelo antes de ir pulsando.',
 'Ese resultado quiere decir que harían falta 200\u00a0N por cada metro de alargamiento. Si te salió un número cien veces más pequeño, dividiste entre centímetros sin pasarlos antes a metros.'],
+'b2-xF-a':[
+'El muelle tiene k = 200\u00a0N/m y te dan la fuerza. Deja sola la letra que te piden y calcula. Al final, pasa el resultado a centímetros antes de comparar con Paso ▶.'],
+'b2-xF-b':[
+'Es el mismo muelle, pero ahora te dan el alargamiento. La constante está en newtons por metro, así que fíjate en la unidad del dato antes de calcular.'],
 'b2-xF':[
-'El muelle no cambia, pero la incógnita sí. Antes de calcular, decide en cada apartado qué te piden y qué te dan: de ahí sale qué fórmula usar. Inténtalo y compara paso a paso.',
-'Las dos salen de la misma ley: solo cambia qué letra dejas sola para calcularla. Si en b) te salió cien veces más, metiste los 4\u00a0cm sin convertirlos a metros.'],
+'Compara las dos filas: el muelle y la ley son los mismos, y solo cambia qué te daban y qué letra había que dejar sola.'],
 'b2-trampa':[
 'Lee despacio la pregunta: pide cuánto <b>mide</b> el muelle, que no es lo mismo que cuánto se alarga. Decide qué tienes que calcular primero y prueba antes de ver los pasos.',
 'La cuenta tachada es muy tentadora: parece una regla de tres normal. Falla porque en esos 15\u00a0cm están los 12\u00a0cm que el muelle ya medía sin nada colgado, y esos no dependen de la fuerza.'],
@@ -38,7 +41,12 @@ UDH.casa({
 'Fíjate en que te dan dos largos y una fuerza, y preguntan por un largo con otra fuerza. Elige una letra, escribe la cuenta que te lleva a ella y después pulsa.',
 'Primero se saca lo que se alarga, se triplica porque la fuerza se triplica, y al final se suma el largo sin carga. Antes de seguir, intenta descubrir qué fallo lleva a cada una de las otras letras.',
 'La A es la que más atrae: triplica los 12\u00a0cm enteros, como si el muelle sin carga también creciera con la fuerza. Si elegiste otra, busca su fallo en la lista.'],
-'b2-practica':[
-'Ahora te toca a ti. Haz los cuatro en el cuaderno, escribiendo datos, pasos y resultado. En cada uno mira las unidades, y en el último, si piden alargamiento o longitud.',
-'Compara línea por línea, no solo el resultado. Si falla a) o c), revisa el cambio de cm a metros; en b), qué divides entre qué. En d) no hace falta k: basta con la proporción, y sumar al final.']
+'b2-practica-a':[
+'Te toca a ti. Escribe en el cuaderno los datos con sus unidades, con el alargamiento en metros, decide qué letra buscas y resuélvelo antes de pulsar Paso ▶.'],
+'b2-practica-b':[
+'Ahora ya conoces la constante del muelle y la fuerza. Elige la fórmula con la incógnita sola e inténtalo antes de mirar los pasos.'],
+'b2-practica-c':[
+'Esta vez se busca una fuerza. Revisa las unidades del alargamiento antes de usar la ley de Hooke y escribe tu resultado.'],
+'b2-practica-d':[
+'No te dan la constante, y piden cuánto mide, no cuánto se alarga. Piensa cuánto se ha alargado con la primera fuerza antes de seguir.']
 });

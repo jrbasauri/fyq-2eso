@@ -125,16 +125,16 @@ pantallas.push({id:'b1-bisagra',sub:'1.5.1',ep:'1.5.1',parte:1,kick:'1.5.1. ¿Se
  nota:'Verificado: 30 − 12 = 18 N a la derecha. Distractores: 42 N (suma), 18 N sin sentido, 30 N (la mayor). Formativa: no se registra.'});}
 
 /* 10. PRÁCTICA (solo alumno) */
-{const L=[
- {q:'70 N a la izquierda y 45 N a la derecha',F:[45,-70],R:[45,-70],pasos:['Datos: '+fz('70 N')+' izquierda, '+fz('45 N')+' derecha','Contrarias: se restan','70 − 45 = 25','Resultante: <b>25 N a la izquierda</b>']},
- {q:'15 N y 35 N a la derecha, 20 N a la izquierda',F:[15,35,-20],R:[15,35,-20],pasos:['Datos: '+fz('15 N')+' y '+fz('35 N')+' derecha, '+fz('20 N')+' izquierda','Se suman las del mismo lado y se restan las contrarias','15 + 35 − 20 = 30','Resultante: <b>30 N a la derecha</b>']},
- {q:'Un armario sigue quieto mientras lo empujan con 80 N a la derecha. ¿Qué fuerza lo compensa?',F:[80],R:[80,-80],pasos:['Datos: '+fz('80 N')+' a la derecha; sigue quieto','Quieto: las fuerzas se compensan, resultante '+fz('0 N'),'80 − 80 = 0','Otra fuerza de <b>80 N a la izquierda</b>']}];
-pantallas.push({id:'b1-practica',sub:'1.5.1',ep:'1.5.1',parte:1,alu:1,kick:'1.5.1. Practica',titulo:'Calcula la resultante',min:5,solo:1,ej:L,ejHasta:0,
- g:['Práctica para casa o para quien termine: cada ejercicio se corrige paso a paso.'],
- cuerpo:(r,st)=>rej(3,'<div class="ud-cards">'+L.map((it,k)=>{const e=ES(L,k,r,st);
-   return'<div class="ud-card'+(e.act?' ud-hl':'')+'" data-ek="'+k+'"'+' style="font-size:'+(innerWidth>700?1.15:1.4)+'rem"'+'><div class="ud-q" style="min-height:'+(innerWidth>700?'3.6em':'0')+';font-size:1.1em"><b>'+'abc'[k]+')</b> '+nb(it.q)+'</div>'+mini({F:e.ok?it.R:it.F,res:e.ok?1:0})+
-    it.pasos.map((h,j)=>'<div class="ud-st'+(e.n>j?'':' ud-oc')+(e.act&&e.n===j+1?' ud-new':'')+'"><span class="ud-n">'+(j+1)+'</span><span class="ud-sx">'+nb(h)+'</span></div>').join('')+'</div>'}).join('')+'</div>'),
- nota:'Verificado: 70 − 45 = 25 N a la izquierda; 15 + 35 − 20 = 30 N a la derecha; 80 − 80 = 0 N. Error frecuente: creer que si no se mueve no hay fuerzas.'});}
+{const B={sub:'1.5.1',ep:'1.5.1',parte:1,alu:1,kick:'1.5.1. Practica'},
+ G=['Primero hazlo en el cuaderno y comprueba con «Paso ▶».','Resuelto.'],
+ fig=(F,R)=>ok=>grande(F4.caja({F:ok&&R?R:F,res:ok?1:0}));
+[{id:'b1-practica-a',titulo:'Calcula la resultante (1 de 3)',min:2,q:'Sobre una caja actúan '+fz('70 N')+' hacia la izquierda y '+fz('45 N')+' hacia la derecha. ¿Cuánto vale la resultante?',fig:fig([45,-70]),
+  pasos:[fz('70 N')+' izquierda, '+fz('45 N')+' derecha','resultante = mayor − menor, porque son contrarias',fz('70 N')+' − '+fz('45 N'),'<b>'+fz('25 N')+' a la izquierda</b>'],nota:'Verificado: 70 − 45 = 25 N a la izquierda.'},
+ {id:'b1-practica-b',titulo:'Calcula la resultante (2 de 3)',min:2,q:'Sobre una caja actúan '+fz('15 N')+' y '+fz('35 N')+' hacia la derecha y '+fz('20 N')+' hacia la izquierda. ¿Cuánto vale la resultante?',fig:fig([15,35,-20]),
+  pasos:[fz('15 N')+' y '+fz('35 N')+' derecha, '+fz('20 N')+' izquierda','resultante = suma de las de la derecha − la de la izquierda',fz('15 N')+' + '+fz('35 N')+' − '+fz('20 N'),'<b>'+fz('30 N')+' a la derecha</b>'],nota:'Verificado: 15 + 35 − 20 = 30 N a la derecha.'},
+ {id:'b1-practica-c',titulo:'Calcula la resultante (3 de 3)',min:1,q:'Un armario sigue quieto mientras lo empujan con '+fz('80 N')+' hacia la derecha. ¿Qué fuerza lo compensa?',fig:fig([80],[80,-80]),
+  pasos:[fz('80 N')+' a la derecha; sigue quieto','resultante = '+fz('0 N')+', porque sigue quieto',fz('80 N')+' − F = '+fz('0 N'),'<b>F = '+fz('80 N')+' a la izquierda</b>'],nota:'Verificado: 80 − 80 = 0 N. Error frecuente: creer que si no se mueve no hay fuerzas.'}]
+ .forEach(e=>pantallas.push(U.ejPag(B,Object.assign({g:G},e))));}
 
 UDH.bloque({id:'b1',etq:'Bloque 1 — Qué es una fuerza',etqCopia:'Al cuaderno',fecha:'Punto 1',titulo:'Qué es una fuerza',
  resumen:'Qué es una fuerza, qué efectos tiene, cómo se dibuja y cómo se suman varias.',

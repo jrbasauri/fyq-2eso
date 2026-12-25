@@ -24,13 +24,16 @@ UDH.casa({
 'Cuando tiren varias fuerzas a la vez, no metas una suelta en la fórmula. Primero júntalas en una sola, teniendo en cuenta hacia dónde va cada una.',
 'De aquí sale lo que vale un newton. Así que, si un enunciado te da la masa en gramos, cámbiala antes de calcular, porque el resultado no saldría bien.',
 'Al copiar, deja cada letra junto a su unidad. En el dibujo, fíjate en que la flecha de la aceleración apunta hacia el mismo lado que la de la fuerza.'],
+'b3-ejF-a':[
+'El dibujo marca con un interrogante lo que buscas. Anota los datos, comprueba sus unidades y elige la fórmula antes de pulsar Paso ▶.'],
+'b3-ejF-b':[
+'Ahora conoces la fuerza y la aceleración. Decide qué letra tienes que dejar sola y calcúlala en tu cuaderno antes de mirar los pasos.'],
+'b3-ejF-c':[
+'Lee bien la unidad de la masa antes de calcular: la ley pide kilogramos. Prepara los datos, elige la fórmula y obtén la aceleración.'],
 'b3-ejF':[
-'Cada problema pide una letra distinta. Antes de pulsar Paso\u00a0▶, decide qué buscas, escribe los datos con sus unidades y comprueba que sirven para la fórmula.',
-'El orden se repite en los tres: datos, fórmula, sustituir y resolver con unidad. Si en c) te salió un número muy pequeño, seguramente dejaste los gramos sin convertir.'],
+'Cada fila es un problema distinto de la misma ley. Fíjate en que lo que te piden decide la fórmula, y que los datos van siempre en estas unidades.'],
 'b3-dos':[
-'La caja recibe dos tirones a la vez, en sentidos opuestos y de distinto tamaño. Averigua cuánto vale la resultante y hacia dónde va antes de pasar.',
-'La flecha gruesa de abajo resume las dos y apunta hacia donde tira la mayor. Si las sumaste, recuerda que van en contra. Calcula ahora la aceleración antes de pasar.',
-'La resultante se reparte entre la masa, y la aceleración va en su mismo sentido. Si te salió otra cosa, comprueba que no usaste solo la fuerza mayor.'],
+'La caja recibe dos tirones a la vez, en sentidos opuestos y de distinto tamaño. Averigua cuánto vale la resultante y después la aceleración, antes de pulsar Paso ▶.'],
 'b3-bis2':[
 'La fuerza es la misma y solo cambia la caja, que ahora tiene el triple de masa. Elige una opción y justifícala con una fórmula antes de pasar.',
 'Primero se saca la fuerza con la caja pequeña y luego se usa en la grande. Si elegiste 9\u00a0m/s², multiplicaste cuando tocaba dividir: con más masa cuesta más acelerar.'],
@@ -42,9 +45,12 @@ UDH.casa({
 'Imagina que te llevas la mochila a la Luna. Dentro siguen los mismos libros, así que la masa no cambia. La Luna atrae con menos fuerza, y por eso allí pesa menos.',
 'El dinamómetro marca 49\u00a0N. Ese peso también se calcula, con P = m · g, y el valor de g te lo dará siempre el enunciado.',
 'Al copiar, deja masa y peso uno al lado del otro: lo importante es ver en qué se diferencian. En el dibujo, la flecha del peso apunta siempre hacia abajo.'],
+'b3-pesoej-a':[
+'Te dan la masa de la mochila y piden cuánto pesa. Decide qué fórmula une las dos cosas y en qué unidad saldrá, antes de pulsar Paso ▶.'],
+'b3-pesoej-b':[
+'Ahora es el camino contrario: el dato está en newtons. Piensa qué letra buscas y despéjala antes de sustituir los números.'],
 'b3-pesoej':[
-'Hay dos caminos: de masa a peso con la mochila y de peso a masa con una persona. Mira la unidad del dato, decide qué letra tienes que calcular e inténtalo antes de pulsar Paso\u00a0▶.',
-'De masa a peso se multiplica por g y de peso a masa se divide entre g. Si en b) multiplicaste, piensa en el resultado: una persona con miles de kilos no tiene sentido.'],
+'Mira las dos filas: son la misma fórmula leída en dos direcciones. Antes de calcular, comprueba en qué unidad está el dato.'],
 'b3-cinturon':[
 'Lo estás viendo desde la acera: el coche y la persona avanzan juntos, a la misma velocidad. Imagina ahora un frenazo y piensa qué le pasará a cada uno.',
 'Compara los dos dibujos. El coche ya está quieto, pero la persona se inclina y conserva su flecha morada. ¿Qué haría falta para que ella también se parara?',
@@ -54,10 +60,16 @@ UDH.casa({
 'En las dos filas la persona pierde la misma velocidad; lo único distinto es cuánto tarda. En cada hueco calcula antes de pulsar Paso\u00a0▶: la aceleración primero y la fuerza después.',
 'Compara las filas: si el frenado dura más, bajan a la vez la aceleración y la fuerza que recibe el cuerpo. Eso consigue el cinturón, ganar tiempo.',
 'Al copiar, dibuja la flecha del cinturón hacia atrás. Ordena las dos ideas: primero qué hace tu cuerpo en el frenazo y después cómo te protege el cinturón.'],
-'b3-practica':[
-'Ahora te toca sin ayuda. En cada apartado decide cuál de las tres fórmulas usar y revisa las unidades. Resuélvelos en el cuaderno antes de pulsar Paso\u00a0▶.',
-'No mires solo el resultado: busca en qué línea se separa tu resolución de esta. Los sitios delicados son los gramos de b) y las dos fuerzas contrarias de d).'],
-'b3-practica2':[
-'En un apartado conoces la masa y en el otro lo que marca el aparato. Decide qué buscas en cada uno y resuélvelos antes de pulsar Paso\u00a0▶.',
-'Revisa las unidades finales: el peso va en N y la masa en kg. Si en b) respondiste 98\u00a0kg, confundiste lo que marca el dinamómetro con la masa.']
+'b3-practica-a':[
+'Ahora te toca sin ayuda. Decide cuál de las tres fórmulas de la segunda ley usar y resuélvelo en el cuaderno antes de pulsar Paso ▶.'],
+'b3-practica-b':[
+'Antes de elegir la fórmula, mira en qué unidad viene la masa. Resuélvelo entero en tu cuaderno y compara después línea por línea.'],
+'b3-practica-c':[
+'Aquí falta otra letra. Déjala sola antes de poner los números y comprueba tu resultado multiplicando: tiene que salir la fuerza.'],
+'b3-practica-d':[
+'Hay dos fuerzas a la vez y en sentidos contrarios. Piensa qué número tiene que entrar en la fórmula antes de calcular la aceleración.'],
+'b3-practica2-a':[
+'Fíjate en el dato y en lo que piden. Elige la fórmula que une masa y peso y resuélvelo antes de pulsar Paso ▶.'],
+'b3-practica2-b':[
+'Un dinamómetro mide fuerzas. Piensa qué te están dando y qué tienes que calcular antes de destaparlo con Paso ▶.']
 });

@@ -30,7 +30,7 @@ UDH.casa({
 'Los tres casos acaban igual, incluido el bloque que sube. Si pensabas que, para subir, el cable tiene que tirar con más fuerza que el peso, recuerda la caja empujada: moverse sin cambiar de velocidad no necesita resultante.',
 'En el dibujo de la lámpara, las flechas T y P salen en sentidos contrarios y miden lo mismo: cópialas así. Y no te dejes la segunda posibilidad, porque estar en equilibrio no obliga a estar quieto.'],
 'b4-lampara':[
-'Te toca usar lo anterior con números. Decide si la lámpara está en equilibrio, porque eso te dice cómo son entre sí las dos fuerzas. Intenta calcular la tensión en tu cuaderno y luego compara con Paso\u00a0▶.',
+'Te toca usar lo anterior con números. Decide si la lámpara está en equilibrio, porque eso te dice cómo son entre sí las dos fuerzas. Intenta calcular la tensión y luego compara con Paso ▶.',
 'Las dos flechas actúan sobre la lámpara, y son iguales porque está en equilibrio. Si te salió 2, has tratado la masa como una fuerza: primero hay que calcular el peso, que va en newtons.'],
 'b4-grua':[
 'Antes de entretenerte con los dibujos, contesta a la pregunta de arriba, sí o no, y explica por qué. Después compara las flechas de cada caso y destapa con Paso\u00a0▶.',
@@ -38,8 +38,14 @@ UDH.casa({
 'b4-bis2':[
 'Otra para comprobar, ahora con el libro. El dibujo solo anota su peso y tú sabes que está quieto. Elige una letra y justifica por qué las otras tres no pueden ser.',
 'La B tienta porque la mesa no parece hacer nada, pero con el peso solo el libro caería. Y en la D quedaría una resultante hacia abajo. Para seguir quieto, la mesa tiene que igualar al peso.'],
-'b4-practica':[
-'Ahora sin ayuda. En cada apartado decide primero si la velocidad cambia o se mantiene, porque de eso depende lo demás. Resuélvelo en el cuaderno y usa Paso\u00a0▶ solo para comprobar.'],
-'b4-practica2':[
-'Fíjate en que te dan kilos y te preguntan por una fuerza. Antes de calcular, decide para cada carga cómo es la fuerza que la sujeta comparada con su peso. Luego comprueba con Paso\u00a0▶.']
+'b4-practica-a':[
+'Decide primero si la velocidad del trineo cambia o se mantiene, porque de eso depende todo. Resuélvelo y usa Paso ▶ para comprobar.'],
+'b4-practica-b':[
+'Hay un empuje y un rozamiento que va en contra. Piensa qué fuerza tiene que entrar en la fórmula y calcula la aceleración en tu cuaderno.'],
+'b4-practica-c':[
+'Imagina el carro justo después de soltarlo. Mira qué flecha queda y piensa qué le pasa a su velocidad antes de destapar.'],
+'b4-practica2-a':[
+'Te dan kilos y preguntan por una fuerza. Antes de calcular, decide cómo es la fuerza de la cuerda comparada con el peso.'],
+'b4-practica2-b':[
+'El bloque se mueve, pero siempre igual de rápido. Piensa qué significa eso para las fuerzas antes de calcular la del cable.']
 });
