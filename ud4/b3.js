@@ -116,15 +116,28 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
      libro()+disco()),
    nota:'Verificado: s-t horizontal, reposo; s-t inclinada y v-t horizontal, MRU; en las tres la resultante es 0 N. v-t que sube: resultante a favor. Fácil equivocarse: «resultante cero = parado».'},
 
-  {id:'b3-bis1',sub:'1.5.2',ep:'1.5.2',parte:1,kick:'1.5.2. ¿Seguimos?',titulo:'Dos fuerzas iguales',min:3,solo:1,
+  (()=>{const X=100,AV=420; /* centro de la caja: 140 px por segundo, 3 s; sale por la derecha */
+   const caja=(x,fantasma,rotulos)=>{const d=fantasma?' stroke-dasharray="5 4"':'';
+     let s='<rect x="'+(x-30)+'" y="62" width="60" height="44" rx="4" stroke="currentColor" stroke-width="2.5" style="fill:'+(fantasma?'none':'var(--surface,#eaf2fb)')+'"'+d+(fantasma?' opacity=".7"':'')+'/>';
+     [1,-1].forEach(g=>{const a=x+30*g,b=x+66*g;s+='<g'+(fantasma?' opacity=".6"':'')+'>'+lin(a,84,b,84,K.fuerza,5)+lin(b,84,b-9*g,78,K.fuerza,5)+lin(b,84,b-9*g,90,K.fuerza,5)+'</g>';
+       if(rotulos)s+=T((a+b)/2,52,nb('20 N'),{s:18,b:1,c:K.fuerza})});
+     return s};
+   const huellas=n=>{let s='';for(let k=0;k<n;k++)s+=caja(X+k*140,1,k===0);return s};
+   const fig=v=>svgF(450,142,lin(10,107,440,107,INK,2.5)+lin(188,16,246,16,K.velocidad,3,' stroke-dasharray="7 5"')+lin(246,16,236,10,K.velocidad,3)+lin(246,16,236,22,K.velocidad,3)+
+       T(254,22,'v = '+nb('2 m/s'),{a:'start',s:18,b:1,c:K.velocidad})+'<g class="hu">'+huellas(v?3:0)+'</g><g class="mv">'+(v?'':caja(X,0,1))+'</g>'+(v?T(220,134,'una silueta cada segundo',{s:16}):''),
+     v?'La caja avanza y sale por la derecha; sus siluetas, una cada segundo, quedan a la misma distancia. Las fuerzas de 20 N a cada lado no cambian':'Caja que se mueve a 2 m/s con 20 N hacia cada lado',40);
+   const cuadro=(el,u)=>{const mv=el.querySelector('g.mv'),hu=el.querySelector('g.hu');if(!mv)return;
+     mv.innerHTML=u<1?caja(X+AV*u,0,1):'';hu.innerHTML=huellas(u>=1?3:Math.min(3,1+Math.floor(u*3+1e-9)))};
+   return{id:'b3-bis1',sub:'1.5.2',ep:'1.5.2',parte:1,kick:'1.5.2. ¿Seguimos?',titulo:'Dos fuerzas iguales',min:3,solo:1,
    g:['A mano alzada, las cuatro opciones. No corrijas hasta que todos voten.',
      'C: las dos fuerzas se compensan, la resultante es cero y la caja sigue a 2 m/s. Si han votado A, volver a la tabla: cero no es parado.'],
-   cuerpo:r=>dos('center','0 1 30rem')(F4.caja({F:[20,-20],mov:1,vel:nb('2 m/s')}),
+   cuerpo:r=>dos('center','0 1 30rem')(fig(r>=1)+U.rep(r>=1),
      '<p class="preg">Una caja se mueve a '+ve('2 m/s')+', sin rozamiento, con '+fz('20 N')+' hacia cada lado. ¿Qué le pasa?</p>'+
      '<ol class="ops" type="A"><li>Se para.</li><li>Frena poco a poco.</li><li>'+(r>=1?verde('Sigue a 2 m/s.'):'Sigue a 2 m/s.')+'</li><li>Cada vez va más rápido.</li></ol>')+
      oc(r>=1,idea('<b>C</b>. Las fuerzas se compensan: la resultante es '+fz('0 N')+' y la velocidad no cambia.')),
+   anim:(el,r)=>U.anima(el,'b3-bis1',r>=1?1:0,3000,cuadro),
    rev:[''],
-   nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'},
+   nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'}})(),
 
   (()=>{const A1=['10 N','20 N','40 N'],A2=['10 kg','20 kg','40 kg'],
      t1=r=>'<div>'+clave(r>=1,'<b>Doble</b> de fuerza, <b>doble</b> de aceleración','<p class="preg">Carro de 10 kg. Cambia la fuerza.</p>')+tabla(['Fuerza'].concat(A1.map(x=>fz(x))),[['Aceleración',ac('1 m/s²'),ac('2 m/s²'),r>=1?ac('4 m/s²'):'<b>?</b>']])+'</div>',

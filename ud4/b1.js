@@ -103,14 +103,28 @@ pantallas.push({id:'b1-escala',sub:'1.3',ep:'1.3',parte:1,kick:K13,titulo:'Dibuj
  nota:'Verificado: '+fr('35','10')+' = 3,5 cm. Error frecuente: dibujar la longitud a ojo y no anotar la escala.'});}
 
 /* 7. APERTURA DE LA RESULTANTE */
+/* las tres fuerzas en cadena bajo la caja, a la misma escala (3 px por newton): lo que sobra es la resultante */
+const FZ=APP.colores.fuerza,X0=150,TRAMOS=[['a1',X0,120,110,'40 N',0,.28],['a2',X0+120,75,132,'25 N',.28,.52],['a3',X0+195,-150,154,'50 N',.52,.8]];
+const punta=(x,y,dx,w)=>{if(!dx)return'';const s=dx>0?1:-1,h=Math.min(Math.abs(dx),6+w*1.3),l=(a,b,c,d)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+FZ+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  return l(x,y,x+dx,y)+l(x+dx,y,x+dx-s*h*.85,y-h*.52)+l(x+dx,y,x+dx-s*h*.85,y+h*.52)};
+const rotulo=(x,y,t,a)=>'<text x="'+x+'" y="'+y+'" font-size="18" font-weight="700" text-anchor="'+(a||'middle')+'" fill="'+FZ+'">'+t+'</text>';
+const figCadena=v=>{let c='<g class="guia"><path d="M'+X0+' 96V196M'+(X0+45)+' 148V196" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55" fill="none"/></g>';
+  TRAMOS.forEach(([k,x,dx,y,t])=>{c+='<g class="'+k+'">'+punta(x,y,dx,5)+rotulo(dx>0?x+dx+8:x+dx-8,y+6,nb(t),dx>0?'start':'end')+'</g>'});
+  c+='<g class="res">'+punta(X0,188,45,10)+rotulo(X0+55,194,'resultante = '+nb('15 N'),'start')+'</g>';
+  return F4.caja({F:[40,25,-50]}).replace(/viewBox="0 0 440 [\d.]+"/,'viewBox="0 0 440 206"').replace('</svg>',(v?c:'')+'</svg>')
+    .replace(/aria-label="([^"]*)"/,(m,t)=>'aria-label="'+t+(v?'. Puestas una tras otra: 40 más 25 a la derecha y 50 de vuelta; queda una resultante de 15 N a la derecha':'')+'"')};
+const cuadroCadena=(el,u)=>{const q=k=>el.querySelector('g.'+k);if(!q('res'))return;
+  TRAMOS.forEach(([k,x,dx,y,t,a,b])=>{const g=q(k),p=U.seg(u,a,b);g.innerHTML=p?punta(x,y,dx*p,5)+(p===1?rotulo(dx>0?x+dx+8:x+dx-8,y+6,nb(t),dx>0?'start':'end'):''):''});
+  q('guia').setAttribute('opacity',U.seg(u,.8,.9));q('res').setAttribute('opacity',U.seg(u,.85,1))};
 pantallas.push({id:'b1-resabre',sub:'1.5.1',ep:'1.5.1',parte:1,kick:K151,titulo:'Tres personas y un armario',min:3,solo:1,
  g:['Que voten antes de calcular: derecha, izquierda o no se mueve.',
   'La resultante mide 15 N hacia la derecha. Pide que expliquen cómo lo han pensado.',
   'No gana la mayor ni se ignora a nadie: se suman las del mismo lado y se restan las contrarias.'],
  cuerpo:r=>'<p class="preg">Dos personas empujan un armario con '+fz('40 N')+' y '+fz('25 N')+' hacia la derecha; otra, con '+fz('50 N')+' hacia la izquierda. ¿Hacia dónde va?</p>'+
-  '<div style="max-width:640px">'+F4.caja({F:[40,25,-50],res:r>=1?1:0})+'</div>'+
+  '<div style="max-width:640px">'+figCadena(r>=1)+U.rep(r>=1)+'</div>'+
   oc(r>=1,'<p class="xl">40 + 25 − 50 = 15: la resultante es de '+fz('15 N')+' <b>hacia la derecha</b>.</p>')+
   oc(r>=2,'<p class="box" style="font-size:1.45rem"><b>Todas cuentan.</b> Se suman las del mismo lado y se restan las contrarias.</p>'),
+ anim:(el,r)=>U.anima(el,'b1-resabre',r>=1?1:0,3000,cuadroCadena),
  rev:['',''],
  nota:'Verificado: 40 + 25 − 50 = 15 N a la derecha. Sin rozamiento. Error frecuente: quedarse con la fuerza mayor (50 N).'});
 
