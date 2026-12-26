@@ -278,7 +278,7 @@ window.CHULETA={
 '- *A, 36 cm*: ha triplicado los 12 cm enteros, como si también creciera el muelle del principio.',
 '- *B, 20 cm*: ha visto 8 N más y ha sumado 8 cm.',
 '- *D, 6 cm*: ha calculado bien el alargamiento, pero no lo ha sumado a los 10 cm.',
-'! Si han fallado muchos, vuelve a la página 33. Si casi todos los fallos son D, basta con recordar que hay que leer qué se pide.']],
+'! Si han fallado muchos, vuelve a la tabla de «El triple de fuerza». Si casi todos los fallos son D, basta con recordar que hay que leer qué se pide.']],
 /* BLOQUE 3 */
 'b3-portada':[[
 '- Ya hemos visto que las fuerzas deforman. Ahora, su otro efecto: *cambian el movimiento*.',
@@ -324,7 +324,7 @@ window.CHULETA={
 '- Las dos fuerzas son iguales y contrarias: *se compensan*. La resultante es 0 N.',
 '- Con resultante cero, el cuerpo *sigue como estaba*. Y estaba moviéndose a 2 m/s.',
 '= La correcta es la *C*: sigue a 2 m/s.',
-'! Si han votado A, creen que cero significa parado. Vuelve a la tabla de la página 60.']],
+'! Si han votado A, creen que cero significa parado. Vuelve a la tabla de «¿Cuánto vale la resultante?».']],
 'b3-segabre-3d':[[
 '- Tres carros iguales, de *10 kg*. Los empujan con 10 N, 20 N y 40 N, sin rozamiento.',
 '? ¿Cuál irá más deprisa a los 2 segundos? ¿Cuántas veces más que el primero?',
@@ -569,7 +569,7 @@ window.CHULETA={
 '- *Velocidad constante* quiere decir que la resultante es cero.',
 '- Para que sea cero, el empujón tiene que *igualar* al rozamiento: 20 N y 20 N.',
 '= Velocidad constante, resultante cero. Una cosa lleva siempre a la otra.',
-'! Si han fallado muchos, vuelve a la tabla de la página 104 antes de seguir. Vale solo si se mueve en línea recta.']],
+'! Si han fallado muchos, vuelve a la tabla de «Ya se mueve. ¿Y ahora?» antes de seguir. Vale solo si se mueve en línea recta.']],
 'b4-mesa-3d':[[
 '- El mismo libro, de *8 N*, sobre un muelle, una regla y una mesa.',
 '? ¿Cuáles lo empujarán hacia arriba?',

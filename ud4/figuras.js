@@ -45,22 +45,29 @@ F4.caja=d=>{const F=d.F||[],W=440,cx=220,tres=[1,-1].some(g=>F.filter(v=>v*g>0).
     else s+=tx(cx,y+14,'resultante = 0\u00a0N',{c:FZ})}
   return svg(W,T+(d.res?140:78),s,'Caja sobre el suelo'+(has(d.m)?' de '+d.m+' kg':'')+(F.length?'. Fuerzas: '+F.map(v=>N(Math.abs(v))+(v>0?' a la derecha':' a la izquierda')).join(', '):'')+(d.res?'. Resultante: '+N(Math.abs(suma)):''))};
 
-/* ---------- una flecha sobre cuadrícula: F (con signo: + derecha o arriba), dir 'h'|'v', esc (N por cuadro), foco 1-4 (resalta valor, dirección, sentido u origen) ---------- */
+/* ---------- una flecha sobre cuadrícula: F (con signo: + derecha o arriba), dir 'h'|'v', esc (N por cuadro), foco 1-4 (solo en color fuerte longitud, línea, punta u origen; lo demás, atenuado) ---------- */
 F4.flecha=d=>{const F=d.F,A=Math.abs(F),V=d.dir==='v',sg=F<0?-1:1;let e=d.esc||Math.pow(10,Math.floor(Math.log10(A/3||1)));
   if(!d.esc)e=[1,2,5,10].map(k=>k*e).find(k=>A/k<=6);
   while(A/e>15)e*=2;
   const c=MAX/(A/e),W=440,ox=V?110:(sg>0?145:295),oy=V?(sg>0?200:50):80,gx0=20,gx1=V?200:420,gy0=V?20:20,gy1=V?230:140,
-    op=k=>d.foco&&d.foco!==k?.25:null,sen=V?(sg>0?'hacia arriba':'hacia abajo'):(sg>0?'hacia la derecha':'hacia la izquierda');
-  let s='';const g={'stroke-opacity':.22};
+    fo=d.foco||0,op=k=>fo&&fo!==k?.2:null,sen=V?(sg>0?'hacia arriba':'hacia abajo'):(sg>0?'hacia la derecha':'hacia la izquierda');
+  let s='';const g={'stroke-opacity':fo>1?.1:.22};
   for(let x=ox-Math.floor((ox-gx0)/c)*c;x<=gx1+.1;x+=c)s+=ln(x,gy0,x,gy1,INK,1,g);
   for(let y=oy-Math.floor((oy-gy0)/c)*c;y<=gy1+.1;y+=c)s+=ln(gx0,y,gx1,y,INK,1,g);
   const x2=V?ox:ox+sg*MAX,y2=V?oy-sg*MAX:oy;
-  s+=flecha(ox,oy,x2,y2,FZ,7)+ci(ox,oy,7,{fill:INK,opacity:op(4)});
+  /* de menos a más importante, para que lo atenuado nunca tape lo resaltado */
+  const ux=V?0:sg,uy=V?-sg:0,cap={'stroke-linecap':'round'},gr=(o,h)=>'<g'+attr({opacity:o})+'>'+h+'</g>',
+    cue=ln(ox,oy,x2,y2,FZ,7),pun=[1,-1].map(k=>ln(x2,y2,x2-ux*13+uy*k*8,y2-uy*13+ux*k*8,FZ,fo===3?10:7,cap)).join('');
+  if(fo===1){const bx=V?-22:0,by=V?0:22,k=A/e;s+=ln(ox+bx,oy+by,x2+bx,y2+by,INK,2.5);  /* regla con una marca por cuadro */
+    for(let i=0;i<=k+.01;i++){const x=ox+ux*c*i+bx,y=oy+uy*c*i+by;s+=V?ln(x-6,y,x+6,y,INK,2.5):ln(x,y-6,x,y+6,INK,2.5)}}
+  if(fo===2)s+=V?ln(ox,gy0,ox,gy1,FZ,3,{'stroke-dasharray':'8 7'}):ln(gx0,oy,gx1,oy,FZ,3,{'stroke-dasharray':'8 7'});
+  const pt=gr(op(4),ci(ox,oy,fo===4?11:7,{fill:INK})),cu=gr(fo>2?.2:null,cue),pu=gr(op(3),pun);
+  s+=fo===2||fo===1?pt+pu+cu:cu+pt+pu;
   const ve=k=>has(d.n)&&k>d.n?0:op(k);
   const val=N(A),dir='dirección: '+(V?'vertical':'horizontal'),sent='sentido: '+sen,pa='punto de aplicación';
   if(V){s+=tx(ox+16,(oy+y2)/2+6,val,{c:FZ,a:'start',op:ve(1),s:22})+tx(215,oy+6,pa,{a:'start',op:ve(4)})+tx(215,100,dir,{a:'start',op:ve(2)})+tx(215,140,sent,{a:'start',op:ve(3)})}
   else{s+=tx((ox+x2)/2,oy-14,val,{c:FZ,op:ve(1),s:22})+tx(ox,oy+36,pa,{op:ve(4)})+tx(120,170,dir,{op:ve(2),s:18})+tx(320,170,sent,{op:ve(3),s:18})}
-  s+=tx(W/2,V?256:200,'cada cuadro: '+N(e),{b:0,s:17});
+  s+=tx(W/2,V?256:200,'cada cuadro: '+N(e),{b:0,s:17,op:op(1)});
   return svg(W,V?266:212,s,'Fuerza de '+val+', '+dir+', '+sent)};
 
 /* ---------- muelle colgado: x (alargamiento, cm), F (N), L0 (cm), dos (añade el muelle sin carga), ver ----------

@@ -77,8 +77,8 @@ pantallas.push({id:'b1-tipos',sub:'1.1',ep:'1.1',parte:1,kick:'1.1. Tipos de fue
  rev:[''],
  nota:'Verificado: sin cuentas. Error frecuente: creer que un objeto apoyado no tiene peso actuando sobre él.'});}
 
-/* lista de pasos numerados de un solo ejercicio (sin letra de apartado) */
-const pasos=(L,r,st)=>{const e=ES(L,0,r,st);return'<div class="ud-card'+(e.act?' ud-hl':'')+'" data-ek="0">'+L[0].pasos.map((h,j)=>'<div class="ud-st'+(e.n>j?'':' ud-oc')+(e.act&&e.n===j+1?' ud-new':'')+'"><span class="ud-n">'+(j+1)+'</span><span class="ud-sx">'+h+'</span></div>').join('')+'</div>'};
+/* lista de pasos numerados de un solo ejercicio (sin letra de apartado); solo:1 atenúa los pasos anteriores al actual */
+const pasos=(L,r,st,solo)=>{const e=ES(L,0,r,st);return'<div class="ud-card'+(e.act?' ud-hl':'')+'" data-ek="0">'+L[0].pasos.map((h,j)=>'<div class="ud-st'+(e.n>j?'':' ud-oc')+(e.act&&e.n===j+1?' ud-new':'')+(solo&&e.act&&e.n>j+1?' ap':'')+'"><span class="ud-n">'+(j+1)+'</span><span class="ud-sx">'+h+'</span></div>').join('')+'</div>'};
 
 /* 5. LA FLECHA */
 {const L=[{q:'',pasos:['Longitud: el <b>valor</b>','Línea: la <b>dirección</b>','Punta: el <b>sentido</b>','Punto de aplicación: <b>dónde actúa</b>']}];
@@ -86,7 +86,7 @@ pantallas.push({id:'b1-flecha',sub:'1.3',ep:'1.3',parte:1,kick:K13,titulo:'Una f
  g:['Con «Paso ▶», cada paso ilumina una parte de la flecha. Pide el nombre antes de descubrirlo. Dirección es la línea (horizontal, vertical); sentido, hacia qué lado.',
   'La unidad es el newton. Que sostengan en la mano algo de unos 100 g: eso es más o menos 1 N.',
   'Al cuaderno: definición, unidad y la flecha rotulada. Tres minutos.'],
- cuerpo:(r,st)=>{const e=ES(L,0,r,st);return dos(F4.flecha(r<1?{F:30,foco:e.n,n:e.n}:{F:30}),'<p class="preg">¿Qué dice cada parte de la flecha?</p>'+pasos(L,r,st)+
+ cuerpo:(r,st)=>{const e=ES(L,0,r,st);return dos(F4.flecha(r<1?{F:30,foco:e.n,n:e.n}:{F:30}),'<p class="preg">¿Qué dice cada parte de la flecha?</p>'+pasos(L,r,st,1)+
    oc(r>=1,'<p class="box" style="font-size:1.35rem">Unidad: <b>newton (N)</b>. '+fz('1 N')+' es más o menos lo que pesa un objeto de '+nb('100 g')+'.</p>'))},
  rev:[''],
  cuad:C('1.3.1 La fuerza y su flecha',[['Fuerza',['acción de un cuerpo sobre otro','puede cambiar su movimiento o deformarlo']],['Unidad',['newton (N)']],['Flecha',['longitud: valor','línea: dirección','punta: sentido','punto de aplicación: dónde actúa']]],grande(F4.flecha({F:30}))),
