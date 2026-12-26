@@ -104,6 +104,18 @@ window.CHULETA={
 '- Este bloque va de lo primero: por qué unas cosas *recuperan su forma* y otras no.',
 '- Al final sabremos calcular *cuánto se estira un muelle*.',
 '! Los deberes están en pantalla. El cambio de movimiento es el bloque siguiente.']],
+'b2-abre-3d':[[
+'- Tres objetos: *plastilina*, *muelle* y *canica*. La prensa va a apretar los tres con la misma fuerza y después los suelta.',
+'? ¿Cuáles acabarán como al principio? Votad objeto por objeto.',
+'! No corrijas. Suelen pensar en cuánto se aplasta cada uno, no en qué pasa al soltar.'],[
+'- La plastilina y el muelle se aplastan. A la canica no se le nota nada.',
+'- La línea de trazos marca cómo eran *antes*.',
+'? ¿Qué pasará cuando suba la prensa?'],[
+'- El *muelle* vuelve a su forma. La *plastilina* se queda aplastada.',
+'= Mientras se aprietan se parecen. La diferencia aparece *al soltar*.',
+'! La canica también se deforma, pero tan poco que no se aprecia.'],[
+'- Mirad cada columna de arriba abajo: *antes*, *apretando* y *después*.',
+'= Si el después es igual que el antes y se ha visto cambiar, es elástico. Si no vuelve, plástico. Si no se aprecia cambio, rígido.']],
 'b2-abre':[[
 '- Volvemos a los tres objetos de la animación, ahora en dibujo: *plastilina*, *muelle* y *canica*.',
 '? Sin volver atrás: ¿cómo quedaba cada uno al soltarlo?',
@@ -129,6 +141,18 @@ window.CHULETA={
 '- *Rígido y elástico* acaban igual que empezaron, pero por motivos distintos: uno no cambió, el otro cambió y volvió.',
 '- *Plástico* es el único que termina con otra forma.',
 '! Son unos 2 minutos.']],
+'b2-hookeabre-3d':[[
+'- Tres muelles *iguales*. Sin nada colgado, cada uno mide *12 cm*.',
+'! Señala la línea de trazos: es donde acaba el muelle sin peso. Se usará en todos los pasos.'],[
+'- Al segundo le colgamos *6 N*. Baja 3 cm y pasa a medir 15 cm.',
+'= Se ha *alargado* 3 cm. *Mide* 15 cm. Son dos cosas distintas.'],[
+'? Al tercero le ponemos 18 N, tres veces más. ¿Cuánto medirá?',
+'! Que lo escriban antes de seguir. Respuestas típicas: 45 cm (triplicar la longitud) y 27 cm (sumar 12 cm a los 15 cm).'],[
+'- Tres veces más peso, tres veces más *alargamiento*: 3 · 3 cm = 9 cm.',
+'- La longitud es 12 cm + 9 cm = *21 cm*.',
+'! A quien dijo 45 cm: los 12 cm del principio no los ha hecho el peso, así que no se triplican.'],[
+'= El alargamiento es proporcional a la fuerza. La longitud total, no.',
+'- El alargamiento x se mide siempre desde la línea de trazos.']],
 'b2-hookeabre':[[
 '- Es el mismo muelle dos veces. A la izquierda no cuelga nada. A la derecha cuelga un peso de *6 N* y el muelle se alarga *3 cm*.',
 '- Esos 3 cm son lo que ha *crecido*, no lo que mide entero.',
@@ -284,6 +308,20 @@ window.CHULETA={
 '- Con resultante cero, el cuerpo *sigue como estaba*. Y estaba moviéndose a 2 m/s.',
 '= La correcta es la *C*: sigue a 2 m/s.',
 '! Si han votado A, creen que cero significa parado. Vuelve a la tabla de la página 60.']],
+'b3-segabre-3d':[[
+'- Tres carros iguales, de *10 kg*. Los empujan con 10 N, 20 N y 40 N, sin rozamiento.',
+'? ¿Cuál irá más deprisa a los 2 segundos? ¿Cuántas veces más que el primero?',
+'! Que voten antes de seguir. En la página siguiente salen los mismos números.'],[
+'- Cada segundo, el primero gana 1 m/s; el segundo, 2 m/s, y el tercero, 4 m/s.',
+'= *Doble de fuerza, doble de aceleración*.',
+'! Los tres van cada vez más deprisa. Lo que cambia es cuánta velocidad ganan en cada segundo.'],[
+'- Ahora los tres empujan con *40 N* y cambia la carga: 10 kg, 20 kg y 40 kg.',
+'? ¿Cuál irá más deprisa esta vez?',
+'! Vuelve a pedir el voto. Ayuda pensar en un carro de la compra vacío y otro lleno.'],[
+'- El de 10 kg gana 4 m/s cada segundo; el de 20 kg, 2 m/s, y el de 40 kg, 1 m/s.',
+'= *Doble de masa, mitad de aceleración*.'],[
+'- A la izquierda solo cambia la *fuerza*. A la derecha solo cambia la *masa*.',
+'= Más fuerza acelera más. Más masa, con la misma fuerza, acelera menos.']],
 'b3-segabre':[[
 '- Tenemos un carro de *10 kg* y vamos cambiando la fuerza con la que lo empujamos.',
 '- Es lo que hemos visto con los tres carros. Con 10 N acelera a 1 m/s². Con 20 N, a 2 m/s².',
@@ -354,6 +392,17 @@ window.CHULETA={
 '2 Es la misma fuerza para la caja de 30 kg: 30 entre 30 son *1 m/s²*.',
 '= La correcta es la *C*.',
 '! Quien dice A ha multiplicado por 3 en vez de dividir. Quien dice B cree que la masa no influye.']],
+'b3-peso-3d':[[
+'- La misma mochila, en la Tierra y en la Luna.',
+'? En la Luna, ¿qué cambia: la masa, el peso o los dos?',
+'! Que voten. Mucha gente dirá que las dos cosas, o que en la Luna no hay gravedad.'],[
+'- La balanza *compara* la mochila con cinco pesas de 1 kg. En los dos sitios queda igualada.',
+'= La *masa* es la misma: 5 kg.',
+'! En la Luna la mochila y las pesas pesan menos por igual. Por eso la balanza no se inclina.'],[
+'- El dinamómetro mide el *peso*. En la Tierra marca 49 N y en la Luna, 8 N.',
+'= La misma mochila *pesa menos* en la Luna, unas 6 veces menos.'],[
+'= La masa va con la mochila. El peso depende de dónde esté, porque depende de *g*.',
+'- 5 · 9,8 = 49 N en la Tierra y 5 · 1,6 = 8 N en la Luna.']],
 'b3-peso':[[
 '? ¿Cuánto pesa vuestra mochila?',
 '- Seguro que contestáis en *kilos*. En la calle está bien, pero en física los kilos no miden el peso.',
@@ -430,6 +479,21 @@ window.CHULETA={
 '- Último bloque. Primero, el *rozamiento*: la fuerza que frena lo que desliza.',
 '- Después, el *equilibrio*: qué pasa cuando todas las fuerzas se compensan.',
 '! Página nueva en el cuaderno con el título del bloque. En la actividad 39 tienen que suponer que no hay rozamiento.']],
+'b4-abre-3d':[[
+'- El robot empuja la caja durante 2 segundos y la suelta.',
+'? Cuando ya nadie la toca, ¿qué fuerza horizontal actúa sobre ella?',
+'! Que voten. Muchos dirán que «la fuerza del empujón», que sigue dentro de la caja.'],[
+'- Hay dos fuerzas: el empuje, 120 N hacia delante, y el rozamiento, 60 N hacia atrás.',
+'= Gana el empuje: la caja va *cada vez más deprisa*.'],[
+'- Justo al soltarla, el empuje *desaparece*. La velocidad sigue siendo 4 m/s.',
+'! Es el momento clave. Mira la flecha naranja de delante: ya no está. La velocidad no se pierde de golpe.'],[
+'- Solo queda el *rozamiento*, hacia atrás. La caja avanza, pero cada vez más despacio.',
+'= Puede moverse hacia delante con una fuerza hacia atrás.'],[
+'- Se para. En cada segundo recorrió 1 m, 3 m, 3 m y 1 m.',
+'- Primero ganó velocidad y después la perdió.'],[
+'- En los dos dibujos la caja va igual de deprisa. Lo que cambia son las fuerzas.',
+'? ¿Qué flecha falta en el segundo dibujo? ¿Por qué?',
+'= Al soltarla no queda *ninguna fuerza hacia delante*.']],
 'b4-abre':[[
 '- Empujo un estuche por la mesa y lo suelto. Avanza un poco y *se para*.',
 '? ¿Por qué se para, si la mesa parece lisa?',
@@ -489,6 +553,19 @@ window.CHULETA={
 '- Para que sea cero, el empujón tiene que *igualar* al rozamiento: 20 N y 20 N.',
 '= Velocidad constante, resultante cero. Una cosa lleva siempre a la otra.',
 '! Si han fallado muchos, vuelve a la tabla de la página 104 antes de seguir. Vale solo si se mueve en línea recta.']],
+'b4-mesa-3d':[[
+'- El mismo libro, de *8 N*, sobre un muelle, una regla y una mesa.',
+'? ¿Cuáles lo empujarán hacia arriba?',
+'! Que voten los tres por separado. En la mesa saldrá el «no hace nada, solo lo aguanta».'],[
+'- El muelle se aplasta mucho y la regla se comba.',
+'- La mesa parece igual que antes.',
+'? ¿Le habrá pasado algo a la mesa?'],[
+'- Con la lupa se ve: la mesa *también se comba*, pero muy poco.',
+'! El dibujo está muy exagerado. En una mesa real no se nota a simple vista.'],[
+'- Los tres están deformados y los tres empujan el libro hacia arriba con *8 N*.',
+'= Es lo mismo que pesa el libro. Por eso se queda quieto.'],[
+'= Lo que sostiene un objeto se deforma, aunque no se note, y lo empuja *hacia arriba*.',
+'! «Aguantar» es hacer una fuerza. En la página siguiente lo repasamos por escalones.']],
 'b4-mesa':[[
 '- Aprieto un *muelle* con la mano, hacia abajo.',
 '? ¿El muelle también me empuja a mí?',
