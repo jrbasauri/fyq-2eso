@@ -22,7 +22,7 @@ button[aria-pressed=true],#sig{background:#14213d;color:#fff}button:disabled{opa
 <script type="module">
 /* index.html#caja abre esa animación. Sin nada detrás de #, sale el selector con todas (solo para revisar). */
 import {arranca} from './arena.js';
-const TODAS=['caja','muelle','prensa','carros','mochila','mesa'],pide=location.hash.slice(1),una=TODAS.includes(pide);
+const TODAS=['caja','muelle','prensa','carros','mochila','mesa','hooke'],pide=location.hash.slice(1),una=TODAS.includes(pide);
 const abre=async k=>{try{arranca((await import('./'+k+'.js')).default)}catch(e){console.error(e);document.getElementById('txt').textContent='Este navegador no puede mostrar la animación. El dibujo de la página enseña lo mismo.'}
   document.querySelectorAll('#sel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
 if(!una){const s=document.getElementById('sel');s.hidden=false;s.innerHTML=TODAS.map(k=>'<button type="button" data-k="'+k+'">'+k[0].toUpperCase()+k.slice(1)+'</button>').join('');s.onclick=e=>{const b=e.target.closest('button');if(b)abre(b.dataset.k)};document.getElementById('vol').hidden=true}
