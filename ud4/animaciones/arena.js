@@ -72,21 +72,34 @@ const pinta=()=>{const p=paso(),q=!!p.esq,v=$('esc').clientWidth<$('esc').client
   for(const id of['atras','capa']){const c=$(id),z=Math.min(devicePixelRatio,2);if(c.width!==Math.round(W*z)||c.height!==Math.round(H*z)){c.width=Math.round(W*z);c.height=Math.round(H*z)}g2=c.getContext('2d');g2.setTransform(z,0,0,z,0,0);g2.clearRect(0,0,W,H);
     if(id==='atras'){if(e.atras&&(!q||e.fondoEsquema))e.atras(s)}else if(q)e.capaEsq(v);else e.capa(s)}};
 const rotula=()=>{$('esc').className=paso().esq?'esquema':'';$('txt').textContent=nbsp(paso().txt);$('num').textContent=(n+1)+' de '+E.pasos.length;$('ant').disabled=n===0;$('sig').disabled=n===E.pasos.length-1;$('rep').disabled=!paso().d;$('capa').setAttribute('aria-label',E.alt)};
-const va=(k,corre)=>{n=Math.max(0,Math.min(E.pasos.length-1,k));u=corre&&paso().d&&!quieto?0:1;rotula()};
+/* index.html?pantalla dentro de la app: es una pantalla de la sesión. Los pasos los pide la app con sus botones y aquí solo se le dice en cuál está y si aún se mueve (RECS.visor, en recursos.js) */
+const PANT=parent!==self&&new URLSearchParams(location.search).has('pantalla');let oida=false;
+const dice=m=>{if(PANT)parent.postMessage(m,location.origin)},estado=()=>{if(oida)dice({tipo:'anim-estado',n,mueve:u<1})};
+const va=(k,corre)=>{n=Math.max(0,Math.min(E.pasos.length-1,k));u=corre&&paso().d&&!quieto?0:1;rotula();estado()};
+const acaba=()=>{if(u<1){u=1;estado()}};
 /* si aún se mueve, «Siguiente» termina el paso en vez de saltárselo */
-const sig=()=>{if(u<1)u=1;else if(n<E.pasos.length-1)va(n+1,true)};
+const sig=()=>{if(u<1)acaba();else if(n<E.pasos.length-1)va(n+1,true)};
 const vuelve=()=>{if(parent!==self)parent.postMessage({tipo:'recurso-volver'},location.origin);else location.href='../index.html'};
-const bucle=ms=>{const dt=Math.min(.05,(ms-ant)/1000);ant=ms;if(u<1)u=Math.min(1,u+dt/paso().d);pinta();requestAnimationFrame(bucle)};
+/* «De seguido»: todos los pasos sin pulsar. seg: 0 apagado, 1 en marcha, 2 en pausa; espera: segundos quieto antes del paso siguiente.
+   Lo justo para leer el texto: así una pregunta se queda en pantalla antes de que se vea la respuesta. */
+let seg=0,espera=0;
+const modo=v=>{seg=v;const b=$('seg');if(b)b.textContent=['▶ De seguido','❚❚ Pausa','▶ Seguir'][v]};
+const entra=k=>{va(k,true);const p=paso(),leer=2+p.txt.length/16;espera=p.d&&!quieto?Math.max(2.5,leer-p.d):leer;if(n===E.pasos.length-1)modo(0)};
+const seguido=()=>{if(seg)modo(3-seg);else{modo(1);entra(0)}};
+const mano=f=>()=>{modo(0);f()};/* cualquier botón de paso corta el modo seguido */
+const bucle=ms=>{const dt=Math.min(.05,(ms-ant)/1000);ant=ms;if(seg!==2){if(u<1){u=Math.min(1,u+dt/paso().d);if(u===1)estado()}else if(seg&&(espera-=dt)<=0)entra(n+1)}pinta();requestAnimationFrame(bucle)};
 const monta=()=>{R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);cam=new T.OrthographicCamera(-1,1,1,-1,.1,200)};
 const construye=anim=>{E=anim;E.contorno||=.026;if(!E.S){GR=E.contorno;PZ=[];E.q={};E.S=new T.Scene();luz(E.S);E.o=E.crea(E.S)}};
 /* para un juego: sin pasos ni botones. Devuelve la función que dibuja un fotograma */
 export function juego(anim){monta();n=0;anim.pasos=[{a:0,b:0}];construye(anim);return pinta}
 export function arranca(anim){const nueva=!R;
   if(nueva){monta();
-    $('sig').onclick=sig;$('ant').onclick=()=>va(n-1,false);$('rep').onclick=()=>va(n,true);$('vol').onclick=vuelve;
-    addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();sig()}if(e.key==='ArrowLeft'){e.preventDefault();va(n-1,false)}if(e.key==='Escape')vuelve()})}
+    $('sig').onclick=mano(sig);$('ant').onclick=mano(()=>va(n-1,false));$('rep').onclick=mano(()=>va(n,true));if($('seg'))$('seg').onclick=seguido;$('vol').onclick=vuelve;
+    if(PANT){addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data)return;const d=e.data;if(d.tipo==='anim-paso'){oida=true;mano(()=>va(d.n,d.corre))()}else if(d.tipo==='anim-termina')mano(acaba)()});
+      addEventListener('keydown',e=>{if(/^(Arrow(Left|Right)|Page(Up|Down))$/.test(e.key)){e.preventDefault();dice({tipo:'anim-tecla',key:e.key})}})}
+    else addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();mano(sig)()}if(e.key==='ArrowLeft'){e.preventDefault();mano(()=>va(n-1,false))()}if(e.key==='Escape')vuelve()})}
   construye(anim);document.title=E.titulo;
-  va(0);if(nueva)requestAnimationFrame(bucle)}
+  modo(0);va(0);if(nueva)requestAnimationFrame(bucle);dice({tipo:'anim-lista',pasos:E.pasos.length})}
 /* para las capturas: prueba.pon(paso, avance de 0 a 1) */
 self.prueba={pon(k,c=1){va(k);u=c;pinta();u=c},para(){paso().d=1e9},limpio(b){document.body.classList.toggle('limpio',b)},get pasos(){return E.pasos.length}};
 export {T,V,lim,mez,suave,coma,TIN,CF,CX,CVE,CA,LINEA,M,pieza,grupo,caj,cil,esf,helice,muelle,bola,sombra,P,recta,flecha,texto,tin,desplaza,hazRobot,PALMA,hazCaja,hazSuelo,g2,f,gr,esU,W,H,ox,oy,cp,sp,kx,z0,GR};

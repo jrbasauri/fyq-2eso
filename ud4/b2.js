@@ -53,9 +53,15 @@ P.push({id:'b2-portada',sub:'1.4',ep:'-',parte:1,kick:'Bloque 2',titulo:'Las fue
     caja('<b>Deberes del libro:</b> p. 171, actividad 7. P. 178, actividad 25.'),
   nota:'Verificado: sin cuentas. Para clase: actividades 4, 6 y 22 del libro.'});
 
-/* 2. APERTURA */
-P.push({id:'b2-abre',sub:'1.4.1',ep:'1.4.1',parte:1,kick:K1,titulo:'Aprieta y suelta',min:3,solo:1,
-  g:['Pregunta antes de destapar: ¿qué queda de cada uno cuando apartas la mano?','Las tres historias, de antes a después. Deja que describan el dibujo.','Lo que separa un caso de otro no es cuánto se deforma, sino qué pasa al soltar.'],
+/* 2. APERTURA: animación y después el dibujo */
+P.push(U4.anim3d({sub:'1.4.1',ep:'1.4.1',parte:1,kick:K1},{id:'b2-abre-3d',nombre:'prensa',titulo:'Animación: aprieta y suelta',min:2,
+   g:['Antes de moverla, que voten cada objeto: ¿acabará como al principio? No corrijas.',
+     'La plastilina y el muelle se aplastan. A la canica no se le nota.',
+     'Al soltar se separan: el muelle vuelve y la plastilina no.',
+     'Resumen: se compara «antes» con «después».'],
+   nota:'Verificado: sin cuentas. La predicción se hace aquí; la página siguiente la resume con el dibujo.'}));
+P.push({id:'b2-abre',sub:'1.4.1',ep:'1.4.1',parte:1,kick:K1,titulo:'Aprieta y suelta',min:2,solo:1,
+  g:['Sin volver atrás: ¿qué quedaba de cada uno al soltarlo?','Las tres historias, de antes a después. Deja que describan el dibujo.','Lo que separa un caso de otro no es cuánto se deforma, sino qué pasa al soltar.'],
   cuerpo:r=>'<p class="preg">Aprietas estas tres cosas y las sueltas. ¿Qué queda?</p>'+tresCuerpos(r>=1)+U4.rep(r>=1)+
     oc(r>=2,'<p class="box xl" style="margin-top:.7rem">Lo que decide es qué pasa <b>al soltar</b>.</p>'),
   anim:(el,r)=>U4.anima(el,'b2-abre',r>=1?1:0,2800,cuadroAprieta),
@@ -83,9 +89,16 @@ P.push({id:'b2-tipos',sub:'1.4.1',ep:'1.4.1',parte:1,kick:K1,titulo:'Tres compor
   nota:'Verificado: sin cuentas. Dónde es fácil equivocarse: llamar «plástico» a un material. Actividad del libro para clase: 4.'});
 })();
 
-/* 4. HOOKE: apertura */
-P.push({id:'b2-hookeabre',sub:'1.4.2',ep:'1.4.2',parte:1,kick:K2,titulo:'El triple de fuerza',min:4,solo:1,
-  g:['Que estimen antes de destapar la tabla. Recoge varias respuestas sin corregir.','Completan el patrón: con el doble de fuerza, el doble de alargamiento.','Con el triple de fuerza, el triple de alargamiento: 9 cm.'],
+/* 4. HOOKE: animación y después la tabla */
+P.push(U4.anim3d({sub:'1.4.2',ep:'1.4.2',parte:1,kick:K2},{id:'b2-hookeabre-3d',nombre:'muelle',titulo:'Animación: tres muelles iguales',min:3,
+   g:['Tres muelles iguales, de 12 cm sin peso.',
+     'Con 6 N se alarga 3 cm: mide 15 cm. Separa lo que crece de lo que mide.',
+     '18 N es el triple de 6 N. Que escriban cuánto medirá antes de seguir.',
+     'Se alarga 9 cm y mide 21 cm. Lo que se triplica es el alargamiento, no la longitud.',
+     'La línea de trazos marca el muelle sin peso: x se mide desde ahí.'],
+   nota:'Verificado: 3 · 3 cm = 9 cm; 12 + 9 = 21 cm. Error típico: triplicar la longitud (45 cm) o sumar 12 cm.'}));
+P.push({id:'b2-hookeabre',sub:'1.4.2',ep:'1.4.2',parte:1,kick:K2,titulo:'El triple de fuerza',min:2,solo:1,
+  g:['Pasamos a la tabla lo que acabamos de ver. Que la completen ellos.','Completan el patrón: con el doble de fuerza, el doble de alargamiento.','Con el triple de fuerza, el triple de alargamiento: 9 cm.'],
   cuerpo:r=>H.dos('center','0 1 22rem')(F4.muelle({dos:1,x:3,F:6}),
     '<p class="preg">'+nb('Con ')+fz('6 N')+' se alarga '+di('3 cm')+'. ¿Y con '+fz('18 N')+'?</p>'+
     oc(r>=1,tb([['<th>Fuerza</th>','<th>Alargamiento</th>'],['<td>'+fz('6 N')+'</td>','<td>'+di('3 cm')+'</td>'],
@@ -104,6 +117,18 @@ P.push({id:'b2-alarg',sub:'1.4.2',ep:'1.4.2',parte:1,kick:K2,titulo:'Longitud no
   rev:[''],
   nota:'Verificado: 15 − 12 = 3 cm. Dónde es fácil equivocarse: usar 15 cm como alargamiento. «Se ha alargado 3 cm», no «mide 3 cm».'});
 })();
+
+/* LEY DE HOOKE: animación (mismos datos que la tabla y la gráfica de b2-hooke) */
+P.push(U4.anim3d({sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2},{id:'b2-hooke-3d',nombre:'hooke',titulo:'Animación: las puntas dibujan la gráfica',min:4,
+   g:['Seis muelles iguales. La línea de trazos es donde acaban sin estirar.',
+     'Con 2 N se alarga 1 cm. Se mide desde la línea.',
+     'Que predigan las cuatro puntas antes de seguir.',
+     'Por cada 2 N más, 1 cm más.',
+     'Se marca cada punta y se afloja. El punto guarda dos datos: x y F.',
+     'La línea de trazos pasa a ser el eje de la fuerza: ahí x vale 0.',
+     'Los puntos están en una recta que sale del cero: F = k · x.',
+     'Cada muelle es un punto de la gráfica.'],
+   nota:'Verificado: k = 200 N/m = 2 N/cm; F = 0, 2, 4, 6, 8 y 10 N dan x = 0, 1, 2, 3, 4 y 5 cm. Los muelles miden 12 cm sin estirar. Error típico: medir x desde la pared.'}));
 
 /* 6. LEY DE HOOKE: tabla, recta que crece y copia */
 (()=>{const XS=[1,2,3,4,5];

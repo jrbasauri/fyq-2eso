@@ -37,6 +37,7 @@ const marca=p=>{const txt=h=>h.replace(/<[^>]+>/g,' '),en=h=>(txt(h).match(CANT)
   const re=new RegExp('(?<![\\d,.])(?:'+Q.map(q=>q.replace(/[.\/]/g,'\\$&').replace(' ','[ \\u00a0]')).join('|')+')(?![\\wáéíóúñ\\/²])','g'),
     pon=h=>h.split(/(<[^>]+>)/).map((s,i)=>i%2?s:s.replace(re,'<span class="dt">$&</span>')).join('');
   return[pon(p[0]),p[1],pon(p[2]),p[3]]};
+UDH.apartado('anim3d',(host,ses,o)=>{UDH.vars.activo=RECS.visor(host,o,()=>{const h=UDH.vars.hookPaso;if(h)h()})});
 UDH.U4={
  /* índice de la portada: el bloque actual con sus copias; los demás, apagados */
  indice:(id,copias)=>'<ul class="bloqs w">'+B.filter(b=>!b[1].every(fuera)).map(b=>'<li class="'+(b[0]===id?'act':'off')+'"><span class="rn">'+b[2]+'</span><span>'+b[3]+(b[0]===id?'<ul>'+copias.filter(c=>!fuera(c[0])).map(c=>'<li>'+c[1]+'</li>').join('')+'</ul>':'')+'</span></li>').join('')+'</ul>',
@@ -45,6 +46,9 @@ UDH.U4={
  fr:(a,b)=>UDH.P4.fr(a,b),
  /* Unidad que se cancela en un factor de conversión: «v u · num/(den u)», con las dos u tachadas */
  cv:(v,u,num,den)=>{const x='<span class="tch">'+u+'</span>';return v+'\u00a0'+x+' · '+UDH.P4.fr(num,den+'\u00a0'+x)},
+ /* Pantalla con una animación 3D, delante de la página que la resume con el esquema. base = {sub,ep,parte,kick};
+    o = {id,nombre (archivo de animaciones/),titulo,min,g (un texto de guion por paso: su número tiene que ser el de pasos de la animación),nota} */
+ anim3d:(base,o)=>Object.assign({},base,{id:o.id,titulo:o.titulo,min:o.min,g:o.g,nota:o.nota,visor:['anim3d',{url:'animaciones/index.html?pantalla#'+o.nombre,titulo:o.titulo,pasos:o.g.length}]}),
  /* Un ejercicio resuelto por página. base = {sub,ep,parte,kick,alu}; e = {id,titulo,min,q,pasos,fig(hecho),mas(r),g,nota}.
     Los cuatro pasos llevan siempre su nombre; la figura recibe false hasta «Resolver», para no adelantar la respuesta.
     Enfoque: cada pulsación deja a tono el paso actual y atenúa lo anterior (al sustituir, también los datos);
