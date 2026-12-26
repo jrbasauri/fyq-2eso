@@ -84,8 +84,10 @@ const vuelve=()=>{if(parent!==self)parent.postMessage({tipo:'recurso-volver'},lo
    Lo justo para leer el texto: así una pregunta se queda en pantalla antes de que se vea la respuesta. */
 let seg=0,espera=0;
 const modo=v=>{seg=v;const b=$('seg');if(b)b.textContent=['▶ De seguido','❚❚ Pausa','▶ Seguir'][v]};
-const entra=k=>{va(k,true);const p=paso(),leer=2+p.txt.length/16;espera=p.d&&!quieto?Math.max(2.5,leer-p.d):leer;if(n===E.pasos.length-1)modo(0)};
-const seguido=()=>{if(seg)modo(3-seg);else{modo(1);entra(0)}};
+const reposa=()=>{const p=paso(),leer=2+p.txt.length/16;espera=p.d&&!quieto?Math.max(2.5,leer-p.d):leer;if(n===E.pasos.length-1)modo(0)};
+const entra=k=>{va(k,true);reposa()};
+/* al pulsar tiene que pasar algo ya: si el dibujo está quieto, se va directo al paso siguiente (desde el último, se repite desde el primero con movimiento) */
+const seguido=()=>{if(seg===1)modo(2);else if(seg===2){modo(1);if(u===1)espera=0}else{modo(1);if(u<1)reposa();else entra(n<E.pasos.length-1?n+1:1)}};
 const mano=f=>()=>{modo(0);f()};/* cualquier botón de paso corta el modo seguido */
 const bucle=ms=>{const dt=Math.min(.05,(ms-ant)/1000);ant=ms;if(seg!==2){if(u<1){u=Math.min(1,u+dt/paso().d);if(u===1)estado()}else if(seg&&(espera-=dt)<=0)entra(n+1)}pinta();requestAnimationFrame(bucle)};
 const monta=()=>{R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);cam=new T.OrthographicCamera(-1,1,1,-1,.1,200)};
