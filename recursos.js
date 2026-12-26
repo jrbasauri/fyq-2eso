@@ -1,7 +1,7 @@
-/* Botón de vídeo y juego en la cabecera de una página. Sin nada de ninguna asignatura.
-   RECS.pon(cabecera, id, lista, paso), con lista={id:{video:{url,titulo,pregunta,inicio,aviso},juego:{url,titulo,pregunta},tras}}.
+/* Botón de vídeo, animación y juego en la cabecera de una página. Sin nada de ninguna asignatura.
+   RECS.pon(cabecera, id, lista, paso), con lista={id:{video:{url,titulo,pregunta,inicio,aviso},juego:{url,titulo,pregunta},anim:{url,titulo,pregunta},tras}}.
    Con «tras», el botón sale a partir de ese paso de la página (para no adelantar la respuesta).
-   El vídeo se abre en otra pestaña. El juego, en un <iframe> que se cierra cuando la página del juego envía {tipo:'recurso-volver'}. */
+   El vídeo se abre en otra pestaña. El juego y la animación, en un <iframe> que se cierra cuando su página envía {tipo:'recurso-volver'}. */
 (function(){
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 const boton=(cls,txt,fn)=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
@@ -32,20 +32,22 @@ function juego(j,vuelta){
 }
 function panel(r,vuelta){
   const d=dialogo('rec-dlg',vuelta);
-  [['video',r.video],['juego',r.juego]].forEach(([tipo,x])=>{if(!x)return;
+  [['anim',r.anim],['video',r.video],['juego',r.juego]].forEach(([tipo,x])=>{if(!x)return;
     const s=el('section');s.appendChild(el('h2','',x.titulo));if(x.pregunta)s.appendChild(el('p','rec-q',x.pregunta));if(x.aviso)s.appendChild(el('p','',x.aviso));
     if(tipo==='video'){const a=el('a','btn pri','Ver en YouTube');a.href=x.url+(x.inicio?'&t='+x.inicio+'s':'');a.target='_blank';a.rel='noopener noreferrer';s.appendChild(a)}
-    else s.appendChild(boton('btn pri','Jugar',()=>{d.close();juego(x,vuelta)}));
+    else s.appendChild(boton('btn pri',tipo==='anim'?'Ver animación':'Jugar',()=>{d.close();juego(x,vuelta)}));
     d.appendChild(s)});
   d.appendChild(boton('btn','Cerrar',()=>d.close()));d.showModal();
 }
 /* Idempotente: solo toca la cabecera cuando cambia la página o la visibilidad */
 function pon(cab,id,lista,paso){
   if(!cab)return;const x=lista&&lista[id],r=x&&!(x.tras&&paso<x.tras)&&x,v=cab.querySelector('.rec-btn');
-  if(!r||(!r.video&&!r.juego)){if(v)v.remove();return}
+  if(!r||(!r.video&&!r.juego&&!r.anim)){if(v)v.remove();return}
   if(v){if(v.dataset.rec===id)return;v.remove()}
   estilo();
-  const b=boton('btn rec-btn',r.video&&r.juego?'▶ Vídeo y juego':r.video?'▶ Ver vídeo':'🎮 Juega',()=>{b.blur();if(r.juego&&!r.video)juego(r.juego,b);else panel(r,b)});
+  const solo=!r.video&&!(r.juego&&r.anim)&&(r.anim||r.juego); /* un único recurso en <iframe>: se abre sin panel */
+  const txt=r.video&&r.juego&&r.anim?'▶ Ver y jugar':r.anim?(r.video?'▶ Vídeo y animación':r.juego?'▶ Animación y juego':'▶ Animación'):r.video&&r.juego?'▶ Vídeo y juego':r.video?'▶ Ver vídeo':'🎮 Juega';
+  const b=boton('btn rec-btn',txt,()=>{b.blur();if(solo)juego(solo,b);else panel(r,b)});
   b.dataset.rec=id;cab.appendChild(b);
 }
 window.RECS={pon};
