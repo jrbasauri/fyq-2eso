@@ -105,9 +105,9 @@ window.CHULETA={
 '- Al final sabremos calcular *cuánto se estira un muelle*.',
 '! Los deberes están en pantalla. El cambio de movimiento es el bloque siguiente.']],
 'b2-abre':[[
-'- Aprieto con el dedo tres cosas: una bola de *plastilina*, un *muelle* y una *canica*. Después quito el dedo.',
-'? ¿Cómo queda cada una? Pensadlo por separado, porque no les pasa lo mismo.',
-'! No corrijas. Suelen hablar de cuánto se aplasta cada cosa. Lo que buscamos es qué ocurre al quitar el dedo.'],[
+'- Volvemos a los tres objetos de la animación, ahora en dibujo: *plastilina*, *muelle* y *canica*.',
+'? Sin volver atrás: ¿cómo quedaba cada uno al soltarlo?',
+'! Si hablan de cuánto se aplasta cada cosa, llévalos a lo que ocurre al soltar.'],[
 '- *Plastilina*: se aplasta y, al quitar el dedo, se queda aplastada.',
 '- *Muelle*: también se aplasta, pero al soltarlo vuelve a su altura de antes.',
 '- *Canica*: no se le nota nada, ni mientras aprieto ni después.',
@@ -132,8 +132,8 @@ window.CHULETA={
 'b2-hookeabre':[[
 '- Es el mismo muelle dos veces. A la izquierda no cuelga nada. A la derecha cuelga un peso de *6 N* y el muelle se alarga *3 cm*.',
 '- Esos 3 cm son lo que ha *crecido*, no lo que mide entero.',
-'? Si en vez de 6 N cuelgo 18 N, ¿cuánto se alargará?',
-'! Recoge varias respuestas sin corregir. El error habitual es sumar: «son 12 N más, así que 12 cm más».'],[
+'? En la animación colgábamos 18 N. ¿Cuánto se alargaba el muelle? ¿Y con 12 N?',
+'! Los 12 N no han salido en la animación: ahí se ve quién ha entendido la proporción. El error habitual es sumar: «son 6 N más, así que 6 cm más».'],[
 '- Con *6 N* se alarga 3 cm.',
 '- Con *12 N*, que es el doble de fuerza, se alarga 6 cm, que es el doble.',
 '= No estamos sumando una cantidad: estamos *multiplicando* las dos columnas por el mismo número.',
@@ -286,7 +286,7 @@ window.CHULETA={
 '! Si han votado A, creen que cero significa parado. Vuelve a la tabla de la página 60.']],
 'b3-segabre':[[
 '- Tenemos un carro de *10 kg* y vamos cambiando la fuerza con la que lo empujamos.',
-'- Con 10 N acelera a 1 m/s². Con 20 N, a 2 m/s².',
+'- Es lo que hemos visto con los tres carros. Con 10 N acelera a 1 m/s². Con 20 N, a 2 m/s².',
 '? ¿Y con 40 N?',
 '! La aceleración dice lo deprisa que gana velocidad: 1 m/s² es ganar 1 m/s en cada segundo.'],[
 '- De 20 a 40 N la fuerza se hace el doble. La aceleración también: de 2 pasa a *4 m/s²*.',
@@ -500,7 +500,7 @@ window.CHULETA={
 '! Se puede hacer en clase con una regla flexible y dos estuches.'],[
 '- El mismo libro, ahora sobre la *mesa*. No se ve que nada se doble.',
 '? ¿La mesa hace fuerza sobre el libro, o solo lo aguanta?',
-'! Que voten. Esta es la idea que más cuesta de todo el bloque: muchos dirán que la mesa «no hace nada».'],[
+'! Que lo expliquen con lo que han visto en la lupa. Es la idea que más cuesta de todo el bloque: alguno seguirá diciendo que la mesa «no hace nada».'],[
 '- *Sí: la mesa empuja*. También se comba, pero tan poco que no lo vemos.',
 '- El libro pesa *8 N* hacia abajo, y la mesa lo empuja con *8 N* hacia arriba.',
 '= Si la mesa no empujara, solo quedaría el peso y el libro *caería*.',

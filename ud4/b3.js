@@ -139,16 +139,23 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    rev:[''],
    nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'}})(),
 
-  (()=>{const A1=['10 N','20 N','40 N'],A2=['10 kg','20 kg','40 kg'],
+  ...(()=>{const A1=['10 N','20 N','40 N'],A2=['10 kg','20 kg','40 kg'],
      t1=r=>'<div>'+clave(r>=1,'<b>Doble</b> de fuerza, <b>doble</b> de aceleración','<p class="preg">Carro de 10 kg. Cambia la fuerza.</p>')+tabla(['Fuerza'].concat(A1.map(x=>fz(x))),[['Aceleración',ac('1 m/s²'),ac('2 m/s²'),r>=1?ac('4 m/s²'):'<b>?</b>']])+'</div>',
      t2=r=>'<div>'+clave(r>=3,'<b>Doble</b> de masa, <b>mitad</b> de aceleración','<p class="preg">Fuerza de '+fz('40 N')+'. Cambia la masa.</p>')+tabla(['Masa'].concat(A2.map(x=>nb(x))),[['Aceleración',ac('4 m/s²'),ac('2 m/s²'),r>=3?ac('1 m/s²'):'<b>?</b>']])+'</div>';
-   return{id:'b3-segabre',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Más fuerza, más masa',min:4,solo:1,
-   g:['Que mire la clase la primera tabla y prediga la casilla que falta antes de destaparla.','4 m/s²: con el doble de fuerza, el doble de aceleración.',
-     'Segunda tabla: ahora la fuerza no cambia. Que predigan la última casilla.','1 m/s²: con el doble de masa, la mitad de aceleración.'],
+   return[U.anim3d({sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3},{id:'b3-segabre-3d',nombre:'carros',titulo:'Animación: tres carros',min:3,
+   g:['Misma masa y distinta fuerza. Que voten cuál irá más deprisa a los 2 s.',
+     'Doble de fuerza, doble de aceleración: 1, 2 y 4 m/s².',
+     'Ahora la misma fuerza y distinta masa. Que voten otra vez antes de seguir.',
+     'Doble de masa, mitad de aceleración: 4, 2 y 1 m/s².',
+     'Resumen: a la izquierda cambia la fuerza; a la derecha, la masa.'],
+   nota:'Verificado: a = F/m con 10, 20 y 40 N sobre 10 kg, y con 40 N sobre 10, 20 y 40 kg. La predicción se hace aquí: la página siguiente usa los mismos números.'}),
+   {id:'b3-segabre',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Más fuerza, más masa',min:3,solo:1,
+   g:['Primera tabla: la clase completa la casilla que falta con lo que ha visto.','4 m/s²: con el doble de fuerza, el doble de aceleración.',
+     'Segunda tabla: ahora la fuerza no cambia. Que completen la última casilla.','1 m/s²: con el doble de masa, la mitad de aceleración.'],
    cuerpo:r=>'<div class="b3s">'+t1(r)+oc(r>=2,t2(r))+'</div>'+
      '<style>.b3s{display:flex;flex-direction:column;gap:1.4rem}.b3s table.t{width:100%;table-layout:fixed;font-size:1.5rem}.b3s table.t th.l{width:12rem}@media (max-width:700px){.b3s table.t{font-size:.85rem}.b3s table.t th,.b3s table.t td{padding:.2rem;min-width:0}.b3s table.t th.l{width:6rem}}</style>',
    rev:['','',''],
-   nota:'Verificado: con 10 kg, 10, 20, 40 N → 1, 2, 4 m/s²; con 40 N, 10, 20, 40 kg → 4, 2, 1 m/s². Fácil equivocarse: «más fuerza, más velocidad»; es más aceleración.'}})(),
+   nota:'Verificado: con 10 kg, 10, 20, 40 N → 1, 2, 4 m/s²; con 40 N, 10, 20, 40 kg → 4, 2, 1 m/s². Fácil equivocarse: «más fuerza, más velocidad»; es más aceleración.'}]})(),
 
   {id:'b3-segunda',sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3,titulo:'Fuerza, masa y aceleración',min:5,solo:1,
    g:['Las tres formas de la misma ley: se elige según lo que se pida. Sin triángulos.','La F de la fórmula es la resultante de todas las fuerzas, no una cualquiera.',
@@ -194,9 +201,15 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    rev:[''],
    nota:'Verificado: 10 · 3 = 30 N; '+fr('30','30')+' = 1 m/s². A: proporcionalidad directa con la masa. B: la masa no cuenta. D: tanta masa que no se mueve.'},
 
-  (()=>{const F=[['Qué es','cantidad de materia','fuerza con que la Tierra lo atrae'],['Unidad',nb('kg'),fz('N')],
+  ...(()=>{const F=[['Qué es','cantidad de materia','fuerza con que la Tierra lo atrae'],['Unidad',nb('kg'),fz('N')],
        ['Con qué se obtiene','balanza','dinamómetro'],['En la Luna','la misma','menor: unas 6 veces menos']];
-   return{id:'b3-peso',sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4,titulo:'¿Cuánto pesa la mochila?',min:6,solo:1,
+   return[U.anim3d({sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4},{id:'b3-peso-3d',nombre:'mochila',titulo:'Animación: la mochila en la Luna',min:2,
+   g:['Que voten: en la Luna, ¿cambia la masa, el peso o los dos?',
+     'La balanza queda igualada en los dos sitios: la masa es la misma, 5 kg.',
+     'El dinamómetro marca 49 N en la Tierra y 8 N en la Luna.',
+     'La masa no depende del sitio. El peso sí, porque depende de g.'],
+   nota:'Verificado: 5 · 9,8 = 49 N; 5 · 1,6 = 8 N.'}),
+   {id:'b3-peso',sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4,titulo:'¿Cuánto pesa la mochila?',min:6,solo:1,
    g:['Pregunta: «¿cuánto pesa tu mochila?». Contestarán en kilos. Hoy se separan dos cosas que en la calle se mezclan.',
      'Qué es cada una.','Las unidades: kilogramo para la masa, newton para el peso.','Cómo se obtiene cada una.','En la Luna la mochila tiene la misma materia y pesa menos.',
      'P = m · g. La g se da siempre en el enunciado.','Al cuaderno: masa, peso y la flecha del peso hacia abajo.'],
@@ -209,7 +222,7 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
        ['Masa (m)',['cantidad de materia','en kg, con balanza','no cambia de un sitio a otro']],
        [fz('Peso (P)'),['fuerza de atracción de la Tierra','en N, con dinamómetro',fz('P')+' = m · g','en la Luna es menor']]],
      figP()+'<p>'+fz('P')+' = 5 · 9,8 = '+fz('49 N')+'<br><span class="muted">g = '+nb('9,8 m/s²')+'</span></p>'),
-   nota:'Verificado: 5 · 9,8 = 49 N. Error típico: dar el peso en kg. En la Luna g es unas 6 veces menor.'}})(),
+   nota:'Verificado: 5 · 9,8 = 49 N. Error típico: dar el peso en kg. En la Luna g es unas 6 veces menor.'}]})(),
 
   ...(()=>{const B={sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4},g=' (g\u00a0=\u00a0'+nb('9,8 m/s²')+')';
    return[U.ejPag(B,{id:'b3-pesoej-a',titulo:'De la masa al peso',min:2,q:'Una mochila de '+nb('5 kg')+'. ¿Cuánto pesa?'+g,

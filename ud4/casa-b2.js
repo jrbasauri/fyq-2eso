@@ -2,7 +2,7 @@ UDH.casa({
 'b2-portada':[
 '¿Qué le pasa a un objeto cuando haces fuerza sobre él? En este bloque verás que puede cambiar de forma, y aprenderás a calcular cuánto se estira un muelle.'],
 'b2-abre':[
-'Imagina que aprietas con el dedo cada una de estas cosas y luego lo apartas. Antes de seguir, di en voz baja cómo crees que quedará cada una.',
+'Son los tres objetos de la animación, ahora en dibujo. Sin volver atrás, di en voz baja cómo quedaba cada uno al soltarlo.',
 'Recorre cada objeto de izquierda a derecha y compara el primer dibujo con el último. Mientras se aprietan, dos cambian de forma. ¿En qué se diferencian esos dos cuando la fuerza desaparece?',
 'La plastilina y el muelle se deforman mientras empujas, pero solo el muelle recupera su forma. Por eso no basta con mirar cuánto se aplasta algo: hay que esperar a quitar la fuerza.'],
 'b2-tipos':[
@@ -10,7 +10,7 @@ UDH.casa({
 'La segunda pregunta es la que separa la goma de la arcilla. Si pensabas que elástico es lo que más se estira, fíjate en el chicle; si creías que plástico es todo lo hecho de plástico, piensa en una botella de plástico: apretada un poco, recupera su forma.',
 'Al dibujar, mira que el rígido y el elástico terminan igual que empezaron. La diferencia está en medio: el rígido no llegó a cambiar, y el elástico cambió y volvió.'],
 'b2-hookeabre':[
-'El muelle es el mismo en los dos dibujos: a la izquierda, sin nada colgado; a la derecha, con una fuerza de 6\u00a0N. Solo ha cambiado el largo. Antes de seguir, piensa cuánto se alargará con 18\u00a0N y escríbelo.',
+'El muelle es el mismo en los dos dibujos: a la izquierda, sin nada colgado; a la derecha, con una fuerza de 6\u00a0N. Solo ha cambiado el largo. Sin volver a la animación, escribe cuánto se alargaba con 18\u00a0N.',
 'Baja por la tabla fila a fila. De 6\u00a0N a 12\u00a0N la fuerza se hace el doble. ¿Qué le ha pasado al alargamiento? Usa la misma idea para completar la última fila.',
 '18\u00a0N son tres veces 6\u00a0N, así que el alargamiento también es tres veces mayor: 3 · 3\u00a0cm = 9\u00a0cm. La fuerza y el alargamiento crecen a la vez y en la misma proporción.'],
 'b2-alarg':[

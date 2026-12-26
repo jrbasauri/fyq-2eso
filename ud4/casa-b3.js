@@ -15,9 +15,9 @@ UDH.casa({
 'La caja ya iba en marcha: la flecha morada es su velocidad y las naranjas son las fuerzas. Elige una opción y di por qué antes de pasar.',
 'Las dos flechas naranjas son igual de largas y apuntan en sentidos contrarios, así que se compensan. Si elegiste que se para, recuerda que sin resultante una caja en marcha sigue en marcha.'],
 'b3-segabre':[
-'El carro es siempre el mismo y lo que cambia es cuánto tiras de él. Mira cómo pasa la fuerza de una columna a la siguiente y predice la casilla que falta.',
+'El carro es siempre el mismo y lo que cambia es cuánto tiras de él. Mira cómo pasa la fuerza de una columna a la siguiente y completa la casilla que falta.',
 'Cada vez que la fuerza se hace el doble, la aceleración también. Si sumaste lo mismo que en el salto anterior, fíjate en que la fuerza no sube a pasos iguales.',
-'Ahora tiras siempre igual, con 40\u00a0N, y lo que crece es la carga del carro. Mira hacia dónde va la aceleración al pasar de una columna a otra y predice la última.',
+'Ahora tiras siempre igual, con 40\u00a0N, y lo que crece es la carga del carro. Mira hacia dónde va la aceleración al pasar de una columna a otra y completa la última.',
 'Aquí va al revés que arriba: doble masa, mitad de aceleración. A un carro más cargado cuesta más cambiarle la velocidad. Si te salió un número mayor que el anterior, revisa ese sentido.'],
 'b3-segunda':[
 'Las tres tarjetas son la misma ley escrita de tres formas. Antes de calcular nada, mira qué te piden y qué datos tienes: eso decide cuál usas.',
