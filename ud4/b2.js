@@ -158,15 +158,24 @@ P.push(U4.ejPag(B,{id:'b2-xF-a',titulo:'¿Cuánto se alarga?',min:2,q:q+'¿Cuán
 })();
 
 /* 10. DINAMÓMETRO */
-(()=>{let s=H.lin(100,6,100,22,INK,4)+rc(62,22,76,306,10);
-  for(let i=0;i<=10;i++){const y=62+i*24;s+=H.lin(72,y,i%2?86:94,y,INK,i%2?1.5:2.5)+(i%2?'':T(116,y+6,i,{s:18}))}
-  s+=T(100,48,'N',{b:1,s:20})+H.lin(68,62,96,62,FZ,4)+H.lin(100,328,100,366,INK,3)+H.lin(100,366,114,374,INK,3)+H.lin(114,374,108,388,INK,3);
-  const din=H.svgF(200,394,s,'Dinamómetro con una escala de 0 a 10 N de marcas igual de separadas',52);
+(()=>{const DI=APP.colores.distancia,PASO=48;
+  /* d: bajada de la aguja (px); n: pesas de 2 N colgadas; m: tramos marcados */
+  const movil=(d,n)=>{let s=H.lin(68,62+d,96,62+d,FZ,4)+H.lin(100,328,100,366+d,INK,3)+H.lin(100,366+d,114,374+d,INK,3)+H.lin(114,374+d,108,388+d,INK,3);
+    for(let i=0;i<n;i++){const y=392+d+i*28;s+=H.lin(108,y-(i?5:4),108,y,INK,2)+rc(74,y,68,23,3)+T(108,y+19,'2\u00a0N',{s:21,b:1})}return s};
+  const marcas=m=>{let s='';for(let i=0;i<m;i++){const a=62+i*PASO,b=a+PASO;s+=H.lin(50,a+2,50,b-2,DI,4)+H.lin(43,a+2,57,a+2,DI,2)+H.lin(43,b-2,57,b-2,DI,2)+T(40,a+31,'2\u00a0N',{s:20,b:1,c:DI,a:'end'})}return s};
+  const din=v=>{let s=H.lin(100,6,100,22,INK,4)+rc(62,22,76,306,10);
+    for(let i=0;i<=10;i++){const y=62+i*24;s+=H.lin(72,y,i%2?86:94,y,INK,i%2?1.5:2.5)+(i%2?'':T(116,y+6,i,{s:18}))}
+    s+=T(100,48,'N',{b:1,s:20})+'<g class="mc">'+marcas(v?3:0)+'</g><g class="mov">'+movil(v?3*PASO:0,v?3:0)+'</g>';
+    return H.svgF(200,620,s,v?'Dinamómetro con tres pesas de 2 N colgadas: la aguja ha bajado tres tramos iguales y marca 6 N':'Dinamómetro con una escala de 0 a 10 N de marcas igual de separadas',innerWidth>700?64:42)};
+  const cuadro=(el,u)=>{const mv=el.querySelector('g.mov'),mc=el.querySelector('g.mc');if(!mv)return;let d=0,n=0,m=0;
+    for(let i=0;i<3;i++){const a=i/3;if(u>a+.02)n++;const p=U4.seg(u,a+.04,a+.22);d+=PASO*p;if(p===1)m++}
+    mv.innerHTML=movil(d,n);mc.innerHTML=marcas(m)};
 P.push({id:'b2-dinam',sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2,titulo:'El dinamómetro',min:3,solo:1,
   g:['Es un muelle con una escala. ¿Por qué las marcas están igual de separadas? Que respondan antes de destapar.','Porque el alargamiento es proporcional a la fuerza: cada newton, lo mismo.','No confundir con la balanza: una mide fuerza y la otra, masa.'],
-  cuerpo:r=>H.dos('center','0 0 14rem')(din,'<p class="preg">¿Por qué las marcas están igual de separadas?</p>'+
+  cuerpo:r=>H.dos('center','0 0 14rem')(din(r>=1)+U4.rep(r>=1),'<p class="preg">¿Por qué las marcas están igual de separadas?</p>'+
     oc(r>=1,idea('Porque '+fz('F')+' y '+di('x')+' son proporcionales: cada newton alarga el muelle lo mismo.'))+
     oc(r>=2,idea('<b>Dinamómetro:</b> mide <b>fuerza</b> (N). <b>Balanza:</b> da la <b>masa</b> (kg).'))),
+  anim:(el,r)=>U4.anima(el,'b2-dinam',r>=1?1:0,3000,cuadro),
   rev:['',''],
   nota:'Verificado: sin cuentas. Dónde es fácil equivocarse: decir que el dinamómetro mide «kilos».'});
 })();

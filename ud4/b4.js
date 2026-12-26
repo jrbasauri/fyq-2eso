@@ -70,11 +70,18 @@ const figRegla=()=>{const P=[[30,150],[70,163],[110,173],[160,178],[210,173],[25
   return H.svgF(320,245,s,'Un libro sobre una regla apoyada por los extremos: la regla se comba y empuja el libro hacia arriba',40)};
 const figLibro=()=>H.svgF(320,245,rc(112,126,96,30)+ln(40,157,280,157,null,8)+ln(66,160,66,232)+ln(254,160,254,232)+ln(20,232,300,232),'Un libro sobre una mesa',40);
 
-/* carga colgada con escala FIJA (1.200 N = 130 px), para comparar la tensión del cable con el peso */
-const figCable=(F,v)=>{const px=x=>x/1200*130,cx=130,T=165,m=T+28;let s=ln(cx-50,16,cx+50,16,null,3)+ln(cx,16,cx,T)+rc(cx-50,T,100,56);
-  s+=fl(cx,T,cx,T-px(F),FZ,6)+tx(cx+16,T-px(F)+26,'T = '+nb(miles(F)+' N'),FZ,'start',32)+fl(cx,m,cx,m+px(1000),FZ,6)+'<circle cx="'+cx+'" cy="'+m+'" r="5" fill="currentColor"/>'+tx(cx+16,m+px(1000)-4,'P = '+nb('1.000 N'),FZ,'start',32);
-  if(v)s+=fl(cx-78,m+30,cx-78,m-30,VE,3,' stroke-dasharray="7 5"')+tx(cx-92,m+6,'v',VE,'end',30);
-  return H.svgF(370,m+px(1000)+14,s,'Carga colgada. Tensión del cable '+F+' N hacia arriba y peso 1000 N hacia abajo',30)};
+/* carga colgada con escala FIJA (1.200 N = 130 px), para comparar la tensión del cable con el peso.
+   Movimiento en 2 s, misma escala en los tres casos (90 px = 3,92 m): T = P, 1 m/s constante; si no, a = 1,96 m/s² desde el reposo.
+   hecho: dibuja la posición final y dónde estaba la carga cada segundo. */
+const RECORRIDO=F=>F===1000?{de:211,a:165,f:u=>u}:F>1000?{de:255,a:165,f:u=>u*u}:{de:165,a:255,f:u=>u*u};
+const figCable=(F,v,hecho)=>{const px=x=>x/1200*130,cx=185,R=RECORRIDO(F),T=hecho?R.a:R.de,m=T+28;let s=ln(cx-50,16,cx+50,16,null,3)+ln(cx,16,cx,T,null,null,' class="cab"');
+  if(hecho){[0,.5,1].forEach(u=>{const y=Math.round((R.de+(R.a-R.de)*R.f(u))*10)/10;s+=ln(cx-76,y,cx-52,y,null,4)});
+    s+=tx(cx-58,Math.min(R.de,R.a)-9,'cada '+nb('1 s'),null,'end',34)}
+  let g=rc(cx-50,T,100,56)+fl(cx,T,cx,T-px(F),FZ,6)+tx(cx+16,T-px(F)+26,'T = '+nb(miles(F)+' N'),FZ,'start',42)+fl(cx,m,cx,m+px(1000),FZ,6)+'<circle cx="'+cx+'" cy="'+m+'" r="5" fill="currentColor"/>'+tx(cx+16,m+px(1000)-4,'P = '+nb('1.000 N'),FZ,'start',42);
+  if(v)g+=fl(cx-92,m+30,cx-92,m-30,VE,3,' stroke-dasharray="7 5"')+tx(cx-102,m+8,'v',VE,'end',40);
+  return H.svgF(460,255+28+px(1000)+14,s+'<g class="mv">'+g+'</g>','Carga colgada. Tensión del cable '+F+' N hacia arriba y peso 1000 N hacia abajo',33)};
+const cuadroCable=(c,F,u)=>{const g=c.querySelector('g.mv'),l=c.querySelector('line.cab');if(!g)return;const R=RECORRIDO(F),y=R.de+(R.a-R.de)*R.f(u);
+  g.setAttribute('transform','translate(0 '+(y-R.a).toFixed(1)+')');l.setAttribute('y2',y.toFixed(1))};
 const miles=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 
 UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuaderno',fecha:'Puntos 2 y 3',titulo:'Rozamiento y equilibrio',
@@ -120,9 +127,11 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
 
   {id:'b4-quieto',sub:'2',ep:'2',parte:1,kick:K2,titulo:'Empujas y no se mueve',min:4,solo:1,
    g:['Que contesten antes de destapar: ¿cuánto vale el rozamiento? Muchos dirán cero o «más que 50».','Quieto: la resultante es cero, así que el rozamiento vale lo mismo que el empujón, 50 N.','Con 80 N y sigue quieto: ahora vale 80 N. El rozamiento de un cuerpo quieto se ajusta a lo que empujas.'],
+   anim:(el,r)=>U.anima(el,'b4-quieto',r,2500,(e,u)=>{const c=e.querySelector(r>=2?'.q2':'.q1'),v=Math.round(r>=2?50+30*u:50*u);
+     if(c)c.innerHTML=figCaja({max:80,F:v,Fr:v,res:0,txt:'armario'})}),
    cuerpo:r=>'<p class="preg">Empujas un armario con '+fz('50 N')+' y no se mueve. ¿Cuánto vale el rozamiento?</p>'+
-     dos(figCaja({max:80,F:50,Fr:r>=1?50:null,res:r>=1?0:null,txt:'armario'})+oc(r>=1,'<p class="xl">'+fz('50 N')+': la resultante es 0.</p>')+UDH.H.clave(r>=2,'<b>Quieto</b>: el rozamiento iguala al empujón'),
-       oc(r>=2,'<p class="preg">Ahora empujas con '+fz('80 N')+' y sigue quieto.</p>'+figCaja({max:80,F:80,Fr:80,res:0,txt:'armario'})+'<p class="xl">Rozamiento: '+fz('80 N')+'.</p>')),
+     dos('<div class="q1">'+figCaja({max:80,F:50,Fr:r>=1?50:null,res:r>=1?0:null,txt:'armario'})+'</div>'+oc(r>=1,'<p class="xl">'+fz('50 N')+': la resultante es 0.</p>')+UDH.H.clave(r>=2,'<b>Quieto</b>: el rozamiento iguala al empujón'),
+       oc(r>=2,'<p class="preg">Ahora empujas con '+fz('80 N')+' y sigue quieto.</p><div class="q2">'+figCaja({max:80,F:80,Fr:80,res:0,txt:'armario'})+'</div><p class="xl">Rozamiento: '+fz('80 N')+'.</p>'))+U.rep(r>=1),
    rev:['',''],
    nota:'Verificado: 50 − 50 = 0 N y 80 − 80 = 0 N. No decir que hay un valor fijo de rozamiento: quieto, iguala al empujón (hasta un límite, sin fórmula en este curso).'},
 
@@ -178,12 +187,16 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    nota:'Verificado: 2 · 9,8 = 19,6 N. Error típico: dar la tensión en kg.'}),
 
   (()=>{const L=[[1000,'T = P','resultante 0','velocidad constante o quieto',1],[1200,'T mayor que P','200 N hacia arriba',ac('acelera')+' hacia arriba',0],[800,'T menor que P','200 N hacia abajo',ac('acelera')+' hacia abajo',0]]
-     .map(x=>({q:x[1]+figCable(x[0],x[4]),pasos:[fz(x[2]),x[3]]}));
+     .map(x=>({F:x[0],v:x[4],q:x[1],pasos:[fz(x[2]),x[3]]}));
    return{id:'b4-grua',sub:'3',ep:'3',parte:2,kick:K3,titulo:'La grúa',min:4,solo:1,ej:L,ejHasta:0,
    g:['Antes de nada, la pregunta, a mano alzada: ¿la tensión es mayor que el peso? Luego los tres casos con «Paso ▶».','A velocidad constante la tensión es igual al peso, también subiendo. Mayor que el peso solo mientras acelera hacia arriba.'],
-   cuerpo:(r,st)=>'<p class="preg">Una grúa sube una carga a '+ve('velocidad constante')+'. ¿La fuerza del cable es mayor que el peso?</p>'+oc(r>=1||!!st&&st.n.some(n=>n>0),cols(tarjetas(L,r,st),400))+
+   cuerpo:(r,st)=>'<div style="display:flex;flex-wrap:wrap;gap:0 1.4rem;align-items:center;justify-content:space-between"><p class="preg">Una grúa sube una carga a '+ve('velocidad constante')+'. ¿La fuerza del cable es mayor que el peso?</p>'+U.rep(r>=1||!!st&&L.some((x,j)=>ES(L,j,r,st).ok))+'</div>'+oc(r>=1||!!st&&st.n.some(n=>n>0),cols(tarjetas(L.map((x,j)=>({q:x.q+figCable(x.F,x.v,ES(L,j,r,st).ok),pasos:x.pasos})),r,st),400))+
      oc(r>=1,'<p class="box" style="font-size:1.45rem">No: <b>igual</b> al peso. Subir a velocidad constante no pide más fuerza que estar quieto.</p>'),
    rev:[''],
+   anim:(el,r,st)=>{if(!st)return null;const card=el.querySelectorAll('.ud-card'),mueve=ks=>({dur:2000,cada:u=>ks.forEach(k=>card[k]&&cuadroCable(card[k],L[k].F,u))});
+     const k=st.cur,v=st.n[k];let parar=r>0?null:A.corre('b4-grua-'+k,v,()=>v===2?mueve([k]):null);
+     const b=el.querySelector('[data-rep]');if(b)b.onclick=ev=>{if(parar)parar(true);parar=A.reloj(mueve([0,1,2].filter(j=>ES(L,j,r,st).ok)));if(ev.detail)b.blur()};
+     return f=>{if(parar)parar(f)}},
    nota:'Verificado: 1.200 − 1.000 = 200 N y 1.000 − 800 = 200 N. Con T menor que P, si la carga iba subiendo, frena.'}})(),
 
   {id:'b4-bis2',sub:'3',ep:'3',parte:2,kick:'3. ¿Seguimos?',titulo:'El libro quieto',min:3,solo:1,
