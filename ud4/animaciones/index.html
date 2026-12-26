@@ -9,7 +9,7 @@ body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;back
 #esc{position:relative;flex:1;min-height:260px;overflow:hidden;background:radial-gradient(ellipse 62% 75% at 50% 62%,#8d4a92 0,#55297a 42%,#2b1856 75%,#1d1040 100%)}
 #esc.esquema{background:#fff}canvas{position:absolute;inset:0;width:100%;height:100%}
 #pie{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 20px;border-top:1px solid #c9cfdb}
-#pie>div:last-child{margin-left:auto}#pie div{display:flex;gap:6px;align-items:center}
+#seg{min-width:9.5em}#pie>div:last-child{margin-left:auto}#pie div{display:flex;gap:6px;align-items:center}
 button{font:700 18px Calibri,Carlito,sans-serif;min-height:44px;padding:6px 16px;border:2px solid #14213d;border-radius:8px;background:#fff;color:#14213d;cursor:pointer}
 button[aria-pressed=true],#sig{background:#14213d;color:#fff}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:3px solid #e09a00;outline-offset:2px}
 #cab{display:flex;align-items:center;gap:6px;padding-left:20px}#cab #txt{flex:1}[hidden]{display:none!important}.limpio #cab{display:none}#num{min-width:4.2em;text-align:center}
@@ -18,7 +18,7 @@ button[aria-pressed=true],#sig{background:#14213d;color:#fff}button:disabled{opa
 </style></head><body>
 <div id="cab"><button id="vol" type="button">Volver</button><p id="txt" aria-live="polite"></p></div>
 <div id="esc"><canvas id="atras"></canvas><canvas id="gl"></canvas><canvas id="capa" role="img"></canvas></div>
-<div id="pie"><div id="sel" role="group" aria-label="Animación" hidden></div><div><button id="ant" type="button">Atrás</button><span id="num"></span><button id="rep" type="button">Repetir</button><button id="sig" type="button">Siguiente</button></div></div>
+<div id="pie"><div id="sel" role="group" aria-label="Animación" hidden></div><button id="seg" type="button">▶ De seguido</button><div><button id="ant" type="button">Atrás</button><span id="num"></span><button id="rep" type="button">Repetir</button><button id="sig" type="button">Siguiente</button></div></div>
 <script type="module">
 /* index.html#caja abre esa animación. Sin nada detrás de #, sale el selector con todas (solo para revisar). */
 import {arranca} from './arena.js';
