@@ -122,6 +122,18 @@ P.push({id:'b2-alarg',sub:'1.4.2',ep:'1.4.2',parte:1,kick:K2,titulo:'Longitud no
   nota:'Verificado: 15 − 12 = 3 cm. Dónde es fácil equivocarse: usar 15 cm como alargamiento. «Se ha alargado 3 cm», no «mide 3 cm».'});
 })();
 
+/* LEY DE HOOKE: animación (mismos datos que la tabla y la gráfica de b2-hooke) */
+P.push(U4.anim3d({sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2},{id:'b2-hooke-3d',nombre:'hooke',titulo:'Animación: las puntas dibujan la gráfica',min:4,
+   g:['Seis muelles iguales. La línea de trazos es donde acaban sin estirar.',
+     'Con 2 N se alarga 1 cm. Se mide desde la línea.',
+     'Que predigan las cuatro puntas antes de seguir.',
+     'Por cada 2 N más, 1 cm más.',
+     'Se marca cada punta y se afloja. El punto guarda dos datos: x y F.',
+     'La línea de trazos pasa a ser el eje de la fuerza: ahí x vale 0.',
+     'Los puntos están en una recta que sale del cero: F = k · x.',
+     'Cada muelle es un punto de la gráfica.'],
+   nota:'Verificado: k = 200 N/m = 2 N/cm; F = 0, 2, 4, 6, 8 y 10 N dan x = 0, 1, 2, 3, 4 y 5 cm. Los muelles miden 12 cm sin estirar. Error típico: medir x desde la pared.'}));
+
 /* 6. LEY DE HOOKE: tabla, recta que crece y copia */
 (()=>{const XS=[1,2,3,4,5];
 const L=[{q:'La tabla',pasos:XS.map(x=>'x = '+di(x+' cm')+' → F = '+fz(2*x+' N'))}];

@@ -178,6 +178,23 @@ window.CHULETA={
 '- *x* es la diferencia entre las dos: el alargamiento.',
 '= En todo lo que viene ahora usaremos la x, no la longitud entera.',
 '! Di siempre «se ha alargado 3 cm», nunca «mide 3 cm». De aquí salen casi todos los fallos del bloque.']],
+'b2-hooke-3d':[[
+'- Seis muelles *iguales*, sin estirar. La línea de trazos marca dónde acaban.',
+'? Si tiramos de cada uno con más fuerza que del de abajo, ¿dónde quedarán las puntas?'],[
+'- El primer robot tira con *2 N* y su muelle se alarga *1 cm*. El de abajo no lo toca nadie: 0 N, 0 cm.',
+'! Señala que el alargamiento se mide desde la línea de trazos, no desde la pared.'],[
+'? Los demás tirarán con 4, 6, 8 y 10 N. ¿Cuánto se alargará cada uno?',
+'! Que lo apunten antes de seguir. Pregunta también qué forma harán las puntas.'],[
+'- *Por cada 2 N más, 1 cm más*: 2, 3, 4 y 5 cm.',
+'- Las puntas quedan en fila, como una escalera con todos los peldaños iguales.'],[
+'- Ponemos un punto en cada punta. Los robots aflojan y los muelles vuelven a la línea.',
+'= Cada punto guarda dos datos: cuánto se alargó el muelle y con qué fuerza.'],[
+'- Hacia la derecha, el *alargamiento*. Hacia arriba, la *fuerza*. La línea de trazos es ahora el eje vertical.',
+'! La gráfica se ensancha para leerla mejor. Los datos son los mismos.'],[
+'- Los puntos caen en una *recta que sale del cero*: sin fuerza, no hay alargamiento.',
+'= Es la *ley de Hooke: F = k · x*. Este muelle necesita 2 N por cada cm, que son 200 N por cada metro.'],[
+'- El dibujo junta las dos cosas: cada muelle, con su punto en la gráfica.',
+'! En la página siguiente se construye la misma gráfica desde la tabla.']],
 'b2-hooke':[[
 '- Este muelle se alarga *1 cm por cada 2 N*. Completamos la tabla y cada columna será un punto de la gráfica.',
 '- *Los ejes*: en horizontal va el alargamiento y en vertical, la fuerza.',

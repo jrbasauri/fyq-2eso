@@ -26,7 +26,7 @@ button[aria-pressed=true],#sig{background:#14213d;color:#fff}button:disabled{opa
 <script type="module">
 /* index.html#caja abre esa animación; index.html?pantalla#caja, como pantalla de la sesión, dentro de la app. Sin nada detrás de #, sale el selector con todas (solo para revisar). */
 import {arranca} from './arena.js';
-const TODAS=['caja','muelle','prensa','carros','mochila','mesa'],pide=location.hash.slice(1),una=TODAS.includes(pide);
+const TODAS=['caja','muelle','prensa','carros','mochila','mesa','hooke'],pide=location.hash.slice(1),una=TODAS.includes(pide);
 const pant=parent!==self&&new URLSearchParams(location.search).has('pantalla');document.body.classList.toggle('pantalla',pant);
 const abre=async k=>{try{arranca((await import('./'+k+'.js')).default)}catch(e){console.error(e);document.getElementById('txt').textContent='Este navegador no puede mostrar la animación. El dibujo de la página '+(pant?'siguiente ':'')+'enseña lo mismo.';if(pant)parent.postMessage({tipo:'anim-error'},location.origin)}
   document.querySelectorAll('#sel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
