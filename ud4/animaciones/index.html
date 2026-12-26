@@ -16,6 +16,8 @@ button[aria-pressed=true],#sig{background:#14213d;color:#fff}button:disabled{opa
 .limpio #txt,.limpio #pie{display:none}
 /* como pantalla de la app: los pasos se pasan con los botones de la app */
 .pantalla #vol,.pantalla #ant,.pantalla #num,.pantalla #sig{display:none}.pantalla #cab{padding-left:0}.pantalla #pie{padding-block:4px}
+@media(min-width:601px){.pantalla{position:relative}.pantalla #cab{padding-right:clamp(300px,20vw,390px)}.pantalla #pie{position:absolute;top:0;right:0;height:calc(2.5em + 20px);border:0;gap:8px;font-size:inherit}.pantalla #cab,.pantalla #pie{font-size:clamp(18px,1.6vw,31px)}.pantalla #cab #txt{min-height:calc(2.5em + 20px)}.pantalla #pie button{font-size:clamp(18px,1.2vw,23px)}}
+.pantalla #txt{text-wrap:pretty}
 @media(max-width:600px){#cab{padding-left:8px}#pie>div:last-child{margin:0}#txt{padding:8px 12px;min-height:calc(5em + 16px)}#pie{padding:6px 8px;justify-content:center}button{padding:6px 11px;font-size:16px}#num{min-width:3em}}
 </style></head><body>
 <div id="cab"><button id="vol" type="button">Volver</button><p id="txt" aria-live="polite"></p></div>

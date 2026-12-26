@@ -18,6 +18,7 @@ function estilo(){
    '.rec-juego iframe{display:block;width:100%;height:100%;border:0}'+
    /* animación como pantalla: ocupa todo el hueco entre la cabecera y los botones */
    '.pant .pbody:has(.rec-pant){grid-template-rows:minmax(0,1fr);align-content:stretch;align-items:stretch}.pbody:has(.rec-pant)>.pmain{height:100%;gap:0}.pbody:has(.rec-pant) .pcuerpo{height:100%}'+
+   '@media(min-width:701px){.pant:has(.rec-pant) header h1{grid-column:2;grid-row:1}}@media(max-width:700px){.pant:has(.rec-pant) header h1{font-size:1.25rem}}'+ /* título junto al epígrafe: más alto para la escena */
    '.pant .rec-pant{display:block;height:100%;min-height:0}.rec-pant iframe{display:block;box-sizing:border-box;width:100%;height:100%;border:1px solid var(--line);border-radius:.7rem;background:#fff}';
   document.head.appendChild(s);
 }
