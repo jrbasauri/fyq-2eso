@@ -1,9 +1,13 @@
-/* Vídeos y juegos de la UD4, por identificador de pantalla (formato en ../recursos.js).
+/* Vídeos, animaciones y juegos de la UD4, por identificador de pantalla (formato en ../recursos.js).
    Vídeos de 720p o más. Antes de cambiar uno, comprobar que i.ytimg.com/vi/ID/maxres1.jpg mide 1280 × 720. */
 (function(){
 const video=(id,titulo,pregunta,aviso)=>({url:'https://www.youtube.com/watch?v='+id,titulo,pregunta,aviso});
 const trineo=(reto,pregunta)=>({url:'juegos/trineo.html#r'+reto,titulo:'El trineo de Newton',pregunta});
+const anim=(nombre,titulo,pregunta)=>({url:'animaciones/index.html#'+nombre,titulo,pregunta});
 window.RECURSOS={
+  'b2-abre':{anim:anim('prensa','Aprieta y suelta','¿Qué queda cuando apartas la prensa?')},
+  'b2-hookeabre':{anim:anim('muelle','Tres muelles iguales','Con el triple de peso, ¿cuánto medirá?')},
+  'b4-abre':{anim:anim('caja','La caja que se suelta','¿Qué desaparece al soltar la caja?')},
   'b1-efectos':{video:video('iZG4teqlmI0','Golpe a una pelota de golf, a cámara lenta','¿Se deforma una pelota tan dura?')},
   'b2-hooke':{juego:{url:'juegos/muelle.html',titulo:'El muelle',pregunta:'¿Cuánto se alarga y cuánto mide?'}},
   'b2-dinam':{video:video('cZtZgvpFcHA','Un dinamómetro en marcha','¿Qué marcará si tiro el doble?')},
