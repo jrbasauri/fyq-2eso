@@ -132,7 +132,7 @@ const mandos=()=>{const x=R_[r];
 /* la escena vuelve al principio: el resultado se oculta */
 const vuelve=()=>{u=0;anda=false;visto=false;lanzado=false;sucio=true;mandos()};
 const reto=i=>{r=i;hecho=false;pred=null;V={};hist=[];primero=true;const x=R_[i];Object.assign(E,{cin:true},x.ini,x.f);vista=i===0?0:1;nav();
-  $('que').textContent=x.libre?x.h:x.q;$('ops').innerHTML=x.libre?'':x.o.map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join('');
+  $('que').textContent=junta(x.libre?x.h:x.q);$('ops').innerHTML=x.libre?'':x.o.map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join('');
   $('rt').classList.remove('falta');di(x.libre?'':'Elige tu hipótesis: ¿qué crees que pasará? Después lo compruebas.');$('aviso').textContent=AVISO+(i>=2?REAL:'');
   history.replaceState(null,'',i<4?'#r'+(i+1):location.pathname);vuelve()};
 /* se llama una vez, cuando acaba la animación de un choque */
@@ -148,7 +148,7 @@ const avisa=()=>{const e=$('rt');e.classList.remove('falta');di('');void e.offse
 document.querySelector('footer').onclick=()=>{if(!jugando())avisa()};
 $('retos').onclick=e=>{const b=e.target.closest('button');if(b)reto(+b.dataset.r)};
 $('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){reto(+b.dataset.s);$('ops').querySelector('button')?.focus();return}
-  $('rt').classList.remove('falta');pred=+b.dataset.o;$('que').textContent=R_[r].h;$('ops').innerHTML='';di('Tu predicción: '+R_[r].o[pred]+'.');if(r===0)vista=1;mandos();sucio=true;$('go').focus()};
+  $('rt').classList.remove('falta');pred=+b.dataset.o;$('que').textContent=junta(R_[r].h);$('ops').innerHTML='';di('Tu predicción: '+R_[r].o[pred]+'.');if(r===0)vista=1;mandos();sucio=true;$('go').focus()};
 for(const k of['v','m','ts'])$('i'+k).oninput=e=>{E[k]=+e.target.value;vuelve()};
 $('cint').onclick=e=>{const b=e.target.closest('button');if(b){E.cin=!!+b.dataset.c;vuelve()}};
 $('go').onclick=()=>{if(!jugando())return;if(anda)anda=false;else{if(u>=1||!lanzado&&u===0){u=0;lanzado=true;dur=primero?8:4}

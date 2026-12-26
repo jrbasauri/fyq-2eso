@@ -52,6 +52,14 @@ pantallas.push({id:'b1-abre',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿Qué es «
  rev:['',''],
  nota:'Verificado: sin cuentas. Error frecuente: el cuerpo «lleva» fuerza. Responde con «lleva velocidad». La puerta que no se abre sí recibe una fuerza.'});}
 
+/* VÍDEO: antes de clasificar los efectos, uno real */
+pantallas.push(U.video({sub:'1',ep:'1',parte:1,kick:K1},{id:'b1-efectos-v',yt:'iZG4teqlmI0',titulo:'Vídeo: un golpe a cámara lenta',min:2,
+   preg:'¿Se deforma una pelota de golf, tan dura?',
+   idea:'Sí: se aplasta un instante y sale disparada.',
+   g:['Primero que voten sí o no. Después, el vídeo, sin sonido. Que se fijen en la forma de la pelota mientras el palo la toca.',
+     'Se aplasta y sale disparada. En la página siguiente se pone nombre a esos dos efectos.'],
+   nota:'Vídeo sin ver entero: comprobar antes de clase el segundo de inicio. La deformación dura muy poco: párala con la pausa.'}));
+
 /* 3. EFECTOS */
 {const L=[{q:'Parar un balón con el pie',pasos:['La hace <b>el pie</b>; la recibe <b>el balón</b>','Cambia su <b>movimiento</b>']},
  {q:'Apretar una esponja',pasos:['La hace <b>la mano</b>; la recibe <b>la esponja</b>','La <b>deforma</b>']},

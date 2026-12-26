@@ -40,11 +40,11 @@ const espera=si=>{for(const id of['emp','rei'])$(id).classList.toggle('espera',s
 const avisa=()=>{const e=$('rt');e.classList.remove('falta');$('fb').textContent='';void e.offsetWidth;e.classList.add('falta');$('fb').textContent='Antes de empezar, elige una de estas tres hipótesis.';e.scrollIntoView({block:'nearest'})};
 const reto=i=>{r=i;hecho=false;pred=null;const x=RETOS[i];Object.assign(E,x.ini,x.f);reinicia();nav();
   for(const[k,id]of[['F','lf'],['R','lr'],['m','lm']]){const fi=k in x.f;$(id).classList.toggle('fijo',fi);$(id).querySelector('input').disabled=fi}
-  $('que').textContent=x.libre?x.h:x.q;$('ops').innerHTML=x.libre?'':x.o.map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join('');
+  $('que').textContent=junta(x.libre?x.h:x.q);$('ops').innerHTML=x.libre?'':x.o.map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join('');
   espera(!x.libre);if(!x.libre)$('fb').textContent='Elige tu hipótesis: ¿qué crees que pasará? Después lo compruebas.';mandos()};
 const mandos=()=>{for(const[k,id,u]of[['F','iF','N'],['R','iR','N'],['m','iM','kg']]){$(id).value=E[k];$(id).nextElementSibling.textContent=E[k]+'\u00a0'+u}};
 $('retos').onclick=e=>{const b=e.target.closest('button');if(b)reto(+b.dataset.r)};
-$('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){reto(+b.dataset.s);return}pred=+b.dataset.o;$('que').textContent=RETOS[r].h;$('ops').innerHTML='';$('fb').textContent='Tu predicción: '+RETOS[r].o[pred]+'.';espera(false);$('emp').focus()};
+$('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){reto(+b.dataset.s);return}pred=+b.dataset.o;$('que').textContent=junta(RETOS[r].h);$('ops').innerHTML='';$('fb').textContent='Tu predicción: '+RETOS[r].o[pred]+'.';espera(false);$('emp').focus()};
 for(const[k,id]of[['F','iF'],['R','iR'],['m','iM']])$(id).oninput=e=>{E[k]=+e.target.value;mandos()};
 $('emp').onclick=()=>{if(falta())avisa();else E.emp=!E.emp};$('rei').onclick=()=>{if(falta())avisa();else reinicia()};
 const arbitro=dt=>{const x=RETOS[r];if(x.libre||pred===null||hecho)return;

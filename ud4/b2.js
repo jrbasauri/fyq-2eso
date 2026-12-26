@@ -186,6 +186,14 @@ P.push(U4.ejPag(B,{id:'b2-xF-a',titulo:'¿Cuánto se alarga?',min:2,q:q+'¿Cuán
   nota:'Verificado: '+fr('10','200')+' = 0,05 m = 5 cm; 12 + 5 = 17 cm; con 6 N, 12 + 3 = 15 cm. Error tachado: multiplicar la longitud (25 cm).'}));
 })();
 
+/* VÍDEO: el aparato real, antes de su esquema */
+P.push(U4.video({sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2},{id:'b2-dinam-v',yt:'cZtZgvpFcHA',titulo:'Vídeo: un dinamómetro en marcha',min:2,
+   preg:'Tiro del gancho y marca un número. ¿Qué marcará si tiro con el doble de fuerza?',
+   idea:'El doble. Dentro hay un muelle: con el doble de '+fz('fuerza')+', el doble de '+di('alargamiento')+'.',
+   g:['Que respondan con la ley de Hooke antes de verlo. Que se fijen en el cero, en el muelle y en la aguja.',
+     'El doble. Es el muelle de antes con una escala al lado.'],
+   nota:'Vídeo sin ver entero: comprobar antes de clase el segundo de inicio. Está grabado en vertical.'}));
+
 /* 10. DINAMÓMETRO */
 (()=>{const DI=APP.colores.distancia,PASO=48;
   /* d: bajada de la aguja (px); n: pesas de 2 N colgadas; m: tramos marcados */
@@ -218,6 +226,11 @@ P.push({id:'b2-bisagra',sub:'1.4.2',ep:'1.4.2',parte:2,kick:'1.4.2. ¿Seguimos?'
     oc(r>=2,'<ul class="lista" style="list-style:none;padding-left:0">'+['<b>A</b> multiplica la longitud (12 cm · 3).','<b>B</b> suma a los 12 cm los 8 N de más, como si fueran cm.','<b>D</b> da el alargamiento, no la longitud.'].map(x=>'<li>'+rojo('✗ ')+nb(x)+'</li>').join('')+'</ul>'),
   rev:['',''],
   nota:'Verificado: x = 2 cm con 4 N; 6 cm con 12 N; longitud 16 cm. A: 12 · 3 = 36; B: 12 + 8 = 20; D: 6. Formativa: no se registra.'});
+
+/* JUEGO: después de la bisagra, para aplicar. En clase, solo el reto 3 */
+P.push(U4.juego({sub:'1.4.2',ep:'1.4.2',parte:2,kick:K2},{id:'b2-juego',url:'muelle.html#r3',titulo:'Juego: el muelle',min:3,
+   g:['En clase, solo este reto: k como rigidez. Vota la clase, marca lo más votado y prueba el valor que digan. Los demás retos, en casa.'],
+   nota:'Verificado: con 6 N, k = 300 N/m da 0,02 m = 2 cm; 12 + 2 = 14 cm. Los retos 1 y 2 repasan longitud y alargamiento: útiles si ha fallado la bisagra.'}));
 
 /* 12. PRÁCTICA (solo alumno): un ejercicio por página */
 (()=>{const B={sub:'1.4.2',ep:'1.4.2',parte:2,alu:1,kick:K2},G=['Primero en el cuaderno; después se comprueba con «Paso ▶».','Resuelto.'];

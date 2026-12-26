@@ -19,6 +19,14 @@ window.CHULETA={
 '- Truco para comprobarlo: preguntad «¿quién hace esa fuerza ahora mismo?». Si no hay nadie, no hay fuerza.',
 '= Con el balón en el aire, el pie ya no lo toca. El pie ya no le hace ninguna fuerza.',
 '! En el aire sí actúan el peso y el rozamiento con el aire, por si alguien lo pregunta.']],
+'b1-efectos-v':[[
+'- Una pelota de golf es dura: con la mano no se puede aplastar.',
+'? ¿Se deformará cuando la golpee el palo?',
+'- Fijaos en su *forma* justo mientras el palo la toca.',
+'! Se abre en otra pestaña. Pon 720p o más y quita el sonido. Al terminar, cierra la pestaña y vuelve aquí.'],[
+'= Sí: se *aplasta* un instante y *sale disparada*.',
+'- Es tan rápido que a simple vista no se nota. Que no lo veamos no quiere decir que no ocurra.',
+'! No pongas nombre todavía a los dos efectos: sale en la página siguiente.']],
 'b1-efectos':[[
 '? En cada caso, tres preguntas: *quién hace* la fuerza, *quién la recibe* y *qué efecto* tiene.',
 '- a) El *pie* para el balón: el balón estaba en movimiento y se detiene. Cambia su movimiento.',
@@ -252,6 +260,13 @@ window.CHULETA={
 '- Dentro de esos 15 cm hay *12 cm que el muelle ya tenía* antes de colgar nada. Esos no crecen con la fuerza.',
 '= Lo que crece en proporción es solo lo que se ha *alargado*, no lo que mide.',
 '! Para convencerlos: con esa regla de tres, sin fuerza el muelle mediría 0 cm. Y sabemos que mide 12 cm.']],
+'b2-dinam-v':[[
+'- Este aparato tiene un muelle dentro. Al tirar del gancho, la aguja baja.',
+'? Si tiro con el doble de fuerza, ¿qué marcará? Usad lo que sabéis de la ley de Hooke.',
+'! Se abre en otra pestaña. Pon 720p o más y quita el sonido. Al terminar, cierra la pestaña y vuelve aquí.'],[
+'= Marcará *el doble*: con el doble de fuerza, el muelle se alarga el doble.',
+'- Midiendo cuánto se alarga, sabemos cuánta fuerza hacemos.',
+'! En la página siguiente se explica por qué las marcas de la escala están igual de separadas.']],
 'b2-dinam':[[
 '- Este aparato es un *dinamómetro* y sirve para medir fuerzas.',
 '- Por dentro es un *muelle con una escala* al lado: cuelgo algo del gancho, el muelle se estira y leo el número.',
@@ -280,6 +295,14 @@ window.CHULETA={
 '- *D, 6 cm*: ha calculado bien el alargamiento, pero no lo ha sumado a los 10 cm.',
 '! Si han fallado muchos, vuelve a la tabla de «El triple de fuerza». Si casi todos los fallos son D, basta con recordar que hay que leer qué se pide.']],
 /* BLOQUE 3 */
+'b2-juego':[[
+'- Mismo peso, 6 N, y el muelle mide 12 cm sin carga. Solo podemos cambiar *k*.',
+'? Si k es el triple, ¿el muelle se alarga más o menos?',
+'1 Votad y marco la opción más elegida.',
+'2 Decidme qué valor de k pongo para que mida *14 cm*.',
+'= Con *k = 300 N/m* se alarga 2 cm: 12 cm + 2 cm = 14 cm. Más k, más rígido, se alarga menos.',
+'! Un solo reto en clase, unos 3 minutos. Marca en la pantalla la opción más votada, aunque sea errónea: al final el juego la compara con lo que ha pasado.',
+'! En casa: los retos 1 y 2 son los de longitud y alargamiento. Recomiéndalos si han fallado la pregunta anterior.']],
 'b3-portada':[[
 '- Ya hemos visto que las fuerzas deforman. Ahora, su otro efecto: *cambian el movimiento*.',
 '- Veremos dos leyes de Newton, la diferencia entre *masa y peso*, y por qué funciona el *cinturón* de seguridad.',
@@ -302,6 +325,13 @@ window.CHULETA={
 '- Tampoco hace falta que nadie lo siga empujando.',
 '= La fuerza *no hace falta para moverse*. Hace falta para *cambiar* el movimiento: arrancar, frenar o girar.',
 '! Cuesta creerlo porque en la vida real siempre hay rozamiento, y todo acaba parándose.']],
+'b3-abre-v':[[
+'- Sin rozamiento, la última bola no se paraba. Pero eso era un dibujo.',
+'? ¿Se puede ver de verdad? ¿Qué hará el carrito cuando el aire lo levante?',
+'! Se abre en otra pestaña. Pon 720p o más y quita el sonido. Al terminar, cierra la pestaña y vuelve aquí.'],[
+'- Sin aire, el carrito roza y se para pronto. Con aire, casi no pierde velocidad.',
+'= Cuanto menos rozamiento, más se parece a *no pararse nunca*.',
+'! Di «casi»: siempre queda algo de rozamiento. Nadie lo empuja mientras avanza; insiste en eso.']],
 'b3-primera':[[
 '- Son gráficas de la unidad anterior. En cada una, dos preguntas: *qué movimiento es* y *cuánto vale la resultante*.',
 '1 *Posición que no cambia*: está en reposo. Resultante, 0 N.',
@@ -325,6 +355,21 @@ window.CHULETA={
 '- Con resultante cero, el cuerpo *sigue como estaba*. Y estaba moviéndose a 2 m/s.',
 '= La correcta es la *C*: sigue a 2 m/s.',
 '! Si han votado A, creen que cero significa parado. Vuelve a la tabla de «¿Cuánto vale la resultante?».']],
+'b3-juego1':[[
+'- El robot empuja el trineo y lo suelta.',
+'? En un suelo sin rozamiento, ¿qué hará el trineo cuando el robot lo suelte?',
+'1 Votad y marco la opción más elegida.',
+'2 Decidme qué rozamiento pongo. Empujo y suelto.',
+'= Con *0 N de rozamiento* sigue a la misma velocidad: nadie lo empuja y no se para.',
+'! Tiene que seguir 5 segundos igual. Si eligen algo de rozamiento, déjalo parar y pregunta qué fuerza lo ha frenado.',
+'! Un solo reto en clase, unos 3 minutos. Marca en la pantalla la opción más votada, aunque sea errónea: al final el juego la compara con lo que ha pasado.']],
+'b3-segabre-v':[[
+'- Un ventilador empuja el carrito, siempre con la misma fuerza.',
+'? Si lo cargamos con más masa, ¿qué cambiará?',
+'! Se abre en otra pestaña. Pon 720p o más y quita el sonido. Al terminar, cierra la pestaña y vuelve aquí.'],[
+'- Con más masa le cuesta más ganar velocidad.',
+'= Misma fuerza y más masa: *menos aceleración*.',
+'! El vídeo dice que acelera menos. Cuántas veces menos se ve ahora, en la animación.']],
 'b3-segabre-3d':[[
 '- Tres carros iguales, de *10 kg*. Los empujan con 10 N, 20 N y 40 N, sin rozamiento.',
 '? ¿Cuál irá más deprisa a los 2 segundos? ¿Cuántas veces más que el primero?',
@@ -409,6 +454,14 @@ window.CHULETA={
 '2 Es la misma fuerza para la caja de 30 kg: 30 entre 30 son *1 m/s²*.',
 '= La correcta es la *C*.',
 '! Quien dice A ha multiplicado por 3 en vez de dividir. Quien dice B cree que la masa no influye.']],
+'b3-juego2':[[
+'- Trineo de *40 kg* con *20 N* de rozamiento. Queremos que acelere a *3 m/s²*.',
+'? ¿Con cuánta fuerza hay que empujar? Calculadlo antes de votar.',
+'1 Resultante: 40 kg · 3 m/s² = 120 N.',
+'2 El rozamiento quita 20 N, así que hay que empujar con 120 N + 20 N.',
+'= *140 N*.',
+'! Error típico: 120 N. Si lo votan, pruébalo: el juego dice que la resultante es de 100 N.',
+'! Un solo reto en clase, unos 3 minutos. Marca en la pantalla la opción más votada, aunque sea errónea: al final el juego la compara con lo que ha pasado.']],
 'b3-peso-3d':[[
 '- La misma mochila, en la Tierra y en la Luna.',
 '? En la Luna, ¿qué cambia: la masa, el peso o los dos?',
@@ -462,6 +515,15 @@ window.CHULETA={
 '- La misma fórmula en dos direcciones.',
 '= De kg a N, *multiplicar por g*. De N a kg, *dividir entre g*.',
 '! Que digan un ejemplo de cada dirección.']],
+'b3-cinturon-v':[[
+'- Es una prueba de choque. Lo que va dentro son *maniquíes*, no personas.',
+'? El coche choca y se para. ¿Qué hará el maniquí?',
+'! Avisa antes de abrirlo. Si alguien del grupo ha vivido un accidente, sáltalo y pasa a la página siguiente.',
+'! Se abre en otra pestaña. Pon 720p o más y quita el sonido. Al terminar, cierra la pestaña y vuelve aquí.'],[
+'- El coche se para, pero el maniquí *sigue hacia delante* hasta que algo lo frena.',
+'- Con cinturón lo frena el cinturón. Sin cinturón, lo que tenga delante.',
+'? ¿Alguien lo ha empujado hacia delante?',
+'! Deja la pregunta en el aire: es la de la página siguiente.']],
 'b3-cinturon':[[
 '- Miramos el coche *desde la acera*. El coche y la persona que va dentro van a la misma velocidad: 15 m/s.',
 '- De pronto, el coche frena de golpe.',
@@ -492,6 +554,14 @@ window.CHULETA={
 '- *El cinturón* hace una fuerza hacia atrás y da más tiempo para parar. Más tiempo, menos fuerza.',
 '! Son unos 2 minutos. En el dibujo, la flecha del cinturón va hacia atrás.']],
 /* BLOQUE 4 */
+'b3-juego3':[[
+'- Mismo choque: 60 kg, 15 m/s y cinturón. Solo cambiamos el *tiempo de frenado*.',
+'? Con 0,03 s la fuerza es de 30.000 N. Si tarda el *triple*, ¿cómo será la fuerza?',
+'1 Votad y marco la opción más elegida.',
+'2 Decidme qué tiempo pongo para que la fuerza sea de *10.000 N*.',
+'= Con *0,09 s*: el triple de tiempo, la tercera parte de fuerza.',
+'! Los valores son del juego, no de un coche real.',
+'! Un solo reto en clase, unos 3 minutos. Marca en la pantalla la opción más votada, aunque sea errónea: al final el juego la compara con lo que ha pasado.']],
 'b4-portada':[[
 '- Último bloque. Primero, el *rozamiento*: la fuerza que frena lo que desliza.',
 '- Después, el *equilibrio*: qué pasa cuando todas las fuerzas se compensan.',
@@ -548,6 +618,13 @@ window.CHULETA={
 '= *Quieto: el rozamiento iguala al empujón*. Se va ajustando a lo que yo empujo.',
 '- Pero tiene un *límite*. Si empujo lo bastante fuerte, el armario acaba deslizando.',
 '! Aquí el rozamiento no es un valor fijo. En los problemas con objetos que ya se mueven, sí nos lo dan.']],
+'b4-amigo-v':[[
+'- Hasta ahora el rozamiento siempre estorbaba: frenaba la caja.',
+'? El conductor pisa el freno y gira el volante. ¿Por qué el coche no le hace caso?',
+'! Se abre en otra pestaña. Pon 720p o más y quita el sonido. Al terminar, cierra la pestaña y vuelve aquí.'],[
+'- En el hielo casi no hay rozamiento entre las ruedas y el suelo.',
+'= Sin rozamiento no se puede *frenar* ni *girar*: el coche sigue como iba.',
+'! Enlaza con la primera ley: si nada cambia su velocidad, sigue igual.']],
 'b4-amigo':[[
 '? ¿El rozamiento es siempre malo? Pensad una cosa en la que ayude y otra en la que moleste.',
 '1 *Andar*: ayuda a no resbalar, pero desgasta las suelas.',
@@ -570,6 +647,21 @@ window.CHULETA={
 '- Para que sea cero, el empujón tiene que *igualar* al rozamiento: 20 N y 20 N.',
 '= Velocidad constante, resultante cero. Una cosa lleva siempre a la otra.',
 '! Si han fallado muchos, vuelve a la tabla de «Ya se mueve. ¿Y ahora?» antes de seguir. Vale solo si se mueve en línea recta.']],
+'b4-juego':[[
+'- Hay *40 N* de rozamiento. Queremos que el trineo vaya siempre a la misma velocidad.',
+'? ¿Con cuánta fuerza hay que empujar: más de 40 N, 40 N o menos de 40 N?',
+'1 Votad y marco la opción más elegida.',
+'2 Con 40 N desde parado no arranca. Empujo con más y, en marcha, bajo a 40 N.',
+'= Para seguir igual basta con *igualar* el rozamiento: 40 N − 40 N = 0 N.',
+'! Hay que mantenerlo 4 segundos sin dejar de empujar.',
+'! Un solo reto en clase, unos 3 minutos. Marca en la pantalla la opción más votada, aunque sea errónea: al final el juego la compara con lo que ha pasado.']],
+'b4-mesa-v':[[
+'- Una regla apoyada, y algo que la empuja hacia abajo.',
+'? ¿Por qué se comba?',
+'! Se abre en otra pestaña. Pon 720p o más y quita el sonido. Al terminar, cierra la pestaña y vuelve aquí.'],[
+'- La empujan hacia abajo y se *deforma*, como el muelle.',
+'? Y la regla, ¿empuja hacia arriba?',
+'! No respondas todavía. En la animación comparan un muelle, una regla y una mesa.']],
 'b4-mesa-3d':[[
 '- El mismo libro, de *8 N*, sobre un muelle, una regla y una mesa.',
 '? ¿Cuáles lo empujarán hacia arriba?',
