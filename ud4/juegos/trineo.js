@@ -29,7 +29,9 @@ const D=60,RETOS=[
   pista:()=>!E.emp&&E.x>.5&&E.v===0?'Te has parado en '+nf(E.x)+' m. '+(E.x<D?'Faltan ':'Te has pasado ')+nf(Math.abs(E.x-D))+' m. Reinicia y prueba otra vez.':''},
  {n:'Juego libre',h:'Cambia lo que quieras y mira la gráfica.',f:{},ini:{F:100,R:20,m:40},libre:1}];
 let r=0,pred=null,seg=0,hecho=false,avisoT=0;const hechos=new Set();
-const di=(s,ok)=>{const e=$('fb');if(e.textContent!==s)e.textContent=s;e.className=ok?'ok':'';avisoT=ok?1e9:E.t+2.5};
+/* número y unidad juntos, y ninguna cuenta partida de línea */
+const junta=t=>t.replace(/(\d) (cm|N|m\/s²|m\/s|m|kg|s)(?![\wáéíóú])/g,'$1\u00a0$2').replace(/ ([·=+−]) /g,'\u00a0$1\u00a0');
+const di=(s,ok)=>{s=junta(s);const e=$('fb');if(e.textContent!==s)e.textContent=s;e.className=ok?'ok':'';avisoT=ok?1e9:E.t+2.5};
 const nav=()=>{$('retos').innerHTML=RETOS.map((x,i)=>`<button type="button" data-r="${i}" aria-pressed="${i===r}">${hechos.has(i)?'✓ ':''}${x.n}</button>`).join('');$('retos').children[r].scrollIntoView({block:'nearest',inline:'center'})};
 const reinicia=()=>{Object.assign(E,{x:0,v:0,a:0,emp:false,t:0,rob:-1.2});seg=0;avisoT=0;G.length=0;if(!hecho){$('fb').textContent='';$('fb').className=''}};
 /* sin hipótesis, los botones se pueden pulsar, pero en vez de empujar señalan las opciones */

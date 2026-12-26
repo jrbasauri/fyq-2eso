@@ -4,52 +4,56 @@
 <meta name="robots" content="noindex,nofollow">
 <title>El muelle</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12181f);--surface:light-dark(#eaf2fb,#1c2733);--fg:light-dark(#1a2733,#eef2f6);--muted:light-dark(#55626c,#a3afba);--rule:light-dark(#7fa3c4,#55708c);--band:#0b2545;--ok:light-dark(#3f7d20,#9cd67a);--no:light-dark(#b3261e,#f2a199);--f:light-dark(#c2410c,#ff9a62);--v:light-dark(#7e22ce,#c99bff);--d:light-dark(#1b4f72,#8fc1ea)}
+/* Mismo marco que ../animaciones/index.html: blanco, tinta #14213d y botones con borde */
+:root{--fg:#14213d;--muted:#55626c;--rule:#c9cfdb;--band:#14213d;--ok:#2f6417;--no:#b3261e;--f:#c2410c;--v:#7e22ce}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{font-size:clamp(16px,1.05vw,21px)}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:1rem/1.35 Calibri,Carlito,Lato,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:var(--fg);font:1rem/1.35 Calibri,Carlito,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
-button{min-height:44px;min-width:44px;padding:.35rem .9rem;border:1px solid var(--rule);border-radius:.45rem;background:var(--bg);font-weight:700;cursor:pointer}
+button{min-height:44px;min-width:44px;padding:.35rem .9rem;border:2px solid var(--fg);border-radius:8px;background:#fff;font-weight:700;cursor:pointer}
 button:disabled,input:disabled{cursor:default;opacity:.45}
-:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
-header{display:flex;gap:.6rem;padding:.5rem 1rem;background:var(--band)}
-header button{flex:none;background:none;border-color:#7fa3c4;color:#fff}
+:focus-visible{outline:3px solid #e09a00;outline-offset:2px}
+header{display:flex;gap:.6rem;padding:.5rem 1rem;border-bottom:1px solid var(--rule)}
+header button{flex:none}
 nav{display:flex;gap:.35rem;overflow-x:auto;flex:1}
-header button[aria-pressed=true]{background:#fff;color:#0b2545}
-#rt{padding:.6rem 1rem;min-height:6.6rem;display:grid;gap:.4rem;align-content:start}
+header button[aria-pressed=true]{background:var(--band);color:#fff}
+#rt{padding:.6rem 1rem;min-height:7.4rem;display:grid;gap:.45rem;align-content:start}
 #rt p{margin:0;max-width:80ch}#que{font-size:1.35rem;font-weight:700;line-height:1.2}
-#ops{display:flex;flex-wrap:wrap;gap:.4rem}
-#fb{font-size:1.1rem}#fb.ok{color:var(--ok)}#fb.no{color:var(--no)}
-#esc{position:relative;flex:1 1 auto;overflow:hidden}
-#esc>canvas:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
-#msj{position:absolute;inset:0;display:grid;place-items:center;color:#0b2545}
-.eti{position:absolute;left:0;top:0;padding:.05em .4em;border-radius:.3em;background:#fff;color:#1a2733;font-weight:700;white-space:nowrap;visibility:hidden}
-.panel{background:#fff;color:#1a2733;border-radius:.45rem;padding:.4rem .7rem;font-variant-numeric:tabular-nums}
+#ops{display:flex;flex-wrap:wrap;gap:.5rem}
+#fb{font-size:1.1rem}#fb.ok{color:var(--ok);font-weight:700}#fb.no{color:var(--no)}
+/* aviso: se ha pulsado «Empujar» sin elegir hipótesis */
+.falta #ops button{background:#ffc400;box-shadow:0 0 0 4px #ffc40066;animation:luz .7s ease-in-out 3}
+.falta #fb{font-weight:700;color:#8a2c06}
+@keyframes luz{50%{background:#fff3c4;box-shadow:0 0 0 10px #ffc40033}}
+@media(prefers-reduced-motion:reduce){.falta #ops button{animation:none}}
+#esc{position:relative;flex:1 1 auto;overflow:hidden;background:radial-gradient(ellipse 62% 75% at 50% 62%,#8d4a92 0,#55297a 42%,#2b1856 75%,#1d1040 100%)}
+#atras,#gl,#capa{position:absolute;inset:0;width:100%;height:100%}
+#msj{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.panel{background:#fff;color:var(--fg);border-radius:8px;padding:.4rem .7rem;font-variant-numeric:tabular-nums}
 .panel p{margin:0}
 .q{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
 .q>span+span{border-top:2px solid currentColor}
-footer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:.6rem 1.6rem;padding:.6rem 1rem .7rem;align-items:center}
+footer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:.6rem 1.6rem;padding:.6rem 1rem .7rem;align-items:center;border-top:1px solid var(--rule)}
 #mandos{display:grid;gap:.15rem}
 #mandos label{display:grid;grid-template-columns:11rem minmax(0,1fr) 5.6rem;gap:.7rem;align-items:center;font-weight:700}
-#mandos input{width:100%;height:44px;margin:0}
+#mandos input{width:100%;height:44px;margin:0;accent-color:var(--band)}
 #mandos output{text-align:right;font-variant-numeric:tabular-nums}
 #mandos label.fijo{color:var(--muted)}
 #der{display:grid;gap:.5rem}
 #go{background:var(--band);color:#fff;font-size:1.25rem;min-height:54px}
+.espera :disabled{pointer-events:none}.espera #go{background:#e6e9f0;color:#3d4963;border:2px dashed #6b7690}
 small{grid-column:1/-1;color:var(--muted);font-size:.85rem}
 @media(max-width:700px){footer{grid-template-columns:minmax(0,1fr);gap:.4rem}#der{order:-1}#rt{min-height:8.6rem}#que{font-size:1.15rem}#mandos label{grid-template-columns:6.4rem minmax(0,1fr) 4.2rem;gap:.4rem}#ops button{padding-inline:.6rem}}
-#esc{min-height:360px;background:#dcebf5}
+#esc{min-height:360px}
 #arriba{position:absolute;right:.5rem;top:.5rem;display:grid;gap:.5rem;justify-items:end;max-width:48%}
 #graf{width:clamp(150px,24vw,380px);aspect-ratio:1.5;background:#fff;border-radius:.45rem}
-#datos{position:absolute;left:.5rem;bottom:.5rem;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;max-width:calc(100% - 1rem);color:#1b4f72;font-weight:700}
-#eM{color:#1a2733}#eL{color:#b3261e}#eC,#eS,#eX{color:#1b4f72}#eP{color:#c2410c}
-.eti.n{background:none;padding:0;color:#1a2733}
-#lF input{accent-color:#c2410c}#lF,#lF output{color:var(--f)}
+#datos{position:absolute;left:.5rem;bottom:.5rem;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;max-width:calc(100% - 1rem);color:#1d4ed8;font-weight:700}
+#mandos #lF input{accent-color:var(--f)}#lF,#lF output{color:var(--f)}
 @media(max-width:700px){#datos{position:static;margin:.4rem 1rem 0;max-width:none;border:1px solid var(--rule)}#cuentas{margin:.4rem 1rem 0;border:1px solid var(--rule)}#esc{min-height:400px}.panel{font-size:.9rem}#graf{width:150px}}</style></head><body>
 <header><button id="volver" type="button">Volver</button><nav id="retos" aria-label="Retos"></nav></header>
 <section id="rt"><p id="que"></p><div id="ops"></div><p id="fb" aria-live="polite"></p></section>
-<div id="esc"><div id="msj">Cargando la escena 3D…</div><span class="eti" id="eM"></span><span class="eti" id="eL"></span><span class="eti" id="eC"></span><span class="eti" id="eS"></span><span class="eti" id="eX"></span><span class="eti" id="eP"></span><div id="nums"></div>
+<div id="esc"><div id="msj">Cargando la escena 3D…</div><canvas id="atras"></canvas><canvas id="gl"></canvas><canvas id="capa" role="img" aria-label="Muelle colgado junto a una regla"></canvas>
 <div id="arriba"><div id="cuentas" class="panel" aria-live="polite" hidden></div><canvas id="graf" role="img" aria-label="Gráfica de la fuerza frente al alargamiento" hidden></canvas></div>
 <p id="datos" class="panel" aria-live="polite"></p></div>
 <footer>
@@ -57,5 +61,5 @@ small{grid-column:1/-1;color:var(--muted);font-size:.85rem}
 <div id="der"><button id="go" type="button">Colgar</button></div>
 <small id="aviso"></small>
 </footer>
-<script type="module" src="muelle.js?v=1"></script>
+<script type="module" src="muelle.js?v=20261226a"></script>
 </body></html>
