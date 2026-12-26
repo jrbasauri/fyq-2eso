@@ -31,14 +31,15 @@ const cotaV=(ya,yb,x,t,izq)=>ln(x,ya,x,yb,DI,2.5)+ln(x-7,ya,x+7,ya,DI,2.5)+ln(x-
 const techo=(x1,x2,y)=>{let s=ln(x1,y,x2,y,INK,3);for(let x=x1+4;x<x2-6;x+=14)s+=ln(x,y,x+9,y-9,INK,1.5);return s};
 const svg=(w,h,inner,lab,mh)=>H.svgF(w,Math.round(h),inner,lab,mh);
 
-/* ---------- caja sobre el suelo: F:[+derecha, −izquierda], m, mov (1 derecha, −1 izquierda), n:[nombres], res, vel ---------- */
+/* ---------- caja sobre el suelo: F:[+derecha, −izquierda], m, mov (1 derecha, −1 izquierda), n:[nombres], res, vel, op:[opacidad de cada fuerza] ---------- */
 F4.caja=d=>{const F=d.F||[],W=440,cx=220,tres=[1,-1].some(g=>F.filter(v=>v*g>0).length>2),T=(d.mov?46:24)+(tres?16:0),suma=Math.round(F.reduce((a,b)=>a+b,0)*100)/100,
   L=escala(F.concat(suma)),POS={1:[36],2:[22,54],3:[-2,30,62]};
   let s=ln(20,T+65,W-20,T+65,INK,2.5)+rc(cx-45,T,90,64);
   if(has(d.m))s+=tx(cx,T+39,un(d.m,'kg'));
   [1,-1].forEach(sg=>{const idx=F.map((v,i)=>i).filter(i=>F[i]*sg>0),x0=cx+45*sg,ys=POS[idx.length]||idx.map((_,k)=>12+k*24);
     idx.forEach((i,k)=>{const y=T+ys[k],nom=d.n&&d.n[i];
-      s+=flecha(x0,y,x0+sg*L(F[i]),y,FZ,6)+tx(x0+sg*8,y-12,(nom?nom+' = ':'')+N(Math.abs(F[i])),{c:FZ,a:sg>0?'start':'end',s:18})})});
+      const f=flecha(x0,y,x0+sg*L(F[i]),y,FZ,6)+tx(x0+sg*8,y-12,(nom?nom+' = ':'')+N(Math.abs(F[i])),{c:FZ,a:sg>0?'start':'end',s:18});
+      s+=d.op&&d.op[i]<1?'<g opacity="'+d.op[i]+'">'+f+'</g>':f})});
   if(d.mov){const sg=d.mov<0?-1:1,y=T-24;s+=vel(cx-32*sg,y,cx+32*sg,y)+tx(cx+40*sg,y+6,'v'+(d.vel?' = '+d.vel:''),{c:VE,a:sg>0?'start':'end'})}
   if(d.res){const y=T+96;
     if(suma){const sg=suma>0?1:-1;s+=flecha(cx,y,cx+sg*L(suma),y,FZ,10);s+=tx(cx,y+32,'resultante = '+N(Math.abs(suma)),{c:FZ})}
