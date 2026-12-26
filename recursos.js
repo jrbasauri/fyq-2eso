@@ -1,4 +1,4 @@
-/* Botón de vídeo, animación y juego en la cabecera de una página. Sin nada de ninguna asignatura.
+/* Botón de vídeo, animación y juego en la cabecera de una página, y animación como pantalla propia (RECS.visor). Sin nada de ninguna asignatura.
    RECS.pon(cabecera, id, lista, paso), con lista={id:{video:{url,titulo,pregunta,inicio,aviso},juego:{url,titulo,pregunta},anim:{url,titulo,pregunta},tras}}.
    Con «tras», el botón sale a partir de ese paso de la página (para no adelantar la respuesta).
    El vídeo se abre en otra pestaña. El juego y la animación, en un <iframe> que se cierra cuando su página envía {tipo:'recurso-volver'}. */
@@ -15,7 +15,11 @@ function estilo(){
    '.rec-dlg section{margin:0 0 1.2rem}.rec-dlg h2{font-size:1rem;margin:0 0 .35rem}.rec-dlg p{margin:0 0 .75rem}.rec-dlg .rec-q{font-size:1.35rem;font-weight:700;line-height:1.25}'+
    '.rec-dlg .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}'+
    '.rec-juego{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg)}'+
-   '.rec-juego iframe{display:block;width:100%;height:100%;border:0}';
+   '.rec-juego iframe{display:block;width:100%;height:100%;border:0}'+
+   /* animación como pantalla: ocupa todo el hueco entre la cabecera y los botones */
+   '.pant .pbody:has(.rec-pant){grid-template-rows:minmax(0,1fr);align-content:stretch;align-items:stretch}.pbody:has(.rec-pant)>.pmain{height:100%;gap:0}.pbody:has(.rec-pant) .pcuerpo{height:100%}'+
+   '@media(min-width:701px){.pant:has(.rec-pant) header h1{grid-column:2;grid-row:1}}@media(max-width:700px){.pant:has(.rec-pant) header h1{font-size:1.25rem}}'+ /* título junto al epígrafe: más alto para la escena */
+   '.pant .rec-pant{display:block;height:100%;min-height:0}.rec-pant iframe{display:block;box-sizing:border-box;width:100%;height:100%;border:1px solid var(--line);border-radius:.7rem;background:#fff}';
   document.head.appendChild(s);
 }
 /* Diálogo modal: las teclas no llegan a la app (que pasa de página con las flechas) y al cerrar se quita del documento */
@@ -50,5 +54,28 @@ function pon(cab,id,lista,paso){
   const b=boton('btn rec-btn',txt,()=>{b.blur();if(solo)juego(solo,b);else panel(r,b)});
   b.dataset.rec=id;cab.appendChild(b);
 }
-window.RECS={pon};
+/* Animación como pantalla de la sesión: los pasos los lleva la app con sus propios botones.
+   o={url,titulo,pasos}; avisa() se llama cuando la animación cambia de paso o termina de moverse. Devuelve {next,prev,reset,toEnd,atStart,atEnd,pos,len}.
+   La página de la animación contesta con {tipo:'anim-lista'|'anim-estado'|'anim-error'|'anim-tecla'} y recibe {tipo:'anim-paso',n,corre} o {tipo:'anim-termina'}.
+   Fuera del documento (guion, recuento de páginas) no se carga nada: solo el nombre y el paso. */
+function visor(host,o,avisa){
+  const w=el('div','work rec-pant'),N=o.pasos,vivo=host.isConnected;let i=0,mueve=false,roto=false,pul=0,f=null;host.appendChild(w);
+  const manda=m=>{if(f&&f.contentWindow)f.contentWindow.postMessage(m,location.origin)};
+  const pinta=()=>{if(!vivo){w.textContent='';w.appendChild(el('p','preg',o.titulo+': paso '+(i+1)+' de '+N))}};
+  const va=(k,corre)=>{i=Math.max(0,Math.min(N-1,k));mueve=false;manda({tipo:'anim-paso',n:i,corre:!!corre});pinta();avisa()};
+  if(vivo){estilo();f=el('iframe');f.title=o.titulo;
+    const msg=e=>{if(!f.isConnected){removeEventListener('message',msg);return}
+      if(e.origin!==location.origin||e.source!==f.contentWindow||!e.data)return;const d=e.data;
+      if(d.tipo==='anim-lista'){if(d.pasos!==N)console.error('Animación con '+d.pasos+' pasos y '+N+' en la app: '+o.titulo);manda({tipo:'anim-paso',n:i,corre:false})}
+      else if(d.tipo==='anim-estado'){i=Math.max(0,Math.min(N-1,d.n));mueve=!!d.mueve;avisa()}
+      else if(d.tipo==='anim-error'){roto=true;avisa()}
+      else if(d.tipo==='anim-tecla')document.dispatchEvent(new KeyboardEvent('keydown',{key:d.key,bubbles:true,cancelable:true}))};
+    addEventListener('message',msg);f.src=o.url;w.appendChild(f)}
+  pinta();
+  /* si aún se mueve, «Siguiente» termina el paso en vez de saltárselo */
+  return{next(){w.dataset.pul=++pul;if(mueve){mueve=false;manda({tipo:'anim-termina'})}else if(i<N-1)va(i+1,true)},
+    prev(){if(i>0)va(i-1,false)},reset(){va(0,false)},toEnd(){va(N-1,false)},
+    atStart:()=>i===0,atEnd:()=>roto||(i===N-1&&!mueve),pos:()=>i,len:()=>N};
+}
+window.RECS={pon,visor};
 })();

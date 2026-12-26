@@ -95,8 +95,17 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
      '<p class="box"><b>Deberes</b> (libro, pág. 179): actividades 34, 36 y 39. En la 39, suponed que no hay rozamiento.</p>',
    nota:'Verificado: sin cuentas. Actividades para clase: 14, 15 y 40. Ideas que ataca el bloque: hace falta fuerza para seguir moviéndose, la mesa no hace fuerza y el rozamiento es siempre malo.'},
 
-  {id:'b4-abre',sub:'2',ep:'2',parte:1,kick:K2,titulo:'La caja que resbala',min:3,solo:1,
-   g:['Empuja un estuche por la mesa y déjalo ir. Que propongan por qué se para, sin corregir.','La lupa: ninguna superficie es lisa del todo. Los salientes de una se enganchan con los de la otra.','Lee la frase despacio y subraya «deslice»: el rozamiento se opone al deslizamiento entre superficies.'],
+  U.anim3d({sub:'2',ep:'2',parte:1,kick:K2},{id:'b4-abre-3d',nombre:'caja',titulo:'Animación: la caja que se suelta',min:3,
+   g:['Que voten: cuando el robot ya no la toca, ¿qué fuerza horizontal actúa sobre la caja?',
+     'El empuje gana al rozamiento: cada vez va más deprisa.',
+     'Al soltarla desaparece el empuje, no la velocidad.',
+     'Solo queda el rozamiento, hacia atrás: avanza cada vez más despacio.',
+     'Se para. En cada segundo recorrió 1, 3, 3 y 1 m.',
+     'Compara los dos dibujos: misma velocidad, distintas fuerzas.'],
+   nota:'Verificado: 30 kg, 120 N de empuje y 60 N de rozamiento: +2 m/s² y −2 m/s². Error típico: dibujar una fuerza hacia delante después de soltarla.'}),
+
+  {id:'b4-abre',sub:'2',ep:'2',parte:1,kick:K2,titulo:'La caja que resbala',min:2,solo:1,
+   g:['Ya sabemos que la frena el rozamiento. ¿De dónde sale? Que propongan, sin corregir.','La lupa: ninguna superficie es lisa del todo. Los salientes de una se enganchan con los de la otra.','Lee la frase despacio y subraya «deslice»: el rozamiento se opone al deslizamiento entre superficies.'],
    cuerpo:r=>'<p class="preg">¿Por qué se para una caja que resbala por el suelo?</p>'+figLupa(r>=1)+U.rep(r>=1)+
      oc(r>=2,'<p class="box xl">Aparece una fuerza que se opone a que una superficie <b>deslice</b> sobre la otra: el '+fz('<b>rozamiento</b>')+'.</p>'),
    anim:(el,r)=>U.anima(el,'b4-abre',r>=1?1:0,2800,cuadroLupa),
@@ -115,9 +124,14 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
          x.pasos.map((p,i)=>'<td>'+oc(S[j].n>i,p,'span')+'</td>').join('')+'</tr>').join('')+'</table></div>';
      return dos(figCaja({W:640,max:30,F:c.F,Fr:R,mov:1,res:e.n>=1?c.F-R:null,dx:e.ok?FIN[k]:INI}),
        '<p class="preg">La caja <b>ya se mueve</b> hacia la derecha. Rozamiento: '+fz('20 N')+'.</p>'+tabla+
-       oc(r>=1,'<p class="box xl">Para seguir igual, basta con <b>igualar</b> el rozamiento.</p>'),460,500)},
-   anim:(el,r,st)=>{if(!st||r>0)return null;const k=st.cur,v=st.n[k],g=el.querySelector('g.mv');
-     return A.corre('b4-tabla-'+k,v,()=>v===2&&g?{dur:3500,cada:(x,u)=>g.setAttribute('transform','translate('+(INI+(FIN[k]-INI)*EASE[k](u)).toFixed(1)+' 0)')}:null)},
+       oc(r>=1,'<p class="box xl">Para seguir igual, basta con <b>igualar</b> el rozamiento.</p>')+(r>=1||!!st&&L.every((x,j)=>ES(L,j,r,st).ok)?U.rep(1).replace('Repetir la animación','Ver los cuatro casos de seguido').replace('↻ Repetir','▶ De seguido'):''),460,500)},
+   anim:(el,r,st)=>{if(!st)return null;const pon=(k,u)=>{const g=el.querySelector('g.mv');if(g)g.setAttribute('transform','translate('+(INI+(FIN[k]-INI)*EASE[k](u)).toFixed(1)+' 0)')};
+     const k0=st.cur,v0=st.n[k0];let parar=r<1?A.corre('b4-tabla-'+k0,v0,()=>v0===2?{dur:3500,cada:(x,u)=>pon(k0,u)}:null):null;
+     /* con la tabla destapada, los cuatro casos uno detrás de otro */
+     const b=el.querySelector('[data-rep]');
+     const fig=k=>{const s=el.querySelector('svg');if(s)s.outerHTML=figCaja({W:640,max:30,F:L[k].F,Fr:R,mov:1,res:L[k].F-R,dx:INI});el.querySelectorAll('tr[data-ek]').forEach((tr,j)=>tr.classList.toggle('ud-hl',j===k))};
+     if(b)b.onclick=ev=>{if(parar)parar(false);parar=A.tramos(L.map((x,k)=>({dur:3500,cada:(y,u)=>{if(u===0)fig(k);pon(k,u)}})),1500);if(ev.detail)b.blur()};
+     return f=>{if(parar)parar(f)}},
    rev:[''],
    cuad:C('2.1 El rozamiento',[
        ['Rozamiento',['se opone a que una superficie <b>deslice</b> sobre otra','si está quieto, vale lo mismo que el empujón']],
@@ -127,8 +141,12 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
 
   {id:'b4-quieto',sub:'2',ep:'2',parte:1,kick:K2,titulo:'Empujas y no se mueve',min:4,solo:1,
    g:['Que contesten antes de destapar: ¿cuánto vale el rozamiento? Muchos dirán cero o «más que 50».','Quieto: la resultante es cero, así que el rozamiento vale lo mismo que el empujón, 50 N.','Con 80 N y sigue quieto: ahora vale 80 N. El rozamiento de un cuerpo quieto se ajusta a lo que empujas.'],
-   anim:(el,r)=>U.anima(el,'b4-quieto',r,2500,(e,u)=>{const c=e.querySelector(r>=2?'.q2':'.q1'),v=Math.round(r>=2?50+30*u:50*u);
-     if(c)c.innerHTML=figCaja({max:80,F:v,Fr:v,res:0,txt:'armario'})}),
+   /* al destapar, cada armario hace su tramo; «Repetir», con los dos a la vista, hace los dos seguidos */
+   anim:(el,r)=>{const pinta=(s,v)=>{const c=el.querySelector(s);if(c)c.innerHTML=figCaja({max:80,F:v,Fr:v,res:0,txt:'armario'})};
+     const parar0=U.anima(el,'b4-quieto',r,2500,(e,u)=>pinta(r>=2?'.q2':'.q1',Math.round(r>=2?50+30*u:50*u))),b=el.querySelector('[data-rep]');
+     if(r<2||!b)return parar0;let parar=null;const q2=el.querySelector('.q2');
+     b.onclick=ev=>{parar0(true);if(parar)parar(false);parar=A.reloj({dur:5500,cada:u=>{pinta('.q1',Math.round(50*U.seg(u,0,.4)));if(q2)q2.style.visibility=u<.6?'hidden':'';pinta('.q2',Math.round(50+30*U.seg(u,.6,1)))}});if(ev.detail)b.blur()};
+     return f=>{parar0(f);if(parar)parar(f)}},
    cuerpo:r=>'<p class="preg">Empujas un armario con '+fz('50 N')+' y no se mueve. ¿Cuánto vale el rozamiento?</p>'+
      dos('<div class="q1">'+figCaja({max:80,F:50,Fr:r>=1?50:null,res:r>=1?0:null,txt:'armario'})+'</div>'+oc(r>=1,'<p class="xl">'+fz('50 N')+': la resultante es 0.</p>')+UDH.H.clave(r>=2,'<b>Quieto</b>: el rozamiento iguala al empujón'),
        oc(r>=2,'<p class="preg">Ahora empujas con '+fz('80 N')+' y sigue quieto.</p><div class="q2">'+figCaja({max:80,F:80,Fr:80,res:0,txt:'armario'})+'</div><p class="xl">Rozamiento: '+fz('80 N')+'.</p>'))+U.rep(r>=1),
@@ -154,8 +172,16 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    rev:['',''],
    nota:'Verificado: 20 − 20 = 0 N. Formativa: no se registra.'},
 
-  {id:'b4-mesa',sub:'3',ep:'3',parte:2,kick:K3,titulo:'¿La mesa hace fuerza?',min:5,solo:1,
-   g:['Aprieta un muelle y pregunta quién empuja a quién. El muelle empuja la mano: se nota.','Libro sobre una regla apoyada por los extremos: se comba, y por eso empuja el libro hacia arriba.','Libro sobre la mesa. Que voten: ¿la mesa hace fuerza?','Sí. La mesa también se comba, tan poco que no se ve. Sobre un libro de 8 N empuja con 8 N.'],
+  U.anim3d({sub:'3',ep:'3',parte:2,kick:K3},{id:'b4-mesa-3d',nombre:'mesa',titulo:'Animación: ¿la mesa hace fuerza?',min:3,
+   g:['Que voten: de los tres apoyos, ¿cuáles empujarán el libro hacia arriba?',
+     'El muelle se aplasta mucho y la regla se comba. La mesa parece igual.',
+     'Con la lupa se ve que la mesa también se comba, muy poco.',
+     'Los tres empujan el libro con 8 N, lo mismo que pesa.',
+     'Lo que sostiene un objeto se deforma, aunque no se note, y lo empuja.'],
+   nota:'Verificado: libro de 8 N, 8 N hacia arriba en los tres apoyos. La votación se hace aquí; la página siguiente la explica por escalones.'}),
+
+  {id:'b4-mesa',sub:'3',ep:'3',parte:2,kick:K3,titulo:'¿La mesa hace fuerza?',min:3,solo:1,
+   g:['Aprieta un muelle y pregunta quién empuja a quién. El muelle empuja la mano: se nota.','Libro sobre una regla apoyada por los extremos: se comba, y por eso empuja el libro hacia arriba.','Libro sobre la mesa. Que lo expliquen ellos: ¿por qué hace fuerza la mesa?','Sí. La mesa también se comba, tan poco que no se ve. Sobre un libro de 8 N empuja con 8 N.'],
    cuerpo:r=>{const t=(v,f,c)=>oc(v,f+'<p class="xl" style="text-align:center">'+c+'</p>');
      return'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.4rem;align-items:start">'+
        t(true,figMuelle(),'Aprietas un muelle')+t(r>=1,figRegla(),'La regla se comba')+

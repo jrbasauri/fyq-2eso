@@ -15,7 +15,7 @@ export default {nombre:'Prensa',titulo:'Aprieta y suelta',letra:.27,contorno:.02
    {txt:'Para clasificarlos, compara «antes» con «después»: plástico si no recupera la forma, elástico si la recupera y rígido si no se aprecia que cambie.',esq:1}],
   crea(S){pieza(caj(9,.3,1.9,.04),'madera',S,0,-.15,0);pieza(caj(9,.3,.8,.04),'oscuro',S,0,3.15,-.3);return{c:XP.map((x,i)=>cosa(S,i,x)),p:XP.map(x=>plato(S,x)),v:XP.map(x=>pieza(cil(.11,1,.01),'metal',S,x,0,0,.02))}},
   esquema(S){[0,1,2].forEach(r=>[0,1,2].forEach(i=>{const g=grupo(S,XP[i],-r*REJ);pieza(caj(2.3,.12,1.2,.05),'madera',g,0,-.06,0,.02);cosa(g,i,0)(alt(i,r?1:0,r===2?1:0));if(r===1)plato(g,0,HA[i]).scale.setScalar(.92)}))},
-  marco(v,q){return q?[-5.9,4.4,-2*REJ-1.15,2.55]:[-4.9,4.9,-1.35,3.6]},
+  marco(v,q){return q?[-5.9,4.4,-2*REJ-1.15,2.55]:[-4.9,4.9,-1.5,3.6]},
   mueve(o,s){const ap=suave(lim(s.t)/.92),su=suave(lim(s.t-1)/.5),sube=suave(lim(s.t-1));XP.forEach((x,i)=>{const h=alt(i,ap,su),arr=2.15;let y;if(s.t<=1){const u=lim(s.t/.92);y=Math.max(h,arr-(arr-HA[i])*suave(u));/* el plato manda: el objeto cede cuando lo toca */const hh=i===2?H0[2]:Math.min(H0[i],y);o.c[i](hh);y=Math.max(y,i===2?H0[2]:0)}else{y=mez(HA[i],arr,sube);o.c[i](i===0?HA[0]:i===1?Math.min(H0[1],y):H0[2])}
       o.p[i].position.y=y;const l=3.05-y-.2;o.v[i].scale.y=l;o.v[i].position.y=y+.2+l/2})},
   atras(){},
