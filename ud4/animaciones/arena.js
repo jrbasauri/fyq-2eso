@@ -77,11 +77,15 @@ const va=(k,corre)=>{n=Math.max(0,Math.min(E.pasos.length-1,k));u=corre&&paso().
 const sig=()=>{if(u<1)u=1;else if(n<E.pasos.length-1)va(n+1,true)};
 const vuelve=()=>{if(parent!==self)parent.postMessage({tipo:'recurso-volver'},location.origin);else location.href='../index.html'};
 const bucle=ms=>{const dt=Math.min(.05,(ms-ant)/1000);ant=ms;if(u<1)u=Math.min(1,u+dt/paso().d);pinta();requestAnimationFrame(bucle)};
+const monta=()=>{R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);cam=new T.OrthographicCamera(-1,1,1,-1,.1,200)};
+const construye=anim=>{E=anim;E.contorno||=.026;if(!E.S){GR=E.contorno;PZ=[];E.q={};E.S=new T.Scene();luz(E.S);E.o=E.crea(E.S)}};
+/* para un juego: sin pasos ni botones. Devuelve la función que dibuja un fotograma */
+export function juego(anim){monta();n=0;anim.pasos=[{a:0,b:0}];construye(anim);return pinta}
 export function arranca(anim){const nueva=!R;
-  if(nueva){R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);cam=new T.OrthographicCamera(-1,1,1,-1,.1,200);
+  if(nueva){monta();
     $('sig').onclick=sig;$('ant').onclick=()=>va(n-1,false);$('rep').onclick=()=>va(n,true);$('vol').onclick=vuelve;
     addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();sig()}if(e.key==='ArrowLeft'){e.preventDefault();va(n-1,false)}if(e.key==='Escape')vuelve()})}
-  E=anim;document.title=E.titulo;E.contorno||=.026;if(!E.S){GR=E.contorno;PZ=[];E.q={};E.S=new T.Scene();luz(E.S);E.o=E.crea(E.S)}
+  construye(anim);document.title=E.titulo;
   va(0);if(nueva)requestAnimationFrame(bucle)}
 /* para las capturas: prueba.pon(paso, avance de 0 a 1) */
 self.prueba={pon(k,c=1){va(k);u=c;pinta();u=c},para(){paso().d=1e9},limpio(b){document.body.classList.toggle('limpio',b)},get pasos(){return E.pasos.length}};
