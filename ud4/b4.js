@@ -153,6 +153,14 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
    rev:['',''],
    nota:'Verificado: 50 − 50 = 0 N y 80 − 80 = 0 N. No decir que hay un valor fijo de rozamiento: quieto, iguala al empujón (hasta un límite, sin fórmula en este curso).'},
 
+  U.video({sub:'2',ep:'2',parte:1,kick:K2},{id:'b4-amigo-v',yt:'ObwkVxMdYRA',titulo:'Vídeo: un coche sobre hielo',min:2,
+   preg:'Pisa el freno y gira el volante. ¿Por qué el coche no obedece?',
+   aviso:'Los rótulos están en japonés: se ve sin sonido.',
+   idea:'En el hielo casi no hay rozamiento: las ruedas resbalan y el coche sigue como iba.',
+   g:['Hasta ahora el rozamiento frenaba la caja. ¿Qué pasa si falta? Que miren las ruedas y hacia dónde va el coche.',
+     'Sin rozamiento no se puede ni frenar ni girar. Abre la pregunta de la página siguiente.'],
+   nota:'Vídeo sin ver entero: comprobar antes de clase el segundo de inicio.'}),
+
   (()=>{const L=[['andar sin resbalar','desgasta las suelas'],['frenar y girar','calienta los motores'],['sujetar objetos','frena lo que queremos mover']].map(x=>({x,pasos:['']}));
    return{id:'b4-amigo',sub:'2',ep:'2',parte:1,kick:K2,titulo:'¿Amigo o enemigo?',min:4,solo:1,ej:L,ejHasta:0,
    g:['Antes de destapar cada fila, que propongan una ayuda y un perjuicio. Con «Paso ▶», una fila cada vez.','Andar: el pie empuja el suelo hacia atrás y el suelo empuja el pie hacia delante. Ahí el rozamiento va a favor del movimiento.'],
@@ -171,6 +179,17 @@ UDH.bloque({id:'b4',etq:'Bloque 4 — Rozamiento y equilibrio',etqCopia:'Al cuad
      oc(r>=2,'<p class="box" style="font-size:1.45rem">'+ve('Velocidad constante')+': la resultante es 0, así que el empujón <b>iguala</b> al rozamiento.</p>'),
    rev:['',''],
    nota:'Verificado: 20 − 20 = 0 N. Formativa: no se registra.'},
+
+  U.juego({sub:'2',ep:'2',parte:1,kick:K2},{id:'b4-juego',url:'trineo.html#r2',titulo:'Juego: siempre igual',min:3,
+   g:['En clase, solo este reto. Vota la clase, marca lo más votado y prueba. Arranca con más de 40 N y, en marcha, baja a 40 N.'],
+   nota:'Verificado: 40 − 40 = 0 N. Va detrás de la bisagra porque da su respuesta. Con 40 N desde parado no arranca: el rozamiento iguala al empujón.'}),
+
+  U.video({sub:'3',ep:'3',parte:2,kick:K3},{id:'b4-mesa-v',yt:'1Sn_AjdAso0',titulo:'Vídeo: una regla que se comba',min:2,
+   preg:'¿Por qué se comba la regla?',
+   idea:'La empujan hacia abajo y se deforma. ¿Empujará ella hacia arriba?',
+   g:['Que digan quién empuja a la regla y qué le pasa. Aquí la deformación se ve sin ayuda.',
+     'Deja abierta la segunda pregunta: la responde la animación, con una regla y una mesa.'],
+   nota:'Vídeo sin ver entero: comprobar antes de clase el segundo de inicio.'}),
 
   U.anim3d({sub:'3',ep:'3',parte:2,kick:K3},{id:'b4-mesa-3d',nombre:'mesa',titulo:'Animación: ¿la mesa hace fuerza?',min:3,
    g:['Que voten: de los tres apoyos, ¿cuáles empujarán el libro hacia arriba?',

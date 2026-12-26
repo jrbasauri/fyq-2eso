@@ -50,7 +50,16 @@ small{grid-column:1/-1;color:var(--muted);font-size:.85rem}
 #graf{width:clamp(150px,24vw,380px);aspect-ratio:1.5;background:#fff;border-radius:.45rem}
 #datos{position:absolute;left:.5rem;bottom:.5rem;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;max-width:calc(100% - 1rem);color:#1d4ed8;font-weight:700}
 #mandos #lF input{accent-color:var(--f)}#lF,#lF output{color:var(--f)}
-@media(max-width:700px){#datos{position:static;margin:.4rem 1rem 0;max-width:none;border:1px solid var(--rule)}#cuentas{margin:.4rem 1rem 0;border:1px solid var(--rule)}#esc{min-height:400px}.panel{font-size:.9rem}#graf{width:150px}}</style></head><body>
+@media(max-width:700px){#datos{position:static;margin:.4rem 1rem 0;max-width:none;border:1px solid var(--rule)}#cuentas{margin:.4rem 1rem 0;border:1px solid var(--rule)}#esc{min-height:400px}.panel{font-size:.9rem}#graf{width:150px}}
+.pantalla #volver{display:none}
+@media(min-width:701px){.pantalla #esc{min-height:340px}}
+</style></head><body>
+<script>
+/* Como pantalla de la sesión (?pantalla, en un iframe): sin «Volver» ni Escape; AvPág y RePág pasan la página de la app */
+if(parent!==window&&new URLSearchParams(location.search).has('pantalla')){document.documentElement.classList.add('pantalla');
+  addEventListener('keydown',e=>{const pag=e.key==='PageDown'||e.key==='PageUp';if(!pag&&e.key!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();
+    if(pag)parent.postMessage({tipo:'anim-tecla',key:e.key},location.origin)},true)}
+</script>
 <header><button id="volver" type="button">Volver</button><nav id="retos" aria-label="Retos"></nav></header>
 <section id="rt"><p id="que"></p><div id="ops"></div><p id="fb" aria-live="polite"></p></section>
 <div id="esc"><div id="msj">Cargando la escena 3D…</div><canvas id="atras"></canvas><canvas id="gl"></canvas><canvas id="capa" role="img" aria-label="Muelle colgado junto a una regla"></canvas>
@@ -61,5 +70,5 @@ small{grid-column:1/-1;color:var(--muted);font-size:.85rem}
 <div id="der"><button id="go" type="button">Colgar</button></div>
 <small id="aviso"></small>
 </footer>
-<script type="module" src="muelle.js?v=20261226a"></script>
+<script type="module" src="muelle.js?v=20261231a"></script>
 </body></html>

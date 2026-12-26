@@ -97,6 +97,15 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
      return{dur:v===4?3500:2500,de:212,a:fin,ease:v===4?null:u=>u*(2-u),cada:x=>c.setAttribute('cx',x)}}),
    nota:'Verificado: sin cuentas. Ataca «para moverse hace falta una fuerza». Las distancias son ilustrativas, no medidas.'},
 
+  /* vídeo detrás del esquema: aquí la predicción está en las pistas y el vídeo comprueba el caso ideal */
+  U.video({sub:'1.5.2',ep:'1.5.2',parte:1,kick:K2},{id:'b3-abre-v',yt:'0apKtEMcFKg',titulo:'Vídeo: un carril de aire',min:2,
+   preg:'Sin rozamiento, la bola no se paraba. ¿Le pasará lo mismo a un carrito de verdad?',
+   aviso:'El vídeo está en inglés: basta con mirarlo, sin sonido.',
+   idea:'Con aire debajo casi no hay rozamiento, y el carrito casi no pierde '+ve('velocidad')+'.',
+   g:['Que voten antes. El carril echa aire por debajo y el carrito casi no toca el metal. Compara los dos casos: con aire y sin aire.',
+     'Casi no frena. «Casi» porque siempre queda algo de rozamiento: el caso ideal no se consigue del todo.'],
+   nota:'Vídeo sin ver entero: comprobar antes de clase el segundo de inicio.'}),
+
   {id:'b3-primera',sub:'1.5.2',ep:'1.5.2',parte:1,kick:K2,titulo:'¿Cuánto vale la resultante?',min:5,solo:1,ej:E3,ejHasta:0,
    g:['Fila a fila con «Paso ▶»: primero qué movimiento es la gráfica y después cuánto vale la resultante. Que lo digan antes de destaparlo.',
      'La idea clave: resultante cero significa parado o a velocidad constante. Las dos.',
@@ -138,6 +147,18 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    anim:(el,r)=>U.anima(el,'b3-bis1',r>=1?1:0,3000,cuadro),
    rev:[''],
    nota:'Verificado: 20 N − 20 N = 0 N. A y B: creen que sin fuerza resultante se para. D: suman las dos fuerzas.'}})(),
+
+  /* juego detrás de la bisagra: se aplica lo que ya se ha comprobado que entienden */
+  U.juego({sub:'1.5.2',ep:'1.5.2',parte:1,kick:K2},{id:'b3-juego1',url:'trineo.html#r1',titulo:'Juego: que no se pare',min:3,
+   g:['En clase, solo este reto. Vota la clase, marca lo más votado, pon el rozamiento que digan, empuja y suelta. Se consigue con rozamiento 0 N.'],
+   nota:'Verificado: con 0 N de rozamiento y sin empujar, la resultante es 0 N y la velocidad no cambia. Los demás retos salen más adelante.'}),
+
+  U.video({sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3},{id:'b3-segabre-v',yt:'l93Xrb9sZAE',titulo:'Vídeo: un carrito con ventilador',min:2,
+   preg:'El mismo ventilador empuja un carrito con más masa. ¿Qué cambia?',
+   idea:'Con más masa le cuesta más coger '+ve('velocidad')+': '+ac('acelera')+' menos.',
+   g:['El ventilador hace siempre la misma fuerza. Que digan qué cambiará al cargar el carrito y después miren.',
+     'Acelera menos. Cuántas veces menos lo da la animación que viene ahora.'],
+   nota:'Vídeo sin ver entero: comprobar antes de clase el segundo de inicio.'}),
 
   ...(()=>{const A1=['10 N','20 N','40 N'],A2=['10 kg','20 kg','40 kg'],
      t1=r=>'<div>'+clave(r>=1,'<b>Doble</b> de fuerza, <b>doble</b> de aceleración','<p class="preg">Carro de 10 kg. Cambia la fuerza.</p>')+tabla(['Fuerza'].concat(A1.map(x=>fz(x))),[['Aceleración',ac('1 m/s²'),ac('2 m/s²'),r>=1?ac('4 m/s²'):'<b>?</b>']])+'</div>',
@@ -201,6 +222,10 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
    rev:[''],
    nota:'Verificado: 10 · 3 = 30 N; '+fr('30','30')+' = 1 m/s². A: proporcionalidad directa con la masa. B: la masa no cuenta. D: tanta masa que no se mueve.'},
 
+  U.juego({sub:'1.5.3',ep:'1.5.3',parte:1,kick:K3},{id:'b3-juego2',url:'trineo.html#r3',titulo:'Juego: acelera a 3 m/s²',min:3,
+   g:['En clase, solo este reto. Que lo calculen en el cuaderno, voten y prueben su valor. Se consigue con 140 N.'],
+   nota:'Verificado: 40 · 3 = 120 N de resultante; 120 + 20 = 140 N. Error típico: 120 N, olvidan el rozamiento.'}),
+
   ...(()=>{const F=[['Qué es','cantidad de materia','fuerza con que la Tierra lo atrae'],['Unidad',nb('kg'),fz('N')],
        ['Con qué se obtiene','balanza','dinamómetro'],['En la Luna','la misma','menor: unas 6 veces menos']];
    return[U.anim3d({sub:'1.5.4',ep:'1.5.4',parte:2,kick:K4},{id:'b3-peso-3d',nombre:'mochila',titulo:'Animación: la mochila en la Luna',min:2,
@@ -234,6 +259,14 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
      U.ejCierre(B,'b3-pesoej','De la masa al peso y al revés',[[fz('Peso'),fz('P')+' = m · g',fz('49 N')],['Masa','m = '+fr(fz('P'),'g'),nb('65 kg')]],
        'De kg a N, <b>multiplicar por g</b>. De N a kg, <b>dividir entre g</b>.','De masa a peso se multiplica por g; de peso a masa se divide entre g.')]})(),
 
+  U.video({sub:'1.5.5',ep:'1.5.5',parte:2,kick:K5},{id:'b3-cinturon-v',yt:'9_Af8w2SAT4',titulo:'Vídeo: un choque con maniquíes',min:2,
+   preg:'El coche choca y se para. ¿Qué hace el maniquí?',
+   aviso:'Es una prueba de choque con maniquíes, no un accidente.',
+   idea:'Sigue hacia delante hasta que algo lo frena: el cinturón o el coche.',
+   g:['Avisa antes de lo que se va a ver: es una prueba con maniquíes. Que digan qué hará el maniquí con cinturón y sin él.',
+     'Sigue como iba. Quién lo empuja se responde en la página siguiente.'],
+   nota:'Vídeo sin ver entero: comprobar antes de clase el segundo de inicio. Si alguien ha vivido un accidente, sáltalo: la página siguiente se entiende sola.'}),
+
   {id:'b3-cinturon',sub:'1.5.5',ep:'1.5.5',parte:2,kick:K5,titulo:'El coche frena de golpe',min:6,solo:1,
    g:['Coche y ocupante vistos desde la acera. Van juntos. Deja la pregunta en el aire: ¿quién te empuja hacia delante?',
      'El coche se para. El cuerpo sigue a la velocidad que llevaba.','El cinturón hace la única fuerza, hacia atrás, y lo frena.',
@@ -262,6 +295,10 @@ UDH.bloque({id:'b3',etq:'Bloque 3 — Las fuerzas cambian el movimiento',etqCopi
        ['El cinturón',['hace una fuerza hacia atrás','más tiempo en parar: menos fuerza']]],
      coche(3)),
    nota:'Verificado: '+fr('15','0,1')+' = 150 m/s²; '+fr('15','0,02')+' = 750 m/s²; 60 · 150 = 9.000 N; 60 · 750 = 45.000 N. Los tiempos son supuestos.'}})(),
+
+  U.juego({sub:'1.5.5',ep:'1.5.5',parte:2,kick:K5},{id:'b3-juego3',url:'frenazo.html#r2',titulo:'Juego: el frenazo',min:3,
+   g:['En clase, solo este reto: cambia el tiempo de frenado. Vota la clase, marca lo más votado y prueba. Se consigue con 0,09 s.'],
+   nota:'Verificado: 60 · 15 = 900; con 0,03 s, 30.000 N; con 0,09 s, 10.000 N. El reto 1 repasa quién empuja; el 3 y el 4, en casa.'}),
 
   ...(()=>{const B={sub:'1.5.3',ep:'1.5.3',parte:2,alu:1,kick:K3},G=['Primero en el cuaderno; después se comprueba con «Paso ▶».','Resuelto.'];
    return[{id:'b3-practica-a',titulo:'Ahora tú (1 de 4)',min:2,q:'Un cuerpo de '+nb('12 kg')+' acelera a '+ac('0,5 m/s²')+'. ¿Qué fuerza actúa sobre él?',

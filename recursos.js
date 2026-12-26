@@ -1,4 +1,4 @@
-/* Botón de vídeo, animación y juego en la cabecera de una página, y animación como pantalla propia (RECS.visor). Sin nada de ninguna asignatura.
+/* Botón de vídeo, animación y juego en la cabecera de una página; animación y juego como pantalla propia (RECS.visor, RECS.juego) y vídeo como enlace con aspecto de reproductor (RECS.video). Sin nada de ninguna asignatura.
    RECS.pon(cabecera, id, lista, paso), con lista={id:{video:{url,titulo,pregunta,inicio,aviso},juego:{url,titulo,pregunta},anim:{url,titulo,pregunta},tras}}.
    Con «tras», el botón sale a partir de ese paso de la página (para no adelantar la respuesta).
    El vídeo se abre en otra pestaña. El juego y la animación, en un <iframe> que se cierra cuando su página envía {tipo:'recurso-volver'}. */
@@ -20,6 +20,9 @@ function estilo(){
    '.pant .pbody:has(.rec-pant){grid-template-rows:minmax(0,1fr);align-content:stretch;align-items:stretch}.pbody:has(.rec-pant)>.pmain{height:100%;gap:0}.pbody:has(.rec-pant) .pcuerpo{height:100%}'+
    '@media(min-width:701px){.pant:has(.rec-pant) header h1{grid-column:2;grid-row:1}}@media(max-width:700px){.pant:has(.rec-pant) header h1{font-size:1.25rem}}'+ /* título junto al epígrafe: más alto para la escena */
    '.pant .rec-pant{display:block;height:100%;min-height:0}.rec-pant iframe{display:block;box-sizing:border-box;width:100%;height:100%;border:1px solid var(--line);border-radius:.7rem;background:#fff}';
+  /* vídeo como pantalla: enlace con aspecto de reproductor */
+  s.textContent+='.rec-video{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;width:100%;max-width:40rem;aspect-ratio:16/9;padding:.8rem;background:var(--band);color:#fff;border-radius:.7rem;text-align:center;text-decoration:none;font-size:1.4rem;font-weight:700;line-height:1.2}'+
+   'a.rec-video svg{width:22%!important;max-width:7rem;height:auto;margin-bottom:.4rem}.rec-video small{font-size:1rem;font-weight:400}.rec-video:focus-visible{outline:3px solid #e09a00;outline-offset:3px}';
   document.head.appendChild(s);
 }
 /* Diálogo modal: las teclas no llegan a la app (que pasa de página con las flechas) y al cerrar se quita del documento */
@@ -77,5 +80,23 @@ function visor(host,o,avisa){
     prev(){if(i>0)va(i-1,false)},reset(){va(0,false)},toEnd(){va(N-1,false)},
     atStart:()=>i===0,atEnd:()=>roto||(i===N-1&&!mueve),pos:()=>i,len:()=>N};
 }
-window.RECS={pon,visor};
+/* Juego como pantalla de la sesión: un solo paso, así que «Siguiente» y «Anterior» cambian de pantalla. o={url,titulo}.
+   La página del juego manda {tipo:'anim-tecla'} con las teclas de pasar página. Fuera del documento solo se pone el título. */
+function juegoPantalla(host,o){
+  const w=el('div','work rec-pant'),vivo=host.isConnected;host.appendChild(w);
+  if(vivo){estilo();const f=el('iframe');f.title=o.titulo;
+    const msg=e=>{if(!f.isConnected){removeEventListener('message',msg);return}
+      if(e.origin===location.origin&&e.source===f.contentWindow&&e.data&&e.data.tipo==='anim-tecla')document.dispatchEvent(new KeyboardEvent('keydown',{key:e.data.key,bubbles:true,cancelable:true}))};
+    addEventListener('message',msg);f.src=o.url;w.appendChild(f)}
+  else w.appendChild(el('p','preg',o.titulo));
+  const nada=()=>{},si=()=>true;
+  return{next:nada,prev:nada,reset:nada,toEnd:nada,atStart:si,atEnd:si,pos:()=>0,len:()=>1};
+}
+/* Vídeo dentro de una pantalla: devuelve el HTML de un enlace que lo abre en otra pestaña, sin cargar nada de otra web. o={url,titulo,inicio} */
+function video(o){
+  estilo();const a=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  return'<a class="rec-video" href="'+a(o.url+(o.inicio?'&t='+o.inicio+'s':''))+'" target="_blank" rel="noopener noreferrer" aria-label="'+a('Ver en YouTube: '+o.titulo+'. Se abre en otra pestaña')+'">'+
+    '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M20 8L90 50L20 92Z" fill="#fff"/></svg><span>Ver en YouTube</span><small>Se abre en otra pestaña</small></a>';
+}
+window.RECS={pon,visor,juego:juegoPantalla,video};
 })();

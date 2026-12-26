@@ -87,7 +87,7 @@ const mandos=()=>{const x=R_[r];for(const[k,u]of[['F','N'],['k','N/m'],['L0','cm
   const b=$('go');b.textContent=fase==='colgado'?'Quitar el peso':fase==='deformado'?'Muelle nuevo':fase==='baja'?'Colgando…':fase==='sube'?'Quitando…':'Colgar';b.disabled=fase==='baja'||fase==='sube';document.querySelector('footer').classList.toggle('espera',!jugando())};
 const vuelve=()=>{fase='listo';s=0;roto=false;sucio=true;mandos()};
 const reto=i=>{r=i;hecho=false;pred=null;puntos=[];const x=R_[i];Object.assign(E,x.ini,x.f);nav();
-  $('que').textContent=x.libre?x.h:x.q;$('ops').innerHTML=x.libre?'':x.o.map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join('');
+  $('que').textContent=junta(x.libre?x.h:x.q);$('ops').innerHTML=x.libre?'':x.o.map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join('');
   $('rt').classList.remove('falta');di(x.libre?'':'Elige tu hipótesis: ¿qué crees que pasará? Después lo compruebas.');$('aviso').textContent=AVISO+(x.libre?LIBRE:'');
   history.replaceState(null,'',i<4?'#r'+(i+1):location.pathname);vuelve()};
 /* al terminar de bajar el peso */
@@ -108,7 +108,7 @@ const avisa=()=>{const e=$('rt');e.classList.remove('falta');di('');void e.offse
 document.querySelector('footer').onclick=()=>{if(!jugando())avisa()};
 $('retos').onclick=e=>{const b=e.target.closest('button');if(b)reto(+b.dataset.r)};
 $('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){reto(+b.dataset.s);$('ops').querySelector('button')?.focus();return}
-  $('rt').classList.remove('falta');pred=+b.dataset.o;$('que').textContent=R_[r].h;$('ops').innerHTML='';di('Tu predicción: '+R_[r].o[pred]+'.');mandos();sucio=true;$('go').focus()};
+  $('rt').classList.remove('falta');pred=+b.dataset.o;$('que').textContent=junta(R_[r].h);$('ops').innerHTML='';di('Tu predicción: '+R_[r].o[pred]+'.');mandos();sucio=true;$('go').focus()};
 for(const k of['F','k','L0'])$('i'+k).oninput=e=>{E[k]=+e.target.value;vuelve()};
 const volver=()=>{if(parent!==self)parent.postMessage({tipo:'recurso-volver'},location.origin);else location.href='../'};
 $('volver').onclick=volver;addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();volver()}});

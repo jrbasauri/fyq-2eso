@@ -44,7 +44,15 @@ footer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:.6re
 #num{margin:0;display:grid;gap:.05rem;font-variant-numeric:tabular-nums}
 small{grid-column:1/-1;color:var(--muted);font-size:.85rem}
 @media(max-width:700px){footer{grid-template-columns:minmax(0,1fr);padding-block:.3rem .6rem;gap:.3rem}#der{order:-1}#num{display:flex;flex-wrap:wrap;gap:0 1rem}#rt{min-height:8.6rem}#que{font-size:1.15rem}#mandos label{grid-template-columns:5.9rem minmax(0,1fr) 4.2rem;gap:.4rem}#ops button{padding-inline:.6rem}}
+
+.pantalla #volver{display:none}
 </style></head><body>
+<script>
+/* Como pantalla de la sesión (?pantalla, en un iframe): sin «Volver» ni Escape; AvPág y RePág pasan la página de la app */
+if(parent!==window&&new URLSearchParams(location.search).has('pantalla')){document.documentElement.classList.add('pantalla');
+  addEventListener('keydown',e=>{const pag=e.key==='PageDown'||e.key==='PageUp';if(!pag&&e.key!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();
+    if(pag)parent.postMessage({tipo:'anim-tecla',key:e.key},location.origin)},true)}
+</script>
 <header><a id="volver" href="../index.html">← Volver</a><nav id="retos" aria-label="Retos"></nav></header>
 <script>
 /* Dentro de la app, «Volver» y Escape avisan a la página que abrió el juego */
@@ -61,5 +69,5 @@ if(parent!==window){const v=()=>parent.postMessage({tipo:'recurso-volver'},locat
 <div id="der"><p id="num"><b style="color:var(--f)" id="nr"></b><b style="color:var(--a)" id="na"></b></p><div><button id="emp" type="button" aria-pressed="false">Empujar</button><button id="rei" type="button">Reiniciar</button></div></div>
 <small>Modelo simplificado: aquí el rozamiento se elige aparte; en la realidad también aumenta con la masa.</small>
 </footer>
-<script type="module" src="trineo.js?v=20261226b"></script>
+<script type="module" src="trineo.js?v=20261231a"></script>
 </body></html>
