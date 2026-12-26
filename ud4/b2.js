@@ -29,15 +29,16 @@ const CUERPOS={
   plastilina:{nom:'Plastilina',forma:(c,s)=>rc(c-28-10*s,BASE-56+32*s,56+20*s,56-32*s,28-16*s),top:s=>BASE-56+32*s,queda:1},
   muelle:{nom:'Muelle',forma:(c,s)=>zig(c,BASE-66+32*s,BASE),top:s=>BASE-66+32*s,queda:0},
   canica:{nom:'Canica',forma:c=>bola(c,20),top:()=>BASE-40,queda:0}};
-const momentos=(k,todo)=>{const o=CUERPOS[k];let s=H.lin(8,BASE+2,352,BASE+2,INK,3);
+/* o, mh, y0: otro cuerpo, otro alto máximo y recorte del hueco de arriba (los usa la copia de b2-tipos) */
+const momentos=(k,todo,o=CUERPOS[k],mh=18,y0=0)=>{let s=H.lin(8,BASE+2,352,BASE+2,INK,3);
   ['antes','apretando','después'].forEach((m,i)=>{if(i&&!todo)return;const cx=60+i*120;
     s+='<g class="m'+i+'"><g class="fo">'+o.forma(cx,i===1?1:i===2?o.queda:0)+'</g>'+
-      (i?'<g class="fl"'+(i===2?' opacity="0"':'')+'>'+punta(cx,o.top(1)-6)+'</g>':'')+T(cx,BASE+26,m,{s:18})+'</g>'});
-  return H.svgF(360,154,'<g data-c="'+k+'">'+s+'</g>',o.nom+(todo?': antes, apretando y después de soltar':': antes de apretar'),18)};
+      (i?'<g class="fza"'+(i===2?' opacity="0"':'')+'>'+punta(cx,o.top(1)-6)+'</g>':'')+T(cx,BASE+26,m,{s:18})+'</g>'});
+  return H.svgF(360,154-y0,'<g data-c="'+k+'"'+(y0?' transform="translate(0 -'+y0+')"':'')+'>'+s+'</g>',o.nom+(todo?': antes, apretando y después de soltar':': antes de apretar'),mh)};
 /* la flecha baja y aprieta; después sube, suelta y se ve qué queda de cada cuerpo */
 const cuadroAprieta=(el,u)=>{const seg=U4.seg;
   Object.keys(CUERPOS).forEach(k=>{const o=CUERPOS[k],g=el.querySelector('[data-c="'+k+'"]');if(!g||!g.querySelector('.m1'))return;
-    const q=c=>g.querySelector(c),pon=(m,cx,s,sube,op)=>{q('.m'+m+' .fo').innerHTML=o.forma(cx,s);const f=q('.m'+m+' .fl');
+    const q=c=>g.querySelector(c),pon=(m,cx,s,sube,op)=>{q('.m'+m+' .fo').innerHTML=o.forma(cx,s);const f=q('.m'+m+' .fza');
       f.setAttribute('transform','translate(0 '+(o.top(s)-o.top(1)-sube)+')');f.setAttribute('opacity',op)};
     const b=seg(u,.65,.92);
     pon(1,180,seg(u,.15,.45),12*(1-seg(u,0,.15)),seg(u,0,.08));
@@ -73,19 +74,22 @@ P.push({id:'b2-abre',sub:'1.4.1',ep:'1.4.1',parte:1,kick:K1,titulo:'Aprieta y su
   {q:'Un ladrillo',pasos:['¿Se nota que cambia de forma? <b>No</b>','Al soltar: <b>sigue igual</b>, no ha cambiado'],fin:'rígido'},
   {q:'Una goma del pelo',pasos:['¿Se nota que cambia de forma? <b>Sí</b>','Al soltar: <b>vuelve</b> a su forma'],fin:'elástico'},
   {q:'Arcilla húmeda',pasos:['¿Se nota que cambia de forma? <b>Sí</b>','Al soltar: <b>no vuelve</b>'],fin:'plástico'}];
-const antesDespues=(cx,y,a,d,n)=>T(8,y-8,n,{a:'start',b:1,s:17})+a(cx,y)+H.lin(cx+52,y-12,cx+92,y-12,INK,2)+H.lin(cx+92,y-12,cx+83,y-18,INK,2)+H.lin(cx+92,y-12,cx+83,y-6,INK,2)+d(cx+140,y);
-const rig=(c,y)=>rc(c-32,y-28,64,28,2),goma=(c,y)=>rc(c-22,y-28,44,28,14),estirada=(c,y)=>rc(c-22,y-28,44,28,14),
-  arc0=(c,y)=>'<circle cx="'+c+'" cy="'+(y-16)+'" r="16" stroke="'+INK+'" stroke-width="2.5" style="fill:var(--surface,#eaf2fb)"/>',arc1=(c,y)=>rc(c-30,y-14,60,14,7);
-const dib=H.svgF(320,166,antesDespues(130,50,rig,rig,'rígido')+antesDespues(130,104,goma,estirada,'elástico')+antesDespues(130,158,arc0,arc1,'plástico'),
-  'Antes y después de apretar y soltar: el rígido y el elástico quedan igual; el plástico queda aplastado',48);
+/* copia: los tres momentos de cada cuerpo, uno al lado del otro (en el móvil, uno debajo de otro).
+   La rejilla de una columna de hasta 200rem hace que la tira ocupe todo el bloque verde: .pant.copia .esq no estira a sus hijos */
+const COPIA=[
+  {t:'Rígido',nom:'Ladrillo',forma:c=>rc(c-36,BASE-42,72,42,2),top:()=>BASE-42,queda:0},
+  {t:'Elástico',nom:'Goma',forma:(c,s)=>rc(c-28-12*s,BASE-46+24*s,56+24*s,46-24*s,18-7*s),top:s=>BASE-46+24*s,queda:0},
+  {t:'Plástico',nom:'Arcilla',forma:(c,s)=>rc(c-25-17*s,BASE-50+32*s,50+34*s,50-32*s,25-16*s),top:s=>BASE-50+32*s,queda:1}];
+const dib='<div style="display:grid;grid-template-columns:minmax(0,200rem)"><div style="display:flex;gap:.6rem 1.6rem;flex-wrap:wrap;justify-content:center">'+COPIA.map(o=>
+  '<div style="flex:1 1 max(12rem,280px);max-width:468px"><p style="margin:0;text-align:center"><b>'+o.t+'</b>: '+o.nom.toLowerCase()+'</p>'+momentos('copia',1,o,34,42)+'</div>').join('')+'</div></div>';
 P.push({id:'b2-tipos',sub:'1.4.1',ep:'1.4.1',parte:1,kick:K1,titulo:'Tres comportamientos',min:5,solo:1,ej:L,ejHasta:0,
-  g:['Con «Paso ▶»: primero si se nota el cambio; después, qué pasa al soltar.','Cuidado con la palabra «plástico»: aquí describe un comportamiento, no un material.','Al cuaderno: los tres nombres y el dibujo de antes y después. El elástico queda como estaba porque ha vuelto.'],
+  g:['Con «Paso ▶»: primero si se nota el cambio; después, qué pasa al soltar.','Cuidado con la palabra «plástico»: aquí describe un comportamiento, no un material.','Al cuaderno: los tres nombres y los tres dibujos de cada uno: antes, apretando y después. El elástico queda como estaba porque ha vuelto.'],
   cuerpo:(r,st)=>tarjetas(L,r,st)+oc(r>=1,idea('Un chicle se estira mucho y es <b>plástico</b>.')),
   rev:[''],cmin:2,
   cuad:C('1.4.1 Rígido, elástico y plástico',[
     ['Rígido',['no se aprecia que cambie de forma']],
     ['Elástico',['se deforma y <b>vuelve</b> al soltar']],
-    ['Plástico',['se deforma y <b>no vuelve</b>']]],'<div style="width:20rem;max-width:100%">'+dib+'</div>'),
+    ['Plástico',['se deforma y <b>no vuelve</b>']]],dib,{abajo:1}),
   nota:'Verificado: sin cuentas. Dónde es fácil equivocarse: llamar «plástico» a un material. Actividad del libro para clase: 4.'});
 })();
 

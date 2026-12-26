@@ -137,7 +137,7 @@ window.CHULETA={
 '- *Plástico* no quiere decir que esté hecho de plástico, sino que se queda deformado.',
 '= Miramos cómo se comporta el objeto, no de qué está hecho.',
 '! Una botella de plástico apretada un poco recupera su forma: ahí se comporta como elástica. Aplastada del todo, no.'],[
-'- Copiad los *tres nombres* con su significado y el dibujo de antes y después.',
+'- Copiad los *tres nombres* con su significado y los tres dibujos de cada uno: antes, apretando y después.',
 '- *Rígido y elástico* acaban igual que empezaron, pero por motivos distintos: uno no cambió, el otro cambió y volvió.',
 '- *Plástico* es el único que termina con otra forma.',
 '! Son unos 2 minutos.']],
