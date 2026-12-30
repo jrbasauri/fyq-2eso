@@ -24,7 +24,7 @@ st.textContent='@media (max-width:500px){.pant .pbody>*:has(.ud-cards,.b3c),.pan
 st.textContent+='.pant .ap{opacity:.7}.ud-card.ud-ej{line-height:1.3;padding-block:.3rem}.ud-ej .ud-st{margin-block:.1rem;border-left:6px solid transparent}.ud-ej .ud-st.ya{background:#fff4c2;border-left-color:#f2b705}'+
   '.ud-ej .dt{border-radius:.3rem;padding:0 .15rem}.ud-ej.p3 .dt{box-shadow:0 0 0 2px currentColor}.ud-ej .tch{text-decoration:line-through 2px #b91c1c}'+
   '.ud-ej .res{display:inline-block;border-radius:.35rem;padding:0 .3rem}.ud-ej.fin .res{box-shadow:0 0 0 3px #15803d}'+
-  '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ud-ej .ud-st.ya{background:#3d3512}}:root[data-theme="dark"] .ud-ej .ud-st.ya{background:#3d3512}@media print{.pant .ap{opacity:1}}';
+  '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ud-ej .ud-st.ya{background:#3d3512}}:root[data-theme="dark"] .ud-ej .ud-st.ya{background:#3d3512}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ud-card.ud-hl{background:#3d3512!important}:root:not([data-theme="light"]) .ud-new{background:#574a10}}:root[data-theme="dark"] .ud-card.ud-hl{background:#3d3512!important}:root[data-theme="dark"] .ud-new{background:#574a10}@media print{.pant .ap{opacity:1}}';
 /* figuras en modo oscuro: se aclaran los textos y flechas de color (no los rellenos) */
 const fig=R=>[['#8a6b00','#e3b341'],['#1d4ed8','#93b4ff'],['#c2410c','#fb923c']].map(([c,l])=>R+' .ud-an text[fill="'+c+'"]{fill:'+l+'}'+R+' .ud-an line[stroke="'+c+'"]{stroke:'+l+'}').join('');
 st.textContent+='@media (prefers-color-scheme:dark){'+fig(':root:not([data-theme="light"])')+'}'+fig(':root[data-theme="dark"]');
@@ -43,6 +43,10 @@ const marca=p=>{const txt=h=>h.replace(/<[^>]+>/g,' '),en=h=>(txt(h).match(CANT)
   const re=new RegExp('(?<![\\d,.])(?:'+Q.map(q=>q.replace(/[.\/]/g,'\\$&').replace(' ','[ \\u00a0]')).join('|')+')(?![\\wáéíóúñ\\/²])','g'),
     pon=h=>h.split(/(<[^>]+>)/).map((s,i)=>i%2?s:s.replace(re,'<span class="dt">$&</span>')).join('');
   return[pon(p[0]),p[1],pon(p[2]),p[3]]};
+/* Número y unidad de energía, temperatura o tanto por ciento, siempre en la misma línea (formulas.js, común, solo une N, kg, m, s…) */
+const JU=/(\d) (?=(?:kW·h|kWh|kcal|kJ|J|°C|%)(?![\wáéíóúñ]))/g,une=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(!JU.test(n.data)){JU.lastIndex=0;continue}JU.lastIndex=0;if(!n.parentElement.closest('svg,script,style,textarea,select'))n.data=n.data.replace(JU,'$1\u00a0')}};
+let espU=false;new MutationObserver(()=>{if(espU)return;espU=true;queueMicrotask(()=>{espU=false;une()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 UDH.apartado('anim3d',(host,ses,o)=>{UDH.vars.activo=RECS.visor(host,o,()=>{const h=UDH.vars.hookPaso;if(h)h()})});
 UDH.apartado('juego3d',(host,ses,o)=>{UDH.vars.activo=RECS.juego(host,o,()=>{const h=UDH.vars.hookPaso;if(h)h()})});
 UDH.U5={
