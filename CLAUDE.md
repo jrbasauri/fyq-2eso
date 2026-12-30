@@ -4,6 +4,7 @@ Sitio estático, sin compilar. Fusionar en `main` publica al momento, así que s
 
 ## Dónde está cada cosa
 - `index.html`: portada. `ud3/`, `ud4/`: una carpeta por unidad, con su `config.js`, su contenido (`bN.js`, `banco.js`), su `motor.js` y su `motor.css`.
+- `actual.js`: resalta la unidad que se está dando y avisa en las que no se han empezado (ver `README.md`).
 - En la raíz: `formulas.js`, `chuleta.js` y `chuleta.html`, comunes e idénticos en las apps de FyQ y Matemáticas. Si cambias uno, cambia el otro.
 - `ud4/unidad.js`, `ud4/figuras.js` y `ud4/plantillas.js`: piezas, dibujos y problemas propios de la UD4.
 - Diseño: lee `DESIGN.md` antes de crear o cambiar una pantalla. Protección de datos: `README.md`.

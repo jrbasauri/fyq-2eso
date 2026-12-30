@@ -12,6 +12,8 @@ Prueba local: `python3 -m http.server` en esta carpeta.
 
 `tempo/index.html` no contiene datos. Lee `tempo/data/indice.json` y un `tempo/data/udN.json` por unidad, con una lista cerrada de campos.
 Dos vistas: «Día a día» (`#ud4`) y «Calendario» (`#ud4-calendario`, o `#calendario` para la última unidad).
+La unidad que se está dando es `actual`, en `tempo/data/indice.json`: `actual.js` la resalta en la portada y avisa al entrar en una posterior. Cada `udN/index.html` nueva debe cargar `../actual.js` al final.
+
 Los archivos de `tempo/data/` se generan fuera de este repositorio y pasan un control de datos personales antes de subirse: no se editan a mano.
 
 ## Protección de datos
