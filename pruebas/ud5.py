@@ -1,6 +1,7 @@
 """Recorre bloques de la UD5 en modo Clase y avisa de errores, desbordes y ajuste pequeño. Uso, desde la raíz del repositorio:
    python3 pruebas/ud5.py b3 [salida] [--capturas] [--alumno]     (varios bloques: b1,b2; todos: todos)
 Tamaños 1905×1028 y 393×852. En modo docente se saltan las pantallas alu:1; con --alumno se recorren todas.
+El aviso de «unidad sin empezar» (actual.js) se anula aquí; lo comprueba pruebas/actual.py.
 pruebas/conocidos.txt lista avisos ya vistos que no cuentan, uno por línea y tal como salen («1905 b5 97 ajuste 0.75»)."""
 import sys,os,re,threading,functools,http.server
 from playwright.sync_api import sync_playwright
@@ -19,7 +20,7 @@ with sync_playwright() as pw:
     exe=next((x for x in ('/usr/bin/google-chrome','/opt/pw-browsers/chromium') if os.path.isfile(x)),None)
     b=pw.chromium.launch(executable_path=exe,args=['--no-sandbox'])
     for w,h in ((1905,1028),(393,852)):
-        c=b.new_context(viewport={'width':w,'height':h});pg=c.new_page();er=[]
+        c=b.new_context(viewport={'width':w,'height':h});c.route('**/tempo/data/indice.json',lambda r:r.fulfill(json={'uds':[]}));pg=c.new_page();er=[]
         pg.on('pageerror',lambda e:er.append(str(e)));pg.on('console',lambda m:er.append(m.text) if m.type=='error' and '404' not in m.text else None)
         pg.goto(U+('#nodocente' if ALU else '#docente'));pg.wait_for_timeout(200)
         if bl==['todos']:bl=pg.evaluate("UDH.SESIONES.map(s=>s.id)")
