@@ -51,7 +51,14 @@ P.push({id:'b2-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 2',titulo:'For
     '<p class="box" style="max-width:36em;font-size:1.25rem"><b>Libro, pp. 217-219.</b><br>En clase: actividad 9.<br>Deberes: actividad 10 (p. 219).</p>',
   nota:'Verificado: deberes, A10 de la p. 219; en clase, A9. Sin cuentas en todo el bloque.'});
 
-/* b2-encendedor-3d: aquí va la animación 3D «encendedor» (ep 2, 4 min). */
+/* 2. ANIMACIÓN */
+P.push(U.anim3d({sub:'2',ep:'2',parte:1,kick:K2},{id:'b2-encendedor-3d',nombre:'encendedor',titulo:'Animación: una cadena hasta la cerilla',min:4,
+ g:['Pregunta antes de mover nada: ¿quién tiene la energía y de qué forma es? Que lo digan para cada objeto.',
+    'La bola baja. Mismo cuerpo, otra forma: se transforma.',
+    'Golpe en la rueda. Misma forma, otro cuerpo: se transfiere.',
+    'La cerilla roza y prende. El roce solo inicia la reacción: la energía de la llama ya estaba en la cerilla.',
+    'Cuatro pasos con su rótulo. Que digan qué cambia en cada uno: el cuerpo o la forma.'],
+ nota:'No hay números a propósito. No decir que la llama sale de la energía de la bola.'}));
 
 /* 3. TRANSFERIR Y TRANSFORMAR */
 {const L=[{q:'',pasos:['','','','']}];
@@ -153,7 +160,10 @@ P.push({id:'b2-bisagra',sub:'2.1',ep:'2.1',parte:1,kick:'2.1. ¿Seguimos?',titul
   rev:['',''],
   nota:'Verificado: al cargar, eléctrica → química + térmica. Formativa: no se registra.'});}
 
-/* b2-juego: aquí va el juego «Cadenas», reto 1 (ep 2.1, 3 min). */
+/* 9. JUEGO */
+P.push(U.juego(B,{id:'b2-juego',url:'cadenas.html#r1',titulo:'Juego: cadenas de energía',min:3,
+ g:['Reto 1: linterna y ventilador. Votan cada ficha y una persona la toca. Las formas finales valen en cualquier orden.'],
+ nota:'Al primer fallo da una pista y al segundo, la solución. Los retos 2 y 3, en casa.'}));
 
 /* 10 a 12. PRÁCTICA (solo alumno) */
 const BA=Object.assign({alu:1},B),G=['Primero escribe la cadena en el cuaderno; después compruébala con «Paso ▶».'];

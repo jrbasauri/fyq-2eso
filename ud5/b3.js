@@ -42,7 +42,22 @@ pantallas.push({id:'b3-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 3',tit
   '<p class="box" style="max-width:36em;font-size:1.25rem"><b>Libro, pp. 220-221.</b><br>En clase: actividad 12.<br>Deberes: actividades 33 y 35 (p. 228).</p>',
  nota:'Verificado: sin cuentas. Deberes: actividades 33 y 35 de la p. 228. En clase: actividad 12.'});
 
-/* Aquí van el vídeo del péndulo (b3-pendulo-v, solo si hay uno comprobado) y la animación 3D (b3-pendulo-3d). */
+/* 2-3. VÍDEO Y ANIMACIÓN DEL PÉNDULO */
+const B22={sub:'2.2',ep:'2.2',parte:1,kick:K22};
+pantallas.push(U.video(B22,{id:'b3-pendulo-v',yt:'WfQwE168Jes',titulo:'Vídeo: una bola de bolos frente a la cara',min:2,
+ preg:'La bola sale pegada a la cabeza, sin empujón. ¿Le dará al volver?',
+ aviso:'Está en inglés. No lo intentéis: si la bola sale empujada, o si te mueves hacia delante, golpea.',
+ idea:'La bola no vuelve más alto que al salir.',
+ g:['Que voten antes de abrir el vídeo: le da, se queda antes o llega justo.',
+    'No le da. Por qué se queda un poco antes lo cuenta la animación que viene ahora.'],
+ nota:'Vídeo sin ver entero (dura 3 min 22 s): elegir antes de clase el segundo de inicio y comprobar que se ve la vuelta.'}),
+U.anim3d(B22,{id:'b3-pendulo-3d',nombre:'pendulo',titulo:'Animación: la bola que vuelve',min:4,
+ g:['Votan: ¿le dará al volver? La bola sale sin empujón y el robot no se mueve.',
+    'Imagen parada abajo. Lean las barras: la potencial ha pasado casi toda a cinética.',
+    'Al volver falta 1 J de potencial, que ya es térmica. Por eso se queda a 3 cm.',
+    'Ahora sale empujada: 20 + 5 J. Vuelve más alto y el robot se aparta.',
+    'Compara los dos casos: sin empujón y con empujón.'],
+ nota:'20 J arriba, a 0,5 m sobre el punto más bajo; 19 J al volver, a 0,475 m. En el caso empujado vuelve con 23,9 J y 1,1 J son térmica.'}));
 
 /* 4. LA PIEDRA QUE CAE */
 pantallas.push({id:'b3-conserva',sub:'2.2',ep:'2.2',parte:1,kick:K22,titulo:'¿Y dónde está ahora la energía?',min:5,solo:1,cmin:3,
@@ -63,7 +78,14 @@ pantallas.push({id:'b3-conserva',sub:'2.2',ep:'2.2',parte:1,kick:K22,titulo:'¿Y
  cuad:C(K22,[['',['La energía no se crea ni se destruye: se transfiere o se transforma.','<b>El total no cambia</b>.']]],ancho('34rem',barras([['arriba',100,0],['media altura',50,50],['antes del suelo',0,100]],'J',100))),
  nota:'Verificado: 100 + 0 = 50 + 50 = 0 + 100 = 100 J. Se ignora el aire: hay que decirlo. Fácil equivocarse: decir que potencial más cinética se conserva siempre (solo si no aparece térmica) o decir «calor» en vez de «térmica».'});
 
-/* Aquí va la animación 3D de la montaña rusa (b3-montana-3d). */
+/* 5. ANIMACIÓN DE LA MONTAÑA RUSA */
+pantallas.push(U.anim3d(B22,{id:'b3-montana-3d',nombre:'montana',titulo:'Animación: la montaña rusa',min:4,
+ g:['Votan: ¿puede la segunda cima ser más alta que la salida?',
+    'En el valle: 0 de potencial, 180 kJ de cinética y 20 kJ de térmica. El total no cambia.',
+    'En la cima de 6 m: 120 + 45 + 35. Le queda cinética, así que pasa.',
+    'Con una cima de 11 m se para a 8 m y retrocede: harían falta 220 kJ.',
+    'Tres barras de la misma altura. La térmica solo crece.'],
+ nota:'La potencial es 20 kJ por metro. A 8 m tiene 160 kJ de potencial y 40 kJ de térmica.'}));
 
 /* Ejercicio de barras: la plantilla de ejercicio con sus cuatro rótulos propios.
    En «Restar», el espacio fino entre número y unidad evita los recuadros partidos sobre la cuenta. */
@@ -79,7 +101,13 @@ pantallas.push(barrasEj({sub:'2.2',ep:'2.2',parte:1,kick:K22},{id:'b3-resta',tit
  g:['Antes de cada paso, que lo digan ellos.','El hueco de la barra del fondo tiene que llenarse con algo.','Cierra con la pregunta: ¿y dónde está ahora esa energía?','Resuelto.'],
  nota:'Verificado: 200 − 180 = 20 kJ. «En reposo» significa que al salir no hay cinética. Fácil equivocarse: decir que los 20 kJ se han perdido o gastado.'}));
 
-/* Aquí va la animación 3D de la pelota (b3-pelota-3d). */
+/* 7. ANIMACIÓN DE LA PELOTA */
+pantallas.push(U.anim3d({sub:'2.3',ep:'2.3',parte:2,kick:K23},{id:'b3-pelota-3d',nombre:'pelota',titulo:'Animación: el balón que bota',min:3,
+ g:['Votan: ¿volverá a la misma altura?',
+    'Primer bote: 6 J de potencial y 2 J de térmica. Sube a 1,2 m.',
+    'Segundo bote: 4,5 J y 3,5 J. Sube a 0,9 m.',
+    'Pregunta: ¿dónde está la energía que falta en la altura? En la térmica.'],
+ nota:'La potencial es 5 J por metro. Se desprecia el rozamiento con el aire mientras sube y baja.'}));
 
 /* 8. LA PELOTA: SE DEGRADA */
 {const bote=ocultos=>barras([['al soltarla',8,0,0],['tras bote 1',6,0,2],['tras bote 2',4.5,0,3.5]],'J',8,ocultos);
@@ -114,7 +142,10 @@ pantallas.push({id:'b3-bisagra',sub:'2.3',ep:'2.3',parte:2,kick:'2.3. ¿Seguimos
  rev:['',''],
  nota:'Verificado: sin cuentas. A: la energía se gasta. C: confunde fuerza y energía. D: recita la conservación sin mirar la forma. Formativa: no se registra.'});}
 
-/* Aquí va el juego «Montaña rusa», reto 1 (b3-juego). */
+/* 10. JUEGO */
+pantallas.push(U.juego(B22,{id:'b3-juego',url:'montana.html#r1',titulo:'Juego: diseña la montaña rusa',min:3,
+ g:['Reto 1: la primera cima, lo más alta posible. Primero votan hasta dónde llega y después se suelta.'],
+ nota:'A la primera cima llegan 185 kJ: 9 m piden 180 kJ y 10 m, 200 kJ. Máximos: 9; 9, 8 y 7; con doble rozamiento, 8, 6 y 5 m.'}));
 
 /* 11-12. PRÁCTICA DE BARRAS (solo alumno) */
 const prac=(o)=>pantallas.push(barrasEj({sub:o.sub,ep:o.sub,parte:o.parte,alu:1,kick:o.sub+'. Practica'},Object.assign(o,{min:3,
