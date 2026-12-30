@@ -18,8 +18,8 @@ const tipo=id=>XP.EXT.find(t=>t.id===id);
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 
 /* Construye una ronda: 3 ejercicios + reto, sin repetir tipo dentro de la ronda y evitando los ya usados en la sesión mientras queden */
-/* Núcleo (las dos primeras rondas, sin reto): cadena, barras y fuente; calor o trabajo, pelota que bota y renovable. */
-const NUCLEO=[];
+/* Núcleo (las dos primeras rondas, sin reto): kelvin, alargamiento y quién cede; energía térmica, unidades y procesos. */
+const NUCLEO=[['ck','al1','ced'],['ett','cj','pro']];
 function armaRonda(k,usados){
   if(k<NUCLEO.length){const ids=NUCLEO[k].filter(id=>tipo(id)),otros=shuf(Object.keys(TM).filter(id=>TM[id][0]<3&&tipo(id)&&usados.indexOf(id)<0&&!NUCLEO.some(n=>n.indexOf(id)>=0)));while(ids.length<3&&otros.length)ids.push(otros.shift());ids.forEach(id=>usados.push(id));return ids}
   const cfg=RONDAS[Math.min(k,RONDAS.length-1)],sel=[],en=new Set();
