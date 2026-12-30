@@ -26,7 +26,9 @@ const falta=()=>{const e=$('rt');e.classList.remove('falta');void e.offsetWidth;
 $('retos').onclick=e=>{const b=e.target.closest('button');if(b)reto(+b.dataset.r)};
 $('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){reto(+b.dataset.s);return}E.hip=+b.dataset.h;$('rt').classList.remove('falta');ops();di('Tu hipótesis: '+HIP[E.hip].toLowerCase()+'. Pulsa «Soltar».')};
 $('mandos').oninput=e=>{const i=[...$('mandos').children].indexOf(e.target.closest('label'));if(i<3)E.h[i]=+e.target.value;else E.roz=+e.target.value;E.hip=null;monta();ops();mandos();di('Di qué cimas pasará y suéltala.')};
-$('sol').onclick=()=>{if(E.listo){E.hip=null;monta();ops();mandos();di('Cambia algo y prueba otra vez.');return}if(E.hip===null)return falta();E.corre=true;E.t=0;mandos();di('Mira las barras: el total no cambia.')};
+$('sol').onclick=()=>{if(E.listo){E.hip=null;monta();ops();mandos();di('Cambia algo y prueba otra vez.');return}if(E.hip===null)return falta();E.corre=true;E.t=0;mandos();di('Mira las barras: el total no cambia.');
+ /* en el móvil, la vagoneta y las barras a la vista */
+ if(innerWidth<=700)scrollTo(0,$('fb').offsetTop-8)};
 const acaba=()=>{E.corre=false;E.listo=true;E.t=V.t;const x=RETOS[E.r],n=pasa(E.h,E.roz),ac=E.hip===n?'Hipótesis acertada. ':'Habías dicho «'+HIP[E.hip].toLowerCase()+'». ';
   if(n<3){const l=llega(n,E.roz),p=KJM*E.h[n];di(ac+'No pasa la '+ORD[n]+' cima: llegan '+l+' kJ y subir '+E.h[n]+' m pide 20 · '+E.h[n]+' = '+p+' kJ.'+(l===p?' Se quedaría arriba sin cinética, y no pasa.':''),'mal')}
   else if(x.libre)di(ac+'Llega al final con '+(200-KJM*.6-E.roz*3.625).toFixed(0)+' kJ de cinética.','ok');
