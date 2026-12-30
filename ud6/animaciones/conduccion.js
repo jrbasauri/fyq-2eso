@@ -29,7 +29,7 @@ export default {nombre:'Conducción',titulo:'Qué viaja por la varilla',letra:.2
    {txt:'La vibración llega más lejos y la cera se ablanda: caen por orden, de la más cercana a la más lejana.',a:t3,b:t4,d:9},
    {txt:'Dos varillas iguales en agua caliente. La de cobre suelta pronto su bolita. La de madera tardará mucho más.',a:0,b:1,d:DUR},
    {txt:'Pasa la energía, no la materia. El cobre la deja pasar deprisa; la madera, despacio.',esq:1}],
-  crea(S){const e=escena(S),d=dos(S);d.g.position.x=4.6;return{e,d,n:nube(S,{tipo:'s',r:R,mat:'cobre',sitios:sitios(0,Y0),paso:A,w:17,plana:1,semilla:8}).asienta(()=>vel(0),2)}},
+  crea(S){const e=escena(S),d=dos(S);d.g.position.x=4.6;return{e,d,n:nube(S,{tipo:'s',r:R,mat:'cobre',sitios:sitios(0,Y0),paso:A,w:17,plana:1,caja:[0,LB,Y0,Y0+NY*A],semilla:8}).asienta(()=>vel(0),2)}},
   marco(v,q,s){return q?(v?[-.9,9.9,-9.8,8]:[-.8,17,-2.6,6]):s.n===4?(v?[1.2,8,-3,6]:[-1.4,10.6,-2.6,3.9]):v?[-.8,10,-3.6,6.4]:[-2.6,11.6,-3,5.2]},
   mueve(o,s){const dt=dtReal(),u=s.n===4,t=s.t;o.e.g.visible=!u;o.n.ver(!u);o.d.g.visible=u;
     if(u){const q=(t-TC)*DUR;o.d.b[0].position.y=alto(q,SU+4.7);o.d.b[0].position.x=-.75-(.21+BR)-Math.min(1.45,Math.max(0,q)*1.9);return}
@@ -38,6 +38,6 @@ export default {nombre:'Conducción',titulo:'Qué viaja por la varilla',letra:.2
   atras(s){if(s.n===4)return;if(s.p.esq){ventana(0,LB,Y0,Y0+NY*A);return}guias();ventana(0,LB,Y0,Y0+NY*A)},fondoEsquema:1,
   capa(s){if(s.n===4){lados(4.6,SU);texto('cobre',...P(3.85-.0,3.42),{z:f});texto('madera',...P(5.35,3.42),{z:f});texto('agua caliente',...P(4.6,SU+1.05),{z:f*.9});return}
     if(s.n>=2)ra.pinta(s.o.n,MAR);if(s.n===0)texto('cera',...P(BX[0]-.85,YB-.24),{z:f*.9});texto('dentro de la varilla',...P(LB/2,Y0+NY*A+.32),{z:f});aviso('sin contar lo que pasa al aire; vibración exagerada',LB/2+.3,SU-.62,'center')},
-  esquema(S,v){escena(S).b.forEach((b,i)=>{if(!i)b.e.position.y=SU+BR});const d=dos(S,1);d.g.position.set(v?4.5:13.6,v?-7.2:0,0);d.b[0].position.set(-2.2,SU+BR,0);const n=nube(S,{tipo:'s',r:R,mat:'cobre',gris:1,sitios:sitios(0,Y0),paso:A,w:17,plana:1,semilla:8});n.asienta(i=>vel(temp(A*(i%NX+.5),7)),3);this.fin=n},
+  esquema(S,v){escena(S).b.forEach((b,i)=>{if(!i)b.e.position.y=SU+BR});const d=dos(S,1);d.g.position.set(v?4.5:13.6,v?-7.2:0,0);d.b[0].position.set(-2.2,SU+BR,0);const n=nube(S,{tipo:'s',r:R,mat:'cobre',gris:1,sitios:sitios(0,Y0),paso:A,w:17,plana:1,caja:[0,LB,Y0,Y0+NY*A],semilla:8});n.asienta(i=>vel(temp(A*(i%NX+.5),7)),3);this.fin=n},
   capaEsq(v){const n=this.fin;anillo(n.x[2*MAR],n.x[2*MAR+1],R);energia(P(1.4,Y0+NY*A+.55),P(7.2,Y0+NY*A+.55),.45,'la energía avanza',-1.3);texto('esta sigue en su sitio',...P(1.75,Y0-.42),{al:'left',fondo:false,z:f*.95});
     const x=v?4.5:13.6,y=v?-7.2:0;texto('cobre',...P(x-.85,y+3.35),{fondo:false,z:f});texto('madera',...P(x+.95,y+3.35),{fondo:false,z:f});texto('agua caliente',...P(x,y+SU+1.05),{z:f*.95})}};

@@ -24,7 +24,7 @@ export default {nombre:'Equilibrio',titulo:'Dos bloques que se juntan',letra:.26
    {txt:'Uno baja y el otro sube lo mismo: 50\u00a0°C y 30\u00a0°C. Con menos diferencia, la energía pasa más despacio.',a:1,b:2,d:6},
    {txt:'Los dos marcan 40\u00a0°C: ya no pasa energía de uno a otro. Pero las partículas no se paran.',a:2,b:3,d:7},
    {txt:'La energía pasa del que está a más temperatura al otro, hasta igualarse. Sale 40\u00a0°C, la media, porque los bloques son iguales.',esq:1}],
-  crea(S){const a=bloque(S,-BW/2),b=bloque(S,BW/2),q=sitios(2*NX,NY,-BW,0);const n=nube(S,{tipo:'s',r:R,mat:'grano',sitios:q,paso:A,w:17,plana:1,semilla:4,z:.03});n.asienta(i=>vel(i%(2*NX)<NX?60:20),2);return{a,b,n,s:0}},
+  crea(S){const a=bloque(S,-BW/2),b=bloque(S,BW/2),q=sitios(2*NX,NY,-BW,0);const n=nube(S,{tipo:'s',r:R,mat:'grano',sitios:q,paso:A,w:17,plana:1,caja:[-99,99,0,BH],semilla:4,z:.03});n.asienta(i=>vel(i%(2*NX)<NX?60:20),2);return{a,b,n,s:0}},
   marco(v,q){return q?(v?[-3.4,3.4,-1,13]:[-2.4,12.4,-1.4,4.1]):v?[-5.5,5.6,-2.6,8]:[-6.6,6.6,-.75,5.6]},
   mueve(o,s){const d=sep(s.t),u=tau(s.t),dt=dtReal();o.a.position.x=-BW/2-d;o.b.position.x=BW/2+d;const q=d-o.s;if(q){for(let i=0;i<o.n.N;i++)o.n.lleva(i,i%(2*NX)<NX?-q:q);o.s=d}
     const c=Array.from({length:2*NX},(_,i)=>vel(temp(A*(i+.5)-BW,u)));o.n.vive(i=>c[i%(2*NX)],dt,s.n);

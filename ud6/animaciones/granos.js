@@ -26,7 +26,7 @@ export const nube=(p,o)=>{boton();const rnd=azar(o.semilla||7),nor=()=>Math.sqrt
   const d=dibujo(p,Object.assign({n:N},o)),hist=[],K=1400,W2=(o.w||13)**2;let v=()=>1,resto=0,nP=-1;
   const fuerza=()=>{a.fill(0);const cho=(i,j)=>{const X=x[2*i]-x[2*j],Y=x[2*i+1]-x[2*j+1],q=X*X+Y*Y;if(q>=4*r*r||q<1e-9)return;const l=Math.sqrt(q),k=K*(2*r-l)/l;a[2*i]+=k*X;a[2*i+1]+=k*Y;a[2*j]-=k*X;a[2*j+1]-=k*Y};
     if(liq){for(let i=0;i<N;i++){for(let j=i+1;j<N;j++)cho(i,j);const X=x[2*i],Y=x[2*i+1],m=r+.09,k=2*K;if(X<c[0]+m)a[2*i]+=k*(c[0]+m-X);if(X>c[1]-m)a[2*i]-=k*(X-c[1]+m);if(Y<c[2]+m)a[2*i+1]+=k*(c[2]+m-Y);if(Y>c[3]-m)a[2*i+1]-=k*(Y-c[3]+m)}}
-    else{for(let i=0;i<N;i++){a[2*i]-=W2*(x[2*i]-S[i][0]);a[2*i+1]-=W2*(x[2*i+1]-S[i][1])}for(const[i,j]of pares)cho(i,j)}};
+    else{for(let i=0;i<N;i++){if(c){const X=x[2*i],Y=x[2*i+1],m=r+.02;if(X<c[0]+m)a[2*i]+=K*(c[0]+m-X);if(X>c[1]-m)a[2*i]-=K*(X-c[1]+m);if(Y<c[2]+m)a[2*i+1]+=K*(c[2]+m-Y);if(Y>c[3]-m)a[2*i+1]-=K*(Y-c[3]+m)}a[2*i]-=W2*(x[2*i]-S[i][0]);a[2*i+1]-=W2*(x[2*i+1]-S[i][1])}for(const[i,j]of pares)cho(i,j)}};
   const tic=()=>{for(let i=0;i<2*N;i++){u[i]+=a[i]*DT/2;x[i]+=u[i]*DT}fuerza();for(let i=0;i<2*N;i++)u[i]+=a[i]*DT/2;
     if(liq){let e=0;for(let i=0;i<2*N;i++)e+=u[i]*u[i];const k=1+.02*(v(0)/Math.sqrt(e/N)-1);for(let i=0;i<2*N;i++)u[i]*=k}
     else{const G=2.2,q=Math.exp(-G*DT),b=Math.sqrt(1-q*q);for(let i=0;i<N;i++){const s=v(i)/Math.SQRT2*b;u[2*i]=u[2*i]*q+s*nor();u[2*i+1]=u[2*i+1]*q+s*nor()}}};
