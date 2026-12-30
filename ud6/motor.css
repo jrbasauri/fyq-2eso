@@ -285,12 +285,12 @@ a.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
 @keyframes aparece{from{opacity:0}to{opacity:1}}
 
 /* MODO CLASE A PANTALLA FIJA (16:9). La pantalla de clase ocupa exactamente el alto visible del artefacto: 100dvh se mide dentro del marco,
-   así que ya descuenta la banda superior de Claude. Nada se desplaza: si el contenido no cabe, ajusta() reduce --fit (zoom) hasta 0,6;
+   así que ya descuenta la banda superior del visor. Nada se desplaza: si el contenido no cabe, ajusta() reduce --fit (zoom) hasta 0,6;
    solo por debajo de eso aparece una barra de desplazamiento dentro de la zona de contenido. */
 html.enpant .top{display:none}
 html.enpant main{padding-block:0}
 html.enpant body{overflow:hidden}
-/* padding-top de 46 px: deja libre la franja donde Claude superpone el botón ✕ centrado en la parte alta del artefacto */
+/* padding-top de 46 px: deja libre la franja donde el visor superpone el botón ✕ centrado en la parte alta de la página */
 .pant{height:100vh;height:100dvh;min-height:0;gap:.45rem;padding-top:46px}
 .pant header{flex:none}
 .pant .pidx,.pant .regpan{flex:none;max-height:45vh;overflow:auto}
