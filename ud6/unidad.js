@@ -8,7 +8,7 @@ const bloque=UDH.bloque,tipo=UDH.tipo;
 UDH.bloque=o=>{o.pantallas=o.pantallas.filter(p=>!fuera(p.ep));return o.pantallas.some(p=>p.ep!=='-')?bloque(o):o};
 UDH.tipo=o=>fuera(o.ep)?null:tipo(o);
 /* [bloque, epígrafes que cubre, puntos del libro, título] */
-const B=[['b1',['1'],'1','En preparación'],['b2',['2'],'2','En preparación'],['b3',['3'],'3','En preparación'],['b4',['4'],'4','En preparación']];
+const B=[['b1',['1','2'],'1-2','Qué mide un termómetro'],['b2',['3'],'3','Al calentarse, crece'],['b3',['4'],'4','El calor pasa, no se tiene'],['b4',['5','6'],'5-6','Cómo viaja y cómo frenarlo']];
 /* Ajustes propios de la UD6 sobre el motor:
    1) en móvil, las pantallas de ejercicios se desplazan en vez de encogerse, para que la letra se lea;
    2) en modo oscuro, los colores de magnitud se aclaran para que contrasten. */
@@ -49,6 +49,7 @@ UDH.U6={
  indice:(id,copias)=>'<ul class="bloqs w">'+B.filter(b=>!b[1].every(fuera)).map(b=>'<li class="'+(b[0]===id?'act':'off')+'"><span class="rn">'+b[2]+'</span><span>'+b[3]+(b[0]===id?'<ul>'+copias.filter(c=>!fuera(c[0])).map(c=>'<li>'+c[1]+'</li>').join('')+'</ul>':'')+'</span></li>').join('')+'</ul>',
  K,nb,
  en:h=>UDH.L.mag('energia',nb(h)),
+ te:h=>UDH.L.mag('temperatura',nb(h)),
  fr:(a,b)=>UDH.P6.fr(a,b),
  /* Unidad que se cancela en un factor de conversión: «v u · num/(den u)», con las dos u tachadas */
  cv:(v,u,num,den)=>{const x='<span class="tch">'+u+'</span>';return v+'\u00a0'+x+' · '+UDH.P6.fr(num,den+'\u00a0'+x)},
