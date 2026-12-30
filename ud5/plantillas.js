@@ -54,7 +54,7 @@ const SISL=[
  ['el gas del interior de una bombilla',1,'El gas no sale del vidrio, pero sí pasa energía.'],
  ['el guiso de una olla a presión cerrada, antes de que salga vapor',1,'No sale materia, pero recibe energía de la placa.'],
  ['el café de un termo bien cerrado, durante un rato',2,'No pasa materia y casi no pasa energía. Ningún recipiente real aísla del todo.'],
- ['las bebidas de una nevera portátil cerrada, durante un rato',2,'No pasa materia y casi no pasa energía. Ningún recipiente real aísla del todo.']];
+ ['la bebida de una nevera portátil cerrada, durante un rato',2,'No pasa materia y casi no pasa energía. Ningún recipiente real aísla del todo.']];
 const gSis=r=>{const x=pick(r,SISL),m={Abierto:'Un sistema abierto intercambia materia y energía.',Cerrado:'Un sistema cerrado no intercambia materia, pero sí energía.','Casi aislado':'Un sistema aislado no intercambiaría materia ni energía.'};
   return OPC(r,{id:'sis',ep:'1',fijo:true,chk:{x:x[0]},q:'El sistema es <b>'+x[0]+'</b>. ¿Cómo es?',ops:opsDe(SIS,SIS[x[1]],m),why:x[2]})};
 const gMasa=(r,op)=>{const v=op&&op.v!=null?op.v:R(r,0,2),m=5*R(r,44,100),d=5*R(r,1,5),ud=x=>u(x,'g');
@@ -179,7 +179,7 @@ const gB1=r=>{const T=10*R(r,4,90);
     q:s[0]+' El total es '+u(T,ud)+'. En un momento tiene '+u(da[1],ud)+' de energía '+da[0]+'. '+ASK[pide],errs:errB(T,[da[1]],sol),pasos:resta(T,[da],sol,pide,ud)})};
 const tres=r=>{const T=10*R(r,4,90),t=M5(r,T*.05,T*.3),p=M5(r,5,T-t-5);return{T,v:{potencial:p,cinética:T-t-p,térmica:t}}};
 const FM=['potencial','cinética','térmica'];
-const gB2=r=>{const z=tres(r),s=pick(r,[['Una vagoneta de montaña rusa, en una cima','kJ'],['Un columpio a media altura','J'],['Un patinador en una rampa','J']]),ud=s[1],k=pick(r,FM),da=FM.filter(x=>x!==k).map(x=>[x,z.v[x]]),sol=z.v[k];
+const gB2=r=>{const z=tres(r),s=pick(r,[['Una vagoneta de montaña rusa, en una cima','kJ'],['Un columpio, a media altura','J'],['Un patinador, en una rampa','J']]),ud=s[1],k=pick(r,FM),da=FM.filter(x=>x!==k).map(x=>[x,z.v[x]]),sol=z.v[k];
   return NUM({id:'bar_2',ep:'2.2',ud,sol,chk:{T:z.T,d:da.map(x=>x[1])},fig:fig('barras',{casos:[casoB('ahora',da)],u:ud,total:z.T}),
     q:s[0]+', tiene '+da.map(x=>u(x[1],ud)+' de energía '+x[0]).join(' y ')+'. El total es '+u(z.T,ud)+'. '+ASK[k],errs:errB(z.T,da.map(x=>x[1]),sol),pasos:resta(z.T,da,sol,k,ud)})};
 const gBm=r=>{const z=tres(r),s=pick(r,[['Una vagoneta sale en reposo','kJ'],['Un columpio se suelta en reposo desde lo alto','J'],['Un monopatín se deja caer en reposo por una rampa','J']]),ud=s[1],k=pick(r,FM),da=FM.filter(x=>x!==k).map(x=>[x,z.v[x]]),sol=z.v[k],T=z.T;
@@ -197,12 +197,12 @@ const gBote=r=>{const E=5*R(r,8,24),t1=M5(r,E*.05,E*.3-5),t2=M5(r,t1+5,E*.3),p1=
     q:'Se suelta '+obj+' con '+u(E,'J')+' de energía potencial. En lo más alto tras el primer bote tiene '+u(p1,'J')+' de potencial y, tras el segundo, '+u(p2,'J')+'. '+preg,
     errs:[[[p1,p2,p2][v],'Eso es la potencial que queda arriba. La térmica es lo que falta hasta el total.','N2'],[0,'La energía que falta no desaparece: es térmica.','N1'],[[E+p1,E+p2,p1+p2][v],'Se resta, no se suma.','N1'],[v===2?t2:v===1?t2-t1:t2,v===2?'Esa es la térmica desde que se soltó. Se pide solo la del segundo tramo.':'Mira bien de qué bote se pregunta.']],
     pasos:['Arriba está quieta un instante: no hay cinética.','El total no cambia: '+u(E,'J')+'.',[u(E,'J')+' − '+u(p1,'J'),u(E,'J')+' − '+u(p2,'J'),u(p1,'J')+' − '+u(p2,'J')][v]+' = '+u(sol,'J'),en(u(sol,'J'))+', repartidos por la pelota, el suelo y el aire.']})};
-/* [aparatos, lo útil] */
-const APAR=[['dos bombillas','luz'],['dos ventiladores','energía cinética del aire'],['dos motores','energía cinética'],['dos altavoces','sonido']];
-const gUtil=r=>{const x=pick(r,APAR),E=10*R(r,4,20),a=M5(r,5,E-5);let b=M5(r,5,E-10);if(b>=a)b+=5;
-  const na=a>b?'El A':'El B',nb=a>b?'El B':'El A';
-  return OPC(r,{id:'util',ep:'2.3',fijo:true,chk:{E,a,b},q:'Hay '+x[0]+'. Cada uno recibe '+u(E,'J')+'. El A da '+u(a,'J')+' como '+x[1]+' y el B, '+u(b,'J')+'; el resto acaba como térmica. ¿Cuál aprovecha mejor la energía?',
-    ops:[{h:'El A',ok:a>b,m:'Compara cuánta energía útil da cada uno con la misma energía recibida.'},{h:'El B',ok:b>a,m:'Compara cuánta energía útil da cada uno con la misma energía recibida.'},{h:'Los dos igual',m:'Reciben lo mismo y el total se conserva, pero la parte útil es distinta.'}],
+/* [aparatos, lo útil, artículo, partes útiles mínima y máxima (creíbles en un aparato real)] */
+const APAR=[['bombillas','luz','La',.05,.5],['ventiladores','energía cinética del aire','El',.25,.7],['motores eléctricos','energía cinética','El',.5,.95]];
+const gUtil=r=>{const x=pick(r,APAR),art=x[2],E=10*R(r,4,20),a=M5(r,E*x[3],E*x[4]);let b=a;while(b===a)b=M5(r,E*x[3],E*x[4]);
+  const na=art+(a>b?' A':' B'),nb=art+(a>b?' B':' A');
+  return OPC(r,{id:'util',ep:'2.3',fijo:true,chk:{E,a,b},q:'Se comparan dos '+x[0]+', A y B. A cada '+(art==='La'?'una':'uno')+' le llegan '+u(E,'J')+'. '+art+' A da '+u(a,'J')+' como '+x[1]+' y '+art.toLowerCase()+' B, '+u(b,'J')+'; el resto acaba como térmica. ¿Cuál aprovecha mejor la energía?',
+    ops:[{h:art+' A',ok:a>b,m:'Compara cuánta energía útil da cada uno con la misma energía recibida.'},{h:art+' B',ok:b>a,m:'Compara cuánta energía útil da cada uno con la misma energía recibida.'},{h:'Igual A que B',m:'Reciben lo mismo y el total se conserva, pero la parte útil es distinta.'}],
     why:na+' da '+u(Math.max(a,b),'J')+' útiles y '+u(E-Math.max(a,b),'J')+' de térmica; '+nb.toLowerCase()+', '+u(Math.min(a,b),'J')+' útiles y '+u(E-Math.min(a,b),'J')+' de térmica.'})};
 
 /* ================= 3 y 4 · fuentes, impactos, consumo ================= */
