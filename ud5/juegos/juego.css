@@ -1,0 +1,24 @@
+/* Marco común de los juegos: el mismo que ../animaciones/index.html, blanco, tinta #14213d y botones con borde */
+:root{--tinta:#14213d;--muted:#55626c;--ok:#2f6417;--mal:#8a2c06;--oro:#8a6a00}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(16px,1.05vw,21px)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:var(--tinta);font:1rem/1.35 Calibri,Carlito,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button,#volver{min-height:44px;padding:.35rem .9rem;border:2px solid var(--tinta);border-radius:8px;background:#fff;color:var(--tinta);font-weight:700;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #e09a00;outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;gap:.35rem;padding:0 1rem;border-bottom:1px solid #c9cfdb}
+#volver{flex:none;align-self:center;display:inline-flex;align-items:center;text-decoration:none}
+nav{display:flex;flex:1;gap:.35rem;padding:.5rem .25rem;overflow-x:auto}nav button{flex:none}
+nav button[aria-pressed=true],.pri{background:var(--tinta);color:#fff}
+#rt{padding:.6rem 1rem;display:grid;gap:.45rem;align-content:start}
+#rt p{margin:0;max-width:130ch}#que{font-size:1.35rem;font-weight:700;line-height:1.2}
+#fb{font-size:1.1rem;min-height:1.4em}#fb.ok{color:var(--ok);font-weight:700}#fb.mal{color:var(--mal);font-weight:700}
+small{color:var(--muted);font-size:.85rem}
+/* aviso: se ha pulsado «Soltar» sin elegir hipótesis */
+.falta #ops button{background:#ffc400;box-shadow:0 0 0 4px #ffc40066;animation:luz .7s ease-in-out 3}
+@keyframes luz{50%{background:#fff3c4;box-shadow:0 0 0 10px #ffc40033}}
+@media(prefers-reduced-motion:reduce){.falta #ops button{animation:none}}
+.pantalla #volver{display:none}
+@media(max-width:700px){#que{font-size:1.15rem}header{padding:0 .5rem}#rt{padding:.5rem .75rem}}
