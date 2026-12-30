@@ -27,7 +27,7 @@ const figTinta=t=>{let s='';[[150,10,.38],[450,60,1]].forEach(([cx,temp,rap])=>{
   if(t<=0)s+='<circle cx="'+cx+'" cy="34" r="11" fill="currentColor"/>'+tx(cx,20,'gota',18);
   else PT.forEach(([a,b])=>{const x=cx+a*(12+70*k),y=y0+8+b*(16+148*k);s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(7-2*k).toFixed(1)+'" fill="currentColor" fill-opacity="'+(.9-.45*k).toFixed(2)+'"/>'});
   s+=tx(cx,296,temp+'\u00a0°C',28,TM)});
-  return svg(600,310,s,t<=0?'Dos vasos con la misma agua, a 10 °C y a 60 °C, con una gota de colorante encima de cada uno':'El colorante se ha repartido del todo en el agua a 60 °C y poco en el agua a 10 °C','46rem')};
+  return svg(600,310,s,t<=0?'Dos vasos con la misma agua, a 10 °C y a 60 °C, con una gota de colorante encima de cada uno':'El colorante se ha repartido del todo en el agua a 60 °C y poco en el agua a 10 °C','100%')};
 
 const pantallas=[];
 
@@ -42,9 +42,7 @@ pantallas.push({id:'b1-tinta',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿En cuál 
   'En el agua a más temperatura se reparte mucho antes.',
   'Nadie ha removido: algo se mueve en el agua, aunque no lo veamos.'],
  cuerpo:r=>'<p class="preg">Una gota de colorante en cada vaso. Nadie remueve. ¿En cuál se reparte antes?</p>'+
-  '<div data-tinta>'+figTinta(r>=1?1:0)+'</div>'+rep(r>=1)+
-  oc(r>=1,'<p class="xl" style="text-align:center;margin:.3rem 0">En el de '+te('60 °C')+', mucho antes.</p>')+
-  oc(r>=2,caja('<b>Algo se mueve en el agua</b>, aunque no lo veamos.')),
+  dos('<div data-tinta>'+figTinta(r>=1?1:0)+'</div>'+rep(r>=1),oc(r>=1,xl('En el de '+te('60 °C')+', mucho antes.'))+oc(r>=2,caja('<b>Algo se mueve en el agua</b>, aunque no lo veamos.')),620),
  rev:['',''],
  anim:(el,r)=>{const g=el.querySelector('[data-tinta]'),b=el.querySelector('[data-rep]'),o={dur:5000,de:0,a:1,cada:t=>{g.innerHTML=figTinta(t)}};
   let parar=A.corre('b1-tinta',r,v=>v===1?o:null);
@@ -82,7 +80,7 @@ pantallas.push({id:'b1-temperatura',sub:'2',ep:'2',parte:1,kick:K2,titulo:'La ta
   oc(r>=2,xl('¿Cuál tiene más '+en('energía')+' térmica? La <b>piscina</b>: tiene muchísimas más partículas.')+caja('<b>Temperatura</b>: mide la energía <b>media</b> del movimiento de las partículas.')),
  rev:['',''],
  cuad:C(K2,[['Temperatura',['mide la energía <b>media</b> del movimiento de las partículas','más temperatura, partículas más rápidas']],['Ojo',['a la misma temperatura, dos cuerpos pueden tener distinta energía térmica']]],
-  ancho('28rem',F6.part({cajas:[{n:12,v:1,r:'menos temperatura'},{n:12,v:4,r:'más temperatura'}],est:'l'}))),
+  ancho('28rem',F6.part({cajas:[{n:12,v:1,r:'fría'},{n:12,v:4,r:'caliente'}],est:'l'}))),
  nota:'Verificado: sin cuentas. Fácil equivocarse: responder que la taza «tiene más de todo».'});}
 
 {const col=(f,t,v,d)=>'<div style="text-align:center">'+ancho('17rem',f)+xl('<b>'+t+'</b>')+oc(v,xl(d))+'</div>';
@@ -107,7 +105,7 @@ pantallas.push({id:'b1-escalas',sub:'2',ep:'2.2',parte:1,kick:K22,titulo:'¿Hay 
   'De °C a kelvin se suma 273; de kelvin a °C se resta. Kelvin se dice sin «grados».',
   'Al cuaderno: las dos fórmulas, el cero absoluto y la recta. Tres minutos.'],
  cuerpo:r=>'<p class="preg">Por arriba no se conoce tope. ¿Y por abajo?</p>'+
-  dos(F6.escala(r>=2?{marcas:M,ver:1}:{marcas:M,pide:'tope',ver:r>=1?1:0}),
+  dos(F6.escala({marcas:M,pide:'tope',ver:r>=1?1:0,sinK:r<2}),
    oc(r>=1,xl('El tope: '+te('−273 °C')+'. Las partículas ya no pueden moverse menos.'))+
    oc(r>=2,xl('La escala <b>Kelvin</b> empieza en ese punto: '+te('0 K')+'.'))+
    oc(r>=3,caja('T (K) = t (°C) + 273<br>t (°C) = T (K) − 273',1.8)),420),

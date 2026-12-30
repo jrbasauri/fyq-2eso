@@ -66,10 +66,10 @@ pantallas.push({id:'b3-unidades',sub:'4',ep:'4.2',parte:1,kick:K42,titulo:'Un yo
   ancho('18rem',F6.caloria({ver:1}))),
  nota:'Verificado: 100 · 4,184 = 418,4, que se redondea a 418 kJ. No se comentan dietas ni peso.'});
 
-pantallas.push(U.ejPag({sub:'4',ep:'4.2',parte:1,kick:K42},{id:'b3-resuelto1',titulo:'De calorías a julios',min:4,
+pantallas.push(U.ejPag({sub:'4',ep:'4.2',parte:1,kick:K42},{id:'b3-resuelto1',titulo:'De calorías a julios',nom:['Datos','Factor','Tachar unidades','Resultado'],min:4,
  q:'Pasa '+en('250 cal')+' a julios.',pasos:[nb('250 cal'),UDH.P6.fr('4,184 J','1 cal'),'250 '+'<span class="tch">cal</span>'+' · '+UDH.P6.fr('4,184 J','1 <span class="tch">cal</span>'),nb('1.046 J')],
  g:['La unidad que queremos quitar va abajo. ¿Saldrá más o menos que 250?'],nota:'Verificado: 250 · 4,184 = 1.046.'}));
-pantallas.push(U.ejPag({sub:'4',ep:'4.2',parte:1,kick:K42},{id:'b3-resuelto2',titulo:'El batido, en kilojulios',min:2,
+pantallas.push(U.ejPag({sub:'4',ep:'4.2',parte:1,kick:K42},{id:'b3-resuelto2',titulo:'El batido, en kilojulios',nom:['Datos','Factor','Tachar unidades','Resultado'],min:2,
  q:'Un batido tiene '+en('125 kcal')+'. ¿Cuántos kJ son?',pasos:[nb('125 kcal'),UDH.P6.fr('4,184 kJ','1 kcal'),'125 '+'<span class="tch">kcal</span>'+' · '+UDH.P6.fr('4,184 kJ','1 <span class="tch">kcal</span>'),nb('523 kJ')],
  g:['El número es el mismo, 4,184, porque las dos llevan kilo.'],nota:'Verificado: 125 · 4,184 = 523.'}));
 

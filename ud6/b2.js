@@ -22,7 +22,7 @@ const figDentro=(k,u)=>{const sx=44*(1+.08*k),sy=30*(1+.08*k),x0=24,y0=40,a=u>0&
     s+=ln((x+Math.cos(g)*10).toFixed(1),(y+Math.sin(g)*10).toFixed(1),(x+Math.cos(g)*(10+d)).toFixed(1),(y+Math.sin(g)*(10+d)).toFixed(1),null,2)+'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8" fill="#8a929c"/>'}
   const fin=x0-16+11*44+32;
   if(k>0)s+=ln(fin,8,fin,196,null,1.5)+ln(fin,200,x0+11*sx+16,200,AZ,6)+tx(fin-60,206,'se alarga',20,AZ);
-  return svg(580,214,s,k>0?'La barra caliente es más larga: las mismas 60 partículas, del mismo tamaño, más separadas y con más movimiento':'Barra vista por dentro: 5 filas de 12 partículas iguales','46rem')};
+  return svg(580,214,s,k>0?'La barra caliente es más larga: las mismas 60 partículas, del mismo tamaño, más separadas y con más movimiento':'Barra vista por dentro: 5 filas de 12 partículas iguales','100%')};
 
 const pantallas=[];
 
@@ -50,17 +50,17 @@ pantallas.push({id:'b2-dilatacion',sub:'3',ep:'3',parte:1,kick:K3,titulo:'¿Qué
   'Se dilatan más los gases que los líquidos, y los líquidos más que los sólidos.',
   'Al cuaderno: dilatación térmica y el dibujo. Cinco minutos.'],
  cuerpo:r=>'<p class="preg">Al calentar la barra, ¿qué cambia dentro?</p>'+
+  dos('<div data-barra>'+figDentro(r>=1?1:0,1)+'</div>'+rep(r>=1),
   (r<1?'<p class="xl" style="margin:.2rem 0">¿Partículas más grandes, más partículas o más separadas?</p>':xl('Vibran más y están <b>más separadas</b>: la barra se alarga. El dibujo lo exagera.'))+
-  '<div data-barra>'+figDentro(r>=1?1:0,1)+'</div>'+rep(r>=1)+
   oc(r>=2,xl('Una partícula antes y después: <span style="display:inline-block;width:1em;height:1em;border-radius:50%;background:#8a929c;vertical-align:middle"></span> = <span style="display:inline-block;width:1em;height:1em;border-radius:50%;background:#8a929c;vertical-align:middle"></span>. <b>No crecen.</b>'))+
-  oc(r>=3,caja('Se dilatan más: <b>gases</b>, después <b>líquidos</b> y después <b>sólidos</b>.')+H.clave(1,'<b>Se separan; no crecen</b>')),
+  oc(r>=3,caja('Se dilatan más: <b>gases</b>, después <b>líquidos</b> y después <b>sólidos</b>.')+H.clave(1,'<b>Se separan; no crecen</b>')),640),
  rev:['','',''],
  anim:(el,r)=>{const g=el.querySelector('[data-barra]'),b=el.querySelector('[data-rep]'),o={dur:4000,de:0,a:1,cada:t=>{g.innerHTML=figDentro(Math.min(1,t*1.4),t)}};
   let parar=A.corre('b2-dilatacion',r,v=>v===1?o:null);
   if(b)b.onclick=ev=>{if(parar)parar(false);parar=A.reloj(o);if(ev.detail)b.blur()};
   return f=>{if(parar)parar(f)}},
  cuad:C(K3,[['Dilatación térmica',['aumento de volumen de un cuerpo cuando sube su temperatura','pasa en casi todos los cuerpos']],['Por dentro',['las partículas se mueven más y se separan; <b>no crecen</b>']],['Cuánto',['gases más que líquidos, y líquidos más que sólidos']]],
-  ancho('28rem',F6.barra({L0:1,mat:'fría',part:1})+F6.barra({L0:1,mat:'caliente',part:1,ver:1}))),
+  ancho('19rem',F6.barra({L0:1,mat:'fría',part:1})+F6.barra({L0:1,mat:'caliente',part:1,ver:1}))),
  nota:'Verificado: sin cuentas; la separación del dibujo está exagerada. Excepción: el agua entre 0 y 4 °C encoge al calentarse.'});
 
 pantallas.push({id:'b2-juntas',sub:'3',ep:'3',parte:1,kick:K3,titulo:'El mismo puente, dos días',min:2,solo:1,
@@ -93,7 +93,7 @@ pantallas.push({id:'b2-formula',sub:'3',ep:'3.1',parte:1,kick:K31,titulo:'Milím
 pantallas.push(U.ejPag({sub:'3',ep:'3.1',parte:1,kick:K31},{id:'b2-resuelto',titulo:'El raíl en verano',min:4,
  q:'Un raíl de acero mide '+nb('50 m')+' a '+te('5 °C')+'. ¿Cuánto se alarga si llega a '+te('35 °C')+'? (α = 0,011)',
  pasos:['L₀ = '+nb('50 m')+'; ΔT = 35 − 5 = '+nb('30 °C')+'; α = 0,011','ΔL = α · L₀ · ΔT','ΔL = 0,011 · 50 · 30',nb('16,5 mm')],
- fig:h=>F6.barra({L0:50,mat:'acero',dL:h?'16,5':undefined,ver:h?1:0}),
+ fig:h=>F6.barra({L0:50,mat:'acero',dL:h?16.5:undefined,ver:h?1:0}),
  g:['Primero la diferencia de temperatura: 30 °C, no 35.'],nota:'Verificado: 35 − 5 = 30; 0,011 · 50 · 30 = 16,5.'}));
 
 {const O=['Se han hecho más grandes.','Hay más que antes.','Vibran más y están un poco más separadas.','Se han derretido.'],

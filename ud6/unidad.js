@@ -67,12 +67,12 @@ UDH.U6={
     Los cuatro pasos llevan siempre su nombre; la figura recibe false hasta «Resolver», para no adelantar la respuesta.
     Enfoque: cada pulsación deja a tono el paso actual y atenúa lo anterior (al sustituir, también los datos);
     una quinta pulsación devuelve todo al mismo tono y enmarca el resultado. */
- ejPag:(base,e)=>{const P=marca(e.pasos),L=[{q:'',pasos:NOM.map((n,j)=>n+': '+P[j]).concat('')}];
+ ejPag:(base,e)=>{const P=marca(e.pasos),L=[{q:'',pasos:(e.nom||NOM).map((n,j)=>n+': '+P[j]).concat('')}];
    return Object.assign({},base,{id:e.id,titulo:e.titulo,min:e.min,solo:1,ej:L,ejHasta:0,
      /* el ajuste de letra se repasa cuando formulas.js ya ha colocado las fórmulas: si no, la página resuelta puede quedar cortada */
      anim:()=>{setTimeout(()=>window.dispatchEvent(new Event('resize')),60)},rev:e.mas?['']:undefined,g:e.mas?e.g:[e.g.filter(x=>x!=='Resuelto.').join(' ')],nota:e.nota,
      cuerpo:(r,st)=>{const n=UDH.L.ES(L,0,r,st).n,foco=n>0&&n<5,ap=v=>v?' ap':'',
-       card='<div class="ud-card ud-ej'+(foco?' p'+n:'')+(n>4?' fin':'')+'" data-ek="0">'+NOM.map((x,j)=>'<div class="ud-st'+(n>j?'':' ud-oc')+(foco&&n===j+1?' ya':ap(foco&&!(n===3&&j===0)))+'"><span class="ud-n">'+(j+1)+'</span><span class="ud-sx">'+x+': '+(j<3?P[j]:'<span class="res">'+P[j]+'</span>')+'</span></div>').join('')+'</div>';
+       card='<div class="ud-card ud-ej'+(foco?' p'+n:'')+(n>4?' fin':'')+'" data-ek="0">'+(e.nom||NOM).map((x,j)=>'<div class="ud-st'+(n>j?'':' ud-oc')+(foco&&n===j+1?' ya':ap(foco&&!(n===3&&j===0)))+'"><span class="ud-n">'+(j+1)+'</span><span class="ud-sx">'+x+': '+(j<3?P[j]:'<span class="res">'+P[j]+'</span>')+'</span></div>').join('')+'</div>';
        return'<p class="preg'+ap(foco&&n>1)+'">'+e.q+'</p>'+(e.fig?UDH.H.dos('flex-start','0 1 21rem')('<div class="'+ap(n===2||n===3).trim()+'">'+e.fig(n>3)+'</div>',card):'<div style="max-width:52rem">'+card+'</div>')+(e.mas?e.mas(r):'')}})},
  /* Cierre de una serie: qué piden, con qué fórmula y qué sale, sin volver a desarrollar */
  ejCierre:(base,id,titulo,filas,idea,g)=>Object.assign({},base,{id,titulo,min:1,solo:1,g:[g],
