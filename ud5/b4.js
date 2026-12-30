@@ -48,7 +48,7 @@ const figCentrales=(u,r)=>{const X=[8,190,372,564],W=[140,140,150,148],H0=62,g0=
 /* efecto invernadero. p: pasos 0-4 */
 const figInver=p=>{let s=ci(62,52,34)+tx(62,59,'Sol',22)+tx(628,34,'espacio',22,null,'end');
   s+='<rect x="10" y="150" width="620" height="84" rx="10" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>'+tx(618,226,'gases',22,null,'end');
-  const P=[[40,170],[150,215],[238,172],[318,214],[420,168],[488,208],[590,178]],M=[[70,212],[200,190],[280,218],[372,184],[455,220],[542,170],[560,212],[115,172]];
+  const P=[[40,170],[150,215],[238,172],[318,214],[420,168],[488,208],[590,178]],M=[[70,212],[200,190],[280,218],[372,184],[455,220],[542,170],[528,212],[115,172]];
   s+=P.concat(p>=4?M:[]).map(q=>ci(q[0],q[1],8)).join('');
   if(p>=4)s+=tx(620,143,'más CO₂',22,null,'end');
   s+=rc(10,326,620,44,'',4)+tx(320,356,'superficie de la Tierra',22);
@@ -95,7 +95,7 @@ pantallas.push({id:'b4-fuente',sub:'3',ep:'3',parte:1,kick:K3,titulo:'La luz de 
 
 /* 3. CENTRALES */
 {const CAD=[['Gas',['química','térmica','cinética','eléctrica']],['Nuclear',['nuclear','térmica','cinética','eléctrica']],['Hidráulica',['potencial','cinética','eléctrica']],['Eólica',['cinética','eléctrica']],['Placa solar',['radiante','eléctrica']]];
-const cadenas=()=>'<div style="display:grid;grid-template-columns:'+(movil()?'1fr':'auto auto')+';gap:'+(movil()?'0':'.9rem 2rem')+';justify-content:start;align-items:baseline;font-size:'+(movil()?'min(1rem,3.1vw)':'1.9rem')+'">'+
+const cadenas=()=>'<div class="u5-cad" style="display:grid;grid-template-columns:'+(movil()?'1fr':'auto auto')+';gap:'+(movil()?'0':'.9rem 2rem')+';justify-content:start;align-items:baseline;font-size:'+(movil()?'min(1rem,3.1vw)':'1.9rem')+'">'+
   CAD.map(c=>'<b'+(movil()?' style="margin-top:.6rem"':'')+'>'+c[0]+'</b><span class="fq-f" style="white-space:nowrap">'+c[1].map(en).join(' → ')+' + '+en('térmica')+'</span>').join('')+'</div>';
 const IDEA=['','Los dos últimos pasos son iguales: turbina y generador.','Cambia lo que mueve la turbina.','La placa fotovoltaica no tiene turbina.'];
 pantallas.push({id:'b4-centrales',sub:'3.1',ep:'3.1',parte:1,kick:K31,titulo:'¿En qué se parecen las centrales?',min:5,solo:1,
@@ -123,7 +123,7 @@ pantallas.push({id:'b4-ventajas',sub:'3.2',ep:'3.2',parte:1,kick:K32,titulo:'¿H
   'Eólica: depende de que haya viento.',
   'Solar: de noche no produce.',
   'Hidráulica: se puede guardar el agua, a costa de inundar un valle. Cierra: todas tienen algún coste.'],
- cuerpo:r=>'<p class="preg">Di una <b>a favor</b> y una <b>en contra</b>.</p><div class="scroll"><table class="t wrap" style="width:100%;table-layout:fixed;font-size:'+(movil()?.9:1.55)+'rem"><tr><th class="l" style="width:'+(movil()?27:18)+'%;min-width:0">Fuente</th><th style="min-width:0">A favor</th><th style="min-width:0">En contra</th></tr>'+
+ cuerpo:r=>'<p class="preg">Di una <b>a favor</b> y una <b>en contra</b>.</p><div class="scroll"><table class="t wrap u5-tb" style="width:100%;table-layout:fixed;font-size:'+(movil()?.9:1.55)+'rem"><tr><th class="l" style="width:'+(movil()?27:18)+'%;min-width:0">Fuente</th><th style="min-width:0">A favor</th><th style="min-width:0">En contra</th></tr>'+
   F.map((x,k)=>'<tr><td class="l" style="min-width:0"><b>'+x[0]+'</b></td><td style="min-width:0">'+si(r>k,x[1])+'</td><td style="min-width:0">'+si(r>k,x[2])+'</td></tr>').join('')+'</table></div>'+
   oc(r>=5,caja('<b>Renovable no quiere decir sin impacto.</b>')),
  rev:['','','','',''],
@@ -193,7 +193,7 @@ pantallas.push({id:'b4-aragon',sub:'3.2',ep:'3.2',parte:1,alu:1,kick:'3.2. Datos
 pantallas.push({id:'b4-otras',sub:'3.2',ep:'3.2',parte:1,alu:1,kick:K32,titulo:'Otras tres renovables',min:3,solo:1,
  g:['¿De dónde saca la energía cada una?','Biomasa: al arder emite CO₂ y humo.','Geotérmica: no depende del Sol.','Mareomotriz: no es la energía de las olas.'],
  cuerpo:r=>'<p class="preg">¿De dónde sale la '+en('energía')+' en cada una?</p>'+
-  rej(3,L.map((x,k)=>marco('<p style="margin:.2rem 0;font-size:'+(movil()?1.4:2)+'rem"><b>'+x[0]+'</b></p><p class="muted" style="margin:.2rem 0">'+x[1]+'</p>'+oc(r>k,'<p class="xl" style="margin:.4rem 0">'+x[2]+'</p>'),'text-align:center')).join('')),
+  rej(3,L.map((x,k)=>marco('<p class="u5-tit" style="margin:.2rem 0;font-size:'+(movil()?1.4:2)+'rem"><b>'+x[0]+'</b></p><p class="muted" style="margin:.2rem 0">'+x[1]+'</p>'+oc(r>k,'<p class="xl" style="margin:.4rem 0">'+x[2]+'</p>'),'text-align:center')).join('')),
  rev:['','',''],
  nota:'Verificado: la biomasa al arder emite CO₂ y partículas; la mareomotriz no es la undimotriz, que es la de las olas.'});}
 

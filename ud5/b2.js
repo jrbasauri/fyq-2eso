@@ -8,8 +8,8 @@ const K2='2. Transferir y transformar',K21='2.1. Formas y cadenas';
 const INK='currentColor',NA='#c2410c';
 const ancho=()=>innerWidth>700;
 const idea=h=>'<p class="box" style="margin-top:.6rem;font-size:'+(ancho()?1.5:1.2)+'rem">'+nb(h)+'</p>';
-const rejilla=(n,m,h)=>'<div style="display:grid;gap:.6rem;grid-template-columns:repeat('+(ancho()?n:m)+',minmax(0,1fr))">'+h+'</div>';
-const tarjeta=h=>'<div class="ud-card" data-ek="0" style="min-width:0;text-align:center">'+h+'</div>';
+const rejilla=(n,m,h,cl)=>'<div'+(cl?' class="'+cl+'"':'')+' style="display:grid;gap:.6rem;grid-template-columns:repeat('+(ancho()?n:m)+',minmax(0,1fr))">'+h+'</div>';
+const tarjeta=(h,cl)=>'<div class="ud-card'+(cl?' '+cl:'')+'" data-ek="0" style="min-width:0;text-align:center">'+h+'</div>';
 
 /* ---- dibujos pequeños (lienzo de 120 × 90) ---- */
 const T=H.txt(INK,15);
@@ -39,10 +39,10 @@ const figCopia2=H.svgF(360,130,
   'Dos bolas que chocan: transferir. Una piedra que cae: transformar',24);
 /* cadena a lo ancho de su hueco (como mucho, el ancho dado). En móvil el dibujo quedaría diminuto: va en cajas de texto */
 const caja=t=>'<span style="border:2px solid currentColor;border-radius:.4rem;padding:.1rem .25rem">'+t+'</span>';
-const cad=(f,fin,w)=>ancho()?'<div style="width:'+(w||'85vh')+';max-width:100%">'+F5.cadena({f,fin,ver:1}).replace(/max-width:\d+px/,'max-width:none')+'</div>':
-  '<div style="display:flex;flex-wrap:wrap;gap:.3rem .15rem;align-items:center;margin:.4rem 0;font-size:.85rem">'+f.map(caja).join('<b>→</b>')+'<b>→</b>'+fin.map(caja).join('<b>+</b>')+'</div>';
-/* dos cadenas rotuladas, una al lado de la otra */
-const dosCad=(L,w)=>'<div style="display:flex;flex-wrap:wrap;gap:.3rem 2rem">'+L.map(x=>'<div style="flex:1 1 '+(ancho()?30:17)+'rem;min-width:0;font-size:1.25rem"><b>'+x[0]+'</b>'+cad(x[1],x[2],w)+'</div>').join('')+'</div>';
+const cadT=(f,fin,t)=>'<span style="display:inline-flex;flex-wrap:wrap;gap:.3rem '+(ancho()?'.4rem':'.15rem')+';align-items:center;margin:.4rem 0;font-size:'+t+'rem">'+f.map(caja).join('<b>→</b>')+'<b>→</b>'+fin.map(caja).join('<b>+</b>')+'</span>';
+const cad=(f,fin)=>ancho()?'<div style="width:85vh;max-width:100%">'+F5.cadena({f,fin,ver:1}).replace(/max-width:\d+px/,'max-width:none')+'</div>':'<div>'+cadT(f,fin,.85)+'</div>';
+/* dos cadenas rotuladas, una por línea, en cajas de texto: dibujadas quedarían pequeñas en el aula */
+const dosCad=L=>'<div style="display:grid;grid-template-columns:'+(ancho()?'auto 1fr':'1fr')+';gap:0 1rem;align-items:center;font-size:'+(ancho()?1.5:1.2)+'rem">'+L.map(x=>'<b>'+x[0]+'</b>'+cadT(x[1],x[2],ancho()?1.5:.85)).join('')+'</div>';
 
 /* 1. PORTADA */
 P.push({id:'b2-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 2',titulo:'Formas de energía y cadenas',min:1,solo:1,
@@ -78,7 +78,7 @@ P.push({id:'b2-transferir',sub:'2',ep:'2',parte:1,kick:K2,titulo:'¿Se transfier
     return'<p class="preg">¿Quién la tiene ahora? ¿De qué forma es ahora?</p>'+
     rejilla(4,1,CASOS.map((c,k)=>tarjeta('<p style="margin:0;font-weight:700;font-size:1.2rem;min-height:'+(ancho()?'3em':'0')+'">'+c[0]+'</p>'+
       marco(ancho()?'32vh':'8rem','0 0 120 90',c[0],c[1])+
-      oc(n>k,'<p style="margin:.3rem 0;font-size:1.2rem"><span class="muted">Quién:</span> '+c[2]+'<br><span class="muted">Forma:</span> '+c[3]+'</p><p style="margin:.3rem 0 0;font-size:1.4rem">'+c[4]+'</p>'))).join(''))+
+      oc(n>k,'<p style="margin:.3rem 0;font-size:1.2rem"><span class="muted">Quién:</span> '+c[2]+'<br><span class="muted">Forma:</span> '+c[3]+'</p><p style="margin:.3rem 0 0;font-size:1.4rem">'+c[4]+'</p>'),'u5-m1')).join(''))+
     H.clave(r>=1,'¿Quién la tiene? ¿De qué forma?')},
   rev:[''],
   cuad:C('2. Transferir y transformar',[['Transferir',['la energía pasa de un cuerpo a otro']],['Transformar',['la energía cambia de forma']]],'<div style="width:30rem;max-width:100%">'+figCopia2+'</div>'),
@@ -99,7 +99,7 @@ P.push({id:'b2-quieto',sub:'2.1',ep:'2.1',parte:1,kick:K21,titulo:'¿Cuáles tie
 {const L=[{q:'',pasos:['','','','','','','']}];
 /* [dibujo, paso en el que aparece el nombre, forma] */
 const F=[['balon',1,'cinética'],['maceta',2,'potencial'],['muelle',2,'potencial'],['agua',3,'térmica'],['pila',4,'química'],['cable',5,'eléctrica'],['sol',6,'radiante'],['uranio',7,'nuclear']];
-const iconos=rejilla(4,4,F.filter(f=>f[0]!=='muelle').map(f=>'<div style="text-align:center;line-height:1.15">'+dib(f[0],ancho()?'11vh':'4rem')+en(f[2])+'</div>').join(''));
+const iconos=rejilla(4,4,F.filter(f=>f[0]!=='muelle').map(f=>'<div style="text-align:center;line-height:1.15">'+dib(f[0],ancho()?'11vh':'4rem')+en(f[2])+'</div>').join(''),'u5-ico');
 P.push({id:'b2-formas',sub:'2.1',ep:'2.1',parte:1,kick:K21,titulo:'Las formas de la energía',min:6,solo:1,ej:L,ejHasta:0,cmin:4,
   g:['Con «Paso ▶» aparece un nombre cada vez. Antes de cada uno, pregunta por qué tiene energía ese objeto. La maceta y el muelle salen juntos.',
     'Cinética y potencial, sumadas, se llaman energía mecánica.',
@@ -107,7 +107,7 @@ P.push({id:'b2-formas',sub:'2.1',ep:'2.1',parte:1,kick:K21,titulo:'Las formas de
   cuerpo:(r,st)=>{const n=ES(L,0,r,st).n;
     return'<p class="preg">¿De qué forma es la energía de cada uno?</p>'+
     rejilla(4,2,F.map(f=>tarjeta(dib(f[0],ancho()?'18vh':'6rem')+'<p style="margin:.2rem 0 0;line-height:1.2">'+ICO[f[0]][0]+'</p>'+
-      oc(n>=f[1],'<p style="margin:0;font-size:1.5rem">'+en('<b>'+f[2]+'</b>')+'</p>'))).join(''))+
+      oc(n>=f[1],'<p style="margin:0;font-size:1.5rem">'+en('<b>'+f[2]+'</b>')+'</p>'),'u5-m2')).join(''))+
     oc(r>=1,idea(en('cinética')+' + '+en('potencial')+' = <b>mecánica</b>'))},
   rev:[''],
   cuad:C('2.1.1. Formas de energía',[['Cinética',['por moverse']],['Potencial',['por la altura o por estar deformado']],['Térmica',['por la agitación de las partículas']],['Química',['la de las sustancias']],['Eléctrica',['la de la corriente']],['Radiante',['la de la luz']],['Nuclear',['la del núcleo de los átomos']]],iconos),
@@ -141,7 +141,7 @@ P.push(cadEj(B,{id:'b2-bici',titulo:'Un ciclista arranca y frena',min:3,
   q:'Un ciclista arranca y después frena. ¿Por dónde pasa la energía?',
   rot:['Al principio','Lo útil','Lo disipado','Al frenar'],
   pasos:[en('química')+', la que saca del bocadillo',en('cinética')+', ciclista y bici se mueven','+ '+en('térmica')+': los músculos se calientan',en('cinética')+' → '+en('térmica')+', en las zapatas y la llanta'],
-  abajo:()=>dosCad([['Arranca',['química'],['cinética','térmica']],['Frena',['cinética'],['térmica']]],'60vh'),
+  abajo:()=>dosCad([['Arranca',['química'],['cinética','térmica']],['Frena',['cinética'],['térmica']]]),
   mas:r=>'<div style="display:flex;flex-wrap:wrap;gap:0 1.5rem;align-items:center">'+oc(r>=1,'<p class="preg" style="margin:0">¿Y dónde está ahora la energía del bocadillo?</p>')+oc(r>=2,idea('Es '+en('térmica')+': en las zapatas, la llanta, los músculos y el aire.'))+'</div>',
   g:['Con «Paso ▶»: primero el arranque y después el frenazo.','Que contesten antes de destapar: ¿y dónde está ahora?','Sigue estando, como térmica repartida. No se ha gastado.'],
   nota:'Verificado: química → cinética + térmica; al frenar, cinética → térmica. Error frecuente: decir que al frenar la energía desaparece.'}));
@@ -180,7 +180,7 @@ P.push(cadEj(BA,{id:'b2-prac2',titulo:'Práctica (2 de 3): tiro con arco',min:3,
 P.push(cadEj(BA,{id:'b2-prac3',titulo:'Práctica (3 de 3): dos coches que arrancan',min:3,
   q:'Arrancan un coche de gasolina y uno eléctrico. Escribe las dos cadenas.',
   pasos:[en('química')+', en la gasolina y en la batería','gasolina: '+en('térmica')+'; eléctrico: '+en('eléctrica'),en('cinética')+', en los dos','+ '+en('térmica')+', en los dos'],
-  abajo:()=>dosCad([['Gasolina',['química','térmica'],['cinética','térmica']],['Eléctrico',['química','eléctrica'],['cinética','térmica']]],'70vh'),
+  abajo:()=>dosCad([['Gasolina',['química','térmica'],['cinética','térmica']],['Eléctrico',['química','eléctrica'],['cinética','térmica']]]),
   mas:r=>'<p class="preg" style="margin:.3rem 0">¿Qué eslabón cambia?</p>'+oc(r>=1,idea('El del medio: '+en('térmica')+' en el de gasolina y '+en('eléctrica')+' en el eléctrico.')),
   g:[G[0],'Solo el motor de gasolina pasa por la térmica antes de moverse.'],
   nota:'Verificado: gasolina, química → térmica → cinética + térmica; eléctrico, química → eléctrica → cinética + térmica. Vale para el arranque: a velocidad constante la cinética no aumenta.'}));

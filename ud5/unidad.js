@@ -28,6 +28,11 @@ st.textContent+='.pant .ap{opacity:.7}.ud-card.ud-ej{line-height:1.3;padding-blo
 /* figuras en modo oscuro: se aclaran los textos y flechas de color (no los rellenos) */
 const fig=R=>[['#8a6b00','#e3b341'],['#1d4ed8','#93b4ff'],['#c2410c','#fb923c']].map(([c,l])=>R+' .ud-an text[fill="'+c+'"]{fill:'+l+'}'+R+' .ud-an line[stroke="'+c+'"]{stroke:'+l+'}').join('');
 st.textContent+='@media (prefers-color-scheme:dark){'+fig(':root:not([data-theme="light"])')+'}'+fig(':root[data-theme="dark"]');
+/* 3) con el recuadro «Explicación» al lado (modo alumno, en pantalla ancha) queda menos sitio: se recolocan las piezas en vez de encoger la letra */
+st.textContent+='.u5-tr{border:2px solid var(--line,#ccc);border-radius:.7rem;padding:.3rem .8rem}@media (min-width:1000px){'+[
+  '.u5-t4{grid-template-columns:1fr 1fr!important}','.u5-tr{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;align-items:center}','.u5-tr>p:first-child{grid-column:1/-1}',
+  '.u5-fig{flex:0 1 19rem!important}','.u5-fig+div>.xl{margin-block:.15rem!important;line-height:1.25}','.u5-bar svg{max-height:36vh!important}','.u5-m1>div:first-of-type{width:22vh!important}','.u5-m2>div:first-of-type{width:12vh!important}','.u5-m2 p{line-height:1.15!important}',
+  '.u5-tb{font-size:1.35rem!important}','.u5-cad{font-size:1.45rem!important;gap:.9rem 1.2rem!important}','.u5-tit{font-size:1.6rem!important}','.u5-ico{font-size:.85em}'].map(x=>'.concasa '+x).join('')+'}';
 document.head.appendChild(st);
 })();
 const NOM=['Datos','Fórmula','Sustituir','Resolver'];

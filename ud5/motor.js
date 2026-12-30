@@ -506,7 +506,7 @@ const DEB={
     if(it.tipo==='lista'){const x=(String(t).match(/-?\d+/g)||[]).map(Number);if(!x.length)return'fmt';
       const a=[...new Set(x)].sort((p,q)=>p-q),b=[...new Set(it.sol)].sort((p,q)=>p-q);return a.length===b.length&&a.every((v,j)=>v===b[j])?'ok':'mal'}
     return'fmt'},
-  fmt:{mult:'Marca al menos una afirmación.',orden:'Toca todas las ondas, en orden, antes de comprobar.',opc:'Elige una de las opciones.',num:'Escribe el número y, si la tiene, su unidad. Por ejemplo: 340 m/s.',frac:'Rellena las dos cajas: el numerador arriba y el denominador abajo.',sino:'Escribe sí o no.',lista:'Escribe los números separados por comas.'},
+  fmt:{mult:'Marca al menos una afirmación.',orden:'Toca todas las ondas, en orden, antes de comprobar.',opc:'Elige una de las opciones.',num:'Escribe el número y, si la tiene, su unidad. Por ejemplo: 340 J.',frac:'Rellena las dos cajas: el numerador arriba y el denominador abajo.',sino:'Escribe sí o no.',lista:'Escribe los números separados por comas.'},
   /* Respuestas a medio camino: cuentan como intento, pero no como fallo (no llevan al procedimiento) */
   casi:{unidad:'El número es correcto. Revisa la unidad: falta o no es la que se pide.',
     casi:'Es equivalente, pero todavía se puede simplificar más.',
@@ -1176,7 +1176,7 @@ XP.tipo=id=>{
       if(ex.kind==='multi'){v=[...form.querySelectorAll('select[data-m]')].map(s=>s.value);if(v.some(x=>x==='')){msg('hint','Responde a todas las filas antes de comprobar.');return}}else if(ex.kind==='opc'){v=CAJA.leer(form);if(v===''||v===null){msg('hint','Elige una de las opciones.');return}}
       else{v=$('#ex-in').value.trim();if(!v){msg('hint','Escribe tu respuesta antes de comprobar.');return}}
       const r=XP.check(ex,v);
-      if(r.st==='fmt'){msg('hint','No se entiende la respuesta. Escribe un número y su unidad, por ejemplo: 340 m/s.');return}
+      if(r.st==='fmt'){msg('hint','No se entiende la respuesta. Escribe un número y su unidad, por ejemplo: 340 J.');return}
       if(r.st==='ok'){hecho=true;form.querySelectorAll('input,button,select').forEach(x=>x.disabled=true);
         guarda(p=>{p.n++;p.l='ok';if(!vistos){p.s++;p.b=Math.max(p.b,p.s)}});
         msg('good','🟢 Correcto.'+(ints?'':' A la primera.'));$('#ex-r').innerHTML=racha();ver.hidden=false;ver.textContent='Ver cómo se hace';return}
@@ -1275,11 +1275,11 @@ XP.simVista=S=>{
     prog();
     app.querySelectorAll('[data-a]').forEach(x=>{const a=sim.aps.find(z=>z.id===x.dataset.a),w=$('#w-'+a.id),g=$('#g-'+a.id);
       x.addEventListener('input',()=>{S.r[a.id]=x.value;XP.simSave(S)});
-      x.addEventListener('change',()=>{S.r[a.id]=x.value;XP.simSave(S);const b=bad(a);w.hidden=!b;if(b)w.textContent='No se entiende la respuesta. Escribe un número con su unidad, por ejemplo 340 m/s, o déjala en blanco.';
+      x.addEventListener('change',()=>{S.r[a.id]=x.value;XP.simSave(S);const b=bad(a);w.hidden=!b;if(b)w.textContent='No se entiende la respuesta. Escribe un número con su unidad, por ejemplo 340 J, o déjala en blanco.';
         if(g)g.textContent=done(a)&&!b?'✓ guardada':'';prog()})});
     app.querySelectorAll('[data-d]').forEach(x=>x.addEventListener('change',()=>{S.d=S.d||{};S.d[x.dataset.d]=x.checked;XP.simSave(S);prog()}));
     const calc=()=>{const mal=sim.aps.filter(a=>a.k==='num'&&S.r[a.id]&&String(S.r[a.id]).trim()&&XP.check(a.ex,String(S.r[a.id])).st==='fmt');
-      if(mal.length){const av=$('#sim-av');av.hidden=false;av.textContent='No se entiende la respuesta de: '+mal.map(a=>a.lab+'(ejercicio '+sim.ej.find(e=>e.aps.indexOf(a)>=0).n+')').join(', ')+'. Escribe un número con su unidad, por ejemplo 340 m/s, o déjala en blanco.';
+      if(mal.length){const av=$('#sim-av');av.hidden=false;av.textContent='No se entiende la respuesta de: '+mal.map(a=>a.lab+'(ejercicio '+sim.ej.find(e=>e.aps.indexOf(a)>=0).n+')').join(', ')+'. Escribe un número con su unidad, por ejemplo 340 J, o déjala en blanco.';
         try{$('#ap-'+mal[0].id).scrollIntoView({block:'center'})}catch(e){}return}
       S.f=S.f||Date.now();S.k=Date.now();XP.simSave(S);XP.simVista(S);try{window.scrollTo(0,0)}catch(e){}};
     $('#sim-calc2').onclick=e=>{const b=e.currentTarget;if(b.dataset.s){calc();return}b.dataset.s='1';b.textContent='¿Seguro? Lo que está en blanco puntúa 0. Pulsa otra vez';setTimeout(()=>{delete b.dataset.s;b.textContent='Ver mi nota con respuestas en blanco'},4000)}}

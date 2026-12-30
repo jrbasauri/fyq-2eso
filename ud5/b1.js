@@ -10,8 +10,8 @@ const EN='#8a6b00',NA='#c2410c',AZ='#1d4ed8';
 const oc=(v,h)=>'<div'+(v?'':' style="visibility:hidden"')+'>'+h+'</div>';
 const si=(v,h)=>'<span'+(v?'':' style="visibility:hidden"')+'>'+h+'</span>';
 const movil=()=>innerWidth<=700;
-const rej=(n,h,gap)=>'<div style="display:grid;gap:'+(gap||'1rem')+';grid-template-columns:repeat('+(movil()?1:n)+',minmax(0,1fr));align-items:start">'+h+'</div>';
-const dos=(fig,txt,base)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start"><div style="flex:1 1 '+(base||460)+'px;min-width:0">'+fig+'</div><div style="flex:1 1 340px;min-width:0">'+txt+'</div></div>';
+const rej=(n,h,gap,cl)=>'<div'+(cl?' class="'+cl+'"':'')+' style="display:grid;gap:'+(gap||'1rem')+';grid-template-columns:repeat('+(movil()?1:n)+',minmax(0,1fr));align-items:start">'+h+'</div>';
+const dos=(fig,txt,base,cl)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start"><div'+(cl?' class="'+cl+'"':'')+' style="flex:1 1 '+(base||460)+'px;min-width:0">'+fig+'</div><div style="flex:1 1 340px;min-width:0">'+txt+'</div></div>';
 const caja=(h,t)=>'<p class="box" style="font-size:'+(t||1.5)+'rem">'+h+'</p>';
 const ancho=(w,h)=>'<div style="width:'+w+';max-width:100%;margin:0 auto">'+h+'</div>';
 const si_=ok=>'<b style="color:var('+(ok?'--ok,#15803d':'--no,#b91c1c')+')">'+(ok?'✓ Sí':'✗ No')+'</b>';
@@ -173,8 +173,8 @@ pantallas.push({id:'b1-trabajo',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'¿Se
   'No: la sostienes con una fuerza, pero la caja no se mueve. Aquí suele haber discusión: te cansas igual.',
   'Sí: la fuerza va hacia arriba y la caja se desplaza hacia arriba. Cierra: cansarse no es hacer trabajo.'],
  cuerpo:r=>'<p class="preg">¿Se hace trabajo <b>sobre la caja</b> (o sobre la pared)?</p>'+
-  rej(4,L.map((x,k)=>'<div style="border:2px solid var(--line,#ccc);border-radius:.7rem;padding:.3rem .8rem"><p class="xl" style="margin:0"><b>'+'abcd'[k]+')</b> '+x[1]+'</p>'+
-    recorta(F5.trabajo({c:x[0],ver:r>k?1:0}),'95 60 390 210')+oc(r>k,'<p class="xl" style="margin:0">'+si_(x[2])+': '+x[3].toLowerCase()+'.</p>')+'</div>').join(''),'.6rem')+
+  rej(4,L.map((x,k)=>'<div class="u5-tr"><p class="xl" style="margin:0"><b>'+'abcd'[k]+')</b> '+x[1]+'</p>'+
+    recorta(F5.trabajo({c:x[0],ver:r>k?1:0}),'95 60 390 210')+oc(r>k,'<p class="xl" style="margin:0">'+si_(x[2])+': '+x[3].toLowerCase()+'.</p>')+'</div>').join(''),'.6rem','u5-t4')+
   oc(r>=4,caja('<b>Cansarse no es hacer trabajo.</b>')),
  rev:['','','',''],
  nota:'Verificado: sin cuentas. En «sostienes» y «pared» no hay desplazamiento. Fácil equivocarse: usar «trabajo» como en el habla diaria.'});}
@@ -191,7 +191,7 @@ pantallas.push({id:'b1-energia',sub:'1.2',ep:'1.2',parte:1,kick:K12,titulo:'¿Qu
    oc(r>=2,'<p class="xl">El café puede calentar la cucharilla: también tiene '+en('energía')+'.</p>')+
    oc(r>=3,caja('<b>Energía</b>: capacidad para transferir calor o realizar trabajo.')+
     [['julio (J)','en ciencia'],['kilocaloría (kcal)','en las etiquetas de comida'],['kW·h','en la factura de la luz']].map(f=>'<p class="xl" style="margin:.2rem 0"><b>'+f[0]+'</b>: '+f[1]+'.</p>').join('')+
-    '<p class="xl">El kW, sin la h, <b>no</b> es una unidad de energía.</p>'),420),
+    '<p class="xl">El kW, sin la h, <b>no</b> es una unidad de energía.</p>'),420,'u5-fig'),
  rev:['','',''],
  cuad:C(K12,[['Energía',['capacidad para transferir calor o realizar trabajo']],['Unidades',['se mide en julios (J)','también en calorías y en kW·h']]],ancho('15rem',figGoma(false,true))),
  nota:'Verificado: julio, unidad del Sistema Internacional; kcal y kW·h son unidades de energía; el kW lo es de potencia. No se convierten unas en otras. Fácil equivocarse: decir «kW» por «kW·h».'});
@@ -205,7 +205,7 @@ pantallas.push({id:'b1-bisagra',sub:'1.1',ep:'1.1',parte:1,kick:'1.1. ¿Seguimos
   'Cada opción delata una idea: pide que expliquen por qué no valen A, C y D.'],
  cuerpo:r=>'<p class="preg">Metes una lata a '+nb('25 °C')+' en agua a '+nb('5 °C')+'. ¿Qué ocurre?</p>'+
   dos(calor(F5.calor({a:{n:'lata',T:25},b:{n:'agua',T:5},ver:r>=1})),O.map((o,k)=>'<p class="xl" style="margin:.5rem 0'+(r>=1&&k===1?';color:var(--ok,#15803d);font-weight:700':'')+'">'+'ABCD'[k]+') '+o+(r>=1&&k===1?' ✓':'')+
-   '<span style="display:block;font-size:.8em;font-weight:400;color:var('+(k===1?'--ok,#15803d':'--no,#b91c1c')+')'+(r>=2?'':';visibility:hidden')+'">'+(k===1?'':'✗ ')+W[k]+'</span></p>').join(''),380),
+   '<span style="display:block;font-size:.8em;font-weight:400;color:var('+(k===1?'--ok,#15803d':'--no,#b91c1c')+')'+(r>=2?'':';visibility:hidden')+'">'+(k===1?'':'✗ ')+W[k]+'</span></p>').join(''),380,'u5-fig'),
  rev:['',''],
  nota:'Verificado: la energía pasa de 25 °C a 5 °C. A y C: tratan el frío o el calor como algo que se tiene. D: no hay quien reciba la energía. Formativa: no se registra.'});}
 

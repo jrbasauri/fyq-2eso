@@ -95,6 +95,15 @@ window.CHULETA={
 'b2-portada':[[
 '- Dos preguntas para todo el bloque: *¿quién la tiene?* y *¿de qué forma es?*',
 '! Libro, pp. 217-219. En clase, actividad 9; deberes, la 10 de la p. 219.']],
+'b2-encendedor-3d':[[
+'? ¿Quién tiene la energía ahora mismo? ¿De qué forma es?',
+'! Pregunta por la bola, la rueda y la cerilla antes de mover nada.'],[
+'- La bola baja: misma bola, otra forma. *Se transforma*, de potencial a cinética.'],[
+'- La bola golpea la rueda: misma forma, otro cuerpo. *Se transfiere*.',
+'? ¿Quién la tiene ahora?'],[
+'- El roce calienta la cerilla e inicia la reacción.',
+'- Suelen decir «la llama sale de la bola». Repregunta: ¿qué tenía ya la cerilla?'],[
+'= Transferir cambia el cuerpo; transformar cambia la forma.']],
 'b2-transferir':[[
 '? En cada caso: ¿quién la tiene ahora? ¿De qué forma?',
 '! Un caso cada vez con «Paso ▶».'],[
@@ -131,6 +140,10 @@ window.CHULETA={
 '- Si falla más de un tercio: ¿qué había antes?, ¿qué hay después?'],[
 '- B describe el uso; C olvida la térmica; D olvida la carga.',
 '? ¿Y dónde está ahora la energía del enchufe?']],
+'b2-juego':[[
+'? ¿Por qué formas pasa la energía en la linterna?',
+'! Reto 1: linterna y ventilador. Votan cada ficha y una persona la toca.',
+'- Las formas finales valen en cualquier orden. Al primer fallo sale una pista.']],
 'b2-prac1':[[
 '! Solo alumno. Radiante → eléctrica → química + térmica.',
 '? Si olvidan el final: ¿se calienta algo?']],
@@ -151,6 +164,18 @@ window.CHULETA={
 'b3-portada':[[
 '- Dos preguntas: *cuánta* energía hay y *para qué sirve* la que queda.',
 '! Libro, pp. 220-221. En clase, actividad 12; deberes, 33 y 35 de la p. 228.']],
+'b3-pendulo-v':[[
+'? ¿Le dará al volver? Votad antes de abrir el vídeo.',
+'! Está en inglés. Elige antes de clase el segundo de inicio.'],[
+'= No vuelve más alto que al salir.',
+'! No lo intentéis: con un empujón, golpea.']],
+'b3-pendulo-3d':[[
+'? La bola sale sin empujón. ¿Le dará al robot?'],[
+'- Abajo, casi toda es cinética: 19,75\u00a0J de 20\u00a0J.',
+'? ¿Dónde está lo que falta?'],[
+'- Al volver, 19\u00a0J de potencial y 1\u00a0J de térmica. Se queda a 3\u00a0cm.'],[
+'- Con empujón sale con 20\u00a0+\u00a05\u00a0J y vuelve más alto.'],[
+'= Sin empujón, nunca vuelve más alto que al salir.']],
 'b3-conserva':[[
 '? Cae una piedra, sin aire. ¿Cuánta energía habrá a media altura?',
 '! Que respondan antes de destapar.'],[
@@ -165,10 +190,22 @@ window.CHULETA={
 '! Que contesten todos antes de destapar.'],[
 '= Térmica en la piedra y el suelo. *El total no cambia*.'],[
 '! Copia: 3 min. Las tres barras, de la misma altura.']],
+'b3-montana-3d':[[
+'? ¿Puede la segunda cima ser más alta que la salida?'],[
+'- Valle: 180\u00a0kJ de cinética y 20\u00a0kJ de térmica.'],[
+'- Cima de 6\u00a0m: 120\u00a0+\u00a045\u00a0+\u00a035\u00a0=\u00a0200\u00a0kJ. Pasa.'],[
+'- Cima de 11\u00a0m: pediría 220\u00a0kJ. Se para a 8\u00a0m y retrocede.'],[
+'= El total no cambia y la térmica solo crece.']],
 'b3-resta':[[
-'? Salida, 200\u00a0kJ; fondo, 180\u00a0kJ de cinética. ¿Cuánta es térmica?',
+'? Salida, 500\u00a0kJ; fondo, 460\u00a0kJ de cinética. ¿Cuánta es térmica?',
 '1 Datos. 2 Total. 3 Restar. 4 Resultado con unidad y frase.',
-'- Suelen decir «20 perdidos». Repregunta: ¿y dónde están ahora?']],
+'- Suelen decir «40 perdidos». Repregunta: ¿y dónde están ahora?']],
+'b3-pelota-3d':[[
+'? ¿Volverá el balón a la misma altura?'],[
+'- Bote 1: 6\u00a0J de potencial y 2\u00a0J de térmica. Sube a 1,2\u00a0m.'],[
+'- Bote 2: 4,5\u00a0J y 3,5\u00a0J. Sube a 0,9\u00a0m.',
+'? ¿Dónde está la energía que falta en la altura?'],[
+'= En la térmica del balón, el suelo y el aire.']],
 'b3-degrada':[[
 '? ¿Hasta dónde sube la pelota en cada bote?',
 '! Suelta una pelota de verdad.'],[
@@ -190,11 +227,15 @@ window.CHULETA={
 '- Si falla más de un tercio, volved a las barras.'],[
 '- A: se gasta. C: fuerza no es energía. D: recita sin mirar la forma.',
 '? ¿Y dónde está ahora la energía?']],
+'b3-juego':[[
+'? ¿Hasta qué altura puede llegar la primera cima?',
+'! Reto 1. Primero votan y después se suelta la vagoneta.',
+'- A la primera cima llegan 185\u00a0kJ: 9\u00a0m piden 180\u00a0kJ y 10\u00a0m, 200\u00a0kJ.']],
 'b3-prac1':[[
 '! Solo alumno. 300\u00a0J − 290\u00a0J = 10\u00a0J, en cuerdas, enganches y aire.',
 '? Pide la frase: ¿dónde están ahora?']],
 'b3-prac2':[[
-'! Solo alumno. 200\u00a0kJ − 120\u00a0kJ − 35\u00a0kJ = 45\u00a0kJ de cinética.',
+'! Solo alumno. 300\u00a0kJ − 190\u00a0kJ − 40\u00a0kJ = 70\u00a0kJ de cinética.',
 '- Fallo típico: no restar la térmica. Repregunta: ¿la barra entera cuánto vale?']],
 'b3-prac3':[[
 '! Solo alumno. ¿Cuánta es térmica en cada bombilla?'],[

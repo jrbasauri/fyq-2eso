@@ -78,7 +78,7 @@ const CTW=['Pasa energía porque hay dos cuerpos a distinta temperatura: calor.'
 const gCaltra=r=>{const x=pick(r,CALTRA);return OPC(r,{id:'caltra',ep:'1.1',fijo:true,chk:{x:x[0]},q:x[0]+'. ¿La energía se transfiere mediante calor o mediante trabajo?',
   ops:opsDe(CT,CT[x[1]],{Calor:'Que algo se caliente no basta: aquí hay una fuerza que mueve algo.',Trabajo:'Aquí la causa es la diferencia de temperatura.'}),why:CTW[x[1]]})};
 /* [cuerpo caliente, T, cuerpo frío, T] */
-const PAR=[['el café',80,'la cucharilla',20],['la lata de refresco',25,'el agua fría',5],['la sopa',70,'la cuchara',18],['el refresco',22,'el hielo',0],['la plancha',150,'la camisa',20],['la mano',33,'la barandilla',8],['el huevo cocido',90,'el agua del grifo',15],['la leche caliente',60,'el vaso',19]];
+const PAR=[['el café',80,'la cucharilla',20],['la lata de refresco',25,'el agua fría',5],['la sopa',70,'la cuchara',18],['el refresco',22,'el hielo',0],['la plancha apagada',90,'la camisa',20],['la llave que estaba al sol',40,'la mesa de piedra',18],['el huevo cocido',90,'el agua del cuenco',15],['la leche caliente',60,'el vaso',19]];
 const gSent=r=>{const x=pick(r,PAR),inv=r()<.5,A={n:inv?x[2]:x[0],T:inv?x[3]:x[1]},B={n:inv?x[0]:x[2],T:inv?x[1]:x[3]},eq_='hasta que los dos están a la misma temperatura';
   return OPC(r,{id:'sent',ep:'1.1',chk:{a:A.T,b:B.T,na:A.n,nb:B.n},fig:fig('calor',{a:A,b:B}),
     q:'Se ponen en contacto: '+A.n+' a '+u(A.T,'°C')+' y '+B.n+' a '+u(B.T,'°C')+'. ¿Quién cede energía y cuándo se para el paso?',
@@ -175,7 +175,7 @@ const gB1=r=>{const T=10*R(r,4,90);
     return NUM({id:'bar_1',ep:'2.2',ud,sol,chk:{T,d:[da[1]]},fig:fig('barras',{casos:[casoB('en el fondo',[da])],u:ud,total:T}),
       q:'Una vagoneta, con un total de '+u(T,ud)+', pasa por el fondo de la pista, sin energía potencial. Tiene '+u(da[1],ud)+' de energía '+da[0]+'. '+ASK[pide],errs:errB(T,[da[1]],sol),pasos:resta(T,[da],sol,pide,ud)})}
   const s=pick(r,SIT1),ud=s[1],P=M5(r,5,T-5),pide=r()<.6?'cinética':'potencial',da=pide==='cinética'?['potencial',P]:['cinética',T-P],sol=T-da[1];
-  return NUM({id:'bar_1',ep:'2.2',ud,sol,chk:{T,d:[da[1]]},fig:fig('barras',{casos:[casoB('a media caída',[da])],u:ud,total:T}),
+  return NUM({id:'bar_1',ep:'2.2',ud,sol,chk:{T,d:[da[1]]},fig:fig('barras',{casos:[casoB('en ese momento',[da])],u:ud,total:T}),
     q:s[0]+' El total es '+u(T,ud)+'. En un momento tiene '+u(da[1],ud)+' de energía '+da[0]+'. '+ASK[pide],errs:errB(T,[da[1]],sol),pasos:resta(T,[da],sol,pide,ud)})};
 const tres=r=>{const T=10*R(r,4,90),t=M5(r,T*.05,T*.3),p=M5(r,5,T-t-5);return{T,v:{potencial:p,cinética:T-t-p,térmica:t}}};
 const FM=['potencial','cinética','térmica'];
@@ -235,7 +235,7 @@ const CON=[
  ['En verano se enciende el aire acondicionado','Ponerlo a 26 °C o más',['Ponerlo a 20 °C para que enfríe antes','Dejarlo encendido con las ventanas abiertas','Ponerlo a 22 °C todo el día'],'Cuanto menos se baja la temperatura, menos energía se usa.'],
  ['La tele pasa la noche con la luz piloto encendida','Apagarla del todo, sin dejarla en espera',['Dejarla en espera: así no consume','Bajar solo el volumen','Encender y apagar la pantalla varias veces'],'En espera sigue consumiendo un poco.'],
  ['Hay que cambiar una bombilla incandescente','Poner una LED',['Poner otra incandescente de más vatios','Dejarla encendida para que dure más','Poner dos incandescentes pequeñas'],'La LED da la misma luz con más de un 80 % menos de energía.']];
-const gCon=r=>{const c=pick(r,CON);return OPC(r,{id:'con',ep:'4.1',chk:{s:c[0]},q:c[0]+'. ¿Qué medida ahorra energía?',ops:[{h:c[1],ok:1}].concat(c[2].map(h=>({h,m:'Así no se usa menos energía.'}))),why:c[3]})};
+const gCon=r=>{const c=pick(r,CON);return OPC(r,{id:'con',ep:'4.1',chk:{s:c[0]},q:c[0]+'. ¿Qué medida ahorra más energía?',ops:[{h:c[1],ok:1}].concat(c[2].map(h=>({h,m:'Así se ahorra menos, o nada.'}))),why:c[3]})};
 
 /* ================= Teoría V/F: [afirmación, verdadera, razón, epígrafe] ================= */
 const TEO=[

@@ -9,7 +9,7 @@ const ORDEN=['potencial','cinética','térmica'];
 /* ---------- maquetación ---------- */
 const movil=()=>innerWidth<=700;
 const oc=(v,h)=>'<div'+(v?'':' style="visibility:hidden"')+'>'+h+'</div>';
-const dos=(fig,txt,base)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start"><div style="flex:1 1 '+(base||460)+'px;min-width:0">'+fig+'</div><div style="flex:1 1 340px;min-width:0">'+txt+'</div></div>';
+const dos=(fig,txt,base,cl)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start"><div'+(cl?' class="'+cl+'"':'')+' style="flex:1 1 '+(base||460)+'px;min-width:0">'+fig+'</div><div style="flex:1 1 340px;min-width:0">'+txt+'</div></div>';
 const caja=(h,t)=>'<p class="box" style="font-size:'+(t||1.5)+'rem">'+h+'</p>';
 const ancho=(w,h)=>'<div style="width:'+w+';max-width:100%;margin:0 auto">'+h+'</div>';
 const J=v=>en(v+' J'),kJ=v=>en(v+' kJ');
@@ -73,7 +73,7 @@ pantallas.push({id:'b3-conserva',sub:'2.2',ep:'2.2',parte:1,kick:K22,titulo:'¿Y
   dos(barras(c,'J',100,[0,1,2,3].filter(i=>i>=(r>=5?4:Math.min(r,3))))+
    oc(r>=4,'<p class="xl" style="margin:.3rem 0">¿Y al quedarse en el suelo?</p>')+
    oc(r>=5,H.clave(1,'<b>El total no cambia</b>','<p class="xl" style="margin:.3rem 0">'+J(100)+' de térmica, en la piedra y el suelo.</p>')),
-   ancho('18rem',figPiedra(r>=4)),900)},
+   ancho('18rem',figPiedra(r>=4)),900,'u5-bar')},
  rev:['','','','',''],
  cuad:C(K22,[['',['La energía no se crea ni se destruye: se transfiere o se transforma.','<b>El total no cambia</b>.']]],ancho('34rem',barras([['arriba',100,0],['media altura',50,50],['antes del suelo',0,100]],'J',100))),
  nota:'Verificado: 100 + 0 = 50 + 50 = 0 + 100 = 100 J. Se ignora el aire: hay que decirlo. Fácil equivocarse: decir que potencial más cinética se conserva siempre (solo si no aparece térmica) o decir «calor» en vez de «térmica».'});
@@ -94,12 +94,12 @@ const barrasEj=(base,e)=>{const p=U.ejPag(base,e),c=p.cuerpo;
 
 /* 6. LO QUE FALTA EN LA BARRA */
 pantallas.push(barrasEj({sub:'2.2',ep:'2.2',parte:1,kick:K22},{id:'b3-resta',titulo:'¿Cuánta es ya térmica?',min:4,
- q:'Una vagoneta sale en reposo con '+kJ(200)+' de potencial. En el fondo tiene '+kJ(180)+' de cinética y nada de potencial. ¿Cuánta es ya térmica?',
- pasos:['salida: '+kJ(200)+' de potencial; fondo: '+kJ(180)+' de cinética',kJ(200)+', los mismos en la salida y en el fondo',en('200\u202fkJ − 180\u202fkJ = 20\u202fkJ'),
-  kJ(20)+' están ahora en los raíles, las ruedas y el aire, como térmica'],
- fig:hecho=>barras([['salida',200,0],hecho?['fondo',0,180,20]:['fondo',0,180]],'kJ',200),
+ q:'Una vagoneta sale en reposo con '+kJ(500)+' de potencial. En el fondo tiene '+kJ(460)+' de cinética y nada de potencial. ¿Cuánta es ya térmica?',
+ pasos:['salida: '+kJ(500)+' de potencial; fondo: '+kJ(460)+' de cinética',kJ(500)+', los mismos en la salida y en el fondo',en('500\u202fkJ − 460\u202fkJ = 40\u202fkJ'),
+  kJ(40)+' están ahora en los raíles, las ruedas y el aire, como térmica'],
+ fig:hecho=>barras([['salida',500,0],hecho?['fondo',0,460,40]:['fondo',0,460]],'kJ',500),
  g:['Antes de cada paso, que lo digan ellos.','El hueco de la barra del fondo tiene que llenarse con algo.','Cierra con la pregunta: ¿y dónde está ahora esa energía?','Resuelto.'],
- nota:'Verificado: 200 − 180 = 20 kJ. «En reposo» significa que al salir no hay cinética. Fácil equivocarse: decir que los 20 kJ se han perdido o gastado.'}));
+ nota:'Verificado: 500 − 460 = 40 kJ. «En reposo» significa que al salir no hay cinética. Fácil equivocarse: decir que los 40 kJ se han perdido o gastado.'}));
 
 /* 7. ANIMACIÓN DE LA PELOTA */
 pantallas.push(U.anim3d({sub:'2.3',ep:'2.3',parte:2,kick:K23},{id:'b3-pelota-3d',nombre:'pelota',titulo:'Animación: el balón que bota',min:3,
@@ -138,7 +138,7 @@ pantallas.push({id:'b3-bisagra',sub:'2.3',ep:'2.3',parte:2,kick:'2.3. ¿Seguimos
   'Cada opción delata una idea: pide que expliquen por qué no valen A, C y D.'],
  cuerpo:r=>'<p class="preg">Una pelota se deja caer y sube cada vez menos. ¿Qué ha pasado con la '+en('energía')+'?</p>'+
   dos(figBote(),O.map((o,k)=>'<p class="xl" style="margin:.5rem 0'+(r>=1&&k===1?';color:var(--ok,#15803d);font-weight:700':'')+'">'+'ABCD'[k]+') '+o+(r>=1&&k===1?' ✓':'')+
-   '<span style="display:block;font-size:.8em;font-weight:400;color:var('+(k===1?'--ok,#15803d':'--no,#b91c1c')+')'+(r>=2?'':';visibility:hidden')+'">'+(k===1?'':'✗ ')+W[k]+'</span></p>').join(''),380),
+   '<span style="display:block;font-size:.8em;font-weight:400;color:var('+(k===1?'--ok,#15803d':'--no,#b91c1c')+')'+(r>=2?'':';visibility:hidden')+'">'+(k===1?'':'✗ ')+W[k]+'</span></p>').join(''),380,'u5-fig'),
  rev:['',''],
  nota:'Verificado: sin cuentas. A: la energía se gasta. C: confunde fuerza y energía. D: recita la conservación sin mirar la forma. Formativa: no se registra.'});}
 
@@ -156,10 +156,10 @@ prac({id:'b3-prac1',sub:'2.2',parte:1,titulo:'El columpio',
  fig:hecho=>barras([['arriba',300,0],hecho?['abajo',0,290,10]:['abajo',0,290]],'J',300),
  nota:'Verificado: 300 − 290 = 10 J. Abajo se toma la potencial como cero.'});
 prac({id:'b3-prac2',sub:'2.2',parte:1,titulo:'La segunda cima',
- q:'Una vagoneta tiene en total '+kJ(200)+'. En la segunda cima, '+kJ(120)+' son de potencial y '+kJ(35)+' de térmica. ¿Cuánta es cinética?',
- pasos:['total: '+kJ(200)+'; potencial: '+kJ(120)+'; térmica: '+kJ(35),kJ(200),en('200\u202fkJ − 120\u202fkJ − 35\u202fkJ = 45\u202fkJ'),kJ(45)+' están ahora en la vagoneta, como cinética: en la cima todavía se mueve'],
- fig:hecho=>barras([hecho?['segunda cima',120,45,35]:['segunda cima',120,0,35]],'kJ',200),
- nota:'Verificado: 200 − 120 − 35 = 45 kJ. Fácil equivocarse: olvidar restar la térmica.'});
+ q:'Una vagoneta tiene en total '+kJ(300)+'. En la segunda cima, '+kJ(190)+' son de potencial y '+kJ(40)+' de térmica. ¿Cuánta es cinética?',
+ pasos:['total: '+kJ(300)+'; potencial: '+kJ(190)+'; térmica: '+kJ(40),kJ(300),en('300\u202fkJ − 190\u202fkJ − 40\u202fkJ = 70\u202fkJ'),kJ(70)+' están ahora en la vagoneta, como cinética: en la cima todavía se mueve'],
+ fig:hecho=>barras([hecho?['segunda cima',190,70,40]:['segunda cima',190,0,40]],'kJ',300),
+ nota:'Verificado: 300 − 190 − 40 = 70 kJ. Fácil equivocarse: olvidar restar la térmica.'});
 
 /* 13. DOS BOMBILLAS */
 {const L=[['primera',4,6],['segunda',1,9]].map(x=>({q:'La '+x[0]+': de '+J(10)+' eléctricos, '+J(x[1])+(x[1]>1?' salen':' sale')+' como luz visible y el resto acaba como térmica.',
