@@ -92,7 +92,7 @@ pantallas.push({id:'b4-resuelto',sub:'5',ep:'5',parte:1,kick:K5,titulo:'Dos preg
 pantallas.push({id:'b4-casa',sub:'6',ep:'6',parte:1,kick:K6,titulo:'Una casa que gasta menos',min:4,solo:1,cmin:3,
  g:['Dentro 20 °C, fuera 5 °C. ¿Qué harías para que saliera menos energía?','Bajar la calefacción.','Paredes más gruesas.','Un aislante dentro del muro.','Menos superficie. El doble de diferencia o de superficie, el doble de energía.','Al cuaderno: cuándo pasa más, cuándo menos y la casa. Tres minutos.'],
  cuerpo:r=>'<p class="preg">¿Qué harías para que saliera menos '+en('energía')+'?</p>'+
-  dos(F6.casa({ver:1}),L.map((t,k)=>oc(r>k,xl(t))).join('')+oc(r>=4,caja('El doble de diferencia o de superficie, el doble de '+en('energía')+'.',1.3)),420),
+  dos(F6.casa({ver:1}),L.map((t,k)=>oc(r>k,xl(t))).join('')+oc(r>=4,caja('El doble de diferencia o de superficie, el doble de '+en('energía')+'.',1.3)),340),
  rev:['','','',''],
  cuad:C(K6,[['Pasa más energía',['si hay más diferencia de temperatura, más superficie o un material más conductor']],['Pasa menos',['si la pared es más gruesa']]],ancho('22rem',F6.casa({f:['tejado','pared','ventana'],ver:1}))),
  nota:'Verificado: sin cuentas. Una casa no guarda calor: cede energía.'});}
