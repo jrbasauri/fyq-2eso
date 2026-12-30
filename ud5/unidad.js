@@ -25,6 +25,9 @@ st.textContent+='.pant .ap{opacity:.7}.ud-card.ud-ej{line-height:1.3;padding-blo
   '.ud-ej .dt{border-radius:.3rem;padding:0 .15rem}.ud-ej.p3 .dt{box-shadow:0 0 0 2px currentColor}.ud-ej .tch{text-decoration:line-through 2px #b91c1c}'+
   '.ud-ej .res{display:inline-block;border-radius:.35rem;padding:0 .3rem}.ud-ej.fin .res{box-shadow:0 0 0 3px #15803d}'+
   '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ud-ej .ud-st.ya{background:#3d3512}}:root[data-theme="dark"] .ud-ej .ud-st.ya{background:#3d3512}@media print{.pant .ap{opacity:1}}';
+/* figuras en modo oscuro: se aclaran los textos y flechas de color (no los rellenos) */
+const fig=R=>[['#8a6b00','#e3b341'],['#1d4ed8','#93b4ff'],['#c2410c','#fb923c']].map(([c,l])=>R+' .ud-an text[fill="'+c+'"]{fill:'+l+'}'+R+' .ud-an line[stroke="'+c+'"]{stroke:'+l+'}').join('');
+st.textContent+='@media (prefers-color-scheme:dark){'+fig(':root:not([data-theme="light"])')+'}'+fig(':root[data-theme="dark"]');
 document.head.appendChild(st);
 })();
 const NOM=['Datos','Fórmula','Sustituir','Resolver'];
