@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juego: cadenas de energía</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="juego.css?v=20261230a">
+<style>
+#esc{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:1rem 2rem;align-items:center;padding:1rem 2rem;background:radial-gradient(ellipse 62% 75% at 50% 62%,#8d4a92 0,#55297a 42%,#2b1856 75%,#1d1040 100%)}
+#dib{margin:0;background:#fff;border-radius:14px;padding:.8rem;text-align:center}#dib svg{display:block;width:100%;max-height:40vh}#dib figcaption{font-size:1.3rem;font-weight:700;line-height:1.2}
+#cad{display:flex;flex-wrap:wrap;gap:1rem .7rem;align-items:center;justify-content:center;margin:0;padding:0;list-style:none}
+#cad li{display:flex;align-items:center;gap:.7rem}
+#cad .op{color:#fff;font-size:2rem;font-weight:700;line-height:1}
+.hue{position:relative;display:grid;place-content:center;width:8.6rem;min-height:5.2rem;padding:.4rem;border:3px dashed #14213d;border-radius:12px;font-size:1.35rem;line-height:1.15;background:#fff}
+.hue small{display:block;font-weight:400;font-size:.95rem}
+.hue.llena{border-style:solid;border-color:var(--oro);background:#fbf3d5}.hue.bien{border:4px solid #15803d;background:#e9f7ec;opacity:1}.hue.mal{border:4px solid #b91c1c;background:#fdecec}
+.hue:disabled{opacity:1}.hue .sig{position:absolute;top:-.8rem;right:-.6rem;min-width:1.7rem;padding:0 .2rem;border-radius:1rem;background:#15803d;color:#fff;font-size:1.05rem;line-height:1.7rem}.hue.mal .sig{background:#b91c1c}
+footer{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:center;justify-content:space-between;padding:.7rem 1rem .8rem;border-top:1px solid #c9cfdb}
+#fic{display:flex;flex-wrap:wrap;gap:.5rem}#fic button{font-size:1.2rem;min-height:52px;border-color:var(--oro);background:#fbf3d5}
+#acc{display:flex;gap:.5rem;margin-left:auto}#acc button{font-size:1.2rem;min-height:52px}
+@media(min-width:1200px){#esc{grid-template-columns:minmax(0,23rem) minmax(0,1fr)}.hue{width:10rem;min-height:6.4rem;font-size:1.75rem}.hue small{font-size:1.15rem}#dib figcaption{font-size:1.5rem}#cad{gap:1.4rem .7rem}}
+@media(max-width:700px){#esc{grid-template-columns:minmax(0,1fr);padding:.75rem;gap:.9rem;align-content:start}#dib{padding:.4rem;display:flex;align-items:center;gap:.6rem;text-align:left}#dib svg{width:42%;max-height:none}#dib figcaption{font-size:1.15rem;flex:1}
+ #cad{gap:.75rem .35rem}#cad li{gap:.35rem}#cad .op{font-size:1.4rem;width:1.3rem;text-align:center}.hue{width:7.6rem;min-height:4rem;font-size:1.15rem}#fic button{font-size:1.05rem;min-height:46px;padding:.3rem .6rem}#fic{gap:.4rem}#acc{width:100%}#acc button{flex:1}#fb{min-height:4.2em}}
+</style></head><body>
+<script src="marco.js?v=20261230a"></script>
+<header><a id="volver" href="../index.html">← Volver</a><nav id="retos" aria-label="Retos"></nav></header>
+<section id="rt"><p id="que"></p><p id="fb" aria-live="polite"></p></section>
+<main id="esc"><figure id="dib"></figure><ol id="cad" aria-label="Cadena de energía"></ol></main>
+<footer><div id="fic" role="group" aria-label="Formas de energía"></div><div id="acc"><button id="bor" type="button">Borrar</button><button id="com" class="pri" type="button">Comprobar</button></div></footer>
+<script src="cadenas.js?v=20261230a"></script>
+</body></html>

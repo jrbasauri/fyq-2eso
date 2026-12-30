@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juego: la montaña rusa</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="juego.css?v=20261230a">
+<style>
+#ops{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#ops b{margin-right:.3rem}
+#ops button[aria-pressed=true]{background:var(--tinta);color:#fff}
+#esc{position:relative;flex:1 1 auto;min-height:290px;overflow:hidden;background:radial-gradient(ellipse 62% 75% at 50% 62%,#8d4a92 0,#55297a 42%,#2b1856 75%,#1d1040 100%)}
+#atras,#gl,#capa{position:absolute;inset:0;width:100%;height:100%}
+#msj{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1.6rem;padding:.5rem 1rem .7rem;align-items:center;border-top:1px solid #c9cfdb}
+#mandos{display:flex;gap:.2rem 1.6rem;flex-wrap:wrap}
+#mandos label{flex:1 1 12rem;max-width:34rem;display:grid;grid-template-columns:auto minmax(0,1fr) 3.4rem;gap:.6rem;align-items:center;font-weight:700;color:#1d4ed8}
+#mandos label.roz{color:var(--tinta)}#mandos .roz output{white-space:nowrap}
+#mandos input{width:100%;height:44px;margin:0;accent-color:currentColor}
+#mandos output{text-align:right;font-variant-numeric:tabular-nums}
+#sol{font-size:1.25rem;min-height:54px;min-width:9rem}
+footer small{grid-column:1/-1}
+@media(max-width:700px){footer{grid-template-columns:minmax(0,1fr);padding-block:.3rem .6rem}#esc{min-height:410px}#ops button{padding-inline:.6rem;flex:1 1 40%}#ops b{flex-basis:100%}#mandos label{flex-basis:100%;grid-template-columns:5.4rem minmax(0,1fr) 3.2rem}}
+</style></head><body>
+<script src="marco.js?v=20261230a"></script>
+<header><a id="volver" href="../index.html">← Volver</a><nav id="retos" aria-label="Retos"></nav></header>
+<section id="rt"><p id="que"></p><div id="ops" role="group" aria-label="Tu hipótesis"></div><p id="fb" aria-live="polite"></p></section>
+<div id="esc"><div id="msj">Cargando la escena 3D…</div><canvas id="atras"></canvas><canvas id="gl"></canvas><canvas id="capa" role="img" aria-label="Una vagoneta en una montaña rusa con tres cimas y, al lado, sus barras de energía"></canvas></div>
+<footer><div id="mandos">
+<label>1.ª cima<input type="range" min="1" max="11" step="1"><output></output></label>
+<label>2.ª cima<input type="range" min="1" max="11" step="1"><output></output></label>
+<label>3.ª cima<input type="range" min="1" max="11" step="1"><output></output></label>
+<label class="roz">Rozamiento<input type="range" min="0" max="30" step="5"><output></output></label></div>
+<button id="sol" class="pri" type="button">Soltar</button>
+<small id="nota"></small></footer>
+<script type="module" src="montana.js?v=20261230a"></script>
+</body></html>

@@ -4,7 +4,7 @@ import {T,TIN,pieza,grupo,caj,cil,esf,P,texto,g2,gr,W} from './arena.js';
 export const ORO='#8a6a00';
 /* relleno, tinta del número y relleno en el papel. El orden es fijo en toda la unidad */
 const EST={potencial:[ORO,'#fff','#6a6a6a'],'cinética':['#fff',ORO,'#fff'],'térmica':['#d9c98a','#14213d','#cfcfcf'],'química':['#e5e7eb','#14213d','#ececec'],radiante:['#fff','#14213d','#fff']};
-const ORDEN=Object.keys(EST),r1=(n,d)=>{const p=n.toFixed(d).replace(/\.?0+$/,'').split('.');return p.join(',')};
+const ORDEN=Object.keys(EST),r1=(n,d)=>String(+n.toFixed(d)).replace('.',',');
 const linea=(x,y,X,Y,c,w,r)=>{g2.save();g2.strokeStyle=c;g2.lineWidth=w;g2.setLineDash(r||[]);g2.beginPath();g2.moveTo(x,y);g2.lineTo(X,Y);g2.stroke();g2.restore()};
 const caja=(x,y,w,h,k,raya)=>{const e=EST[k];g2.save();g2.fillStyle=gr?e[2]:e[0];g2.fillRect(x,y,w,h);if(raya&&h>2){g2.beginPath();g2.rect(x,y,w,h);g2.clip();for(let i=-h;i<w;i+=9)linea(x+i,y+h,x+i+h,y,gr?'#777':ORO,1.6)}g2.restore();g2.save();g2.strokeStyle=gr?'#222':ORO;g2.lineWidth=2;g2.strokeRect(x,y,w,h);g2.restore()};
 const ancho=(t,z)=>{g2.font=`700 ${z}px Calibri,Carlito,sans-serif`;return g2.measureText(t).width};
@@ -17,14 +17,18 @@ export const barras=o=>{const[x,y,w,h]=o.r,N=o.n||o.casos.length,usa=ORDEN.filte
   /* leyenda en una o dos filas */
   const wl=k=>ancho(k,z*.95)+z*2.1;let filas=[[]],s=0;if(leg)for(const k of usa){if(s+wl(k)>w-2*m&&filas.at(-1).length){filas.push([]);s=0}filas.at(-1).push(k);s+=wl(k)}
   const hl=leg?filas.length*z*1.45:0,top=y+z*(o.tit?3.3:2.1),base=y+h-m-hl-z*(dob?2.5:1.4),H=base-top,e=H/(o.tope||o.total),paso=(w-2*m)/N,bw=Math.min(paso*(o.ancha||.52),z*(o.ancha?9:4.6)),off=o.ancha?0:-z*.45;
+  /* la unidad va en todos los números o en ninguno; si no cabe, queda en el total */
+  const uni=o.casos.every(c=>c.num===false||c.p.every(q=>q[1]*e<z*1.3||ancho(r1(q[1],o.d??2)+'\u00a0'+o.u,z)<=bw-5))&&paso>z*4.2?'\u00a0'+o.u:'';
   if(o.tit)texto(o.tit,x+w/2,y+z*1.05,{fondo:false,z:z*1.05});
   const yt=base-o.total*e;linea(x+m,base,x+w-m,base,gr?'#222':TIN,2);
-  o.casos.forEach((c,i)=>{const cx=x+m+paso*(i+.5)+off,x0=cx-bw/2;let a=base,ul=1e9;
+  o.casos.forEach((c,i)=>{const cx=x+m+paso*(i+.5)+off,x0=cx-bw/2;let a=base;const lado=[];
     const P0=o.libre?c.p:[...c.p].sort((p,q)=>ORDEN.indexOf(p[0])-ORDEN.indexOf(q[0]));
     P0.forEach(([k,v,de])=>{if(v*e<.6)return;const hh=v*e;a-=hh;caja(x0,a,bw,hh,k,k==='radiante');
       if(de){const L=[k,de],zz=Math.max(Math.min(12,bw/5.6),Math.min(z,bw/6.2));if(hh>zz*2.4){L.forEach((t,j)=>texto([[t,EST[k][1]==='#fff'&&!gr?'#fff':gr&&k==='potencial'?'#fff':EST[k][1]]],cx,a+hh/2+(j-.5)*zz*1.1,{fondo:k==='radiante',z:zz}))}else if(hh>zz*1.15)texto([[k,EST[k][1]]],cx,a+hh/2,{fondo:k==='radiante',z:zz*.95})}
-      else if(c.num!==false){let t=r1(v,o.d??2)+(paso>z*5.2||hh>z*1.3?'\u00a0'+o.u:'');if(hh>z*1.3&&ancho(t,z)>bw-5)t=r1(v,o.d??2);if(hh>z*1.3){if(k==='potencial'){g2.save();g2.font=`700 ${z}px Calibri,Carlito,sans-serif`;g2.fillStyle='#fff';g2.textAlign='center';g2.textBaseline='middle';g2.fillText(t,cx,a+hh/2+z*.05);g2.restore()}else texto([[t,EST[k][1]]],cx,a+hh/2,{fondo:false,z})}
-        else{let ly=Math.min(a+hh/2,ul-z*1.1);ul=ly;if(Math.abs(ly-yt)<z*.75)ly=yt+z*.75;texto([[t,TIN]],x0+bw+z*.25,ly,{al:'left',fondo:false,z:z*.95})}}});
+      else if(c.num!==false){const t=r1(v,o.d??2)+uni;if(hh>z*1.3){if(k==='potencial'){g2.save();g2.font=`700 ${z}px Calibri,Carlito,sans-serif`;g2.fillStyle='#fff';g2.textAlign='center';g2.textBaseline='middle';g2.fillText(t,cx,a+hh/2+z*.05);g2.restore()}else texto([[t,EST[k][1]]],cx,a+hh/2,{fondo:false,z})}
+        else{lado.push([a+hh/2,t])}}});
+    /* números de los tramos estrechos: al lado, de arriba abajo y sin tocarse */
+    let u=yt-z*.35;for(const[q,t]of lado.reverse()){u=Math.max(q,u+z*1.1);texto([[t,TIN]],x0+bw+z*.25,u,{al:'left',fondo:false,z:z*.95})}
     (Array.isArray(c.n)?c.n:[c.n]).forEach((t,j)=>texto(t,cx,base+z*(.85+j*1.05),{fondo:false,z:z*.95}))});
   linea(x+m,yt,x+w-m,yt,gr?'#222':'#475569',2,[7,5]);texto(o.rot||('total: '+r1(o.total,o.d??2)+'\u00a0'+o.u),x+m,yt-z*.75,{al:'left',fondo:false,z});
   filas.forEach((f,j)=>{let X=x+(w-f.reduce((q,k)=>q+wl(k),0)+z*.6)/2;const Y=y+h-m-hl+z*(j*1.45+.75);if(leg)f.forEach(k=>{caja(X,Y-z*.45,z*.9,z*.9,k,k==='radiante');texto(k,X+z*1.2,Y,{al:'left',fondo:false,z:z*.95});X+=wl(k)})})};
