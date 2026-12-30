@@ -31,3 +31,23 @@ jobs:
           /tmp/v/bin/pip install -q playwright
           /tmp/v/bin/playwright install --with-deps chromium
       - run: /tmp/v/bin/python pruebas/ud4.py todos
+  pantallas-ud5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # la UD5 aún puede no estar en la rama: entonces no hay nada que recorrer
+      - id: hay
+        run: test -d ud5 && echo si=1 >> "$GITHUB_OUTPUT" || true
+      # Carlito mide igual que Calibri: sin ella el texto ocuparía más que en el aula
+      - if: steps.hay.outputs.si
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-crosextra-carlito
+      - if: steps.hay.outputs.si
+        run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q playwright
+          /tmp/v/bin/playwright install --with-deps chromium
+      - if: steps.hay.outputs.si
+        run: /tmp/v/bin/python pruebas/ud5.py todos
