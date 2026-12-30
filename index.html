@@ -17,6 +17,7 @@ a.u:hover{border-color:var(--band);background:var(--soft)}
 .num{grid-row:1/span 2;align-self:center;display:grid;place-items:center;width:56px;height:56px;border-radius:.45rem;background:var(--band);color:#fff;font-size:1.75rem;font-weight:700}
 .u b{align-self:center;font-size:1.2rem;line-height:1.25}.u b:last-child{grid-row:1/span 2}
 .u.no{background:transparent;border-style:dashed;color:var(--muted)}.no .num{background:var(--soft);color:var(--muted)}.no small{font-size:.9rem}
+a.u.hoy,.u.hoy{border:3px solid var(--acc);background:var(--soft)}.aqui{justify-self:start;align-self:center;margin-top:4px;padding:1px 10px;border-radius:.3rem;background:var(--acc);color:#fff;font-size:.95rem;font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 footer{margin-top:28px}footer a{display:inline-block;min-height:44px;padding:10px 0;font-size:.95rem}
 @media(min-width:700px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -27,7 +28,7 @@ footer{margin-top:28px}footer a{display:inline-block;min-height:44px;padding:10p
 <a class="tempo" href="tempo/"><b>Temporización</b>Qué hemos dado ya, qué queda por dar y el calendario de las próximas clases</a>
 <h2>Unidades</h2>
 <ul>
-<!-- Para añadir una unidad: copiar la carpeta de la anterior como udN/ y cambiar aquí su tarjeta -->
+<!-- Para añadir una unidad: copiar la carpeta de la anterior como udN/ y cambiar aquí su tarjeta. La que se está dando la resalta actual.js -->
 <li><div class="u no"><span class="num" aria-hidden="true">1</span><span class="vh">Unidad 1: </span><b>El sonido</b><small>Todavía sin app</small></div></li>
 <li><div class="u no"><span class="num" aria-hidden="true">2</span><span class="vh">Unidad 2: </span><b>La luz</b><small>Todavía sin app</small></div></li>
 <li><a class="u" href="ud3/"><span class="num" aria-hidden="true">3</span><span class="vh">Unidad 3: </span><b>El movimiento de los cuerpos</b></a></li>
@@ -35,4 +36,4 @@ footer{margin-top:28px}footer a{display:inline-block;min-height:44px;padding:10p
 <li><a class="u" href="ud5/"><span class="num" aria-hidden="true">5</span><span class="vh">Unidad 5: </span><b>La energía</b></a></li>
 </ul>
 <footer><a href="privacidad/">Privacidad y protección de datos</a></footer>
-</main></body></html>
+</main><script src="actual.js?v=20261230a"></script></body></html>
