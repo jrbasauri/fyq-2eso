@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juego: la junta del puente</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="juego.css?v=20261230m">
+<style>
+#ops,#mej{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#ops b,#mej b{margin-right:.3rem}
+#ops button[aria-pressed=true],#mej button[aria-pressed=true]{background:var(--tinta);color:#fff}
+#esc{position:relative;flex:1 1 auto;min-height:290px;overflow:hidden;background:radial-gradient(ellipse 62% 75% at 50% 62%,#8d4a92 0,#55297a 42%,#2b1856 75%,#1d1040 100%)}
+#atras,#gl,#capa{position:absolute;inset:0;width:100%;height:100%}
+#msj{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1.6rem;padding:.5rem 1rem .7rem;align-items:center;border-top:1px solid #c9cfdb}
+footer label{display:grid;grid-template-columns:auto minmax(0,1fr) 4.4rem;gap:.8rem;align-items:center;font-weight:700;color:#1d4ed8;max-width:60rem}
+footer input{width:100%;height:44px;margin:0;accent-color:currentColor}footer output{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sol{font-size:1.25rem;min-height:54px;min-width:9rem}footer small{grid-column:1/-1}
+.falta #mej button,.falta #ops button{background:#fff;box-shadow:none;animation:none}.falta .pide button{background:#ffc400!important;color:var(--tinta)!important;box-shadow:0 0 0 4px #ffc40066!important}
+@media(max-width:700px){footer{grid-template-columns:minmax(0,1fr);padding-block:.3rem .4rem;gap:.3rem;position:sticky;bottom:0;background:#fff;z-index:2}footer small{font-size:.78rem;line-height:1.2}#esc{min-height:340px}#sol{min-height:46px}#ops button,#mej button{padding-inline:.6rem;flex:1 1 40%}#ops b,#mej b{flex-basis:100%}}
+</style></head><body>
+<script src="marco.js?v=20261230m"></script>
+<header><a id="volver" href="../index.html">← Volver</a><nav id="retos" aria-label="Retos"></nav></header>
+<section id="rt"><p id="que"></p><p id="dat"></p><div id="ops" role="group" aria-label="Tu predicción"></div><p id="fb" aria-live="polite"></p></section>
+<div id="esc"><div id="msj">Cargando la escena 3D…</div><canvas id="atras"></canvas><canvas id="gl"></canvas><canvas id="capa" role="img" aria-label="Un puente con una junta en un extremo y, ampliada, la junta con una regla en milímetros"></canvas></div>
+<footer><label>Anchura de la junta<input id="jun" type="range" min="5" max="90" step="5"><output></output></label><button id="sol" class="pri" type="button">Que llegue el verano</button><small id="nota"></small></footer>
+<script type="module" src="puente.js?v=20261230m"></script>
+</body></html>
