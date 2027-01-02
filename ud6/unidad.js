@@ -21,16 +21,19 @@ st.textContent='@media (max-width:500px){.pant .pbody>*:has(.ud-cards,.b3c),.pan
   '.ud-card.ud-ej{font-size:1.5rem;cursor:default}@media (max-width:700px){.ud-card.ud-ej{font-size:1.1rem}}'+
   '.ud-fin td,.ud-fin th{white-space:nowrap}@media (max-width:700px){.ud-fin table.t{font-size:.9rem}.ud-fin td,.ud-fin th{padding:.3rem .35rem;min-width:0}}'+
   '@media (prefers-color-scheme:dark){'+oscuro(':root:not([data-theme="light"])')+rojo(':root:not([data-theme="light"])')+'}'+oscuro(':root[data-theme="dark"]')+rojo(':root[data-theme="dark"]');
-st.textContent+='.pant .ap{opacity:.85}@media (max-width:999px){.pcasa-t{min-height:44px;align-items:center}.pcuad .alc .tmin .btn{min-height:calc(44px / var(--fit,1))}.pant .rec-pant:has(iframe[src^="juegos/"]){min-height:33rem}.pant .pbody.concasa:has(iframe[src^="juegos/"]){grid-template-rows:max-content auto;overflow-y:auto}}.ud-card.ud-ej{line-height:1.3;padding-block:.3rem}.ud-ej .ud-st{margin-block:.1rem;border-left:6px solid transparent}.ud-ej .ud-st.ya{background:#fff4c2;border-left-color:#f2b705}'+
+st.textContent+='.pant .ap{opacity:.85}@media (max-width:700px){button.btn,select,.exnum input[type=text],#modo-clase,#modo-cuaderno,#modo-examen,.home{min-height:44px}}@media (max-width:999px){.pcasa-t{min-height:44px;align-items:center}.pcuad .alc .tmin .btn{min-height:calc(44px / var(--fit,1))}.pant .rec-pant:has(iframe[src^="juegos/"]){min-height:33rem}.pant .pbody.concasa:has(iframe[src^="juegos/"]){grid-template-rows:max-content auto;overflow-y:auto}}.ud-card.ud-ej{line-height:1.3;padding-block:.3rem}.ud-ej .ud-st{margin-block:.1rem;border-left:6px solid transparent}.ud-ej .ud-st.ya{background:#fff4c2;border-left-color:#f2b705}'+
   '.ud-ej .dt{border-radius:.3rem;padding:0 .15rem}.ud-ej.p3 .dt{box-shadow:0 0 0 2px currentColor}.tch{text-decoration:line-through 2px #b91c1c}'+
   '.ud-ej .res{display:inline-block;border-radius:.35rem;padding:0 .3rem}.ud-ej.fin .res{box-shadow:0 0 0 3px #15803d}'+
   '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ud-ej .ud-st.ya{background:#3d3512}}:root[data-theme="dark"] .ud-ej .ud-st.ya{background:#3d3512}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ud-card.ud-hl{background:#3d3512!important}:root:not([data-theme="light"]) .ud-new{background:#574a10}}:root[data-theme="dark"] .ud-card.ud-hl{background:#3d3512!important}:root[data-theme="dark"] .ud-new{background:#574a10}@media print{.pant .ap{opacity:1}}';
 /* figuras en modo oscuro: se aclaran los textos y flechas de color (no los rellenos) */
 const fig=R=>[['#8a6b00','#e3b341'],['#A8327A','#F29AC8'],['#1d4ed8','#93b4ff'],['#c2410c','#fb923c']].map(([c,l])=>R+' .ud-an text[fill="'+c+'"]{fill:'+l+'}'+R+' .ud-an line[stroke="'+c+'"]{stroke:'+l+'}').join('');
 st.textContent+='@media (prefers-color-scheme:dark){'+fig(':root:not([data-theme="light"])')+'}'+fig(':root[data-theme="dark"]');
-/* lo atenuado, en modo claro: dorado más oscuro para que siga leyéndose */
-const ap=R=>R+' .ap [style*="color:#8a6"]{color:#6b5200!important}';
+/* modo claro: dorado y verde algo más oscuros, para que se lean también sobre fondo de color y atenuados */
+const ap=R=>R+' [style*="color:#8a6"]{color:#7d6000!important}'+R+' .ap [style*="color:#8a6"]{color:#6b5200!important}'+R+' .fb.good,'+R+' .fb.good *{color:#126b33}'+R+' .ejt{color:#0c6b63}';
 st.textContent+='@media (prefers-color-scheme:light){'+ap(':root:not([data-theme="dark"])')+'}'+ap(':root[data-theme="light"]');
+/* repaso exprés en modo oscuro: botones y fichas sin rellenar, en azul claro; correcto e incorrecto, más claros */
+const xp=R=>[[' .xp-ini .xp-b:not(.on):not(.pri)','#a9cdf0'],[' .xp-nav .xp-b:not(.pri)','#a9cdf0'],[' .xp-tab:not(.on)','#a9cdf0'],[' .xp-tab.ok:not(.on)','#4ade80'],[' .xp-tab.mok:not(.on)','#4ade80'],[' .rp-o.ok .rp-oh>b','#10181f'],[' .rp-o.no .rp-oh>b','#10181f'],[' .xp-mk.y:not(.on)','#4ade80'],[' .xp-mk.n:not(.on)','#fca5a5'],[' .xp-tab.mko:not(.on)','#fca5a5']].map(x=>R+x[0]+'{color:'+x[1]+';border-color:'+x[1]+'}').join('');
+st.textContent+='@media (prefers-color-scheme:dark){'+xp(':root:not([data-theme="light"])')+'}'+xp(':root[data-theme="dark"]');
 document.head.appendChild(st);
 })();
 const NOM=['Datos','Fórmula','Sustituir','Resolver'];
@@ -42,10 +45,10 @@ const marca=p=>{const txt=h=>h.replace(/<[^>]+>/g,' '),en=h=>(txt(h).match(CANT)
     pon=h=>h.split(/(<[^>]+>)/).map((s,i)=>i%2?s:s.replace(re,'<span class="dt">$&</span>')).join('');
   return[pon(p[0]),p[1],pon(p[2]),p[3]]};
 /* Número y unidad de energía, temperatura o tanto por ciento, siempre en la misma línea (formulas.js, común, solo une N, kg, m, s…) */
-const JU=/(\d) (?=(?:kW·h|kWh|kcal|cal|kJ|J|mm|°C|°F|K|%)(?![\wáéíóúñ]))/g,une=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+const JU=/(\d) (?=(?:kW·h|kWh|kcal|cal|kJ|J|mm|L|°C|°F|K|%)(?![\wáéíóúñ]))/g,une=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){if(!JU.test(n.data)){JU.lastIndex=0;continue}JU.lastIndex=0;if(!n.parentElement.closest('svg,script,style,textarea,select'))n.data=n.data.replace(JU,'$1\u00a0')}};
 /* la fórmula ya envuelta («= 16,5») se lleva también su unidad */
-const UN1=/^[ \u00a0]((?:kW·h|kWh|kcal|cal|kJ|J|mm|°C|°F|K|%)(?![\wáéíóúñ]))/,unidadF=()=>document.querySelectorAll('.fq-f').forEach(f=>{const n=f.nextSibling;if(!n||n.nodeType!==3||f.closest('svg'))return;const m=UN1.exec(n.data);if(m&&/\d$/.test(f.textContent)){n.data=n.data.slice(m[0].length);f.append('\u00a0'+m[1])}});
+const UN1=/^[ \u00a0]((?:kW·h|kWh|kcal|cal|kJ|J|mm|L|°C|°F|K|%)(?![\wáéíóúñ]))/,unidadF=()=>document.querySelectorAll('.fq-f').forEach(f=>{const n=f.nextSibling;if(!n||n.nodeType!==3||f.closest('svg'))return;const m=UN1.exec(n.data);if(m&&/\d$/.test(f.textContent)){n.data=n.data.slice(m[0].length);f.append('\u00a0'+m[1])}});
 let espU=false;new MutationObserver(()=>{if(espU)return;espU=true;queueMicrotask(()=>{espU=false;une();unidadF()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 UDH.apartado('anim3d',(host,ses,o)=>{UDH.vars.activo=RECS.visor(host,o,()=>{const h=UDH.vars.hookPaso;if(h)h()})});
 UDH.apartado('juego3d',(host,ses,o)=>{UDH.vars.activo=RECS.juego(host,o,()=>{const h=UDH.vars.hookPaso;if(h)h()})});
