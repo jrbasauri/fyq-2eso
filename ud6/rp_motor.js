@@ -146,7 +146,7 @@ function ui(H){
     '<div class="rp-body"><h1>Preparar la RP</h1>'+
     '<div><p class="rp-m">Grupo</p><div class="rp-row">'+gs.map(g=>'<button type="button" class="rp-b'+(g===st.g?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')+'</div></div>'+
     '<div><p class="rp-m">Alumnado presente que responde</p><div class="rp-row"><input type="number" id="rp-n" min="1" max="40" value="'+(st.g?nGet(st.g):'')+'"><span class="rp-m">Se usa para calcular los «sin respuesta» y el 25 %.</span></div></div>'+
-    '<div><p class="rp-m">Contenido dado hasta (inclusive)</p><div class="rp-row"><select id="rp-h">'+eps().map(e=>'<option value="'+e+'"'+(e===hd.val?' selected':'')+'>'+e+' '+REG.ETQ[e]+'</option>').join('')+'</select>'+
+    '<div><p class="rp-m">Contenido dado hasta (inclusive)</p><div class="rp-row"><select id="rp-h" aria-label="Contenido dado hasta">'+eps().map(e=>'<option value="'+e+'"'+(e===hd.val?' selected':'')+'>'+e+' '+REG.ETQ[e]+'</option>').join('')+'</select>'+
     '<span class="rp-m" id="rp-hs">'+(hd.sug?'Propuesto por el registro de clase.':'Elígelo a mano.')+'</span></div></div>'+
     '<p class="rp-m">Tiempo por pregunta (inicial → medido): '+['rec','c1','c2'].map(c=>CL[c]+' '+T0[c]+' s → '+(calN(c)>=N_CAL?tResp(c)+' s (n='+calN(c)+')':'sin calibrar (n='+calN(c)+'/'+N_CAL+')')).join('; ')+'</p>'+(H.TEST||!H.getReg()?'<p class="rp-warn">Esta sesión no guarda en el registro (modo prueba o navegador sin marcar como docente).</p>':'')+
     '</div><div class="rp-nav">'+[5,10].map(m=>'<button type="button" class="'+(m===dur?'rp-main':'rp-sec')+'" id="rp-go'+m+'"'+(st.g?'':' disabled style="opacity:.5"')+'>RP '+m+' min</button>').join('')+'</div>';
