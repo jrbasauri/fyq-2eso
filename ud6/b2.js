@@ -2,7 +2,7 @@
    Figuras de UDH.F6; las locales usan solo line, rect, circle, text y g. */
 (function(){
 'use strict';
-const {C,A}=window.UDH,{tarjetas}=UDH.L,H=UDH.H,F6=UDH.F6,U=UDH.U6,{te,nb}=U;
+const {C}=window.UDH,{tarjetas}=UDH.L,H=UDH.H,F6=UDH.F6,U=UDH.U6,{te,nb}=U;
 const K3='3. La dilatación térmica',K31='3.1. Cuánto se alarga una barra';
 
 const oc=H.oc,movil=()=>innerWidth<=700;
@@ -10,19 +10,9 @@ const dos=(fig,txt,base)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;al
 const caja=(h,t)=>'<p class="box" style="font-size:'+(t||1.5)+'rem">'+h+'</p>';
 const ancho=(w,h)=>'<div style="width:'+w+';max-width:100%;margin:0 auto">'+h+'</div>';
 const xl=h=>'<p class="xl" style="margin:.4rem 0">'+h+'</p>';
-const rep=v=>'<p style="text-align:center;margin:.3rem 0 0"><button type="button" class="btn" data-rep aria-label="Repetir la animación" style="white-space:nowrap;min-height:44px'+(v?'':';visibility:hidden')+'">↻ Repetir</button></p>';
 const svg=(w,h,s,lab,max)=>H.svgF(w,h,s,lab,60).replace(/max-width:\d+px/,'max-width:'+(max||'100%'));
 const ln=(x1,y1,x2,y2,c,w)=>H.lin(x1,y1,x2,y2,c||'currentColor',w||2.5,' stroke-linecap="round"');
 const tx=(x,y,t,s,c)=>'<text x="'+x+'" y="'+y+'" font-size="'+(s||20)+'" font-weight="700" text-anchor="middle" fill="'+(c||'currentColor')+'">'+t+'</text>';
-const AZ='#1d4ed8';
-
-/* barra vista por dentro: 5 filas de 12. k = 0 fría, 1 caliente (un 8 % más separadas y el mismo radio); u anima la vibración y acaba quieta */
-const figDentro=(k,u)=>{const sx=44*(1+.08*k),sy=30*(1+.08*k),x0=24,y0=40,a=u>0&&u<1?5*(1+k):0;let s='<rect x="'+(x0-16)+'" y="'+(y0-20)+'" width="'+(11*sx+32)+'" height="'+(4*sy+40)+'" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/>';
-  for(let f=0;f<5;f++)for(let c=0;c<12;c++){const i=f*12+c,x=x0+c*sx+a*Math.sin(u*40+i*1.7),y=y0+f*sy+a*Math.cos(u*37+i*2.3),d=(5+7*k)*(.7+((i*7)%5)/8),g=i*2.4;
-    s+=ln((x+Math.cos(g)*10).toFixed(1),(y+Math.sin(g)*10).toFixed(1),(x+Math.cos(g)*(10+d)).toFixed(1),(y+Math.sin(g)*(10+d)).toFixed(1),null,2)+'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8" fill="#8a929c"/>'}
-  const fin=x0-16+11*44+32;
-  if(k>0)s+=ln(fin,8,fin,196,null,1.5)+ln(fin,200,x0+11*sx+16,200,AZ,6)+tx(fin-60,206,'se alarga',20,AZ);
-  return svg(580,214,s,k>0?'La barra caliente es más larga: las mismas 60 partículas, del mismo tamaño, más separadas y con más movimiento':'Barra vista por dentro: 5 filas de 12 partículas iguales','100%')};
 
 const pantallas=[];
 
@@ -31,8 +21,6 @@ pantallas.push({id:'b2-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 2',tit
  cuerpo:()=>U.indice('b2',[['3',K3],['3',K31]])+
   '<p class="box" style="max-width:36em;font-size:1.25rem"><b>Libro, p. 237.</b><br>En clase: actividad 6.<br>Deberes: actividades 26 y 27 (p. 244).</p>',
  nota:'Verificado: sin cuentas. Deberes: actividades 26 y 27 de la p. 244.'});
-
-/* La pantalla b2-bola-v (vídeo de la bola y el aro) va aquí, si hay un vídeo comprobado. */
 
 pantallas.push({id:'b2-tapa',sub:'3',ep:'3',parte:1,kick:K3,titulo:'La tapa atascada',min:2,solo:1,
  g:['Truco de cocina: que expliquen por qué funciona.',
@@ -50,15 +38,12 @@ pantallas.push({id:'b2-dilatacion',sub:'3',ep:'3',parte:1,kick:K3,titulo:'¿Qué
   'Se dilatan más los gases que los líquidos, y los líquidos más que los sólidos.',
   'Al cuaderno: dilatación térmica y el dibujo. Cinco minutos.'],
  cuerpo:r=>'<p class="preg">Al calentar la barra, ¿qué cambia dentro?</p>'+
-  dos('<div data-barra>'+figDentro(r>=1?1:0,1)+'</div>'+rep(r>=1),
+  dos('<div>'+U.dilata(r>=1,{regla:r>=2})+'</div>'+U.rep(r===1),
   (r<1?'<p class="xl" style="margin:.2rem 0">¿Partículas más grandes, más partículas o más separadas?</p>':xl('Vibran más y están <b>más separadas</b>: la barra se alarga. El dibujo lo exagera.'))+
   oc(r>=2,xl('Una partícula antes y después: <span style="display:inline-block;width:1em;height:1em;border-radius:50%;background:#8a929c;vertical-align:middle"></span> = <span style="display:inline-block;width:1em;height:1em;border-radius:50%;background:#8a929c;vertical-align:middle"></span>. <b>No crecen.</b>'))+
   oc(r>=3,caja('Se dilatan más: <b>gases</b>, después <b>líquidos</b> y después <b>sólidos</b>.')+H.clave(1,'<b>Se separan; no crecen</b>')),640),
  rev:['','',''],
- anim:(el,r)=>{const g=el.querySelector('[data-barra]'),b=el.querySelector('[data-rep]'),o={dur:4000,de:0,a:1,cada:t=>{g.innerHTML=figDentro(Math.min(1,t*1.4),t)}};
-  let parar=A.corre('b2-dilatacion',r,v=>v===1?o:null);
-  if(b)b.onclick=ev=>{if(parar)parar(false);parar=A.reloj(o);if(ev.detail)b.blur()};
-  return f=>{if(parar)parar(f)}},
+ anim:(el,r)=>U.anima(el,'b2-dilatacion',r===1?1:0,3500,U.cuadroDilata),
  cuad:C(K3,[['Dilatación térmica',['aumento de volumen de un cuerpo cuando sube su temperatura','pasa en casi todos los cuerpos']],['Por dentro',['las partículas se mueven más y se separan; <b>no crecen</b>']],['Cuánto',['gases más que líquidos, y líquidos más que sólidos']]],
   ancho('19rem',F6.barra({L0:1,mat:'fría',part:1})+F6.barra({L0:1,mat:'caliente',part:1,ver:1}))),
  nota:'Verificado: sin cuentas; la separación del dibujo está exagerada. Excepción: el agua entre 0 y 4 °C encoge al calentarse.'});
@@ -107,7 +92,9 @@ pantallas.push({id:'b2-bisagra',sub:'3',ep:'3',parte:1,kick:'3. ¿Seguimos?',tit
    (W[k]?'<span style="display:block;font-size:.8em;color:var(--no,#b91c1c)'+(r>=2?'':';visibility:hidden')+'">✗ '+W[k]+'</span>':'')+'</p>').join(''),
  rev:['',''],nota:'Verificado: sin cuentas. Formativa: no se registra.'});}
 
-/* La pantalla b2-juego («La junta del puente», solo alumno) va aquí. */
+pantallas.push(U.juego({sub:'3',ep:'3.1',parte:1,alu:1,kick:'3.1. Juego'},{id:'b2-juego',url:'puente.html#r1',titulo:'Juego: la junta del puente',min:3,
+ g:['En casa. Calcula cuánto se alarga el puente antes de elegir la junta.'],
+ nota:'Verificado: alargamientos de 52,8, 43,2 y 36 mm; valen juntas de 55, 45 y 40 mm. Todo el alargamiento va a una sola junta.'}));
 
 pantallas.push(U.ejPag({sub:'3',ep:'3.1',parte:1,kick:'3.1. Practica',alu:1},{id:'b2-prac1',titulo:'El perfil de aluminio',min:3,
  q:'Un perfil de aluminio mide '+nb('25 m')+' a '+te('10 °C')+'. ¿Cuánto mide a '+te('30 °C')+'? (α = 0,024)',

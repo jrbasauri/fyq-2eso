@@ -31,7 +31,13 @@ pantallas.push({id:'b3-portada',sub:'portada',ep:'-',parte:1,kick:'Bloque 3',tit
   '<p class="box" style="max-width:36em;font-size:1.25rem"><b>Libro, pp. 238-239.</b><br>En clase: actividad 7 (a, b y c).<br>Deberes: actividades 31 y 32 (p. 244). En la 32, fíjate en las temperaturas, no en los colores.</p>',
  nota:'Verificado: sin cuentas.'});
 
-/* La pantalla b3-equilibrio-3d (animación 3D) va aquí. */
+pantallas.push(U.anim3d({sub:'4',ep:'4',parte:1,kick:K4},{id:'b3-equilibrio-3d',nombre:'equilibrio',titulo:'Animación: dos bloques que se juntan',min:4,
+ g:['Votan: ¿qué marcará cada termómetro al final? Apunta las respuestas.',
+  'Miren la zona de contacto: ahí chocan las rápidas con las lentas.',
+  'Miren los dos termómetros a la vez: lo que baja uno lo sube el otro. La flecha es más fina.',
+  'Los dos a 40 °C. ¿Se han parado las partículas? No: vibran igual en los dos bloques.',
+  'Los tres momentos. 40 °C es la media solo porque los bloques son iguales.'],
+ nota:'Sin contar lo que pasa al aire. No decir que los dos cuerpos acaban siempre con la misma energía térmica: lo que se iguala es la temperatura.'}));
 
 pantallas.push({id:'b3-calor',sub:'4',ep:'4',parte:1,kick:K4,titulo:'La leche en el agua fría',min:4,solo:1,cmin:4,
  g:['Que contesten: ¿quién cede energía a quién?','La leche, que está a más temperatura, cede energía al agua.','Esa energía que pasa es el calor. Ningún cuerpo «tiene» calor.','Se para cuando las dos marcan lo mismo: equilibrio térmico.','Al cuaderno: calor, equilibrio y el dibujo. Cuatro minutos.'],

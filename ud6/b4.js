@@ -38,7 +38,14 @@ pantallas.push({id:'b4-tres',sub:'5',ep:'5',parte:1,kick:K5,titulo:'Una hoguera 
   rej(3,[['cond','Sujeta una varilla','Por el <b>metal</b>'],['conv','Mano encima','Con el <b>aire que sube</b>'],['rad','Sentada a un lado','Por <b>radiación</b>']].map((x,k)=>'<div style="text-align:center">'+F6.vias({q:x[0],ver:r>k?1:0})+xl(x[1])+oc(r>k,xl(x[2]))+'</div>').join('')),
  rev:['','',''],nota:'Verificado: sin cuentas. En cada caso se pregunta por el proceso principal.'});
 
-/* La pantalla b4-conduccion-3d (animación 3D) va aquí. */
+pantallas.push(U.anim3d({sub:'5',ep:'5.1',parte:1,kick:K51},{id:'b4-conduccion-3d',nombre:'conduccion',titulo:'Animación: qué viaja por la varilla',min:4,
+ g:['Dos preguntas para votar: cuál cae antes y qué viaja por la varilla.',
+  'Junto a la llama vibran más y chocan con las vecinas. La energía pasa de una a otra.',
+  'Que sigan a la marcada: vibra más, pero está donde estaba.',
+  'Caen por orden, de la más cercana a la llama a la más lejana.',
+  'Cobre y madera en la misma agua caliente. ¿Cuál deja pasar antes la energía?',
+  'Pasa la energía, no la materia. Eso es lo que resume la página siguiente.'],
+ nota:'Sin tiempos ni números. En los metales también ayudan los electrones: no se dice en 2.º. La madera va en agua caliente, no en la llama.'}));
 
 pantallas.push({id:'b4-conduccion',sub:'5',ep:'5.1',parte:1,kick:K51,titulo:'Por la varilla',min:3,solo:1,cmin:3,
  g:['La barra tiene un extremo en la llama.','La energía pasa de partícula a partícula, por choques.','Ninguna partícula se ha movido de sitio.','Unos materiales la dejan pasar deprisa y otros despacio.','Al cuaderno: conducción, conductores, aislantes y el dibujo. Tres minutos.'],
@@ -60,7 +67,14 @@ pantallas.push({id:'b4-metalfrio',sub:'5',ep:'5.1',parte:1,kick:K51,titulo:'El b
   oc(r>=3,caja('La piel no mide la temperatura: nota lo deprisa que cede '+en('energía')+'.')+H.clave(1,'<b>Misma temperatura, distinta rapidez</b>')),
  rev:['','',''],nota:'Verificado: sin cuentas.'});}
 
-/* La pantalla b4-conveccion-3d (animación 3D) va aquí. */
+pantallas.push(U.anim3d({sub:'5',ep:'5.2',parte:1,kick:K52},{id:'b4-conveccion-3d',nombre:'conveccion',titulo:'Animación: el agua que da la vuelta',min:4,
+ g:['Votan: ¿hacia dónde irá el color? Que lo señalen con el dedo.',
+  'Se calienta, se dilata, es menos densa y sube. Decidlo en ese orden.',
+  'Arriba cede energía, vuelve a ser más densa y baja por el otro lado.',
+  'La misma porción ha vuelto. ¿Qué se mueve aquí que en la varilla no? La materia.',
+  'Ahora calentamos el otro por arriba. ¿Por qué no se mueve el color de abajo?',
+  'Los dos recipientes juntos. De aquí sale la página del radiador.'],
+ nota:'No decir «el calor sube»: sube el agua caliente. La dilatación de la porción marcada está exagerada y se avisa. Al calentar por arriba, el color solo se reparte muy despacio.'}));
 
 {const cuarto=(techo,v)=>{const y=techo?34:176;let s='<rect x="20" y="20" width="360" height="220" fill="none" stroke="currentColor" stroke-width="3"/><rect x="34" y="'+y+'" width="26" height="'+50+'" rx="4" fill="currentColor"/>';
   const fl=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>H.lin(x2,y2,(x2-12*Math.cos(a+d)).toFixed(1),(y2-12*Math.sin(a+d)).toFixed(1),'currentColor',4);return H.lin(x1,y1,x2,y2,'currentColor',4)+p(.5)+p(-.5)};
@@ -97,7 +111,9 @@ pantallas.push({id:'b4-casa',sub:'6',ep:'6',parte:1,kick:K6,titulo:'Una casa que
  cuad:C(K6,[['Pasa más energía',['si hay más diferencia de temperatura, más superficie o un material más conductor']],['Pasa menos',['si la pared es más gruesa']]],ancho('22rem',F6.casa({f:['tejado','pared','ventana'],ver:1}))),
  nota:'Verificado: sin cuentas. Una casa no guarda calor: cede energía.'});}
 
-/* La pantalla b4-juego («La casa que menos gasta») va aquí. */
+pantallas.push(U.juego({sub:'6',ep:'6',parte:1,kick:'6. Juego'},{id:'b4-juego',url:'casa.html#r1',titulo:'Juego: la casa que menos gasta',min:3,
+ g:['Reto 1: votan la mejora y cuánto bajará el contador; después se prueba.'],
+ nota:'Verificado. Reto 1: 80, 50 y 20; gana el aislante. Reto 2: 98 y 56; gana la cámara de aire. Reto 3: 11, 16, 17 y 40; solo vale la primera. Los retos 2 y 3, en casa.'}));
 
 bisagra({id:'b4-bisagra',sub:'5',ep:'5.1',kick:'5.1. ¿Seguimos?',titulo:'Las dos cucharas',
  preg:'Una cuchara de metal y otra de madera llevan toda la noche en el mismo cajón. Al tocarlas, la de metal parece más fría. ¿Por qué?',

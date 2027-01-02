@@ -8,6 +8,12 @@ window.CHULETA={
 ['? ¿En cuál se repartirá antes: frío, caliente o igual?','! «Fijaos en que no voy a mover el vaso». Voto a mano alzada.'],
 ['- En el de 60 °C, mucho antes.','- Suelen decir: «el calor empuja la tinta».','? ¿Qué hay en el agua que pueda empujarla?'],
 ['= Las *partículas* del agua no paran; a más temperatura, más deprisa.']],
+'b1-particulas-3d':[
+['? Si calentamos el agua, ¿qué cambiará dentro?','- Suelen decir: «habrá más» o «se hincharán».','! Apunta dos o tres respuestas en la pizarra.'],
+['- Líquido: juntas, se deslizan y cambian de sitio.','! «Buscad la marcada y seguidla con el dedo».'],
+['= Las mismas, del mismo tamaño, *más deprisa*.','? ¿Han aparecido más? ¿Han crecido?'],
+['= Sólido: vibran *sin dejar su sitio*. Tampoco se paran.','- Suelen decir: «en el sólido están quietas».','? Mira una un momento: ¿vibra?'],
+['? ¿Qué es lo único que cambia entre los dos recuadros?','! La rapidez está exagerada.']],
 'b1-termica':[
 ['? ¿En cuál van más deprisa las partículas?'],
 ['- Igual: el termómetro marca lo mismo.','- Suelen decir: «la jarra está más caliente».','? ¿Qué marcaría el termómetro en cada una?'],
@@ -70,6 +76,12 @@ window.CHULETA={
 ['? ¿Por qué no valen A, B y D?','! Si falla más de un tercio: la barra antes y después.']],
 /* BLOQUE 3 */
 'b3-portada':[['- *El calor pasa, no se tiene*: equilibrio térmico y unidades.','! Libro, pp. 238-239.']],
+'b3-equilibrio-3d':[
+['? ¿Qué marcará cada termómetro al final?','! Apunta los votos.','- Suelen decir: «80 °C» o «cada uno se queda como está».'],
+['- En la zona de contacto, las rápidas chocan con las lentas y les ceden energía.'],
+['- 50 y 30 °C: lo que baja uno lo sube el otro.','? ¿Por qué es más fina la flecha?','- Menos diferencia, la energía pasa más despacio.'],
+['= Los dos a 40 °C: *equilibrio*. Las partículas siguen vibrando.','- Suelen decir: «se han parado».'],
+['! 40 es la media solo porque los bloques son iguales.']],
 'b3-calor':[
 ['? Primero: ¿quién está a más temperatura? ¿Quién cede a quién?','- Suelen decir: «el agua enfría la leche».'],
 ['= La leche cede energía al agua.','? ¿Qué le ha cedido la leche?'],
@@ -101,6 +113,13 @@ window.CHULETA={
 ['- Varilla: por el metal.'],
 ['- Mano encima: con el aire que sube.','- Suelen decir: «al del lado, por el aire».','? El aire caliente, ¿va hacia los lados o hacia arriba?'],
 ['- Al lado: radiación.','! Se pregunta por el proceso *principal*.']],
+'b4-conduccion-3d':[
+['? ¿Cuál cae antes?','? ¿Qué viajará por la varilla?','- Suelen decir: «el calor empuja» o «corren las partículas».'],
+['- Junto a la llama vibran más; chocan con las vecinas y les pasan energía.'],
+['? ¿Dónde está ahora la marcada?','= En su sitio: avanza la *vibración*, no la partícula.'],
+['- Caen por orden, de la más cercana a la más lejana.'],
+['? La misma agua caliente: ¿qué varilla deja pasar antes la energía?','- El cobre. La madera, mucho más despacio.'],
+['= Pasa la *energía*, no la materia.']],
 'b4-conduccion':[
 ['? ¿Cómo llega la energía al otro extremo?'],
 ['- De partícula a partícula, por choques.','- Suelen decir: «corren hasta la otra punta».'],
@@ -112,6 +131,13 @@ window.CHULETA={
 ['= Los dos a 12 °C.'],
 ['- El hierro se lleva antes la energía de la mano.','? En verano, a 45 °C al sol, ¿cuál quema más?'],
 ['= La piel no mide la temperatura.']],
+'b4-conveccion-3d':[
+['? ¿Hacia dónde irá el color? Señaladlo con el dedo.'],
+['1 Se calienta','1 Se dilata','1 Es menos densa: el mismo volumen pesa menos','1 Sube','- Suelen decir: «el calor sube». Sube el *agua caliente*.'],
+['- Arriba cede energía, vuelve a ser más densa y baja.'],
+['? ¿Qué se mueve aquí que en la varilla no?','= La *materia*: el agua da la vuelta entera.'],
+['? Calentada por arriba, ¿por qué no se mueve el color?','- El agua caliente ya está arriba y se queda allí.'],
+['! De aquí se pasa al radiador en el techo.']],
 'b4-conveccion':[
 ['? ¿Y si colgamos el radiador del techo?','- Suelen decir: «el calor sube».','? Sube el aire caliente. ¿Por qué?'],
 ['= El aire caliente se queda arriba; el de abajo, frío.','? Y el aire acondicionado, ¿dónde lo pondrías?'],
@@ -131,6 +157,8 @@ window.CHULETA={
 ['- Aislante dentro del muro.','? ¿Qué conduce peor, el hormigón o el aislante?'],
 ['- Menos superficie. Doble diferencia o superficie, doble energía.'],
 ['! Copia: tres minutos.']],
+'b4-juego':[
+['? Reto 1: ¿qué mejora ahorra más? ¿Cuánto bajará el contador?','! Votan antes de probar.','- Suelen decir: «el muro más gordo».','= Bajar 3 °C, 80; doble de hormigón, 50; *aislante, 20*.','? ¿Qué conduce peor, el hormigón o el aislante?','! Los retos 2 y 3, en casa.']],
 'b4-bisagra':[
 ['? Con los dedos.'],
 ['= La *C*.','- Suelen decir: «el metal está más frío».','? ¿Cuánto tiempo llevan juntas?'],

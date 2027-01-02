@@ -2,7 +2,7 @@
    Figuras de UDH.F6; las locales usan solo line, rect, circle, text y g. */
 (function(){
 'use strict';
-const {C,A}=window.UDH,{tarjetas}=UDH.L,H=UDH.H,F6=UDH.F6,U=UDH.U6,{en,te,nb}=U;
+const {C}=window.UDH,{tarjetas}=UDH.L,H=UDH.H,F6=UDH.F6,U=UDH.U6,{en,te,nb}=U;
 const K1='1. La energía térmica',K2='2. La temperatura',K21='2.1. Los termómetros',K22='2.2. Las escalas';
 
 /* ---------- maquetación ---------- */
@@ -12,22 +12,12 @@ const dos=(fig,txt,base)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;al
 const caja=(h,t)=>'<p class="box" style="font-size:'+(t||1.5)+'rem">'+h+'</p>';
 const ancho=(w,h)=>'<div style="width:'+w+';max-width:100%;margin:0 auto">'+h+'</div>';
 const xl=h=>'<p class="xl" style="margin:.4rem 0">'+h+'</p>';
-const rep=v=>'<p style="text-align:center;margin:.3rem 0 0"><button type="button" class="btn" data-rep aria-label="Repetir la animación" style="white-space:nowrap;min-height:44px'+(v?'':';visibility:hidden')+'">↻ Repetir</button></p>';
 
 /* ---------- dibujo ---------- */
 const svg=(w,h,s,lab,max)=>H.svgF(w,h,s,lab,60).replace(/max-width:\d+px/,'max-width:'+(max||'100%'));
 const ln=(x1,y1,x2,y2,w,ex)=>H.lin(x1,y1,x2,y2,'currentColor',w||2.5,' stroke-linecap="round"'+(ex||''));
 const tx=(x,y,t,s,c)=>'<text x="'+x+'" y="'+y+'" font-size="'+(s||20)+'" font-weight="700" text-anchor="middle" fill="'+(c||'currentColor')+'">'+t+'</text>';
 const TM='#A8327A';
-
-/* dos vasos con la misma agua; el colorante cae y se reparte: mucho antes en el de 60 °C. t de 0 a 1 */
-const PT=(()=>{const r=UDH.RNG(6),L=[];for(let i=0;i<70;i++)L.push([r()*2-1,r()]);return L})();
-const figTinta=t=>{let s='';[[150,10,.38],[450,60,1]].forEach(([cx,temp,rap])=>{const k=Math.min(1,t*rap),y0=80;
-  s+='<rect x="'+(cx-90)+'" y="'+y0+'" width="180" height="180" fill="currentColor" fill-opacity=".08"/>'+ln(cx-90,y0,cx+90,y0,2)+ln(cx-90,50,cx-90,260,3.5)+ln(cx+90,50,cx+90,260,3.5)+ln(cx-90,260,cx+90,260,3.5);
-  if(t<=0)s+='<circle cx="'+cx+'" cy="34" r="11" fill="currentColor"/>'+tx(cx,20,'gota',18);
-  else PT.forEach(([a,b])=>{const x=cx+a*(12+70*k),y=y0+8+b*(16+148*k);s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(7-2*k).toFixed(1)+'" fill="currentColor" fill-opacity="'+(.9-.45*k).toFixed(2)+'"/>'});
-  s+=tx(cx,296,temp+'\u00a0°C',28,TM)});
-  return svg(600,310,s,t<=0?'Dos vasos con la misma agua, a 10 °C y a 60 °C, con una gota de colorante encima de cada uno':'El colorante se ha repartido del todo en el agua a 60 °C y poco en el agua a 10 °C','100%')};
 
 const pantallas=[];
 
@@ -42,15 +32,18 @@ pantallas.push({id:'b1-tinta',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿En cuál 
   'En el agua a más temperatura se reparte mucho antes.',
   'Nadie ha removido: algo se mueve en el agua, aunque no lo veamos.'],
  cuerpo:r=>'<p class="preg">Una gota de colorante en cada vaso. Nadie remueve. ¿En cuál se reparte antes?</p>'+
-  dos('<div data-tinta>'+figTinta(r>=1?1:0)+'</div>'+rep(r>=1),oc(r>=1,xl('En el de '+te('60 °C')+', mucho antes.'))+oc(r>=2,caja('<b>Algo se mueve en el agua</b>, aunque no lo veamos.')),620),
+  dos('<div>'+U.tinta(r>=1)+'</div>'+U.rep(r>=1),oc(r>=1,xl('En el de '+te('60 °C')+', mucho antes.'))+oc(r>=2,caja('<b>Algo se mueve en el agua</b>, aunque no lo veamos.')),620),
  rev:['',''],
- anim:(el,r)=>{const g=el.querySelector('[data-tinta]'),b=el.querySelector('[data-rep]'),o={dur:5000,de:0,a:1,cada:t=>{g.innerHTML=figTinta(t)}};
-  let parar=A.corre('b1-tinta',r,v=>v===1?o:null);
-  if(b)b.onclick=ev=>{if(parar)parar(false);parar=A.reloj(o);if(ev.detail)b.blur()};
-  return f=>{if(parar)parar(f)}},
+ anim:(el,r)=>U.anima(el,'b1-tinta',r===1?1:0,6000,U.cuadroTinta),
  nota:'Verificado: sin cuentas. El colorante se reparte antes en agua caliente porque sus partículas se mueven más deprisa. Fácil equivocarse: decir que «el calor empuja la tinta».'});
 
-/* La pantalla b1-particulas-3d (animación 3D) va aquí. */
+pantallas.push(U.anim3d({sub:'1',ep:'1',parte:1,kick:K1},{id:'b1-particulas-3d',nombre:'particulas',titulo:'Animación: las partículas nunca se paran',min:4,
+ g:['Pregunta antes de seguir: si calentamos el agua, ¿qué cambiará dentro? Que lo digan con sus palabras.',
+  'Que sigan a la marcada con el dedo: se desliza entre las demás y cambia de sitio.',
+  'Las mismas partículas a 75 °C. Ni más, ni mayores: más deprisa.',
+  'El acero, también a 5 °C. Comparen las dos marcadas: una cambia de sitio y la otra vibra en el suyo.',
+  'Los dos recuadros: 72 partículas en cada uno. ¿Qué es lo único que cambia?'],
+ nota:'La rapidez está exagerada y se avisa en pantalla. Con «Parar» se quedan quietas para mirarlas; al calentar, la rapidez media real sube solo cerca de un 12 %: no hace falta decirlo.'}));
 
 pantallas.push({id:'b1-termica',sub:'1',ep:'1',parte:1,kick:K1,titulo:'Un vaso y una jarra',min:5,solo:1,cmin:4,
  g:['Los dos con agua y el termómetro marca lo mismo. La jarra tiene seis veces más agua.',
