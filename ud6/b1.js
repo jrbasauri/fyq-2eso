@@ -37,7 +37,7 @@ pantallas.push({id:'b1-tinta',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿En cuál 
  anim:(el,r)=>U.anima(el,'b1-tinta',r===1?1:0,6000,U.cuadroTinta),
  nota:'Verificado: sin cuentas. El colorante se reparte antes en agua caliente porque sus partículas se mueven más deprisa. Fácil equivocarse: decir que «el calor empuja la tinta».'});
 
-pantallas.push(U.anim3d({sub:'1',ep:'1',parte:1,kick:K1},{id:'b1-particulas-3d',nombre:'particulas',titulo:'Animación: las partículas nunca se paran',min:4,
+pantallas.push(U.anim3d({sub:'1',ep:'1',parte:1,kick:K1},{id:'b1-particulas-3d',nombre:'particulas',titulo:'Animación: nunca se paran',min:4,
  g:['Pregunta antes de seguir: si calentamos el agua, ¿qué cambiará dentro? Que lo digan con sus palabras.',
   'Que sigan a la marcada con el dedo: se desliza entre las demás y cambia de sitio.',
   'Las mismas partículas a 75 °C. Ni más, ni mayores: más deprisa.',
@@ -76,7 +76,7 @@ pantallas.push({id:'b1-temperatura',sub:'2',ep:'2',parte:1,kick:K2,titulo:'La ta
   ancho('28rem',F6.part({cajas:[{n:12,v:1,r:'fría'},{n:12,v:4,r:'caliente'}],est:'l'}))),
  nota:'Verificado: sin cuentas. Fácil equivocarse: responder que la taza «tiene más de todo».'});}
 
-{const col=(f,t,v,d)=>'<div style="text-align:center">'+ancho('17rem',f)+xl('<b>'+t+'</b>')+oc(v,xl(d))+'</div>';
+{const col=(f,t,v,d)=>'<div style="text-align:center"><div style="'+(movil()?'':'height:14.5rem;')+'display:flex;align-items:center;justify-content:center">'+ancho(t==='De líquido'?'19rem':'25rem',f)+'</div>'+xl('<b>'+t+'</b>')+oc(v,xl(d))+'</div>';
 pantallas.push({id:'b1-termometros',sub:'2',ep:'2.1',parte:1,kick:K21,titulo:'¿En qué se fija cada uno?',min:3,solo:1,cmin:4,
  g:['Ninguno ve las partículas. Que propongan en qué se fija cada uno.',
   'El de líquido: el líquido ocupa más y sube por el tubo.',
@@ -104,7 +104,7 @@ pantallas.push({id:'b1-escalas',sub:'2',ep:'2.2',parte:1,kick:K22,titulo:'¿Hay 
    oc(r>=3,caja('T (K) = t (°C) + 273<br>t (°C) = T (K) − 273',1.8)),420),
  rev:['','',''],
  cuad:C(K22,[['De °C a kelvin',['T (K) = t (°C) + 273']],['De kelvin a °C',['t (°C) = T (K) − 273']],['Cero absoluto',['0 K = −273 °C','no hay temperaturas más bajas']],['Ejemplo',[nb('20 °C = 293 K')]]],
-  ancho('20rem',F6.escala({marcas:[{c:0,n:''},{c:100,n:''}],ver:1}))),
+  ancho('20rem',F6.escala({marcas:[{c:-273,n:''},{c:0,n:''},{c:100,n:''}],ver:1}))),
  nota:'Verificado: 20 + 273 = 293. Fácil equivocarse: escribir «°K» o decir que a −273 °C no hay partículas.'});}
 
 pantallas.push(U.ejPag({sub:'2',ep:'2.2',parte:1,kick:K22},{id:'b1-kelvin',titulo:'El congelador, en kelvin',min:3,
@@ -115,7 +115,7 @@ pantallas.push(U.ejPag({sub:'2',ep:'2.2',parte:1,kick:K22},{id:'b1-kelvin',titul
 pantallas.push({id:'b1-imposible',sub:'2',ep:'2.2',parte:1,kick:K22,titulo:'El rayo congelante',min:2,solo:1,
  g:['Que lo decidan pasándolo a kelvin.','Sale negativo: −17 K.','No puede existir: nada baja de 0 K, ni en el espacio.'],
  cuerpo:r=>'<p class="preg">En un videojuego hay un rayo congelante a '+te('−290 °C')+'. ¿Podría existir de verdad?</p>'+
-  oc(r>=1,'<p class="xl" style="font-size:2.2rem">−290 + 273 = '+te('−17 K')+'</p>')+
+  oc(r>=1,'<p class="xl" style="font-size:'+(movil()?1.6:2.2)+'rem">−290 + 273 = '+te('−17 K')+'</p>')+
   oc(r>=2,caja('<b>No</b>: ninguna temperatura baja de '+nb('0 K')+'.')),
  rev:['',''],
  nota:'Verificado: −290 + 273 = −17.'});

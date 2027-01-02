@@ -18,12 +18,12 @@ const DR=(333/.466)/(283/1.306),AN=150,AL=190,N=130;
 const PT=(()=>{const r=azar(6),n=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.28318*r());return Array.from({length:N},()=>[n(),n(),r(),r()])})();
 const refl=(x,m)=>{const p=2*m;x=((x%p)+p)%p;return x>m?p-x:x};
 const vaso=(cx,t,q,u)=>{const x0=cx-AN/2,y0=62,s=66*Math.sqrt(q/DR*u);let h='<rect x="'+x0+'" y="'+y0+'" width="'+AN+'" height="'+AL+'" fill="#58b4ea" fill-opacity=".22"/>';
- PT.forEach(p=>{const X=6+refl(AN/2-6+p[0]*(7+s*1.15),AN-12),Y=6+refl(22+p[1]*(7+s*1.5),AL-12);h+='<circle cx="'+(x0+X).toFixed(1)+'" cy="'+(y0+Y).toFixed(1)+'" r="4.6" fill="#2f9e5b" fill-opacity=".8"/>'});
+ PT.forEach(p=>{const X=6+refl(AN/2-6+p[0]*(7+s*1.15),AN-12),Y=6+refl(22+p[1]*(7+s*1.5),AL-12);h+='<circle cx="'+(x0+X).toFixed(1)+'" cy="'+(y0+Y).toFixed(1)+'" r="4.6" fill="#7c3aed" fill-opacity=".8"/>'});
  return h+ln(x0,36,x0,y0+AL,4)+ln(x0+AN,36,x0+AN,y0+AL,4)+ln(x0-2,y0+AL,x0+AN+2,y0+AL,4)+ln(x0,y0,x0+AN,y0,2)+tx(cx,y0+AL+36,t+'\u00a0°C',28,K.temperatura)};
 const tinta=u=>vaso(130,10,1,u)+vaso(390,60,DR,u);
 /* más grande que el máximo de svgF: en el monitor manda el dibujo */
 const gran=(h,px)=>h.replace(/max-width:\d+px;max-height:\d+vh/,'max-width:'+px+'px;max-height:62vh');
-U.tinta=v=>gran(UDH.H.svgF(520,300,'<g data-tinta>'+tinta(v?1:0)+'</g>',v?'El colorante se ha repartido casi por todo el vaso a 60 °C; en el de 10 °C sigue cerca de donde cayó':'Dos vasos con la misma agua, a 10 y a 60 °C. Acaba de caer una gota de colorante verde en cada uno'),1000);
+U.tinta=v=>gran(UDH.H.svgF(520,300,'<g data-tinta>'+tinta(v?1:0)+'</g>',v?'El colorante se ha repartido casi por todo el vaso a 60 °C; en el de 10 °C sigue cerca de donde cayó':'Dos vasos con la misma agua, a 10 y a 60 °C. Acaba de caer una gota de colorante violeta en cada uno'),1000);
 U.cuadroTinta=(el,u)=>{const g=el.querySelector('[data-tinta]');if(g)g.innerHTML=tinta(u)};
 
 /* ---- La dilatación por dentro: las mismas 5 filas de 12 partículas, del mismo tamaño, un 8 % más separadas. Alargamiento exagerado. */

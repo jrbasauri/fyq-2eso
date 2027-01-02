@@ -35,7 +35,7 @@ const rej=(n,h,gap)=>'<div style="display:grid;gap:'+(gap||'1rem')+';grid-templa
 pantallas.push({id:'b4-tres',sub:'5',ep:'5',parte:1,kick:K5,titulo:'Una hoguera y tres personas',min:2,solo:1,
  g:['Una sujeta una varilla metálica con la punta en el fuego, otra pone la mano muy por encima y otra está a un lado. No se hace de verdad: la varilla quema.','Por la varilla.','Con el aire que sube.','Ni una cosa ni la otra: radiación.'],
  cuerpo:r=>'<p class="preg">A las tres les llega '+en('energía')+'. ¿Por el mismo camino?</p>'+
-  rej(3,[['cond','Sujeta una varilla','Por el <b>metal</b>'],['conv','Mano encima','Con el <b>aire que sube</b>'],['rad','Sentada a un lado','Por <b>radiación</b>']].map((x,k)=>'<div style="text-align:center">'+F6.vias({q:x[0],ver:r>k?1:0})+xl(x[1])+oc(r>k,xl(x[2]))+'</div>').join('')),
+  rej(3,[['cond','Sujeta una varilla','Por el <b>metal</b>'],['fuego','Mano encima','Con el <b>aire que sube</b>'],['rad','Sentada a un lado','Por <b>radiación</b>']].map((x,k)=>'<div style="text-align:center">'+F6.vias({q:x[0],tri:1,ver:r>k?1:0})+xl(x[1])+oc(r>k,xl(x[2]))+'</div>').join('')),
  rev:['','',''],nota:'Verificado: sin cuentas. En cada caso se pregunta por el proceso principal.'});
 
 pantallas.push(U.anim3d({sub:'5',ep:'5.1',parte:1,kick:K51},{id:'b4-conduccion-3d',nombre:'conduccion',titulo:'Animación: qué viaja por la varilla',min:4,
@@ -80,7 +80,7 @@ pantallas.push(U.anim3d({sub:'5',ep:'5.2',parte:1,kick:K52},{id:'b4-conveccion-3
   const fl=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>H.lin(x2,y2,(x2-12*Math.cos(a+d)).toFixed(1),(y2-12*Math.sin(a+d)).toFixed(1),'currentColor',4);return H.lin(x1,y1,x2,y2,'currentColor',4)+p(.5)+p(-.5)};
   if(v)s+=techo?fl(80,44,340,44)+fl(340,66,90,66)+'<text x="210" y="190" font-size="20" text-anchor="middle" fill="currentColor">abajo sigue frío</text>':fl(48,160,48,48)+fl(80,42,340,42)+fl(352,60,352,212)+fl(330,222,80,222);
   return H.svgF(400,260,s,techo?'Radiador colgado junto al techo: el aire caliente se queda arriba':'Radiador junto al suelo: el aire sube, recorre la habitación y baja',40)};
-pantallas.push({id:'b4-conveccion',sub:'5',ep:'5.2',parte:1,kick:K52,titulo:'¿Y el radiador en el techo?',min:2,solo:1,cmin:3,
+pantallas.push({id:'b4-conveccion',sub:'5',ep:'5.2',parte:1,kick:K52,titulo:'El sitio del radiador',min:2,solo:1,cmin:3,
  g:['Habitación con el radiador junto al suelo: el aire da la vuelta entera. ¿Y si lo colgamos del techo?','El aire caliente se queda arriba y el de abajo sigue frío.','Al cuaderno: convección y el cazo. Tres minutos.'],
  cuerpo:r=>'<p class="preg">¿Y si colgamos el radiador del techo?</p>'+
   rej(2,'<div style="text-align:center">'+cuarto(0,1)+xl('Junto al suelo')+'</div><div style="text-align:center">'+cuarto(1,r>=1)+xl('En el techo')+'</div>')+

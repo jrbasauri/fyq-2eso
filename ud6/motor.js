@@ -827,8 +827,10 @@ function clase(ses){
    '<button type="button" class="btn" data-n="idx" title="Ir a una pantalla" aria-label="Índice">☰</button></span></footer></section>';
   const e={k:$('.kick .kt',app),g:$('.pgn',app),h:$('.pant h1',app),b:$('.pbody',app),c:$('.pcuerpo',app),v:$('.prevs',app),a:$('.pcuad',app),p:$('.pprog',app),x:$('.pidx',app),
     bp:$('[data-n=prev]',app),bn:$('[data-n=next]',app),s:$('.acs',app),t:$('.ptras',app),q:$('.pcasa',app)};
+  /* en una animación 3D, la explicación es la del paso que se ve */
+  const pasoV=()=>vis()&&P[i].visor[0]==='anim3d'?activo.pos():0;let casaV='';
   /* Explicación para casa: texto de CASA[id][pulsación], solo sin modo docente. Plegada, queda una barra */
-  function casa(){const q=e.q;if(!q)return;const h=(CASA[P[i].id]||[])[r]||'',ab=LS.get(ID+'-casa',1)===1;q.hidden=!h;e.b.classList.toggle('concasa',!!h&&ab);if(!h)return;
+  function casa(){const q=e.q;if(!q)return;const h=(CASA[P[i].id]||[])[r||pasoV()]||'',ab=LS.get(ID+'-casa',1)===1;q.hidden=!h;e.b.classList.toggle('concasa',!!h&&ab);if(!h)return;
     q.innerHTML='<button type="button" class="pcasa-t" aria-expanded="'+ab+'">Explicación <span>'+(ab?'ocultar':'mostrar')+'</span></button>'+(ab?'<p>'+h+'</p>':'');
     $('.pcasa-t',q).onclick=()=>{LS.set(ID+'-casa',ab?0:1);casa();ajusta()}}
   const R=()=>(P[i].rev?P[i].rev.length:0)+(P[i].cuad?1:0)+(P[i].tras?1:0);
@@ -977,7 +979,7 @@ function clase(ses){
     NAV.pasoP=()=>{if(!okP())return;let k=ejS.cur;if(ejS.n[k]===0){let pk=-1;for(let j=k-1;j>=0;j--)if(ejS.n[j]>0){pk=j;break}if(pk<0)return;k=pk;ejS.cur=k}
       ejS.n[k]--;ejS.nuevo=null;pinta()};
     $('[data-e=n]',app).onclick=NAV.pasoN;$('[data-e=p]',app).onclick=NAV.pasoP}
-  hookPaso=prog;
+  hookPaso=()=>{prog();const z=i+'-'+pasoV();if(!enIr&&vis()&&z!==casaV){casaV=z;casa();ajusta()}};
   e.bp.onclick=()=>NAV.prev();e.bn.onclick=()=>NAV.next();
   /* F4e: el índice ocupa toda la pantalla (oculta el cuerpo y el título) y su lista tiene scroll propio; al cerrarlo se recalcula el ajuste */
   new MutationObserver(()=>{const a=!e.x.hidden;e.b.hidden=a;e.h.hidden=a;e.x.style.maxHeight=a?'none':'';e.x.style.flex=a?'1 1 auto':'';e.x.style.minHeight=a?'0':'';if(!a)try{ajusta()}catch(_){}}).observe(e.x,{attributes:true,attributeFilter:['hidden']});
