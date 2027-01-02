@@ -55,7 +55,7 @@ window.CHULETA={
 'b2-dilatacion':[
 ['? ¿Partículas más grandes, más partículas o más separadas?'],
 ['= Vibran más y se separan.','! Contad: 5 filas antes y después.'],
-['- Suelen decir: «han crecido».','? Mide una con la regla.'],
+['- Suelen decir: «han crecido».','= En la regla mide lo mismo: no crecen.'],
 ['- Gases > líquidos > sólidos.'],
 ['! Copia: cinco minutos. El alargamiento del dibujo está exagerado.']],
 'b2-juntas':[
@@ -69,7 +69,7 @@ window.CHULETA={
 ['- Y 20 °C: 2,2 mm.'],
 ['= ΔL = α · L₀ · ΔT, con L₀ en metros y ΔL en milímetros.','! No la apliques a líquidos (el libro lo hace).'],
 ['! Copia: cinco minutos.']],
-'b2-resuelto':[['? ¿Por qué 30 y no 35?','- Suelen decir: «ΔT = 35». ¿De dónde partía?','1 ΔT = 35 − 5 = 30 °C','1 ΔL = 0,011 · 50 · 30','= *16,5 mm*']],
+'b2-resuelto':[['? ¿Por qué 30 y no 35?','- Suelen decir: «ΔT = 35». ¿De dónde partía?','! Aquí no se suma 273: es una subida, no una temperatura.','1 ΔT = 35 − 5 = 30 °C','1 ΔL = 0,011 · 50 · 30','= *16,5 mm*']],
 'b2-bisagra':[
 ['? Sin hablar, con los dedos.'],
 ['= La *C*.','- Suelen decir: «más grandes».','? ¿Y cómo se ha alargado la barra?'],
@@ -85,7 +85,7 @@ window.CHULETA={
 'b3-calor':[
 ['? Primero: ¿quién está a más temperatura? ¿Quién cede a quién?','- Suelen decir: «el agua enfría la leche».'],
 ['= La leche cede energía al agua.','? ¿Qué le ha cedido la leche?'],
-['= *Calor*: energía mientras pasa. Ningún cuerpo «tiene» calor.'],
+['= *Calor*: energía mientras pasa. Ningún cuerpo «tiene» calor.','? ¿Hasta cuándo pasará?'],
 ['- Para al igualarse las temperaturas: *equilibrio térmico*.','! Se igualan las temperaturas, no las energías térmicas (el libro se equivoca).'],
 ['! Copia: cuatro minutos.']],
 'b3-nofrio':[
@@ -114,17 +114,17 @@ window.CHULETA={
 ['- Mano encima: con el aire que sube.','- Suelen decir: «al del lado, por el aire».','? El aire caliente, ¿va hacia los lados o hacia arriba?'],
 ['- Al lado: radiación.','! Se pregunta por el proceso *principal*.']],
 'b4-conduccion-3d':[
-['? ¿Cuál cae antes?','? ¿Qué viajará por la varilla?','- Suelen decir: «el calor empuja» o «corren las partículas».'],
+['? ¿Qué habrá viajado por la varilla?','- Suelen decir: «el calor empuja» o «corren las partículas».'],
 ['- Junto a la llama vibran más; chocan con las vecinas y les pasan energía.'],
 ['? ¿Dónde está ahora la marcada?','= En su sitio: avanza la *vibración*, no la partícula.'],
 ['- Caen por orden, de la más cercana a la más lejana.'],
 ['? La misma agua caliente: ¿qué varilla deja pasar antes la energía?','- El cobre. La madera, mucho más despacio.'],
 ['= Pasa la *energía*, no la materia.']],
 'b4-conduccion':[
-['? ¿Cómo llega la energía al otro extremo?'],
-['- De partícula a partícula, por choques.','- Suelen decir: «corren hasta la otra punta».'],
-['? ¿Dónde está ahora la partícula que mirabas?'],
-['- Conductores deprisa; aislantes despacio.','- Suelen decir: «el aislante no deja pasar nada». Deja pasar, despacio.','! El aire aísla solo si está quieto.'],
+['- Repaso de la animación: de partícula a partícula, por choques; la marcada, en su sitio.','? ¿Todos los materiales la dejan pasar igual?'],
+['= No. *Conductores*, deprisa: los metales.','? ¿De qué es el fondo de una sartén? ¿Y el mango?'],
+['= *Aislantes*, despacio.','! El aire aísla solo si está quieto.'],
+['- Suelen decir: «el aislante no deja pasar nada». Deja pasar, despacio.'],
 ['! Copia: tres minutos.']],
 'b4-metalfrio':[
 ['? Votad antes de ver el termómetro: ¿cuál está a menos temperatura?','- Suelen decir: «el metal es frío».'],
@@ -148,7 +148,7 @@ window.CHULETA={
 ['- Nosotros también emitimos (infrarrojo). Radiación no quiere decir peligro.'],
 ['! Copia: dos minutos.']],
 'b4-resuelto':[
-['? Siempre dos preguntas: ¿se mueve la materia? ¿Hace falta materia?','- Suelen decir: «el tostador, por el aire». El aire caliente sube; el pan está a un lado.'],
+['? Siempre dos preguntas: ¿cambia de sitio la materia? ¿Hace falta materia?','- Suelen decir: «el tostador, por el aire». El aire caliente sube; el pan está a un lado.'],
 ['= Sartén: conducción. Vela: convección. Tostador: radiación.']],
 'b4-casa':[
 ['? Dentro 20 °C, fuera 5 °C. ¿Qué haríais?','! «La casa no guarda calor: cede energía».'],

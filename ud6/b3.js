@@ -40,35 +40,41 @@ pantallas.push(U.anim3d({sub:'4',ep:'4',parte:1,kick:K4},{id:'b3-equilibrio-3d',
  nota:'Sin contar lo que pasa al aire. No decir que los dos cuerpos acaban siempre con la misma energía térmica: lo que se iguala es la temperatura.'}));
 
 pantallas.push({id:'b3-calor',sub:'4',ep:'4',parte:1,kick:K4,titulo:'La leche en el agua fría',min:4,solo:1,cmin:4,
- g:['Que contesten: ¿quién cede energía a quién?','La leche, que está a más temperatura, cede energía al agua.','Esa energía que pasa es el calor. Ningún cuerpo «tiene» calor.','Se para cuando las dos marcan lo mismo: equilibrio térmico.','Al cuaderno: calor, equilibrio y el dibujo. Cuatro minutos.'],
+ g:['Que contesten: ¿quién cede energía a quién?','La leche, que está a más temperatura, cede energía al agua.','Esa energía que pasa es el calor. Ningún cuerpo «tiene» calor. ¿Hasta cuándo pasará?','Se para cuando las dos marcan lo mismo: equilibrio térmico.','Al cuaderno: calor, equilibrio y el dibujo. Cuatro minutos.'],
  cuerpo:r=>'<p class="preg">Un vaso de leche, metido en agua del grifo. ¿Quién cede '+en('energía')+' a quién?</p>'+
-  dos(F6.contacto({a:{n:'leche',T:70},b:{n:'agua del grifo',T:15},ver:r>=1?1:0}),
+  dos(F6.contacto({a:{n:'leche',T:70},b:{n:'agua del grifo',T:15},ver:r>=1?1:0})+H.clave(r>=3,'<b>El calor pasa; no se tiene</b>'),
    oc(r>=1,xl('La <b>leche</b> cede '+en('energía')+' al agua.'))+
-   oc(r>=2,caja('<b>Calor</b>: '+en('energía')+' térmica que pasa de un cuerpo a otro que está a menor temperatura.'))+
-   oc(r>=3,xl('¿Hasta cuándo? Hasta que las dos marcan lo mismo: <b>equilibrio térmico</b>.')+H.clave(1,'<b>El calor pasa; no se tiene</b>')),420),
+   oc(r>=2,caja('<b>Calor</b>: '+en('energía')+' térmica que pasa de un cuerpo a otro que está a menor temperatura.')+xl('¿Hasta cuándo pasa?'))+
+   oc(r>=3,xl('Hasta que las dos marcan lo mismo: <b>equilibrio térmico</b>.')),420),
  rev:['','',''],
  cuad:C(K4,[['Calor',['energía térmica que pasa de un cuerpo a otro que está a menor temperatura']],['Equilibrio térmico',['los dos cuerpos están a la misma temperatura y deja de pasar energía']]],
-  ancho('22rem',F6.contacto({a:{n:'',T:50},b:{n:'',T:10},ver:1}))+ancho('22rem',F6.contacto({a:{n:'',T:30},b:{n:'',T:30},Tf:30}))),
+  ancho('15rem',F6.contacto({a:{n:'',T:50},b:{n:'',T:10},ver:1}))+ancho('15rem',F6.contacto({a:{n:'',T:30},b:{n:'',T:30},Tf:30}))),
  nota:'Verificado: sin cuentas; la temperatura final no se calcula. Fácil equivocarse: decir que en el equilibrio los dos tienen la misma energía térmica; solo se igualan las temperaturas.'});
 
 {const F=[['«Cierra, que entra el frío»','La casa cede '+en('energía')+' al exterior.'],['«El hielo da frío al refresco»','El refresco cede '+en('energía')+' al hielo.'],['«Este café tiene mucho calor»','Está a temperatura <b>alta</b>.']];
 pantallas.push({id:'b3-nofrio',sub:'4',ep:'4.1',parte:1,kick:K41,titulo:'Tres frases de la calle',min:4,solo:1,cmin:2,
  g:['Que las corrijan usando «cede».','Puede entrar aire a menos temperatura, pero no entra «frío».','La energía pasa del refresco al hielo.','Un cuerpo no tiene calor: tiene energía térmica.','Al cuaderno: dos frases y el dibujo de la ventana. Dos minutos.'],
- cuerpo:r=>'<p class="preg">Corrige estas tres frases.</p>'+F.map((f,k)=>'<div class="box" style="font-size:1.6rem;margin:.6rem 0"><b>'+f[0]+'</b><span'+(r>k?'':' style="visibility:hidden"')+'> → '+f[1]+'</span></div>').join(''),
+ cuerpo:r=>'<p class="preg">Corrige estas tres frases.</p>'+F.map((f,k)=>'<div class="box" style="font-size:1.6rem;margin:.6rem 0;background:none;border:2px solid var(--line)"><b>'+f[0]+'</b><span'+(r>k?'':' style="visibility:hidden"')+'> → '+f[1]+'</span></div>').join(''),
  rev:['','',''],
  cuad:C(K41,[['El calor no se tiene',['un cuerpo no tiene calor: tiene energía térmica']],['El frío no pasa',['pasa energía desde lo más caliente']]],
   ancho('22rem',F6.casa({f:['ventana'],ver:1}))),
  nota:'Verificado: sin cuentas.'});}
 
+bisagra({id:'b3-bisagra',sub:'4',ep:'4',kick:'4. ¿Seguimos?',titulo:'El flan en la cocina',
+ preg:'Sacas un flan de la nevera, a '+te('5 °C')+', y lo dejas en la cocina, a '+te('22 °C')+'. ¿Qué ocurre?',
+ ops:['El flan da frío a la cocina hasta quedarse sin él.','La cocina cede energía al flan hasta que los dos están a la misma temperatura, casi '+nb('22 °C')+'.','Los dos acaban a '+nb('13,5 °C')+', la media.','La cocina cede energía al flan y nunca para.'],ok:1,
+ why:['El frío no pasa ni se tiene.','','La cocina es muchísimo más grande: apenas cambia.','Para al llegar al equilibrio.'],
+ g:['Con los dedos.','La correcta es B. Si falla más de un tercio, repetid con los dos termómetros.','Pide que expliquen por qué no valen A, C y D.']});
+
 pantallas.push({id:'b3-unidades',sub:'4',ep:'4.2',parte:1,kick:K42,titulo:'Un yogur: ¿dos cantidades?',min:3,solo:1,cmin:3,
  g:['Etiqueta inventada de un yogur. ¿Son dos cantidades distintas?','La misma, en dos unidades.','Una caloría sube 1 °C la temperatura de 1 g de agua.','En la calle, «caloría» suele querer decir kilocaloría.','Al cuaderno: las unidades y el vaso. Tres minutos.'],
  cuerpo:r=>'<p class="preg">La etiqueta de un yogur dice «'+en('100 kcal')+', '+en('418 kJ')+'». ¿Son dos cantidades distintas?</p>'+
-  dos(F6.caloria({ver:r>=2?1:0}),
-   oc(r>=1,xl('<b>No</b>: es la misma, en dos unidades, como metros y pies.'))+
+  dos(r>=2?F6.caloria({ver:1}):'<div class="box" style="background:none;text-align:center;font-size:2rem;max-width:20rem;margin:0 auto"><b>Yogur</b><br>'+en('100 kcal')+'<br>'+en('418 kJ')+'</div>',
+   oc(r>=1,xl('<b>No</b>: es la misma, en dos unidades, como 1 m y 100 cm.'))+
    oc(r>=2,caja('<b>Caloría</b>: '+en('energía')+' que sube '+nb('1 °C')+' la temperatura de '+nb('1 g')+' de agua.<br>'+nb('1 cal = 4,184 J')))+
    oc(r>=3,xl('En la calle, «caloría» suele querer decir <b>kilocaloría</b>.')),380),
  rev:['','',''],
- cuad:C(K42,[['Unidad',['se mide en julios (J)',nb('1 kJ = 1.000 J')]],['Caloría',['energía que sube '+nb('1 °C')+' la temperatura de '+nb('1 g')+' de agua',nb('1 cal = 4,184 J')+'; '+nb('1 kcal = 1.000 cal')]]],
+ cuad:C(K42,[['Unidad',['se mide en julios (J)',nb('1 kJ = 1.000 J')]],['Caloría',['energía que sube '+nb('1 °C')+' la temperatura de '+nb('1 g')+' de agua',nb('1 cal = 4,184 J')+'; '+nb('1 kcal = 1.000 cal'),nb('1 kcal = 4,184 kJ')]]],
   ancho('18rem',F6.caloria({ver:1}))),
  nota:'Verificado: 100 · 4,184 = 418,4, que se redondea a 418 kJ. No se comentan dietas ni peso.'});
 
@@ -78,12 +84,6 @@ pantallas.push(U.ejPag({sub:'4',ep:'4.2',parte:1,kick:K42},{id:'b3-resuelto1',ti
 pantallas.push(U.ejPag({sub:'4',ep:'4.2',parte:1,kick:K42},{id:'b3-resuelto2',titulo:'El batido, en kilojulios',nom:['Datos','Factor','Tachar unidades','Resultado'],min:2,
  q:'Un batido tiene '+en('125 kcal')+'. ¿Cuántos kJ son?',pasos:[nb('125 kcal'),UDH.P6.fr('4,184 kJ','1 kcal'),'125 '+'<span class="tch">kcal</span>'+' · '+UDH.P6.fr('4,184 kJ','1 <span class="tch">kcal</span>'),nb('523 kJ')],
  g:['El número es el mismo, 4,184, porque las dos llevan kilo.'],nota:'Verificado: 125 · 4,184 = 523.'}));
-
-bisagra({id:'b3-bisagra',sub:'4',ep:'4',kick:'4. ¿Seguimos?',titulo:'El flan en la cocina',
- preg:'Sacas un flan de la nevera, a '+te('5 °C')+', y lo dejas en la cocina, a '+te('22 °C')+'. ¿Qué ocurre?',
- ops:['El flan da frío a la cocina hasta quedarse sin él.','La cocina cede energía al flan hasta que los dos están a la misma temperatura, casi '+nb('22 °C')+'.','Los dos acaban a '+nb('13,5 °C')+', la media.','La cocina cede energía al flan y nunca para.'],ok:1,
- why:['El frío no pasa ni se tiene.','','La cocina es muchísimo más grande: apenas cambia.','Para al llegar al equilibrio.'],
- g:['Con los dedos.','La correcta es B. Si falla más de un tercio, repetid con los dos termómetros.','Pide que expliquen por qué no valen A, C y D.']});
 
 {const L=[{q:nb('100 g')+' de agua a '+nb('70 °C')+' con '+nb('100 g')+' a '+nb('30 °C'),pasos:['La misma cantidad: en medio','<b>'+nb('50 °C')+'</b>']},{q:nb('100 g')+' de agua a '+nb('70 °C')+' con '+nb('1 kg')+' a '+nb('30 °C'),pasos:['Hay mucha más a '+nb('30 °C'),'Cerca de <b>'+nb('34 °C')+'</b>']}];
 prac({id:'b3-final',sub:'4',ep:'4',kick:'4. Piensa',titulo:'¿A qué temperatura acaban?',preg:'Mezclas agua con agua.',nota:'Verificado: (100 · 70 + 1.000 · 30) entre 1.100 = 33,6.',

@@ -39,7 +39,7 @@ pantallas.push({id:'b4-tres',sub:'5',ep:'5',parte:1,kick:K5,titulo:'Una hoguera 
  rev:['','',''],nota:'Verificado: sin cuentas. En cada caso se pregunta por el proceso principal.'});
 
 pantallas.push(U.anim3d({sub:'5',ep:'5.1',parte:1,kick:K51},{id:'b4-conduccion-3d',nombre:'conduccion',titulo:'Animación: qué viaja por la varilla',min:4,
- g:['Dos preguntas para votar: cuál cae antes y qué viaja por la varilla.',
+ g:['Una pregunta para votar: qué habrá viajado por la varilla cuando caigan las bolitas.',
   'Junto a la llama vibran más y chocan con las vecinas. La energía pasa de una a otra.',
   'Que sigan a la marcada: vibra más, pero está donde estaba.',
   'Caen por orden, de la más cercana a la llama a la más lejana.',
@@ -47,24 +47,24 @@ pantallas.push(U.anim3d({sub:'5',ep:'5.1',parte:1,kick:K51},{id:'b4-conduccion-3
   'Pasa la energía, no la materia. Eso es lo que resume la página siguiente.'],
  nota:'Sin tiempos ni números. En los metales también ayudan los electrones: no se dice en 2.º. La madera va en agua caliente, no en la llama.'}));
 
-pantallas.push({id:'b4-conduccion',sub:'5',ep:'5.1',parte:1,kick:K51,titulo:'Por la varilla',min:3,solo:1,cmin:3,
- g:['La barra tiene un extremo en la llama.','La energía pasa de partícula a partícula, por choques.','Ninguna partícula se ha movido de sitio.','Unos materiales la dejan pasar deprisa y otros despacio.','Al cuaderno: conducción, conductores, aislantes y el dibujo. Tres minutos.'],
- cuerpo:r=>'<p class="preg">¿Cómo llega la '+en('energía')+' al otro extremo?</p>'+
-  dos(F6.vias({q:'cond',ver:r>=1?1:0}),
-   oc(r>=1,xl('De <b>partícula a partícula</b>, por choques.'))+oc(r>=2,xl('Ninguna se ha movido de sitio.'))+
-   oc(r>=3,'<table class="t" style="font-size:1.3rem"><tr><th>Conductores</th><th>Aislantes</th></tr><tr><td>cobre, aluminio, acero</td><td>madera, corcho, lana, aire quieto</td></tr></table>'+H.clave(1,'<b>Pasa la energía, no la materia</b>')),380),
+pantallas.push({id:'b4-conduccion',sub:'5',ep:'5.1',parte:1,kick:K51,titulo:'Deprisa o despacio',min:3,solo:1,cmin:3,
+ g:['Lo de la animación, en un dibujo: pasa por choques y la marcada sigue en su sitio. Que voten: ¿cualquier material la deja pasar igual?','No. Los conductores, deprisa: son los metales.','Los aislantes, despacio.','Un aislante no la para: la frena.','Al cuaderno: conducción, conductores, aislantes y el dibujo. Tres minutos.'],
+ cuerpo:r=>'<p class="preg">¿Todos los materiales dejan pasar la '+en('energía')+' igual?</p>'+
+  dos(F6.vias({q:'cond',ver:1})+H.clave(1,'<b>Pasa la energía, no la materia</b>'),
+   rej(2,[['Conductores','deprisa','cobre, aluminio, acero'],['Aislantes','despacio','madera, corcho, lana, aire quieto']].map((c,k)=>'<div class="box" style="margin:0;font-size:1.5rem;background:none;border:2px solid var(--line)'+(r>k?'':';visibility:hidden')+'"><b>'+c[0]+'</b>: '+c[1]+'<br>'+c[2]+'</div>').join(''))+'<div style="height:.8rem"></div>'+
+   oc(r>=3,caja('Un aislante no para la '+en('energía')+': la <b>frena</b>.')),460),
  rev:['','',''],
  cuad:C(K51,[['Conducción',['la energía pasa de partícula a partícula, por choques','la materia no se mueve de sitio']],['Conductores',['la dejan pasar deprisa (metales)']],['Aislantes',['despacio (madera, corcho, aire quieto)']]],
   ancho('22rem',F6.vias({q:'cond',ver:1}))),
  nota:'Verificado: sin cuentas. Un aislante no deja de pasar energía: la deja pasar despacio.'});
 
-{const lado=(n,t,v)=>'<div class="box" style="margin:0;text-align:center;font-size:1.6rem"><b>'+n+'</b><br><span style="font-size:2.4rem'+(v?'':';visibility:hidden')+'">'+te(t)+'</span></div>';
+{const lado=(n,t,v)=>'<div class="box" style="margin:0;text-align:center;font-size:1.6rem;background:none;border:2px solid var(--line)"><b>'+n+'</b><br><span style="font-size:2.4rem'+(v?'':';visibility:hidden')+'">'+te(t)+'</span></div>';
 pantallas.push({id:'b4-metalfrio',sub:'5',ep:'5.1',parte:1,kick:K51,titulo:'El banco del parque',min:4,solo:1,
  g:['Banco a la sombra. Tocas las patas de hierro y el asiento de madera. Que voten cuál está a menos temperatura.','Un termómetro en cada uno: los dos a 12 °C.','La mano está a 33 °C y cede energía. El hierro la deja pasar deprisa y la mano se enfría más.','La piel no mide la temperatura.'],
  cuerpo:r=>'<p class="preg">Un banco a la sombra, con patas de hierro y asiento de madera. ¿Cuál está a menos temperatura?</p>'+
-  rej(2,lado('Patas de hierro','12 °C',r>=1)+lado('Asiento de madera','12 °C',r>=1))+
+  rej(2,lado('Patas de hierro','12 °C',r>=1)+lado('Asiento de madera','12 °C',r>=1))+H.clave(r>=3,'<b>Misma temperatura, distinta rapidez</b>')+
   oc(r>=2,xl('La mano, a '+te('33 °C')+', cede '+en('energía')+'. El hierro la deja pasar <b>deprisa</b> y la mano se enfría más.'))+
-  oc(r>=3,caja('La piel no mide la temperatura: nota lo deprisa que cede '+en('energía')+'.')+H.clave(1,'<b>Misma temperatura, distinta rapidez</b>')),
+  oc(r>=3,caja('La piel no mide la temperatura: nota lo deprisa que cede '+en('energía')+'.')),
  rev:['','',''],nota:'Verificado: sin cuentas.'});}
 
 pantallas.push(U.anim3d({sub:'5',ep:'5.2',parte:1,kick:K52},{id:'b4-conveccion-3d',nombre:'conveccion',titulo:'Animación: el agua que da la vuelta',min:4,
@@ -97,9 +97,9 @@ pantallas.push({id:'b4-radiacion',sub:'5',ep:'5.3',parte:1,kick:K53,titulo:'Del 
  cuad:C(K53,[['Radiación',['todos los cuerpos emiten energía que viaja también por el vacío','emiten más cuanto mayor es su temperatura']]],ancho('22rem',F6.vias({q:'sol',ver:1}))),
  nota:'Verificado: sin cuentas.'});
 
-{const L=[{q:'El mango de una sartén se calienta',pasos:['¿Se mueve la materia? No','¿Hace falta materia? Sí','<b>Conducción</b>']},{q:'El aire sobre una vela',pasos:['¿Se mueve la materia? Sí','¿Hace falta materia? Sí','<b>Convección</b>']},{q:'El tostador dora el pan sin tocarlo',pasos:['¿Se mueve la materia? No','¿Hace falta materia? No','<b>Radiación</b>, sobre todo']}];
+{const L=[{q:'El mango de una sartén se calienta',pasos:['¿Cambia de sitio la materia? No','¿Hace falta materia? Sí','<b>Conducción</b>']},{q:'El aire sobre una vela',pasos:['¿Cambia de sitio la materia? Sí','¿Hace falta materia? Sí','<b>Convección</b>']},{q:'El tostador dora el pan sin tocarlo',pasos:['¿Cambia de sitio la materia? No','¿Hace falta materia? No','<b>Radiación</b>, sobre todo']}];
 pantallas.push({id:'b4-resuelto',sub:'5',ep:'5',parte:1,kick:K5,titulo:'Dos preguntas para decidir',min:3,solo:1,ej:L,ejHasta:0,
- g:['Siempre las dos preguntas: ¿se mueve la materia?, ¿hace falta materia?','Resuelto.'],
+ g:['Siempre las dos preguntas: ¿cambia de sitio la materia?, ¿hace falta materia?','Resuelto.'],
  cuerpo:(r,st)=>'<p class="preg">¿Qué proceso es el principal?</p>'+col2({l:L,r,st,n:3}),rev:[''],nota:'Verificado: sin cuentas. En las tres hay algo de los otros procesos.'});}
 
 {const L=['Bajar la calefacción: <b>menos diferencia</b>.','Paredes más gruesas: el doble de gruesa, la <b>mitad</b> de energía.','Un material <b>peor conductor</b> dentro del muro.','<b>Menos superficie</b>: un piso entre dos vecinos.'];
@@ -108,7 +108,7 @@ pantallas.push({id:'b4-casa',sub:'6',ep:'6',parte:1,kick:K6,titulo:'Una casa que
  cuerpo:r=>'<p class="preg">¿Qué harías para que saliera menos '+en('energía')+'?</p>'+
   dos(F6.casa({ver:1}),L.map((t,k)=>oc(r>k,xl(t))).join('')+oc(r>=4,caja('El doble de diferencia o de superficie, el doble de '+en('energía')+'.',1.3)),340),
  rev:['','','',''],
- cuad:C(K6,[['Pasa más energía',['si hay más diferencia de temperatura, más superficie o un material más conductor']],['Pasa menos',['si la pared es más gruesa']]],ancho('22rem',F6.casa({f:['tejado','pared','ventana'],ver:1}))),
+ cuad:C(K6,[['Sale menos energía',['si hay menos diferencia de temperatura','si hay menos superficie','si el material conduce peor','si la pared es más gruesa']]],ancho('22rem',F6.casa({f:['tejado','pared','ventana'],ver:1}))),
  nota:'Verificado: sin cuentas. Una casa no guarda calor: cede energía.'});}
 
 pantallas.push(U.juego({sub:'6',ep:'6',parte:1,kick:'6. Juego'},{id:'b4-juego',url:'casa.html#r1',titulo:'Juego: la casa que menos gasta',min:3,

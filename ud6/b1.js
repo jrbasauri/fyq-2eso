@@ -52,16 +52,16 @@ pantallas.push({id:'b1-termica',sub:'1',ep:'1',parte:1,kick:K1,titulo:'Un vaso y
   'Esa suma se llama energía térmica.',
   'Al cuaderno: partículas, energía térmica y el dibujo. Cuatro minutos.'],
  cuerpo:r=>'<p class="preg">Agua a '+te('30 °C')+'. La jarra tiene seis veces más. ¿En cuál se mueven más deprisa las partículas?</p>'+
-  dos(F6.part({cajas:[{n:8,v:2,t:30,r:'vaso'},{n:48,v:2,t:30,r:'jarra'}],est:'l'}),
-   oc(r>=1,xl('<b>Igual</b>: están a la misma temperatura.'))+
-   oc(r>=2,xl('¿Cuál suma más '+en('energía')+' entre todas sus partículas?<br><b>La jarra</b>, seis veces más.'))+
-   oc(r>=3,caja('<b>Energía térmica</b>: la de todas las partículas de un cuerpo.')+H.clave(1,'<b>Misma temperatura, más partículas</b>')),520),
+  dos(F6.part({cajas:[{n:8,v:2,t:30,r:'vaso'},{n:48,v:2,t:30,r:'jarra'}],est:'l'})+H.clave(r>=3,'<b>Misma temperatura, más partículas</b>'),
+   oc(r>=1,xl('<b>Igual</b>: están a la misma temperatura.')+xl('¿Cuál suma más '+en('energía')+' entre todas sus partículas?'))+
+   oc(r>=2,xl('<b>La jarra</b>, seis veces más.'))+
+   oc(r>=3,caja('<b>Energía térmica</b>: la de todas las partículas de un cuerpo.')),520),
  rev:['','',''],
  cuad:C(K1,[['Materia',['está hecha de <b>partículas</b> que no paran de moverse']],['Energía térmica',['la energía de todas las partículas de un cuerpo por su movimiento','depende de la temperatura y de la cantidad de materia']]],
-  ancho('28rem',F6.part({cajas:[{n:8,v:2,r:'vaso'},{n:24,v:2,r:'jarra'}],est:'l'}))),
+  ancho('24rem',F6.part({cajas:[{n:3,v:2,r:'vaso'},{n:9,v:2,r:'jarra'}],est:'l',cuad:1}))),
  nota:'Verificado: misma sustancia a la misma temperatura, seis veces más agua, seis veces más energía térmica. Fácil equivocarse: llamarla energía «media» (así está en el libro); es la de todas las partículas.'});
 
-{const tarjeta=(t,temp,d)=>'<div class="box" style="margin:0;text-align:center;font-size:1.6rem"><b>'+t+'</b><br><span style="font-size:2.4rem">'+te(temp)+'</span><br>'+d+'</div>';
+{const tarjeta=(t,temp,d)=>'<div class="box" style="margin:0;text-align:center;font-size:1.6rem;background:none;border:2px solid var(--line)"><b>'+t+'</b><br><span style="font-size:2.4rem">'+te(temp)+'</span><br>'+d+'</div>';
 pantallas.push({id:'b1-temperatura',sub:'2',ep:'2',parte:1,kick:K2,titulo:'La taza y la piscina',min:3,solo:1,cmin:3,
  g:['Dos preguntas distintas: cómo de deprisa y cuánto en total. Deja que respondan antes de cada pulsación.',
   'En la taza, de media, van más deprisa: está a más temperatura.',
@@ -69,14 +69,26 @@ pantallas.push({id:'b1-temperatura',sub:'2',ep:'2',parte:1,kick:K2,titulo:'La ta
   'Al cuaderno: temperatura y el dibujo. Tres minutos.'],
  cuerpo:r=>'<p class="preg">¿Dónde son más rápidas las partículas, de media?</p>'+
   rej(2,tarjeta('Taza de infusión','65 °C','pocas partículas')+tarjeta('Piscina','27 °C','muchísimas partículas'))+
-  oc(r>=1,xl('En la <b>taza</b>: está a más temperatura.'))+
-  oc(r>=2,xl('¿Cuál tiene más '+en('energía')+' térmica? La <b>piscina</b>: tiene muchísimas más partículas.')+caja('<b>Temperatura</b>: mide la energía <b>media</b> del movimiento de las partículas.')),
+  oc(r>=1,xl('En la <b>taza</b>: está a más temperatura.')+xl('¿Cuál tiene más '+en('energía')+' térmica?'))+
+  oc(r>=2,xl('La <b>piscina</b>: tiene muchísimas más partículas.')+caja('<b>Temperatura</b>: mide la energía <b>media</b> del movimiento de las partículas.')),
  rev:['',''],
  cuad:C(K2,[['Temperatura',['mide la energía <b>media</b> del movimiento de las partículas','más temperatura, partículas más rápidas']],['Ojo',['a la misma temperatura, dos cuerpos pueden tener distinta energía térmica']]],
-  ancho('28rem',F6.part({cajas:[{n:12,v:1,r:'fría'},{n:12,v:4,r:'caliente'}],est:'l'}))),
+  ancho('24rem',F6.part({cajas:[{n:5,v:1,r:'fría'},{n:5,v:3.5,r:'caliente'}],est:'l',cuad:1}))),
  nota:'Verificado: sin cuentas. Fácil equivocarse: responder que la taza «tiene más de todo».'});}
 
 {const col=(f,t,v,d)=>'<div style="text-align:center"><div style="'+(movil()?'':'height:14.5rem;')+'display:flex;align-items:center;justify-content:center">'+ancho(t==='De líquido'?'19rem':'25rem',f)+'</div>'+xl('<b>'+t+'</b>')+oc(v,xl(d))+'</div>';
+{const O=['A '+nb('40 °C')+' y con la mitad de energía térmica.','A '+nb('80 °C')+' y con la misma energía térmica que había en la olla.','A '+nb('80 °C')+' y con la mitad de energía térmica.','A '+nb('40 °C')+' y con la misma energía térmica.'],
+ W=['Repartir el agua no la enfría.','La mitad del agua tiene la mitad de partículas.','','Ni se enfría ni se lleva toda la energía.'];
+pantallas.push({id:'b1-bisagra',sub:'1',ep:'1',parte:1,kick:'1. ¿Seguimos?',titulo:'La mitad de la olla',min:3,solo:1,
+ g:['Todos a la vez, con los dedos: A, B, C o D. No corrijas todavía.',
+  'La correcta es C. Si falla más de un tercio, repetid con dos recipientes de partículas con la misma estela.',
+  'Cada opción delata una idea: pide que expliquen por qué no valen A, B y D.'],
+ cuerpo:r=>'<p class="preg">Una olla tiene agua a '+te('80 °C')+'. Echas la mitad en un cazo. ¿Cómo está el agua del cazo nada más echarla?</p>'+
+  O.map((o,k)=>'<p class="xl" style="margin:.5rem 0'+(r>=1&&k===2?';color:var(--ok,#15803d);font-weight:700':'')+'">'+'ABCD'[k]+') '+o+(r>=1&&k===2?' ✓':'')+
+   (W[k]?'<span style="display:block;font-size:.8em;color:var(--no,#b91c1c)'+(r>=2?'':';visibility:hidden')+'">✗ '+W[k]+'</span>':'')+'</p>').join(''),
+ rev:['',''],
+ nota:'Verificado: sin cuentas. Formativa: no se registra.'});}
+
 pantallas.push({id:'b1-termometros',sub:'2',ep:'2.1',parte:1,kick:K21,titulo:'¿En qué se fija cada uno?',min:3,solo:1,cmin:4,
  g:['Ninguno ve las partículas. Que propongan en qué se fija cada uno.',
   'El de líquido: el líquido ocupa más y sube por el tubo.',
@@ -87,7 +99,7 @@ pantallas.push({id:'b1-termometros',sub:'2',ep:'2.1',parte:1,kick:K21,titulo:'¿
   rej(3,col(F6.termo({t:'liquido',c:25}),'De líquido',r>=1,'El líquido ocupa más y <b>sube</b>.')+col(F6.termo({t:'digital',c:25}),'Digital',r>=2,'La <b>corriente</b> pasa mejor o peor.')+col(F6.termo({t:'infra',c:25}),'De infrarrojos',r>=3,'Recibe una <b>luz que no vemos</b>, sin tocar.')),
  rev:['','',''],
  cuad:C(K21,[['De líquido',['al calentarse, el líquido ocupa más y sube por el tubo']],['Digital',['su sensor deja pasar mejor o peor la corriente']],['De infrarrojos',['recibe, sin tocar, una luz que no vemos']]],
-  '<div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center">'+['liquido','digital','infra'].map(t=>'<div style="width:10rem">'+F6.termo({t})+'</div>').join('')+'</div>'),
+  '<div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center">'+['liquido','digital','infra'].map(t=>'<div style="width:10rem">'+F6.termo({t,cuad:1})+'</div>').join('')+'</div>'),
  nota:'Verificado: sin cuentas. El punto rojo del termómetro de infrarrojos solo sirve para apuntar, y nunca a los ojos.'});}
 
 {const M=[{c:-196,n:'nitrógeno líquido'},{c:0,n:'agua que se congela'},{c:37,n:'cuerpo humano'},{c:100,n:'agua que hierve'}];
@@ -119,18 +131,6 @@ pantallas.push({id:'b1-imposible',sub:'2',ep:'2.2',parte:1,kick:K22,titulo:'El r
   oc(r>=2,caja('<b>No</b>: ninguna temperatura baja de '+nb('0 K')+'.')),
  rev:['',''],
  nota:'Verificado: −290 + 273 = −17.'});
-
-{const O=['A '+nb('40 °C')+' y con la mitad de energía térmica.','A '+nb('80 °C')+' y con la misma energía térmica que había en la olla.','A '+nb('80 °C')+' y con la mitad de energía térmica.','A '+nb('40 °C')+' y con la misma energía térmica.'],
- W=['Repartir el agua no la enfría.','La mitad del agua tiene la mitad de partículas.','','Ni se enfría ni se lleva toda la energía.'];
-pantallas.push({id:'b1-bisagra',sub:'1',ep:'1',parte:1,kick:'1. ¿Seguimos?',titulo:'La mitad de la olla',min:3,solo:1,
- g:['Todos a la vez, con los dedos: A, B, C o D. No corrijas todavía.',
-  'La correcta es C. Si falla más de un tercio, repetid con dos recipientes de partículas con la misma estela.',
-  'Cada opción delata una idea: pide que expliquen por qué no valen A, B y D.'],
- cuerpo:r=>'<p class="preg">Una olla tiene agua a '+te('80 °C')+'. Echas la mitad en un cazo. ¿Cómo está el agua del cazo nada más echarla?</p>'+
-  O.map((o,k)=>'<p class="xl" style="margin:.5rem 0'+(r>=1&&k===2?';color:var(--ok,#15803d);font-weight:700':'')+'">'+'ABCD'[k]+') '+o+(r>=1&&k===2?' ✓':'')+
-   (W[k]?'<span style="display:block;font-size:.8em;color:var(--no,#b91c1c)'+(r>=2?'':';visibility:hidden')+'">✗ '+W[k]+'</span>':'')+'</p>').join(''),
- rev:['',''],
- nota:'Verificado: sin cuentas. Formativa: no se registra.'});}
 
 const prac=(o,L)=>pantallas.push({id:o.id,sub:o.sub,ep:o.ep,parte:1,alu:1,kick:o.kick,titulo:o.titulo,min:o.min||3,solo:1,ej:L,ejHasta:0,
   g:['Primero decide en el cuaderno y comprueba con «Paso ▶».','Resuelto.'],
