@@ -31,30 +31,37 @@ const figArbol=()=>svg(440,150,rc(160,8,120,42)+tx(220,36,'fuente')+fl(190,52,12
   rc(30,100,180,42)+tx(120,128,'no renovable')+rc(230,100,180,42)+tx(320,128,'renovable'),'Árbol: las fuentes de energía se dividen en no renovables y renovables');
 
 /* centrales en columnas alineadas. u: de 0 a 1, las turbinas dan dos vueltas. r: pasos revelados. */
-const figCentrales=(u,r)=>{const X=[8,190,372,564],W=[140,140,150,148],H0=62,g0=u*Math.PI*4;
+const CX=[8,190,372,564],CW=[140,140,150,148],CH=62;
+/* una fila: fuente, lo que empuja, turbina y generador. g0: giro de la turbina */
+const filaCen=(f,y,g0)=>{const X=CX,W=CW,H0=CH,cy=y+H0/2,hx=X[2]+28;
+  return rc(X[0],y,W[0],H0)+tx(X[0]+W[0]/2,cy+9,f[0],27)+fl(X[0]+W[0]+6,cy,X[1]-6,cy)+rc(X[1],y,W[1],H0)+tx(X[1]+W[1]/2,cy+9,f[1],27)+
+    fl(X[1]+W[1]+6,cy,X[2]-6,cy)+rc(X[2],y,W[2],H0)+ci(hx,cy,22)+[0,1,2].map(k=>{const a=g0+k*Math.PI*2/3;return ln(hx,cy,r1d(hx+19*Math.cos(a)),r1d(cy+19*Math.sin(a)),null,6)}).join('')+
+    tx(X[2]+101,cy+9,'turbina',27)+fl(X[2]+W[2]+6,cy,X[3]-6,cy)+rc(X[3],y,W[3],H0)+tx(X[3]+W[3]/2,cy+9,'generador',27)};
+/* las filas del gas y del embalse con la forma de energía debajo de cada caja; las del embalse, por decir */
+const figFormas=()=>{const F=(L,y)=>L.map((t,k)=>tx(CX[k]+CW[k]/2,y+CH+32,t,t==='?'?32:28,EN)).join('');
+  return ancho('88vh',svg(720,250,filaCen(['gas','vapor'],12,-Math.PI/2)+F(['química','térmica','cinética','eléctrica'],12)+filaCen(['embalse','agua'],140,-Math.PI/2)+F(['?','?','?','?'],140),
+    'Central de gas: gas, química; vapor, térmica; turbina, cinética; generador, eléctrica. Central hidráulica: embalse, agua, turbina y generador, con la forma por decir'))};
+const figCentrales=(u,r)=>{const X=CX,W=CW,H0=CH,g0=u*Math.PI*4;
   let s='';
   [['gas','vapor'],['uranio','vapor'],['embalse','agua'],['viento','aire'],['Sol','placa solar']].forEach((f,i)=>{const y=12+i*80,cy=y+H0/2;
     if(i===4&&r<3)return;
-    s+=rc(X[0],y,W[0],H0)+tx(X[0]+W[0]/2,cy+7,f[0],21)+fl(X[0]+W[0]+6,cy,X[1]-6,cy)+rc(X[1],y,W[1],H0)+tx(X[1]+W[1]/2,cy+7,f[1],21);
-    if(i===4){s+=rc(X[2],y,W[2]+X[3]-X[2]-W[2]+W[3],H0,' stroke-dasharray="7 6"')+tx((X[2]+X[3]+W[3])/2,cy+7,'sin turbina',21);return}
-    const hx=X[2]+28;
-    s+=fl(X[1]+W[1]+6,cy,X[2]-6,cy)+rc(X[2],y,W[2],H0)+ci(hx,cy,22)+[0,1,2].map(k=>{const a=g0+k*Math.PI*2/3;return ln(hx,cy,r1d(hx+19*Math.cos(a)),r1d(cy+19*Math.sin(a)),null,6)}).join('')+
-      tx(X[2]+98,cy+7,'turbina',21)+fl(X[2]+W[2]+6,cy,X[3]-6,cy)+rc(X[3],y,W[3],H0)+tx(X[3]+W[3]/2,cy+7,'generador',21)});
+    if(i===4){s+=rc(X[0],y,W[0],H0)+tx(X[0]+W[0]/2,cy+9,f[0],27)+fl(X[0]+W[0]+6,cy,X[1]-6,cy)+rc(X[1],y,W[1],H0)+tx(X[1]+W[1]/2,cy+9,f[1],27)+rc(X[2],y,W[2]+X[3]-X[2]-W[2]+W[3],H0,' stroke-dasharray="7 6"')+tx((X[2]+X[3]+W[3])/2,cy+9,'sin turbina',27);return}
+    s+=filaCen(f,y,g0)});
   const aro=(x,w)=>'<rect x="'+x+'" y="3" width="'+w+'" height="320" rx="12" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="10 6"/>';
   if(r===1)s+=aro(X[2]-5,X[3]+W[3]-X[2]+10);
   if(r===2)s+=aro(X[1]-5,W[1]+10);
   return ancho('74vh',svg(720,408,s,'Centrales de gas, nuclear, hidráulica y eólica: algo mueve una turbina y la turbina mueve un generador'+(r>=3?'. La placa solar no tiene turbina':'')))};
 
 /* efecto invernadero. p: pasos 0-4 */
-const figInver=p=>{let s=ci(62,52,34)+tx(62,59,'Sol',22)+tx(628,34,'espacio',22,null,'end');
-  s+='<rect x="10" y="150" width="620" height="84" rx="10" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>'+tx(618,226,'gases',22,null,'end');
+const figInver=p=>{let s=ci(62,52,34)+tx(62,59,'Sol',29)+tx(628,34,'espacio',29,null,'end');
+  s+='<rect x="10" y="150" width="620" height="84" rx="10" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>'+tx(618,226,'gases',29,null,'end');
   const P=[[40,170],[150,215],[238,172],[318,214],[420,168],[488,208],[590,178]],M=[[70,212],[200,190],[280,218],[372,184],[455,220],[542,170],[528,212],[115,172]];
   s+=P.concat(p>=4?M:[]).map(q=>ci(q[0],q[1],8)).join('');
-  if(p>=4)s+=tx(620,143,'más CO₂',22,null,'end');
-  s+=rc(10,326,620,44,'',4)+tx(320,356,'superficie de la Tierra',22);
-  if(p>=1)s+=fl(92,82,160,320,EN,6)+tx(138,118,'del Sol',22,EN,'start');
-  if(p>=2)s+=fl(330,320,330,p>=3?214:110,EN,6)+tx(316,292,'infrarrojo',22,EN,'end');
-  if(p>=3)s+=fl(338,194,410,66,EN,3)+fl(346,208,462,318,EN,p>=4?11:5)+fl(320,200,232,200,EN,3)+tx(452,282,'vuelve',22,EN,'start')+tx(426,88,'sale',22,EN,'start');
+  if(p>=4)s+=tx(620,143,'más CO₂',29,null,'end');
+  s+=rc(10,326,620,44,'',4)+tx(320,356,'superficie de la Tierra',29);
+  if(p>=1)s+=fl(92,82,160,320,EN,6)+tx(138,118,'del Sol',29,EN,'start');
+  if(p>=2)s+=fl(330,320,330,p>=3?214:110,EN,6)+tx(316,292,'infrarrojo',29,EN,'end');
+  if(p>=3)s+=fl(338,194,410,66,EN,3)+fl(346,208,462,318,EN,p>=4?11:5)+fl(320,200,232,200,EN,3)+tx(452,282,'vuelve',29,EN,'start')+tx(426,88,'sale',29,EN,'start');
   return ancho('80vh',svg(640,378,s,['La Tierra con una capa de gases y el Sol','La radiación del Sol llega a la superficie','La superficie emite radiación infrarroja','Los gases absorben parte del infrarrojo y lo emiten en todas direcciones, también hacia abajo','Con más CO₂, vuelve más energía a la superficie'][p]))};
 const figCopia4=()=>{let s=rc(20,190,320,34,'',4)+tx(180,213,'Tierra')+'<rect x="20" y="78" width="320" height="52" rx="8" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2" stroke-dasharray="7 5"/>'+tx(330,110,'gases',20,null,'end');
   s+=fl(110,188,110,26,EN,5)+tx(124,40,'sale',20,EN,'start')+fl(120,104,210,184,EN,5)+tx(200,160,'vuelve',20,EN,'start');
@@ -86,7 +93,7 @@ pantallas.push({id:'b4-fuente',sub:'3',ep:'3',parte:1,kick:K3,titulo:'La luz de 
   'Al cuaderno: fuente, los dos tipos y el árbol. Cuatro minutos.'],
  cuerpo:r=>r<4?'<p class="preg">Sigue hacia atrás: <b>¿y antes?</b></p>'+
    paso('','Del enchufe.',r>=1)+paso('¿Y antes?','De una central.',r>=2)+paso('¿Y antes?','Viento, Sol, uranio, gas.',r>=3)+
-   oc(r>=3,caja('Hemos llegado a un <b>recurso natural</b>: eso es una <b>fuente</b>.')+'<div style="margin-top:.5rem">'+H.clave(1,'<b>Fuente: recurso natural</b>')+'</div>')
+   oc(r>=3,caja('Hemos llegado a un <b>recurso natural</b>: eso es una <b>fuente</b>.'))
   :'<p class="preg">¿Se repone tan deprisa como la usamos?</p>'+ancho('34rem',figArbol())+
    rej(2,rama('No renovable','carbón, petróleo, gas, uranio')+rama('Renovable','Sol, viento, agua, biomasa, mareas, interior de la Tierra')),
  rev:['','','',''],
@@ -103,16 +110,22 @@ pantallas.push({id:'b4-centrales',sub:'3.1',ep:'3.1',parte:1,kick:K31,titulo:'¿
   'Turbina y generador se repiten: la turbina gira y mueve el generador, que da electricidad.',
   'Lo que cambia es lo que empuja la turbina: vapor, agua o aire. En gas y nuclear, vapor.',
   'La placa es la excepción: no gira nada.',
-  'Las cadenas. Léelas en voz alta y pregunta dónde está la térmica en cada una.'],
+  'La de gas, leída en voz alta: debajo de cada caja, su forma. La del embalse la dicen ellos: potencial, cinética, cinética y eléctrica.'],
  cuerpo:r=>r<4?'<p class="preg">¿Qué se repite y qué cambia?</p><div data-cen>'+figCentrales(1,r)+'</div>'+
    '<div style="display:flex;flex-wrap:wrap;gap:0 1.2rem;justify-content:center;align-items:center;min-height:3.2rem"><p class="xl" style="margin:0"><b>'+IDEA[r]+'</b></p>'+U.rep(r>=1)+'</div>'
-  :'<p class="preg">La cadena de cada una</p>'+cadenas(),
+  :'<p class="preg">¿De qué forma es la '+en('energía')+' en cada caja? Di las del embalse.</p>'+figFormas()+'<p class="xl" style="text-align:center;margin:.3rem 0">Además, en cada paso una parte acaba como '+en('térmica')+' repartida.</p>',
  anim:(el,r)=>{const g=el.querySelector('[data-cen]'),b=el.querySelector('[data-rep]'),o=()=>({dur:2400,cada:u=>{g.innerHTML=figCentrales(u,r)}});
   let parar=A.corre('b4-centrales',r,()=>r>=1&&r<=3?o():null);
   if(b)b.onclick=ev=>{if(parar)parar(false);parar=A.reloj(o());if(ev.detail)b.blur()};
   return f=>{if(parar)parar(f)}},
  rev:['','','',''],
- nota:'Verificado: en cada cadena queda térmica al final. Modelo simplificado: en el ciclo combinado, además del vapor, los gases de la combustión mueven otra turbina. Fácil equivocarse: decir que en el reactor nuclear arde algo.'});}
+ nota:'Verificado: en cada cadena queda térmica al final. Modelo simplificado: en el ciclo combinado, además del vapor, los gases de la combustión mueven otra turbina. Fácil equivocarse: decir que en el reactor nuclear arde algo.'});
+/* las cinco cadenas, solo en casa */
+pantallas.push({id:'b4-cadenas',sub:'3.1',ep:'3.1',parte:1,alu:1,kick:K31,titulo:'La cadena de cada central',min:3,solo:1,
+ g:['Escribe las cinco cadenas en el cuaderno antes de comprobarlas.','Compara: todas acaban en eléctrica más térmica.'],
+ cuerpo:r=>'<p class="preg">Escribe la cadena de energía de cada central.</p>'+(r<1?'<p class="xl">Gas, nuclear, hidráulica, eólica y placa solar.</p>':'')+oc(r>=1,cadenas()),
+ rev:[''],
+ nota:'Verificado: en cada cadena queda térmica al final.'});}
 
 /* 4. VENTAJAS Y COSTES */
 {const F=[['Gas','disponible a cualquier hora','limitado y emite CO₂'],['Nuclear','mucha energía y sin CO₂ al producir','residuos radiactivos'],['Eólica','sin CO₂ al producir','solo con viento; afecta a aves y paisaje'],['Solar','sin CO₂ al producir','de noche no; ocupa terreno'],['Hidráulica','se puede regular','inunda valles; depende de la lluvia']];

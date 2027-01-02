@@ -14,7 +14,8 @@ const rej=(n,h,gap,cl)=>'<div'+(cl?' class="'+cl+'"':'')+' style="display:grid;g
 const dos=(fig,txt,base,cl)=>'<div style="display:flex;gap:1.6rem;flex-wrap:wrap;align-items:flex-start"><div'+(cl?' class="'+cl+'"':'')+' style="flex:1 1 '+(base||460)+'px;min-width:0">'+fig+'</div><div style="flex:1 1 340px;min-width:0">'+txt+'</div></div>';
 const caja=(h,t)=>'<p class="box" style="font-size:'+(t||1.5)+'rem">'+h+'</p>';
 const ancho=(w,h)=>'<div style="width:'+w+';max-width:100%;margin:0 auto">'+h+'</div>';
-const si_=ok=>'<b style="color:var('+(ok?'--ok,#15803d':'--no,#b91c1c')+')">'+(ok?'✓ Sí':'✗ No')+'</b>';
+/* sin verde ni rojo: aquí «Sí» y «No» no quieren decir acierto ni error */
+const si_=ok=>'<b>'+(ok?'Sí':'No')+'</b>';
 
 /* ---------- dibujo ---------- */
 const svg=(w,h,s,lab,max)=>H.svgF(w,h,s,lab,60).replace(/max-width:\d+px/,'max-width:'+(max||'100%'));
@@ -109,8 +110,6 @@ pantallas.push({id:'b1-vasos',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿Qué marc
  cuerpo:r=>dos('<div data-vasos>'+figVasos(Math.min(r,2),r>=3)+'</div>'+U.rep(r>=1),
    '<p class="preg">Dos vasos iguales con hielo. ¿Qué marcará mañana cada balanza?</p>'+
    '<div style="display:flex;gap:.8rem;flex-wrap:wrap">'+['Igual','Más','Menos'].map(t=>'<span class="box" style="font-size:1.6rem;margin:0;padding:.3rem 1.2rem">'+t+'</span>').join('')+'</div>'+
-   oc(r>=1,'<p class="xl">Fundido el hielo: las dos en '+nb('320 g')+'.</p>')+
-   oc(r>=2,'<p class="xl">Al día siguiente: tapado '+nb('320 g')+', sin tapa '+nb('305 g')+'.</p>')+
    oc(r>=3,caja('Los '+nb('15 g')+' que faltan son <b>agua que está ahora en el aire</b>.'))),
  anim:(el,r)=>{const g=el.querySelector('[data-vasos]'),b=el.querySelector('[data-rep]'),n=Math.min(r,2),
     o=(de,a)=>({dur:(a-de)*4000,de,a,cada:t=>{g.innerHTML=figVasos(t,r>=3&&t>=2)}});
@@ -121,8 +120,7 @@ pantallas.push({id:'b1-vasos',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿Qué marc
  nota:'Verificado: 320 − 305 = 15 g. En el experimento real, secar por fuera el vaso tapado antes de pesarlo: se condensa agua del aire y la balanza sube. Fácil equivocarse: hablar de «frío que entra» o decir que el agua «desaparece».'});
 
 /* 3. SISTEMAS */
-{const S=[['cazo','Cazo sin tapa',['✓ Sí',1],['✓ Sí',1],'Abierto'],['botella','Botella tapada',['✗ No',0],['✓ Sí',1],'Cerrado'],['termo','Termo',['✗ No',0],['Casi no',2],'Casi aislado']];
-const res=x=>x[1]===2?'<b>'+x[0]+'</b>':'<b style="color:var('+(x[1]?'--ok,#15803d':'--no,#b91c1c')+')">'+x[0]+'</b>';
+{const S=[['cazo','Cazo sin tapa','Sí','Sí','Abierto'],['botella','Botella tapada','No','Sí','Cerrado'],['termo','Termo','No','Casi no','Casi aislado']];
 pantallas.push({id:'b1-sistemas',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿Qué puede entrar y salir?',min:5,solo:1,cmin:3,
  g:['Sistema es el trozo de materia que estudiamos. Para cada recipiente, pregunta primero por la materia y después por la energía.',
   'Cazo sin tapa: sale vapor y entra energía del fuego. Pasan las dos: sistema abierto.',
@@ -131,7 +129,7 @@ pantallas.push({id:'b1-sistemas',sub:'1',ep:'1',parte:1,kick:K1,titulo:'¿Qué p
   'Al cuaderno: transformación, los tres sistemas y el dibujo. Tres minutos.'],
  cuerpo:r=>'<p class="preg">Una <b>transformación</b> es un cambio en las propiedades de la materia. En cada <b>sistema</b>, ¿qué pasa a través de sus paredes?</p>'+
   '<div class="scroll"><table class="t wrap" style="width:100%;table-layout:fixed;font-size:'+(movil()?.9:1.6)+'rem"><tr><th class="l" style="width:'+(movil()?24:22)+'%;min-width:0"></th>'+S.map(x=>'<th style="min-width:0">'+figRecip(x[0],x[1])+x[1]+'</th>').join('')+'</tr>'+
-  [['¿Pasa materia?',2],['¿Pasa '+en('energía')+'?',3],['Sistema',4]].map(f=>'<tr><td class="l" style="min-width:0;white-space:normal"><b>'+f[0]+'</b></td>'+S.map((x,k)=>'<td style="min-width:0">'+si(r>=k+1,f[1]===4?'<b>'+x[4]+'</b>':res(x[f[1]]))+'</td>').join('')+'</tr>').join('')+'</table></div>'+
+  [['¿Pasa materia?',2],['¿Pasa '+en('energía')+'?',3],['Sistema',4]].map(f=>'<tr><td class="l" style="min-width:0;white-space:normal"><b>'+f[0]+'</b></td>'+S.map((x,k)=>'<td style="min-width:0">'+si(r>=k+1,'<b>'+x[f[1]]+'</b>')+'</td>').join('')+'</tr>').join('')+'</table></div>'+
   oc(r>=3,caja('<b>Aislado</b> sería no dejar pasar nada: <b>ningún recipiente real es perfecto</b>.')),
  rev:['','',''],
  cuad:C(K1,[['Transformación',['cambio en las propiedades de la materia']],['Sistema abierto',['intercambia materia y energía']],['Cerrado',['solo energía']],['Aislado',['nada']]],ancho('30rem',figCopia1())),
@@ -150,50 +148,48 @@ pantallas.push({id:'b1-manos',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'Tienes
  nota:'Verificado: sin cuentas. Si dicen «agentes», aclarar que son maneras de transferir energía, no cosas que haya dentro de un cuerpo.'});
 
 /* 5. CALOR */
-pantallas.push({id:'b1-calor',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'Una cucharilla en el café',min:6,solo:1,cmin:4,
+pantallas.push({id:'b1-calor',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'Una cucharilla en el café',min:2,solo:1,
  g:['Antes de descubrir: ¿qué le pasa a la cucharilla?, ¿y al café? Que digan qué pasa y de dónde a dónde.',
   'La energía pasa del café, más caliente, a la cucharilla. El café se enfría un poco y la cucharilla se calienta.',
-  'Se para cuando los dos están a la misma temperatura. Calor es esa energía mientras pasa: ningún cuerpo «tiene calor».',
-  'Al cuaderno: calor, trabajo y el dibujo. El trabajo se practica en la página siguiente. Cuatro minutos.'],
+  'Se para cuando los dos están a la misma temperatura. Calor es esa energía mientras pasa: ningún cuerpo «tiene calor».'],
  cuerpo:r=>'<p class="preg">¿Qué pasa entre el café y la cucharilla? ¿Hasta cuándo?</p>'+
   rej(2,'<div style="text-align:center"><p class="xl" style="margin:.2rem 0">Al principio</p>'+ancho('24rem',calor(F5.calor({a:{n:'café',T:80},b:{n:'cucharilla',T:20},ver:r>=1})))+
     oc(r>=1,'<p class="xl">La '+en('energía')+' pasa del café a la cucharilla.</p>')+'</div>'+
    '<div style="text-align:center">'+oc(r>=2,'<p class="xl" style="margin:.2rem 0">Al cabo de un rato</p>'+ancho('24rem',calor(figIguales()))+'<p class="xl">A la misma temperatura, se para.</p>')+'</div>')+
   oc(r>=2,caja('<b>Calor</b>: '+en('energía')+' que pasa de un cuerpo a otro que está a menor temperatura.')+'<div style="margin-top:.5rem">'+H.clave(1,'<b>El calor pasa; no se tiene</b>')+'</div>'),
  rev:['',''],
- cuad:C(K11,[['Calor',['energía que pasa de un cuerpo a otro que está a menor temperatura']],['Trabajo',['energía que se transfiere cuando una fuerza actúa sobre un cuerpo que se desplaza en su dirección, del todo o en parte']]],ancho('30rem',figCopia11())),
  nota:'Verificado: sin cuentas; la temperatura final no se calcula y queda entre 20 °C y 80 °C. Fácil equivocarse: hablar de «frío que entra» en la cucharilla o de «el calor del café».'});
 
 /* 6. TRABAJO */
 {const L=[['avanza','Empujas una caja y avanza',1,'Fuerza y desplazamiento'],['pared','Empujas una pared',0,'No se desplaza'],['quieto','Sostienes una caja quieta',0,'No se desplaza'],['sube','Subes una caja',1,'Fuerza y desplazamiento']];
-pantallas.push({id:'b1-trabajo',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'¿Se hace trabajo sobre la caja?',min:4,solo:1,
+pantallas.push({id:'b1-trabajo',sub:'1.1',ep:'1.1',parte:1,kick:K11,titulo:'¿Se hace trabajo sobre la caja?',min:8,solo:1,cmin:4,
  g:['Que voten los cuatro casos antes de descubrir ninguno. En la pared, la pregunta es sobre la pared.',
   'Sí: hay fuerza y la caja se desplaza en la dirección de la fuerza.',
   'No: por mucho que empujes, la pared no se desplaza.',
   'No: la sostienes con una fuerza, pero la caja no se mueve. Aquí suele haber discusión: te cansas igual.',
-  'Sí: la fuerza va hacia arriba y la caja se desplaza hacia arriba. Cierra: cansarse no es hacer trabajo.'],
+  'Sí: la fuerza va hacia arriba y la caja se desplaza hacia arriba. Cierra: cansarse no es hacer trabajo.',
+  'Al cuaderno: calor, trabajo y el dibujo. Cuatro minutos.'],
  cuerpo:r=>'<p class="preg">¿Se hace trabajo <b>sobre la caja</b> (o sobre la pared)?</p>'+
   rej(4,L.map((x,k)=>'<div class="u5-tr"><p class="xl" style="margin:0"><b>'+'abcd'[k]+')</b> '+x[1]+'</p>'+
     recorta(F5.trabajo({c:x[0],ver:r>k?1:0}),'95 60 390 210')+oc(r>k,'<p class="xl" style="margin:0">'+si_(x[2])+': '+x[3].toLowerCase()+'.</p>')+'</div>').join(''),'.6rem','u5-t4')+
   oc(r>=4,caja('<b>Cansarse no es hacer trabajo.</b>')),
  rev:['','','',''],
+ cuad:C(K11,[['Calor',['energía que pasa de un cuerpo a otro que está a menor temperatura']],['Trabajo',['energía que se transfiere cuando una fuerza actúa sobre un cuerpo que se desplaza en su dirección, del todo o en parte']]],ancho('30rem',figCopia11())),
  nota:'Verificado: sin cuentas. En «sostienes» y «pared» no hay desplazamiento. Fácil equivocarse: usar «trabajo» como en el habla diaria.'});}
 
 /* 7. ENERGÍA */
 pantallas.push({id:'b1-energia',sub:'1.2',ep:'1.2',parte:1,kick:K12,titulo:'¿Qué tiene la goma estirada?',min:5,solo:1,cmin:2,
  g:['Enseña una goma floja y otra estirada con una bolita de papel. Que contesten con sus palabras.',
-  'Estirada puede mover la bolita: tiene energía. La energía no se ve dentro de la goma; se nota en lo que puede hacer.',
-  'El café también: puede calentar la cucharilla. Poder transferir calor o hacer trabajo es tener energía.',
-  'Definición y unidades. Pide dónde han visto cada una: etiquetas de comida y factura de la luz.',
+  'Estirada puede mover la bolita: tiene energía. El café también: puede calentar la cucharilla. La energía no se ve; se nota en lo que puede hacer.',
+  'Definición: capacidad para transferir calor o realizar trabajo.',
+  'Unidades. Pide dónde han visto cada una: etiquetas de comida y factura de la luz.',
   'Al cuaderno: definición, unidades y el dibujo. Dos minutos.'],
  cuerpo:r=>'<p class="preg">¿Qué tiene la goma estirada que no tiene la floja?</p>'+
-  dos(figGoma(r>=1),oc(r>=1,'<p class="xl">Puede mover la bolita: tiene '+en('energía')+'.</p>')+
-   oc(r>=2,'<p class="xl">El café puede calentar la cucharilla: también tiene '+en('energía')+'.</p>')+
-   oc(r>=3,caja('<b>Energía</b>: capacidad para transferir calor o realizar trabajo.')+
-    [['julio (J)','en ciencia'],['kilocaloría (kcal)','en las etiquetas de comida'],['kW·h','en la factura de la luz']].map(f=>'<p class="xl" style="margin:.2rem 0"><b>'+f[0]+'</b>: '+f[1]+'.</p>').join('')+
-    '<p class="xl">El kW, sin la h, <b>no</b> es una unidad de energía.</p>'),420,'u5-fig'),
+  dos(figGoma(r>=1),oc(r>=1,'<p class="xl">Puede mover la bolita: tiene '+en('energía')+'.</p><p class="xl">El café puede calentar la cucharilla: también tiene '+en('energía')+'.</p>')+
+   oc(r>=2,caja('<b>Energía</b>: capacidad para transferir calor o realizar trabajo.'))+
+   oc(r>=3,[['julios (J)','en ciencia'],['kilocalorías (kcal)','en las etiquetas de comida'],['kW·h','en la factura de la luz']].map(f=>'<p class="xl" style="margin:.2rem 0"><b>'+f[0]+'</b>: '+f[1]+'.</p>').join('')),420,'u5-fig'),
  rev:['','',''],
- cuad:C(K12,[['Energía',['capacidad para transferir calor o realizar trabajo']],['Unidades',['se mide en julios (J)','también en calorías y en kW·h']]],ancho('15rem',figGoma(false,true))),
+ cuad:C(K12,[['Energía',['capacidad para transferir calor o realizar trabajo']],['Unidades',['se mide en julios (J)','también en kilocalorías (kcal) y en kW·h']]],ancho('15rem',figGoma(false,true))),
  nota:'Verificado: julio, unidad del Sistema Internacional; kcal y kW·h son unidades de energía; el kW lo es de potencia. No se convierten unas en otras. Fácil equivocarse: decir «kW» por «kW·h».'});
 
 /* 8. BISAGRA */

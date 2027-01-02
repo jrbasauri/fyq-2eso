@@ -30,29 +30,29 @@ const lupa=(dx,dy,z)=>{const a=SUELTA.D.at(-1)[1],n=P(dx+X0-R,dy+Y0),r=z*3.1,C=P
   const ox=cx-.015*e;g2.fillStyle=gr?'#aaa':'#1fa2ff';g2.strokeStyle='#1d1430';g2.lineWidth=3;g2.beginPath();g2.arc(ox+bx*e,cy-by*e,R*e,0,7);g2.fill();g2.stroke();
   g2.fillStyle=gr?'#777':'#1fa2ff';g2.beginPath();g2.roundRect(ox-.2*e,cy-.04*K*e,.2*e,.08*K*e,.02*e);g2.fill();g2.stroke();
   g2.restore();circ([cx,cy],r,null,0,4);const d=Math.hypot(bx,by)-R;recta([ox,cy-z*1.15],[ox+d*e,cy-z*1.15],gr?'#111':CX,3);for(const q of[ox,ox+d*e])recta([q,cy-z*1.45],[q,cy-z*.85],gr?'#111':CX,3);texto([['3\u00a0cm',CX]],ox+d*e/2,cy-z*2.05,{fondo:false,z})};
-const DOS=v=>v?[[0,0],[0,-5]]:[[0,0],[7.3,0]];
-const FO=['potencial','cinética','térmica'],SAL={n:'al salir',p:[['potencial',20]]},VUE={n:'al volver',p:parte(SUELTA,SUELTA.D.at(-1))},SAL5={n:'al salir',p:[['potencial',20],['cinética',5]]},VUE5={n:'al volver',p:parte(EMPUJA,EMPUJA.D.at(-1))};
-const ABA={n:'abajo',p:parte(SUELTA,SUELTA.en(SUELTA.abajo))};
+const DOS=v=>v?[[0,0],[0,-5]]:[[0,0],[5,0]];
+const FO=['potencial','cinética','térmica'],SAL={n:'al salir',p:[['potencial',20]]},VUE={n:'al volver',p:parte(SUELTA,SUELTA.D.at(-1))};
+const ABA={n:'abajo',p:parte(SUELTA,SUELTA.en(SUELTA.abajo)),num:false};
 const marco1=v=>v?[-2.68,1.95,-3.25,3.05]:[-2.68,6.4,-.3,3.05],zona1=v=>v?zona(-2.55,1.82,-3.15,-.35):zona(2.15,6.1,-.12,2.95);
-const marco2=v=>v?[-2.68,4.75,-5.35,4.5]:[-2.68,12,-.35,3.6],zona2=(v,i)=>{const[x,y]=DOS(v)[i];return v?zona(2,4.65,y-.25,y+4.2):zona(x+1.97,x+4.55,-.12,3.4)};
+const marco2=v=>v?[-2.68,1.95,-5.35,3.75]:[-2.68,6.95,-.35,3.6];
 const TIT=['Sin empujar','Con empujón'];
-const doble=(v,ver)=>{DOS(v).forEach(([x,y],i)=>{nivel(x,y);texto(TIT[i],P(x-(v?.3:.2),0)[0],P(0,y+(v?3.35:3.3))[1],{z:f*(v?1:1.15),fondo:!gr});
-  barras({r:zona2(v,i),casos:i?ver?[SAL5,VUE5]:[SAL5]:ver?[SAL,VUE]:[SAL],n:2,total:i?25:20,tope:25,u:'J',d:1,formas:FO})})};
+/* con y sin empujón: solo la escena. Sus totales son distintos y compararlos confunde antes de ver que el total no cambia */
+const doble=v=>{DOS(v).forEach(([x,y],i)=>{nivel(x,y);texto(TIT[i],P(x-(v?.3:.2),0)[0],P(0,y+(v?3.35:3.3))[1],{z:f*(v?1:1.15),fondo:!gr})})};
 /* al empujar, el robot se aparta mientras la bola está al otro lado */
 const APARTA=.32,TF=Math.max(SUELTA.t,EMPUJA.t);
 export default {nombre:'Péndulo',titulo:'El péndulo y la nariz',letra:.16,contorno:.016,pitch:12,alt:'Un robot suelta una bola colgada pegada a su nariz. Al volver se queda a 3 centímetros. Si la empuja, la bola vuelve más alta y tiene que apartarse',
   pasos:[
-   {txt:'La bola toca la nariz del robot. Si la suelta sin empujarla y no se mueve, ¿le dará al volver?',a:0,b:0,d:0},
+   {txt:'La bola toca la nariz del robot. La suelta sin empujarla. ¿Volverá a la misma altura o un poco más abajo? ¿Por qué?',a:0,b:0,d:0},
    {txt:'A cámara lenta, y paramos la imagen abajo: casi toda la potencial es ya cinética, y un poco ha pasado a térmica por el aire.',a:0,b:SUELTA.abajo,d:3},
    {txt:'Va y vuelve. De los 20\u00a0J, 1\u00a0J es ya térmica: con 19\u00a0J no llega tan alto y se queda a 3\u00a0cm de la nariz.',a:SUELTA.abajo,b:SUELTA.t,d:9},
-   {txt:'¿Y si la empuja? Sale con 5\u00a0J más, de cinética. Ahora sí vuelve más alto: el robot tiene que apartarse.',a:0,b:TF,d:10,dos:1},
+   {txt:'¿Y si la empuja? Sale ya en movimiento, con más energía. Ahora sí vuelve más alto: el robot tiene que apartarse.',a:0,b:TF,d:10,dos:1},
    {txt:'Sin empujón, la bola nunca vuelve más alto que al salir. Para subir más necesita más energía desde el principio.',esq:1}],
   crea(S){return{e:[hazEscena(S),hazEscena(S)]}},
   marco(v,q,s){return q||s.p.dos?marco2(v):marco1(v)},
   mueve(o,s){const D=DOS(vert());o.e[1].g.visible=!!s.p.dos;o.e.forEach((e,i)=>{e.g.position.set(D[i][0],D[i][1],0);const V=i?EMPUJA:SUELTA,q=lim(s.t/.25),x=i?APARTA*lim((s.t-.5)/.6):0;e.pon(V.en(s.t)[1],s.n?q:0,x,i&&s.t<.12?.05:0)})},
   esquema(S,v){DOS(v).forEach(([x,y],i)=>{const e=hazEscena(S);e.g.position.set(x,y,0);e.pon((i?EMPUJA:SUELTA).D.at(-1)[1],1,i?APARTA:0)})},
-  capa(s){const v=vert(),fin=s.u===1;if(s.p.dos){if(fin)DOS(v).forEach(([x,y])=>fant(-A0,x,y));doble(v,fin);if(fin)lupa(...DOS(v)[0],f);return}
+  capa(s){const v=vert(),fin=s.u===1;if(s.p.dos){if(fin)DOS(v).forEach(([x,y])=>fant(-A0,x,y));doble(v);if(fin)lupa(...DOS(v)[0],f);return}
     nivel(0,0,!s.p.d||fin);if(s.n)fant(-A0,0,0);if(s.n===2&&fin)lupa(0,0,f*1.15);
     const c=[SAL];if(s.n===2)c.push(ABA);if(s.n)c.push(fin?s.n===1?ABA:VUE:{n:'ahora',p:parte(SUELTA,SUELTA.en(s.t)),num:false});
     barras({r:zona1(v),casos:c,n:3,total:20,u:'J',formas:FO})},
-  capaEsq(v){DOS(v).forEach(([x,y])=>fant(-A0,x,y));doble(v,1);lupa(...DOS(v)[0],f)}};
+  capaEsq(v){DOS(v).forEach(([x,y])=>fant(-A0,x,y));doble(v);lupa(...DOS(v)[0],f)}};

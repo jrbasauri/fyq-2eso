@@ -46,8 +46,7 @@ window.CHULETA={
 '? ¿Se parará alguna vez? ¿Cuándo?'],[
 '= Se para a la misma temperatura. *Calor* es la energía mientras pasa.',
 '- «El café tiene calor»: mejor «está a temperatura alta».',
-'? ¿Y dónde está ahora la energía que cedió?'],[
-'! Copia: 4 min. Calor, trabajo y el dibujo.']],
+'? ¿Y dónde está ahora la energía que cedió?']],
 'b1-trabajo':[[
 '? ¿Se hace trabajo sobre la caja, o sobre la pared?',
 '! Que voten los cuatro antes de destapar ninguno.'],[
@@ -57,16 +56,17 @@ window.CHULETA={
 '= c) No: la caja está quieta.',
 '! Aquí hay discusión. Separa cansarse de hacer trabajo sobre la caja.'],[
 '= d) Sí. *Cansarse no es hacer trabajo*.',
-'? En los casos con trabajo, ¿dónde está ahora la energía?']],
+'? En los casos con trabajo, ¿dónde está ahora la energía?'],[
+'! Copia: 4 min. Calor, trabajo y el dibujo.']],
 'b1-energia':[[
 '? ¿Qué tiene la goma estirada que no tiene la floja?',
 '- Suelen decir «fuerza». Repregunta: ¿qué puede hacer con la bolita?'],[
-'- Puede mover la bolita: *tiene energía*.',
-'? ¿Y el café? No mueve nada.'],[
-'- El café puede calentar la cucharilla: también tiene.',
+'- La goma puede mover la bolita: *tiene energía*. El café puede calentar la cucharilla: también.',
 '! Que propongan una definición antes de destaparla.'],[
 '= Capacidad para transferir calor o realizar trabajo.',
-'- J, kcal, kW·h. El kW sin h *no* es energía.'],[
+'? ¿Dónde habéis visto con qué se mide?'],[
+'- J, kcal, kW·h.',
+'! Si sale el kW: sin la h *no* es energía.'],[
 '! Copia: 2 min. Sin brillos dentro de la goma.',
 '? Lanzada la bolita, ¿dónde está ahora la energía?']],
 'b1-bisagra':[[
@@ -107,7 +107,7 @@ window.CHULETA={
 'b2-transferir':[[
 '? En cada caso: ¿quién la tiene ahora? ¿De qué forma?',
 '! Un caso cada vez con «Paso ▶».'],[
-'= *Transferir*, cambia de cuerpo; *transformar*, cambia de forma.',
+'= Otro cuerpo, se *transfiere*; otra forma, se *transforma*.',
 '- Suelen usarlas como sinónimos. Repregunta: ¿ha cambiado de dueño?'],[
 '! Copia: 2 min. Dos definiciones y dos dibujos.']],
 'b2-quieto':[[
@@ -129,7 +129,7 @@ window.CHULETA={
 '! Copia: 2 min. La térmica disipada se escribe siempre.']],
 'b2-bici':[[
 '? ¿Por dónde pasa la energía al arrancar y al frenar?',
-'! Primero el arranque y después el frenazo, con «Paso ▶».'],[
+'! Tres pasos para el arranque. El cuarto es otra cadena, la del frenazo.'],[
 '? ¿Y dónde está ahora la energía del bocadillo?',
 '- Suelen decir «se ha gastado». Repregunta: toca las zapatas después de frenar.'],[
 '= Térmica en zapatas, llanta, músculos y aire.']],
@@ -170,11 +170,12 @@ window.CHULETA={
 '= No vuelve más alto que al salir.',
 '! No lo intentéis: con un empujón, golpea.']],
 'b3-pendulo-3d':[[
-'? La bola sale sin empujón. ¿Le dará al robot?'],[
-'- Abajo, casi toda es cinética: 19,75\u00a0J de 20\u00a0J.',
-'? ¿Dónde está lo que falta?'],[
+'? ¿Volverá a la misma altura o un poco más abajo? ¿Por qué?',
+'- Sale sin empujón y el robot no se mueve.'],[
+'- Abajo, casi toda es cinética. Las barras van sin números.',
+'? ¿Qué es ese trocito que no es cinética?'],[
 '- Al volver, 19\u00a0J de potencial y 1\u00a0J de térmica. Se queda a 3\u00a0cm.'],[
-'- Con empujón sale con 20\u00a0+\u00a05\u00a0J y vuelve más alto.'],[
+'- Con empujón sale con más energía y vuelve más alto.'],[
 '= Sin empujón, nunca vuelve más alto que al salir.']],
 'b3-conserva':[[
 '? Cae una piedra, sin aire. ¿Cuánta energía habrá a media altura?',
@@ -191,6 +192,7 @@ window.CHULETA={
 '= Térmica en la piedra y el suelo. *El total no cambia*.'],[
 '! Copia: 3 min. Las tres barras, de la misma altura.']],
 'b3-montana-3d':[[
+'- La regla: 20\u00a0kJ por cada metro de altura.',
 '? ¿Puede la segunda cima ser más alta que la salida?'],[
 '- Valle: 180\u00a0kJ de cinética y 20\u00a0kJ de térmica.'],[
 '- Cima de 6\u00a0m: 120\u00a0+\u00a045\u00a0+\u00a035\u00a0=\u00a0200\u00a0kJ. Pasa.'],[
@@ -201,19 +203,14 @@ window.CHULETA={
 '1 Datos. 2 Total. 3 Restar. 4 Resultado con unidad y frase.',
 '- Suelen decir «40 perdidos». Repregunta: ¿y dónde están ahora?']],
 'b3-pelota-3d':[[
+'! Suelta antes una pelota de verdad.',
 '? ¿Volverá el balón a la misma altura?'],[
 '- Bote 1: 6\u00a0J de potencial y 2\u00a0J de térmica. Sube a 1,2\u00a0m.'],[
 '- Bote 2: 4,5\u00a0J y 3,5\u00a0J. Sube a 0,9\u00a0m.',
 '? ¿Dónde está la energía que falta en la altura?'],[
 '= En la térmica del balón, el suelo y el aire.']],
 'b3-degrada':[[
-'? ¿Hasta dónde sube la pelota en cada bote?',
-'! Suelta una pelota de verdad.'],[
-'- Al soltarla: toda potencial.',
-'? Tras un bote, ¿qué llenará el hueco?'],[
-'- Menos potencial y aparece térmica.',
-'? ¿Cuánto suman?'],[
-'- Más térmica, mismo total.',
+'- Las barras de la animación: más térmica en cada bote, mismo total.',
 '? ¿Se puede recoger esa térmica y volver a subir la pelota?'],[
 '= No: está repartida en suelo, aire y pelota.',
 '- Si dicen «sí, con una máquina», repregunta: ¿de dónde la recoge, si está tan repartida?'],[
@@ -272,9 +269,13 @@ window.CHULETA={
 '? ¿Y en una placa solar qué gira?'],[
 '- La fotovoltaica *no tiene turbina*.',
 '? Que escriban una cadena antes de verlas.'],[
-'! Lee las cadenas en voz alta.',
-'? En cada una, ¿dónde está ahora la térmica?',
-'- En el reactor nuclear no arde nada.']],
+'! Lee la fila del gas: forma y caja.',
+'? Embalse: ¿qué forma va en cada caja?',
+'= Potencial, cinética, cinética y eléctrica. Del agua a la turbina, misma forma: *se transfiere*.']],
+'b4-cadenas':[[
+'! Solo alumno. Las cinco cadenas.',
+'- En el reactor nuclear no arde nada.'],[
+'= Todas acaban en eléctrica + térmica.']],
 'b4-ventajas':[[
 '? ¿Hay alguna fuente perfecta? Una a favor y una en contra del gas.'],[
 '- Gas: cuando haga falta; limitado y CO₂.',
