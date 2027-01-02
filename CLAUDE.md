@@ -3,10 +3,11 @@
 Sitio estático, sin compilar. Fusionar en `main` publica al momento, así que solo se fusiona con el visto bueno del responsable.
 
 ## Dónde está cada cosa
-- `index.html`: portada. `ud3/`, `ud4/`: una carpeta por unidad, con su `config.js`, su contenido (`bN.js`, `banco.js`), su `motor.js` y su `motor.css`.
+- `index.html`: portada. `ud3/`, `ud4/`, `ud5/`, `ud6/`: una carpeta por unidad, con su `config.js`, su contenido (`bN.js`, `banco.js`), su `motor.js` y su `motor.css`.
 - `actual.js`: resalta la unidad que se está dando y avisa en las que no se han empezado (ver `README.md`).
 - En la raíz: `formulas.js`, `chuleta.js` y `chuleta.html`, comunes e idénticos en las apps de FyQ y Matemáticas. Si cambias uno, cambia el otro.
-- `ud4/unidad.js`, `ud4/figuras.js` y `ud4/plantillas.js`: piezas, dibujos y problemas propios de la UD4.
+- `ud4/unidad.js`, `ud4/figuras.js` y `ud4/plantillas.js`: piezas, dibujos y problemas propios de la UD4. La UD5 y la UD6 tienen los suyos.
+- `ud6/anima2d.js`, `ud6/animaciones/` y `ud6/juegos/`: animaciones 2D y 3D y juegos de la UD6, que van como pantallas de la sesión.
 - Diseño: lee `DESIGN.md` antes de crear o cambiar una pantalla. Protección de datos: `README.md`.
 
 ## Leer sin gastar de más
@@ -14,8 +15,8 @@ Sitio estático, sin compilar. Fusionar en `main` publica al momento, así que s
 
 ## Probar
 - `python3 pruebas/basico.py --base origin/main`: segundos, siempre.
-- `python3 pruebas/ud4.py b3 /tmp/s --capturas`: el bloque tocado, a 1905 y 393 px. Mira las capturas: la prueba no ve títulos cortados ni dibujos mal colocados.
-- El recorrido completo lo pasa GitHub en cada propuesta (`pruebas/ud4.py todos`); no hace falta repetirlo.
+- `python3 pruebas/ud4.py b3 /tmp/s --capturas`: el bloque tocado, a 1905 y 393 px. Con `ud5.py` y `ud6.py`, igual para sus unidades; `--alumno` recorre también las pantallas de alumno. Mira las capturas: la prueba no ve títulos cortados ni dibujos mal colocados.
+- El recorrido completo lo pasa GitHub en cada propuesta (`pruebas/ud4.py todos`, y lo mismo con `ud5.py` y `ud6.py`); no hace falta repetirlo.
 - La UD3 no tiene recorrido automático: comprueba a mano la pantalla tocada.
 
 ## Reglas

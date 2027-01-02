@@ -38,6 +38,9 @@ with sync_playwright() as pw:
         pg=abre('ud5/#docente');ok(pg.locator(A).count()==0,f'{w} docente: sin aviso')
         pg=abre('ud5/',5);ok(pg.locator(A).count()==0,f'{w} dando la 5: la UD5 no avisa')
         pg=abre('ud5/',estado=500);ok(pg.locator(A).count()==0,f'{w} sin datos: la UD5 no avisa')
+        if os.path.isdir('ud6'):
+            pg=abre('');pg.click('a[href="ud6/"]');pg.wait_for_timeout(500);ok(pg.locator(A).is_visible(),f'{w} UD6 desde la portada: aviso')
+            pg=abre('ud6/',6);ok(pg.locator(A).count()==0,f'{w} dando la 6: la UD6 no avisa')
         pg=abre('',5);ok('Unidad 5' in pg.locator('.u.hoy').text_content(),f'{w} dando la 5: portada resalta la 5')
         pg=abre('tempo/');ok(pg.locator('#uds [aria-pressed=true]').get_attribute('data-k')=='4' and pg.locator('.otra').count()==0,f'{w} temporización: abre la 4, sin aviso');foto(pg,'tempo')
         pg.click('#uds [data-k="3"]');pg.wait_for_timeout(300);ok('ya hemos terminado' in pg.locator('.otra').text_content(),f'{w} temporización: avisa en la 3');foto(pg,'tempo3')
