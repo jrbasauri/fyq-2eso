@@ -52,12 +52,12 @@ pantallas.push(U.video(B22,{id:'b3-pendulo-v',yt:'WfQwE168Jes',titulo:'Vídeo: u
     'No le da. Por qué se queda un poco antes lo cuenta la animación que viene ahora.'],
  nota:'Vídeo sin ver entero (dura 3 min 22 s): elegir antes de clase el segundo de inicio y comprobar que se ve la vuelta.'}),
 U.anim3d(B22,{id:'b3-pendulo-3d',nombre:'pendulo',titulo:'Animación: la bola que vuelve',min:4,
- g:['Votan: ¿le dará al volver? La bola sale sin empujón y el robot no se mueve.',
-    'Imagen parada abajo. Lean las barras: la potencial ha pasado casi toda a cinética.',
+ g:['¿Volverá a la misma altura o un poco más abajo? ¿Por qué? La bola sale sin empujón y el robot no se mueve.',
+    'Imagen parada abajo. Las barras, sin números: la potencial ha pasado casi toda a cinética.',
     'Al volver falta 1 J de potencial, que ya es térmica. Por eso se queda a 3 cm.',
-    'Ahora sale empujada: 20 + 5 J. Vuelve más alto y el robot se aparta.',
+    'Ahora sale empujada: tiene más energía desde la salida. Vuelve más alto y el robot se aparta.',
     'Compara los dos casos: sin empujón y con empujón.'],
- nota:'20 J arriba, a 0,5 m sobre el punto más bajo; 19 J al volver, a 0,475 m. En el caso empujado vuelve con 23,9 J y 1,1 J son térmica.'}));
+ nota:'20 J arriba, a 0,5 m sobre el punto más bajo; 19 J al volver, a 0,475 m. El caso empujado va sin barras ni números: su total es otro y aquí aún no se ha dicho que el total no cambia.'}));
 
 /* 4. LA PIEDRA QUE CAE */
 pantallas.push({id:'b3-conserva',sub:'2.2',ep:'2.2',parte:1,kick:K22,titulo:'¿Y dónde está ahora la energía?',min:5,solo:1,cmin:3,
@@ -80,7 +80,7 @@ pantallas.push({id:'b3-conserva',sub:'2.2',ep:'2.2',parte:1,kick:K22,titulo:'¿Y
 
 /* 5. ANIMACIÓN DE LA MONTAÑA RUSA */
 pantallas.push(U.anim3d(B22,{id:'b3-montana-3d',nombre:'montana',titulo:'Animación: la montaña rusa',min:4,
- g:['Votan: ¿puede la segunda cima ser más alta que la salida?',
+ g:['Da la regla: 20 kJ por cada metro de altura. Votan: ¿puede la segunda cima ser más alta que la salida?',
     'En el valle: 0 de potencial, 180 kJ de cinética y 20 kJ de térmica. El total no cambia.',
     'En la cima de 6 m: 120 + 45 + 35. Le queda cinética, así que pasa.',
     'Con una cima de 11 m se para a 8 m y retrocede: harían falta 220 kJ.',
@@ -103,7 +103,7 @@ pantallas.push(barrasEj({sub:'2.2',ep:'2.2',parte:1,kick:K22},{id:'b3-resta',tit
 
 /* 7. ANIMACIÓN DE LA PELOTA */
 pantallas.push(U.anim3d({sub:'2.3',ep:'2.3',parte:2,kick:K23},{id:'b3-pelota-3d',nombre:'pelota',titulo:'Animación: el balón que bota',min:3,
- g:['Votan: ¿volverá a la misma altura?',
+ g:['Suelta antes una pelota de verdad. Votan: ¿volverá a la misma altura?',
     'Primer bote: 6 J de potencial y 2 J de térmica. Sube a 1,2 m.',
     'Segundo bote: 4,5 J y 3,5 J. Sube a 0,9 m.',
     'Pregunta: ¿dónde está la energía que falta en la altura? En la térmica.'],
@@ -111,21 +111,17 @@ pantallas.push(U.anim3d({sub:'2.3',ep:'2.3',parte:2,kick:K23},{id:'b3-pelota-3d'
 
 /* 8. LA PELOTA: SE DEGRADA */
 {const bote=ocultos=>barras([['al soltarla',8,0,0],['tras bote 1',6,0,2],['tras bote 2',4.5,0,3.5]],'J',8,ocultos);
-pantallas.push({id:'b3-degrada',sub:'2.3',ep:'2.3',parte:2,kick:K23,titulo:'La pelota sube cada vez menos',min:5,solo:1,cmin:3,
- g:['Suelta una pelota de verdad y que miren hasta dónde sube. Las barras son del punto más alto, donde está quieta un instante.',
-  'Al soltarla: toda es potencial.',
-  'Arriba tras el primer bote: menos potencial y aparece térmica. Pregunta cuánto suman.',
-  'Tras el segundo bote: todavía más térmica y el mismo total. Que contesten la pregunta antes de seguir.',
+pantallas.push({id:'b3-degrada',sub:'2.3',ep:'2.3',parte:2,kick:K23,titulo:'La pelota sube cada vez menos',min:4,solo:1,cmin:3,
+ g:['Son las barras de la animación: el punto más alto, donde está quieta un instante. Que contesten la pregunta antes de seguir.',
   'No se puede: está repartida en muy poco calentamiento del suelo, del aire y de la pelota.',
   'Dos preguntas distintas: cuánta hay y para qué sirve. La cantidad es igual; la utilidad, menor.',
   'Al cuaderno: la frase y las barras de la pelota. Tres minutos.'],
  cuerpo:r=>'<p class="preg">Barras de la pelota en el punto más alto. El total es '+J(8)+'.</p>'+
-  dos(bote([0,1,2].filter(i=>i>=r)),
-   oc(r>=3,'<p class="xl" style="margin:.3rem 0">¿Se puede recoger esa térmica y volver a subir la pelota?</p>')+
-   oc(r>=4,'<p class="xl" style="margin:.3rem 0"><b>No</b>: está repartida por el suelo, el aire y la pelota.</p>')+
-   oc(r>=5,'<table class="t wrap" style="width:100%;font-size:'+(movil()?1.1:1.5)+'rem"><tr><th class="l">Cantidad de '+en('energía')+'</th><td>igual</td></tr><tr><th class="l">Utilidad</th><td>menor</td></tr></table>'+
-     H.clave(1,'<b>La misma cantidad, menos útil</b>')),800),
- rev:['','','','',''],
+  dos(bote(),
+   '<p class="xl" style="margin:.3rem 0">¿Se puede recoger esa térmica y volver a subir la pelota?</p>'+
+   oc(r>=1,'<p class="xl" style="margin:.3rem 0"><b>No</b>: está repartida por el suelo, el aire y la pelota.</p>')+
+   oc(r>=2,H.clave(1,'<b>La misma cantidad, menos útil</b>')),800),
+ rev:['',''],
  cuad:C(K23,[['',['Al transformarse, parte acaba como térmica repartida por el ambiente.','Hay la <b>misma cantidad</b>, pero es <b>menos aprovechable</b>.']]],ancho('34rem',bote())),
  nota:'Verificado: 8 + 0 = 6 + 2 = 4,5 + 3,5 = 8 J. Fácil equivocarse: decir que la energía se gasta en cada bote, o que se conserva la potencial más la cinética.'});}
 

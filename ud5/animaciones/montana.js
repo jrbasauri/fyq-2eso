@@ -21,11 +21,11 @@ const fant=(pf,x)=>{const q=pf.en(x);if(x<=0)q.a=Math.atan((pf.en(.65).y-10)/1.3
 const curva=(pf,x0,c)=>{g2.save();g2.strokeStyle=c;g2.lineWidth=3;g2.setLineDash([9,7]);g2.beginPath();let i=0;for(let x=x0;x<=pf.D.at(-1)[0];x+=.2)g2[i++?'lineTo':'moveTo'](...P(x,pf.en(x).y));g2.stroke();g2.restore()};
 export default {nombre:'Montaña',titulo:'La montaña rusa',letra:.62,contorno:.055,oblicua:[.25,.26,0],alt:'Una vagoneta sale en reposo a 10 metros de altura, pasa por el valle y por una cima de 6 metros. No puede superar una cima de 11 metros. Las barras suman siempre 200 kilojulios',
   pasos:[
-   {txt:'La vagoneta sale sin empujón desde 10\u00a0m, con 200\u00a0kJ. ¿Podría la segunda cima ser más alta que la salida?',a:0,b:0,d:0},
+   {txt:'La vagoneta sale sin empujón desde 10\u00a0m, con 200\u00a0kJ: son 20\u00a0kJ por cada metro de altura. ¿Podría la segunda cima ser más alta?',a:0,b:0,d:0},
    {txt:'A cámara lenta. En el valle no le queda potencial: 180\u00a0kJ son cinética y 20\u00a0kJ han pasado a térmica en los raíles, las ruedas y el aire.',a:0,b:TV,d:5},
    {txt:'En la cima de 6\u00a0m quedan 45\u00a0kJ de cinética: la pasa. La térmica no baja nunca, y el total sigue en 200\u00a0kJ.',a:TV,b:TC,d:4},
    {txt:'Con una cima de 11\u00a0m se para antes, a 8\u00a0m, y retrocede. Llegar arriba pediría 220\u00a0kJ, y solo hay 200\u00a0kJ.',a:0,b:VA.t,d:9,alta:1},
-   {txt:'Sin empujón, la vagoneta solo pasa cimas más bajas que la salida. (Potencial: 20\u00a0kJ por cada metro de altura.)',esq:1}],
+   {txt:'Sin empujón, la vagoneta solo pasa cimas más bajas que la salida.',esq:1}],
   crea(S){hazSuelo(S);const vb=hazVia(grupo(S),PB,E0),va=hazVia(grupo(S),PA,E0),cu=pieza(caj(.3,.42,1,.04),'caja',S,1.62,9.45,0);return{vb,va,cu,v:hazVagon(S,K)}},
   marco(v){return v?[E0-.6,XF+.6,-21,13.4]:[E0-.7,XF+13,-1.2,13.3]},
   mueve(o,s){const al=!!s.p.alta,pf=al?PA:PB,V=al?VA:VB,x=V.en(s.t)[1];o.vb.visible=!al;o.va.visible=al;o.v.pon(pf,x);o.cu.visible=s.n===0;const q=pf.en(1.08);o.cu.position.set(1.08+.2*Math.sin(-q.a),q.y+.2*Math.cos(q.a),0);o.cu.rotation.z=q.a},

@@ -32,7 +32,12 @@ st.textContent+='@media (prefers-color-scheme:dark){'+fig(':root:not([data-theme
 st.textContent+='.u5-tr{border:2px solid var(--line,#ccc);border-radius:.7rem;padding:.3rem .8rem}@media (min-width:1000px){'+[
   '.u5-t4{grid-template-columns:1fr 1fr!important}','.u5-tr{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;align-items:center}','.u5-tr>p:first-child{grid-column:1/-1}',
   '.u5-fig{flex:0 1 19rem!important}','.u5-fig+div>.xl{margin-block:.15rem!important;line-height:1.25}','.u5-bar svg{max-height:36vh!important}','.u5-m1>div:first-of-type{width:22vh!important}','.u5-m2>div:first-of-type{width:12vh!important}','.u5-m2 p{line-height:1.15!important}',
-  '.u5-tb{font-size:1.35rem!important}','.u5-cad{font-size:1.45rem!important;gap:.9rem 1.2rem!important}','.u5-tit{font-size:1.6rem!important}','.u5-ico{font-size:.85em}'].map(x=>'.concasa '+x).join('')+'}';
+  '.u5-tb{font-size:1.35rem!important}','.u5-cad{font-size:1.2rem!important;gap:.9rem 1rem!important}','.u5-cad>b{white-space:nowrap}','.u5-tit{font-size:1.6rem!important}','.u5-ico{font-size:.85em}'].map(x=>'.concasa '+x).join('')+'}';
+/* 4) cadenas que se encienden: caja vacía, caja puesta y caja del paso actual (mismo amarillo que el paso) */
+st.textContent+='.u5-ca{border:2px solid currentColor;border-radius:.4rem;padding:.1rem .25rem}.u5-ca.no{border-style:dashed;opacity:.45}.u5-ca.ya{background:#fff4c2;box-shadow:0 0 0 2px currentColor}'+
+  '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .u5-ca.ya{background:#3d3512}}:root[data-theme="dark"] .u5-ca.ya{background:#3d3512}';
+/* 5) en casa y en pantalla estrecha, el juego conserva su altura y la «Explicación» queda debajo */
+st.textContent+='@media (max-width:999px){.pant .rec-pant:has(iframe[src^="juegos/"]){min-height:33rem}.pant .pbody.concasa:has(iframe[src^="juegos/"]){grid-template-rows:max-content auto;overflow-y:auto}}';
 document.head.appendChild(st);
 })();
 const NOM=['Datos','Fórmula','Sustituir','Resolver'];
