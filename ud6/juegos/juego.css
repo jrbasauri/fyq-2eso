@@ -17,7 +17,7 @@ nav button[aria-pressed=true],.pri{background:var(--tinta);color:#fff}
 #fb{font-size:1.1rem;min-height:1.4em}#fb.ok{color:var(--ok);font-weight:700}#fb.mal{color:var(--mal);font-weight:700}
 small{color:var(--muted);font-size:.85rem}
 /* aviso: se ha pulsado «Soltar» sin elegir hipótesis */
-.falta #ops button{background:#ffc400;box-shadow:0 0 0 4px #ffc40066;animation:luz .7s ease-in-out 3}
+.falta #ops button:not([aria-pressed=true]){background:#ffc400;box-shadow:0 0 0 4px #ffc40066;animation:luz .7s ease-in-out 3}
 @keyframes luz{50%{background:#fff3c4;box-shadow:0 0 0 10px #ffc40033}}
 @media(prefers-reduced-motion:reduce){.falta #ops button{animation:none}}
 .pantalla #volver{display:none}
